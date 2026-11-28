@@ -1,39 +1,42 @@
 # A House Divided
 ## For the People solo opponents - quick reference
 
-Use the physical game, normal Strategy deck, normal hand and chosen official rules. A Dispatch supplies decisions. It gives no actions, cards, SP, movement or SW.
+Use the physical game, normal Strategy hand and 2024 core profile. Dispatches grant no extra actions, SP, movement or SW.
 
-### At setup
-Choose the bot faction. Use its 24 Dispatches. Shuffle and reveal a response Dispatch. Set up the actual scenario normally. The initial profile uses 2024 core rules with all optional rules off. The paper bot hand is open for the operator; do not inspect the human hand for bot decisions.
+### Setup and initiative
+Start with the Campaign Game or 1861 scenario. Set up normally; optional rules are off. Shuffle 24 faction Dispatches and reveal a setup card. The bot hand is open to the operator; never inspect the human hand for bot decisions.
+
+Before initiative, a Confederate bot takes first only with an actual held Campaign that immediately wins, prevents an imminent capital/Army crisis, or secures an expiring high-tier objective Union could block (3.31). Commit to that event; otherwise Union first.
 
 ### Each normal bot Strategy round
-Reveal one new Dispatch. Resolve the first applicable priority:
+Reveal one Dispatch. Use the first applicable priority:
 
-1. Mandatory card or forced instruction, at its actual window.
-2. A certain legal automatic win.
-3. Prevent immediate defeat or a public imminent capital loss, including a certain loss from compulsory end-of-turn effects before another bot decision.
+1. Mandatory card or forced instruction at its legal window.
+2. Certain legal automatic win.
+3. Prevent immediate defeat/capital loss, including known compulsory checkpoint effects.
 4. Save a threatened Army or essential supply link.
-5. Complete a political gain which is actually about to be checked.
-6. Advance a live two-play objective; otherwise follow the Dispatch purposes in order.
-7. Spend a real held card on a useful legal fallback, including an eligible event, before legally discarding an eligible ordinary card.
+5. Expiring political gain: at most 2 bot cards and 1 opponent card remain.
+6. Advance a live two-play objective; otherwise read Dispatch purposes in order.
+7. Useful legal OC or eligible held event before a permitted ordinary discard.
 
-Recheck conditions as the position changes. Do not flip another Dispatch for a response or Campaign submove.
+Keep the face-up card for responses and Campaign submoves. At exhaustion, return it and shuffle all 24; an immediate repeat is possible.
 
-### Choose and pay
-Name the actual control, SW, LOC, force or route improvement. Pay from the real hand. Preserve a critical held response if another card pays the identical action. Otherwise use the lowest adequate OC, preferring enemy events, then presently useless own events, then useful own events; break card ties by printed number order. Mandatory and Special-card restrictions come first. Resolve one OC function or the actual event.
+### Choose, pay and stop
+Name a concrete control, SW, LOC, force, command or route improvement. Inspect targets in priority order; stop at the first qualifying target. At most three targets and six distinct battle forecasts per purpose, including interceptions. Forced instructions and immediate-defeat rescues are exempt.
 
-POLITICS: rank up to three useful legal placements in order. Use the largest eligible held OPS value that can be fully spent; place exactly that many PC. Apply payment ties. Events use their own count.
+POLITICS: rank up to three sequential useful legal placements. Use the largest eligible held OPS value that can be fully spent, placing exactly that many PC. Events use their own printed count.
 
-### Targets and ties
-Immediate result; capital/Army/essential supply; expiring state or SW effect; unspent resource/port/river gate; enemy or junction; concrete position/command improvement. Then live objective, Dispatch theatre, fewer plays, larger benefit, fewer exposed SP, printed name order. Inspect up to three targets in order; stop at the first qualifying target. Limit ordinary work to six distinct battle forecasts per purpose, including interceptions. Forced instructions and immediate-defeat rescues are exempt. An objective lasts two normal bot plays including its selection play; clear it sooner if achieved, unsafe or impossible.
+For the same action preserve a critical held response when another card pays. Otherwise use the lowest adequate OC, preferring enemy events, then presently useless own events. Break remaining card/name ties by the Dispatch order. An objective lasts at most two normal bot plays including selection; clear it sooner if achieved, unsafe or impossible.
 
-### Battles and responses
-Use actual final DRMs and battle size with the prospect aid. For an attack count the required objective with a surviving force: 24/36 steady, 27 cautious, 18 press. For defense count enemy capture-and-survival pairs: acceptable at most 12/36 steady, 9 cautious, 18 press. Equality is acceptable. Above the limit, attempt legal retreat unless holding is the only immediate-win/defeat/capital rescue; an unfavorable-battle interrupt uses the same limit. Interception is assessed with its actual force and successful-interception modifier. These are provisional policy thresholds; capture and formal CRT victory differ.
+### Battle and response tests
+Use actual size and final DRMs. Attack requires objective plus surviving force in 27/36 cautious, 24/36 steady or 18/36 press outcomes. Acceptable defense permits enemy capture with survival in at most 9/36 cautious, 12/36 steady or 18/36 press. Equality qualifies. Use the defense tables only at their printed defender SP floors; below the floor or after a failed table check, tally.
 
-Check held interrupts at their printed windows; pay the real card. The next normal bot Strategy round remains. One interception attempt per player per enemy move. Successful interception forbids retreat-before-battle; failure may still permit it. Use 7.24 destinations before battle and 7.61 priorities after battle; respect which faction legally chooses. Within the required retreat tier, the bot checks an actual automatic win or avoidance of certain defeat before its other destination ties.
+Above the defense limit, attempt legal retreat unless holding is the only immediate-result rescue. Assess interception with its actual force and successful-interception modifier. One ordinary interception attempt per enemy move; success commits to battle, failure can still permit retreat. Use 7.24 before battle and 7.61 after battle, respecting the assigned chooser. Pay actual held response cards; the next normal round remains.
 
-### Watch these exceptions
-Emancipation: first eligible own round; otherwise official last-card OC exception. Foreign Intervention: official eligibility and late-hand handling; do not discard a special voluntarily. Union Red River must be OC with its consequences. Campaign: distinct components only, cancelled activations still used, one naval move maximum or every activation spent on the permitted special Army move. Blind general arrival: choose destinations before identity, reveal both sides together after all placement.
+### Key costs and exceptions
+Ordinary Union naval movement needs 3 OC; a real naval event uses its own permission. Fort: Union 1 OC, Confederate 3 OC, with actual supply/control and counter restrictions. Border thresholds: MO 7, KY 7, WV 4.
 
-### End of turn
-Use the official capital-replacement, PC, state, SW, attrition and victory sequence. A capital never moves voluntarily. A campaign ends at its actual victory checkpoint; do not let later effects undo a completed ending. This aid is a supplement to the rulebook, not a rules replacement.
+EP: first eligible own round; otherwise last-card OC exception. FI: eligible at Confederate SW 110+, required by its final slot (penultimate if EP also held). Union Red River must be OC with its consequences. Campaign components activate once; cancelled forces stay spent; one naval move maximum or all activations on the permitted special Army move.
+
+### End and scoring
+Use official capital replacement, PC, SW, attrition and victory checkpoints. No voluntary capital relocation. At end Fall 1861, Union wins with MO/KY/WV or Confederate SW below 80; Confederate wins with MO/KY or Union SW below 85. If neither holds, draw; simultaneous qualification uses the expressly provisional draw convention in Working assumptions. Campaign scoring uses its actual rules.

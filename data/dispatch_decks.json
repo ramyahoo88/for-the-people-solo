@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "cards_per_side": 24,
   "cards": [
     {
@@ -22,7 +22,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-02",
@@ -44,7 +44,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-03",
@@ -66,7 +66,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-04",
@@ -88,7 +88,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-05",
@@ -110,7 +110,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-06",
@@ -132,7 +132,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-07",
@@ -154,7 +154,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-08",
@@ -176,7 +176,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-09",
@@ -198,7 +198,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-10",
@@ -220,7 +220,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-11",
@@ -242,7 +242,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-12",
@@ -264,7 +264,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-13",
@@ -286,7 +286,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-14",
@@ -308,7 +308,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-15",
@@ -330,7 +330,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-16",
@@ -352,7 +352,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-17",
@@ -374,7 +374,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-18",
@@ -396,7 +396,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-19",
@@ -418,7 +418,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-20",
@@ -440,7 +440,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-21",
@@ -462,7 +462,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-22",
@@ -484,7 +484,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-23",
@@ -506,7 +506,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "USA-24",
@@ -528,7 +528,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-01",
@@ -550,7 +550,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-02",
@@ -572,7 +572,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-03",
@@ -594,7 +594,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-04",
@@ -616,7 +616,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-05",
@@ -638,7 +638,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-06",
@@ -660,7 +660,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-07",
@@ -682,7 +682,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-08",
@@ -704,7 +704,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-09",
@@ -726,7 +726,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-10",
@@ -748,7 +748,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-11",
@@ -770,7 +770,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-12",
@@ -792,7 +792,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-13",
@@ -814,7 +814,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-14",
@@ -836,7 +836,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-15",
@@ -858,7 +858,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-16",
@@ -880,7 +880,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "descending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-17",
@@ -902,7 +902,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-18",
@@ -924,7 +924,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-19",
@@ -946,7 +946,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-20",
@@ -968,7 +968,7 @@
       "risk": "cautious",
       "normal_attack_wins_required": 27,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-21",
@@ -990,7 +990,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-22",
@@ -1012,7 +1012,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-23",
@@ -1034,7 +1034,7 @@
       "risk": "press",
       "normal_attack_wins_required": 18,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     },
     {
       "id": "CSA-24",
@@ -1056,7 +1056,7 @@
       "risk": "steady",
       "normal_attack_wins_required": 24,
       "tie_direction": "ascending",
-      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+      "reminder": "Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook."
     }
   ]
 }

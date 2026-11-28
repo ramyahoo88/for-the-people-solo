@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 HTML=ROOT/'output/For_the_People_Dispatch_Helper.html'
+OUTPUT=Path(os.environ.get('FTP_VERIFY_OUTPUT',ROOT/'tmp/helper-checks'))
 RESULTS=[]
 
 def checked(name,condition,detail=''):
@@ -20,7 +21,9 @@ def snapshot(page):return page.evaluate('DispatchHelper.getState()')
 def reference_first_cycle(side,seed):
     """Independent Python execution of the version1 shuffle specification."""
     ids=[c['id'] for c in json.loads((ROOT/'data/dispatch_decks.json').read_text())['cards'] if c['side']==side]
-    x=seed or 1
+    x=(seed+0x9e3779b9)&0xffffffff
+    x^=x>>16;x=(x*0x7feb352d)&0xffffffff;x^=x>>15;x=(x*0x846ca68b)&0xffffffff;x^=x>>16
+    x=x or 0x6d2b79f5
     for i in range(23,0,-1):
         x^=(x<<13)&0xffffffff;x^=x>>17;x^=(x<<5)&0xffffffff;x&=0xffffffff
         j=int((x/4294967296)*(i+1));ids[i],ids[j]=ids[j],ids[i]
@@ -34,7 +37,9 @@ def main():
         browser=p.chromium.launch(executable_path=executable,headless=True,args=['--no-sandbox'])
         browser_version=browser.version
         context=browser.new_context(viewport={'width':1280,'height':980},accept_downloads=True)
-        page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+        page=context.new_page();cancel_dialog=[False]
+        page.on('dialog',lambda d:d.dismiss() if cancel_dialog[0] else d.accept())
+        errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto(HTML.as_uri());checked('loads offline without console exception',not errors)
         checked('physical game and hand required','real Strategy hand' in page.locator('main').inner_text())
         page.locator('summary').filter(has_text='Reproduce a deck').click()
@@ -150,8 +155,104 @@ def main():
         page.locator('#import-file').set_input_files(str(bad))
         page.wait_for_function("document.getElementById('notice').textContent.includes('different app')")
         checked('save from another app is rejected without mutation',snapshot(page)==newest)
-        page.screenshot(path=str(ROOT/'tmp/helper_desktop.png'),full_page=True)
-        page.set_viewport_size({'width':375,'height':812});page.screenshot(path=str(ROOT/'tmp/helper_mobile.png'),full_page=True)
+        checked('all timing lines use the shared player phrases',page.evaluate("""() => {
+            for(const card of DATA.events){DispatchHelper.showEvent(card.number);
+                const line=document.querySelector('#lookup-result .tagline').textContent;
+                if(!line.endsWith(card.timing_text)||card.timing_text.includes('_'))return false;}
+            return true;
+        }"""))
+        first_cards=page.evaluate('Array.from({length:256},(_,seed)=>DispatchHelper.fresh("USA",seed).draw.at(-1))')
+        checked('small typed seeds no longer all reveal USA-01',len(set(first_cards[1:43]))>15)
+        checked('256 small seeds cover all 24 possible first cards',len(set(first_cards))==24)
+        checked('seeds zero and one are distinct',page.evaluate('JSON.stringify(DispatchHelper.fresh("USA",0).draw)!==JSON.stringify(DispatchHelper.fresh("USA",1).draw)'))
+        # Independent old v1 state: no seed mixing, same xorshift continuation.
+        legacy_ids=[c['id'] for c in json.loads((ROOT/'data/dispatch_decks.json').read_text())['cards'] if c['side']=='USA']
+        old_rng=1
+        for i in range(23,0,-1):
+            old_rng^=(old_rng<<13)&0xffffffff;old_rng^=old_rng>>17;old_rng^=(old_rng<<5)&0xffffffff;old_rng&=0xffffffff
+            j=int(old_rng/4294967296*(i+1));legacy_ids[i],legacy_ids[j]=legacy_ids[j],legacy_ids[i]
+        legacy={'side':'USA','seed':1,'rng':old_rng,'draw':legacy_ids,'discard':[],
+            'current':None,'draws':0,'reshuffles':0,'objective':'','objectivePlays':None}
+        legacy_file=Path(temp)/'legacy.json';legacy_file.write_text(json.dumps({'schema':1,'version':'0.1.1','state':legacy}))
+        page.locator('#import-file').set_input_files(str(legacy_file))
+        page.wait_for_function("document.getElementById('notice').textContent.startsWith('Saved deck loaded')")
+        checked('old saved deck is restored without seed remixing',snapshot(page)==legacy)
+        page.locator('#draw').click();checked('old save retains its original next Dispatch',snapshot(page)['current']==legacy_ids[-1])
+        old_order=list(reversed(legacy_ids));legacy=dict(legacy,draw=[],discard=old_order[:-1],current=old_order[-1],draws=24)
+        expected_pile=old_order[:];expected_rng=old_rng
+        for i in range(23,0,-1):
+            expected_rng^=(expected_rng<<13)&0xffffffff;expected_rng^=expected_rng>>17;expected_rng^=(expected_rng<<5)&0xffffffff;expected_rng&=0xffffffff
+            j=int(expected_rng/4294967296*(i+1));expected_pile[i],expected_pile[j]=expected_pile[j],expected_pile[i]
+        legacy_file.write_text(json.dumps({'schema':1,'state':legacy}));page.locator('#import-file').set_input_files(str(legacy_file))
+        page.wait_for_function("document.getElementById('notice').textContent.startsWith('Saved deck loaded')")
+        page.locator('#draw').click()
+        checked('old RNG continuation survives its next reshuffle',snapshot(page)['current']==expected_pile[-1] and snapshot(page)['rng']==expected_rng)
+        checked('reshuffle is announced at the table','reshuffled' in page.locator('#notice').inner_text())
+        # Force a legal all-24 reshuffle whose next card is the current one.
+        # This also covers the notice promised by the printed Q5 convention.
+        for trial in range(1,10001):
+            candidate=(trial*0x9e3779b9)&0xffffffff
+            repeated=old_order[:];repeat_rng=candidate
+            for i in range(23,0,-1):
+                repeat_rng^=(repeat_rng<<13)&0xffffffff;repeat_rng^=repeat_rng>>17;repeat_rng^=(repeat_rng<<5)&0xffffffff;repeat_rng&=0xffffffff
+                j=int(repeat_rng/4294967296*(i+1));repeated[i],repeated[j]=repeated[j],repeated[i]
+            if repeated[-1]==legacy['current']:break
+        else:raise AssertionError('No same-card reshuffle fixture found')
+        legacy_file.write_text(json.dumps({'schema':1,'state':dict(legacy,rng=candidate)}))
+        page.locator('#import-file').set_input_files(str(legacy_file))
+        page.wait_for_function("document.getElementById('notice').textContent.startsWith('Saved deck loaded')")
+        page.locator('#draw').click()
+        checked('immediate same-card reshuffle is explicitly announced',snapshot(page)['current']==legacy['current']
+            and 'same card returned' in page.locator('#notice').inner_text())
+        page.locator('#objective').fill('Nashville');page.locator('#start-objective').click();page.locator('#complete-objective-play').click()
+        active=snapshot(page);depth=page.evaluate('DispatchHelper.getHistory().length');page.locator('#start-objective').click()
+        checked('same live objective cannot be rearmed from one play to two',snapshot(page)==active and active['objectivePlays']==1
+            and page.evaluate('DispatchHelper.getHistory().length')==depth)
+        page.locator('#objective').fill('Typed before a reveal');page.locator('#draw').click()
+        checked('typed objective survives another button action',snapshot(page)['objective']=='Typed before a reveal')
+        cancel_dialog[0]=True;before_cancel=snapshot(page);page.locator('#new-deck').click();cancel_dialog[0]=False
+        checked('cancel New deck preserves the game',snapshot(page)==before_cancel)
+        cancel_dialog[0]=True;page.locator('#side').select_option('CSA');cancel_dialog[0]=False
+        checked('cancel faction switch preserves state and selector',snapshot(page)==before_cancel and page.locator('#side').input_value()==before_cancel['side'])
+        slot_one=snapshot(page);page.locator('#slot').select_option(storage_key+'-slot-2')
+        page.locator('#objective').fill('Second campaign');page.locator('#save-objective').click();page.locator('#draw').click();slot_two=snapshot(page)
+        page.locator('#slot').select_option(storage_key)
+        checked('named campaign slot restores its own deck',snapshot(page)==slot_one)
+        page.locator('#slot').select_option(storage_key+'-slot-2')
+        checked('second named slot remains independent',snapshot(page)==slot_two)
+        page.locator('#slot').select_option(storage_key)
+        other=context.new_page();other.on('dialog',lambda d:d.accept());other.goto(HTML.as_uri());stale=snapshot(other)
+        for _ in range(3):page.locator('#draw').click()
+        advanced=snapshot(page)
+        other.wait_for_function("document.getElementById('shared-warning').hidden === false")
+        checked('second open tab receives a storage warning',not other.locator('#shared-warning').is_hidden())
+        other.locator('#draw').click();checked('stale tab cannot overwrite newer reveals',snapshot(other)==stale)
+        page.reload();checked('newer three-reveal state survives stale-tab action',snapshot(page)==advanced)
+        other.locator('#reload-shared').click();checked('stale copy can explicitly load the newer deck',snapshot(other)==advanced)
+        other.locator('#draw').click();advanced_again=snapshot(other);page.reload()
+        checked('play after explicit synchronization is preserved',snapshot(page)==advanced_again)
+        other.close()
+        external=page.evaluate('DispatchHelper.fresh("USA",98765)');current=snapshot(page)
+        page.evaluate('([key,value])=>localStorage.setItem(key,value)',[storage_key,json.dumps({'schema':1,'state':external,'history':[]})])
+        page.locator('#draw').click()
+        checked('pre-write check also detects a missed storage event',snapshot(page)==current and not page.locator('#shared-warning').is_hidden())
+        page.locator('#reload-shared').click();checked('external current deck can be adopted safely',snapshot(page)==external)
+        page.wait_for_function("!document.getElementById('draw').disabled")
+        page.locator('#draw').scroll_into_view_if_needed();box=page.locator('#draw').bounding_box()
+        before_double=snapshot(page)
+        page.mouse.dblclick(box['x']+box['width']/2,box['y']+box['height']/2,delay=50)
+        checked('rapid double-click reveals only one Dispatch',snapshot(page)['draws']==before_double['draws']+1
+            and page.locator('#draw').is_disabled())
+        page.wait_for_function("!document.getElementById('draw').disabled")
+        page.locator('#draw').click()
+        checked('Reveal becomes available after the short debounce',snapshot(page)['draws']==before_double['draws']+2)
+        page.locator('#card-number').fill('131');page.locator('#lookup-form button').click()
+        checked('out-of-range lookup gives the app explanation','Enter a whole card number' in page.locator('#lookup-result').inner_text())
+        checked('hidden upload control is out of keyboard tab order',page.locator('#import-file').get_attribute('tabindex')=='-1')
+        checked('HTML-alone PDF limitation is visible','Saving this HTML alone does not include the PDFs' in page.locator('.downloads').inner_text())
+        page.locator('#draw').click()
+        page.screenshot(path=str(OUTPUT/'helper_desktop.png'),full_page=True)
+        page.set_viewport_size({'width':375,'height':812});page.screenshot(path=str(OUTPUT/'helper_mobile.png'),full_page=True)
         checked('375px mobile has no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         checked('PDFlinks are local package files',all('/' not in href for href in page.locator('.download-list a').evaluate_all('(els)=>els.map(x=>x.getAttribute("href"))')))
         checked('no page exceptions across complete checks',not errors,str(errors))
@@ -159,9 +260,9 @@ def main():
     report={'scope':'Offline Dispatch bookkeeping and guidance UI only; not complete game simulation',
             'browser':'Chromium '+browser_version+' via Playwright','artifact_sha256':hashlib.sha256(HTML.read_bytes()).hexdigest(),
             'checks':RESULTS,'passed':sum(x['passed'] for x in RESULTS),'total':len(RESULTS)}
-    (ROOT/'evidence/helper_browser_results.json').write_text(json.dumps(report,indent=2)+'\n')
+    (OUTPUT/'helper_browser_results.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'passed':report['passed'],'total':report['total'],'artifact_sha256':report['artifact_sha256']},indent=2))
 
 if __name__=='__main__':
-    (ROOT/'tmp').mkdir(exist_ok=True)
+    OUTPUT.mkdir(parents=True,exist_ok=True)
     main()

@@ -25,7 +25,7 @@ function app(saved=null){
 }
 function refFirst(side,seed){
  const cards=JSON.parse(fs.readFileSync(path.join(root,'data/dispatch_decks.json'))).cards.filter(c=>c.side===side).map(c=>c.id);
- let x=BigInt(seed||1),mask=0xffffffffn;
+ const mask=0xffffffffn;let x=(BigInt(seed)+0x9e3779b9n)&mask;x^=x>>16n;x=(x*0x7feb352dn)&mask;x^=x>>15n;x=(x*0x846ca68bn)&mask;x^=x>>16n;if(!x)x=0x6d2b79f5n;
  for(let i=23;i>0;i--){x^=(x<<13n)&mask;x^=x>>17n;x^=(x<<5n)&mask;x&=mask;const j=Math.floor(Number(x)/4294967296*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}
  return cards.reverse();
 }
@@ -57,6 +57,7 @@ async function main(){
  check('objective note persists as text',same(note,reloaded.api.getState())&&reloaded.elements.get('objective').value==='Nashville <script> & supplies');
  const beforeBadSeed=reloaded.api.getState();reloaded.elements.get('seed').value='-1';reloaded.elements.get('use-seed').click();check('invalidseed does not reset active deck',same(beforeBadSeed,reloaded.api.getState()));
  const report={scope:'Actual shipped JavaScript handlers in minimal Node DOM; no native browser rendering, layout, file picker or download verification',runtime:process.version,artifact_sha256:crypto.createHash('sha256').update(html).digest('hex'),passed:results.filter(x=>x.passed).length,total:results.length,checks:results};
- fs.writeFileSync(path.join(root,'evidence/helper_dom_results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,total:report.total,artifact_sha256:report.artifact_sha256},null,2));
+ const output=process.env.FTP_VERIFY_OUTPUT||path.join(root,'tmp/helper-checks');fs.mkdirSync(output,{recursive:true});
+ fs.writeFileSync(path.join(output,'helper_dom_results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,total:report.total,artifact_sha256:report.artifact_sha256},null,2));
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

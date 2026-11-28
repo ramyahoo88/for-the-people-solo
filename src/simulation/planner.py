@@ -27,7 +27,7 @@ ROOT=Path(__file__).resolve().parents[2]
 CARDS=load_cards()
 EVENTS={x['number']:x for x in json.loads((ROOT/'data/event_policy.json').read_text())['cards']}
 EAST={'Virginia','West Virginia','North Carolina','South Carolina','Maryland','Pennsylvania','DC','Delaware','New Jersey'}
-CENTER={'Kentucky','Tennessee','Georgia','Alabama','Florida','Ohio'}
+CENTER={'Kentucky','Tennessee','Georgia','Alabama','Florida','Ohio','Indiana'}
 BORDERS={'Missouri':7,'Kentucky':7,'West Virginia':4}
 ARMIES={'USA':('Army of the Potomac','Army of the Tennessee','Army of the Cumberland','Army of the Missouri'),
         'CSA':('Army of Northern Virginia','Army of Tennessee','Army of Mississippi','Army of the West')}

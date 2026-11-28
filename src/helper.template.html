@@ -6,47 +6,52 @@
 <title>A House Divided - For the People Dispatch Helper</title>
 <style>
 :root{--ink:#172b3d;--muted:#5b6570;--paper:#f4efe5;--white:#fffdf7;--line:#d6cbb8;--gold:#9a7029;--blue:#244b68;--red:#914534;--focus:#2e75a3;--shadow:0 12px 30px #172b3d0c}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}button,input,select,textarea{font:inherit}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button{border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:.65rem .95rem;min-height:44px;cursor:pointer;font-family:system-ui,sans-serif;font-weight:650}button:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--ink);color:var(--white);border-color:var(--ink)}button.primary:hover{background:var(--blue)}button.small{padding:.45rem .65rem;font-size:.85rem}a{color:var(--blue);text-underline-offset:3px}header{background:var(--ink);color:var(--white);border-bottom:4px solid var(--gold)}.masthead{max-width:1160px;margin:auto;padding:1.7rem 1.5rem 1.5rem}.eyebrow{font:700 .7rem/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d4b77b}.brand{margin:.25rem 0;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15}.subtitle{margin:.55rem 0 0;max-width:720px;color:#e3e8eb;font-size:1rem}.prototype{display:inline-block;margin-top:.9rem;font:600 .7rem system-ui,sans-serif;letter-spacing:.05em;border:1px solid #85909b;border-radius:4px;padding:.25rem .5rem;color:#e3e8eb}main{max-width:1160px;margin:auto;padding:1.4rem 1.5rem 2.2rem}.notice{padding:.8rem 1rem;border-left:4px solid var(--gold);background:#fff8e7;border-radius:4px;margin:0 0 1.2rem;font: .92rem/1.55 system-ui,sans-serif}.notice:empty{display:none}.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-bottom:1.1rem}.field{display:grid;gap:.3rem;flex:0 1 auto}.label,label{font:650 .75rem/1.4 system-ui,sans-serif;color:var(--muted)}input,select,textarea{color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;min-height:44px}input[type=number]{width:7rem}select{min-width:10rem}.toolbar .spacer{flex:1}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:1.25rem;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:1.2rem}.dispatch{min-height:495px;padding:1.7rem;position:relative;overflow:hidden}.dispatch:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--blue)}.dispatch.csa:before{background:var(--red)}.card-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font:650 .75rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.card-title{margin:.7rem 0 .6rem;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:400;line-height:1.15}.goal{font-size:1.05rem;color:#425564;margin:0 0 1.25rem}.orders{margin:0;padding:0;list-style:none;counter-reset:orders}.orders li{counter-increment:orders;display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-top:1px solid #e7dfd0;font:650 .95rem system-ui,sans-serif}.orders li:before{content:counter(orders);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;flex-shrink:0;border-radius:50%;background:#e7eced;color:var(--blue);font-size:.75rem}.card-foot{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.9rem;display:grid;gap:.4rem;font:.8rem/1.5 system-ui,sans-serif;color:var(--muted)}.blank{padding:2.5rem .3rem;color:var(--muted)}.blank h2{font-weight:400;font-size:2rem;color:var(--ink)}.draw-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:1rem}.draw-row .primary{flex:1;min-width:190px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0 0 1rem}.stat{border-bottom:2px solid var(--line);padding:.2rem 0 .7rem;text-align:center}.stat strong{font:600 1.45rem system-ui,sans-serif;display:block}.stat span{font:.7rem system-ui,sans-serif;color:var(--muted)}h2.section-title{font-size:1.35rem;font-weight:400;margin:0 0 .6rem}h3{font:700 .82rem/1.4 system-ui,sans-serif;margin:1rem 0 .4rem}p{margin:.4rem 0 1rem}.small-copy{font:.86rem/1.6 system-ui,sans-serif;color:var(--muted)}.checklist{margin:.5rem 0;padding-left:1.1rem;font:.86rem/1.7 system-ui,sans-serif}.checklist li{padding:.18rem 0}.objective textarea{width:100%;resize:vertical;min-height:72px;font:.9rem/1.5 system-ui,sans-serif}.objective .hint{font:.75rem system-ui,sans-serif;color:var(--muted);margin-top:.4rem}.stack{display:grid;gap:1.1rem}.lookup{margin-top:1.25rem}.lookup-top{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap}.lookup-result{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}.event-title{font-weight:400;font-size:1.55rem;margin:0 0 .35rem}.tagline{font:.75rem system-ui,sans-serif;color:var(--muted)}.event-body{font:.92rem/1.65 system-ui,sans-serif;max-width:850px}.event-body p{margin:.7rem 0}.caution{border-left:3px solid var(--gold);padding:.55rem .8rem;background:#fcf5e7}.empty-result{color:var(--muted);font:.9rem system-ui,sans-serif}.downloads{margin-top:1.25rem}.download-list{display:flex;gap:.7rem 1.25rem;flex-wrap:wrap;font:.88rem system-ui,sans-serif}.downloads p{margin-bottom:.7rem}details{font:.82rem/1.6 system-ui,sans-serif;margin-top:.8rem}summary{cursor:pointer;color:var(--blue);min-height:30px}.seed-fields{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}.seed-fields input{width:12rem}.footer{margin-top:1.6rem;color:var(--muted);font:.72rem/1.7 system-ui,sans-serif}.footer code{font-size:.67rem;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:760px){.masthead{padding:1.4rem 1rem}main{padding:1rem}.grid{grid-template-columns:1fr}.dispatch{padding:1.35rem;min-height:0}.toolbar{gap:.55rem}.toolbar .spacer{display:none}.toolbar button{flex:1}.toolbar .field{width:100%}.toolbar select{width:100%}.card-title{font-size:2rem}.panel{padding:1rem}.download-list{display:grid;gap:.7rem}.lookup-top .field{flex:1}.lookup-top input{width:100%}.lookup-top button{flex:0 1 auto}.footer code{font-size:.6rem}}@media print{header{color:var(--ink);background:white}.toolbar,.draw-row,.lookup,.downloads,.footer,.objective,.notice{display:none}.grid{display:block}.stack{margin-top:1rem}.dispatch{break-inside:avoid;min-height:0}.panel{box-shadow:none}body{background:white}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}button,input,select,textarea{font:inherit}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button{border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:.65rem .95rem;min-height:44px;cursor:pointer;font-family:system-ui,sans-serif;font-weight:650}button:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--ink);color:var(--white);border-color:var(--ink)}button.primary:hover{background:var(--blue)}button.small{padding:.45rem .65rem;font-size:.85rem}a{color:var(--blue);text-underline-offset:3px}header{background:var(--ink);color:var(--white);border-bottom:4px solid var(--gold)}.masthead{max-width:1160px;margin:auto;padding:1.7rem 1.5rem 1.5rem}.eyebrow{font:700 .7rem/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d4b77b}.brand{margin:.25rem 0;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15}.subtitle{margin:.55rem 0 0;max-width:720px;color:#e3e8eb;font-size:1rem}.prototype{display:inline-block;margin-top:.9rem;font:600 .7rem system-ui,sans-serif;letter-spacing:.05em;border:1px solid #85909b;border-radius:4px;padding:.25rem .5rem;color:#e3e8eb}main{max-width:1160px;margin:auto;padding:1.4rem 1.5rem 2.2rem}.notice{padding:.8rem 1rem;border-left:4px solid var(--gold);background:#fff8e7;border-radius:4px;margin:0 0 1.2rem;font: .92rem/1.55 system-ui,sans-serif}.notice:empty{display:none}.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-bottom:1.1rem}.field{display:grid;gap:.3rem;flex:0 1 auto}.label,label{font:650 .75rem/1.4 system-ui,sans-serif;color:var(--muted)}input,select,textarea{color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;min-height:44px}input[type=number]{width:7rem}select{min-width:10rem}.toolbar .spacer{flex:1}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:1.25rem;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:1.2rem}.dispatch{min-height:495px;padding:1.7rem;position:relative;overflow:hidden}.dispatch:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--blue)}.dispatch.csa:before{background:var(--red)}.card-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font:650 .75rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.card-title{margin:.7rem 0 .6rem;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:400;line-height:1.15}.goal{font-size:1.05rem;color:#425564;margin:0 0 1.25rem}.orders{margin:0;padding:0;list-style:none;counter-reset:orders}.orders li{counter-increment:orders;display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-top:1px solid #e7dfd0;font:650 .95rem system-ui,sans-serif}.orders li:before{content:counter(orders);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;flex-shrink:0;border-radius:50%;background:#e7eced;color:var(--blue);font-size:.75rem}.card-foot{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.9rem;display:grid;gap:.4rem;font:.8rem/1.5 system-ui,sans-serif;color:var(--muted)}.blank{padding:2.5rem .3rem;color:var(--muted)}.blank h2{font-weight:400;font-size:2rem;color:var(--ink)}.draw-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:1rem}.draw-row .primary{flex:1;min-width:190px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0 0 1rem}.stat{border-bottom:2px solid var(--line);padding:.2rem 0 .7rem;text-align:center}.stat strong{font:600 1.45rem system-ui,sans-serif;display:block}.stat span{font:.7rem system-ui,sans-serif;color:var(--muted)}h2.section-title{font-size:1.35rem;font-weight:400;margin:0 0 .6rem}h3{font:700 .82rem/1.4 system-ui,sans-serif;margin:1rem 0 .4rem}p{margin:.4rem 0 1rem}.small-copy{font:.86rem/1.6 system-ui,sans-serif;color:var(--muted)}.checklist{margin:.5rem 0;padding-left:1.1rem;font:.86rem/1.7 system-ui,sans-serif}.checklist li{padding:.18rem 0}.objective textarea{width:100%;resize:vertical;min-height:72px;font:.9rem/1.5 system-ui,sans-serif}.objective .hint{font:.75rem system-ui,sans-serif;color:var(--muted);margin-top:.4rem}.stack{display:grid;gap:1.1rem}.lookup{margin-top:1.25rem}.lookup-top{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap}.lookup-result{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}.event-title{font-weight:400;font-size:1.55rem;margin:0 0 .35rem}.tagline{font:.75rem system-ui,sans-serif;color:var(--muted)}.event-body{font:.92rem/1.65 system-ui,sans-serif;max-width:850px}.event-body p{margin:.7rem 0}.caution{border-left:3px solid var(--gold);padding:.55rem .8rem;background:#fcf5e7}.empty-result{color:var(--muted);font:.9rem system-ui,sans-serif}.downloads{margin-top:1.25rem}.download-list{display:flex;gap:.7rem 1.25rem;flex-wrap:wrap;font:.88rem system-ui,sans-serif}.downloads p{margin-bottom:.7rem}details{font:.82rem/1.6 system-ui,sans-serif;margin-top:.8rem}summary{cursor:pointer;color:var(--blue);min-height:30px}.seed-fields{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}.seed-fields input{width:12rem}.footer{margin-top:1.6rem;color:var(--muted);font:.72rem/1.7 system-ui,sans-serif}.footer code{font-size:.67rem;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.mobile-status{display:none}@media(max-width:760px){.mobile-status{display:block;position:sticky;top:0;z-index:5;background:var(--navy,#1c3047);color:white;padding:.6rem;margin-bottom:.7rem;font:.78rem system-ui,sans-serif}.masthead{padding:1.4rem 1rem}main{padding:1rem}.grid{grid-template-columns:1fr}.dispatch{padding:1.35rem;min-height:0}.toolbar{gap:.55rem}.toolbar .spacer{display:none}.toolbar button{flex:1}.toolbar .field{width:100%}.toolbar select{width:100%}.card-title{font-size:2rem}.panel{padding:1rem}.download-list{display:grid;gap:.7rem}.lookup-top .field{flex:1}.lookup-top input{width:100%}.lookup-top button{flex:0 1 auto}.footer code{font-size:.6rem}}@media print{header{color:var(--ink);background:white}.toolbar,.draw-row,.lookup,.downloads,.footer,.objective,.notice{display:none}.grid{display:block}.stack{margin-top:1rem}.dispatch{break-inside:avoid;min-height:0}.panel{box-shadow:none}body{background:white}}
 </style>
 </head>
 <body>
-<header><div class="masthead"><div class="eyebrow">For the People · solo opponent</div><h1 class="brand">A House Divided</h1><p class="subtitle">Campaign priorities at your table. Draw the bot's Dispatch, follow its orders, and play with your physical game.</p><span class="prototype">Playtest build · 0.1.1</span></div></header>
+<header><div class="masthead"><div class="eyebrow">For the People · solo opponent</div><h1 class="brand">A House Divided</h1><p class="subtitle">Campaign priorities at your table. Draw the bot's Dispatch, follow its orders, and play with your physical game.</p><span class="prototype">Playtest build · 0.1.2</span></div></header>
 <main>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <p id="save-warning" class="small-copy" role="status" aria-live="polite"></p>
+<div id="shared-warning" class="notice" role="status" hidden><span id="shared-message"></span> <button id="reload-shared" type="button">Load updated deck</button></div>
+<div id="mobile-status" class="mobile-status" role="status"></div>
 <div class="toolbar" aria-label="Deck controls">
+ <div class="field"><label for="slot">Campaign slot</label><select id="slot"><option value="ftp-house-divided-dispatch-v1">Campaign 1</option><option value="ftp-house-divided-dispatch-v1-slot-2">Campaign 2</option><option value="ftp-house-divided-dispatch-v1-slot-3">Campaign 3</option></select></div>
  <div class="field"><label for="side">Bot faction</label><select id="side"><option value="USA">Union</option><option value="CSA">Confederate</option></select></div>
  <button id="new-deck" type="button">New deck</button><span class="spacer"></span>
- <button id="export" type="button">Save file</button><button id="import-button" type="button">Load file</button><button id="recovery-save" type="button" hidden>Download recovery copy</button><input id="import-file" type="file" accept=".json,application/json" aria-label="Load a saved Dispatch deck">
+ <button id="export" type="button">Save file</button><button id="import-button" type="button">Load file</button><button id="recovery-save" type="button" hidden>Download recovery copy</button><input id="import-file" tabindex="-1" type="file" accept=".json,application/json" aria-label="Load a saved Dispatch deck">
 </div>
 <div class="grid">
  <section aria-label="Current Dispatch"><article id="dispatch" class="panel dispatch" aria-live="polite"></article><div class="draw-row"><button id="draw" class="primary" type="button">Reveal setup Dispatch</button><button id="undo" type="button" disabled>Undo</button></div><p class="small-copy" style="margin-top:.7rem">Reveal before a normal bot Strategy round. Keep this card for responses and Campaign submoves.</p></section>
  <aside class="stack">
   <section class="panel"><h2 class="section-title">At a glance</h2><div class="stats"><div class="stat"><strong id="remaining">24</strong><span>unrevealed</span></div><div class="stat"><strong id="discarded">0</strong><span>discarded</span></div><div class="stat"><strong id="cycles">0</strong><span>reshuffles</span></div></div><p class="small-copy">This helper draws Dispatches and looks up bot guidance. Keep the real Strategy hand and resolve all game actions on your board.</p><details><summary>When to reveal</summary><p>Use a setup Dispatch for choices before the first bot round. Reveal one new Dispatch before each normal bot Strategy round. Do not reveal for an interrupt, interception, retreat, reinforcement choice or Campaign submove. A Dispatch grants no free action or Strategy card.</p></details></section>
   <section class="panel"><h2 class="section-title">Before following orders</h2><ol class="checklist"><li>Resolve a mandatory card or forced instruction.</li><li>Take a certain win or prevent immediate defeat, including a known compulsory checkpoint loss.</li><li>Protect a threatened Army or essential supply link.</li><li>Check a gain that is about to expire.</li><li>Continue a live objective, then read the orders.</li></ol><p class="small-copy">Every chosen action still needs a legal play from the bot's actual hand. If the orders offer no useful legal play, include eligible events among the useful fallbacks before discarding. Use the bot rules for targets and ties.</p><details><summary>Decision reminders</summary><p>POLITICS: build up to three useful legal placements in order. Use the largest eligible held OPS value that can be fully spent; place exactly that many markers. Events use their printed count.</p><p>Inspect targets in priority order and stop at the first qualifying target. Calculate at most six distinct battle forecasts per purpose, including interceptions. Forced instructions and immediate-defeat rescues are exempt. Never assume an untested battle qualifies.</p><p>A useful play changes a named control threshold, SW result, LOC, force deficit, battle prospect, command capability or legal distance to a higher-priority target. The bot rules give the complete procedure.</p></details></section>
-  <section class="panel objective"><h2 class="section-title">Current objective</h2><label class="sr-only" for="objective">Named target or state-control threshold</label><textarea id="objective" maxlength="180" placeholder="A named target or state-control threshold"></textarea><div class="hint">Optional note or manual counter. Start the counter before the play which selects this objective; that play counts as play 1.</div><div class="draw-row"><button id="save-objective" type="button" class="small">Save note</button><button id="start-objective" type="button" class="small">Start two-play objective</button><button id="complete-objective-play" type="button" class="small" disabled>Complete bot play</button></div><p id="objective-status" class="hint" role="status" aria-live="polite"></p><div class="hint">Count each completed normal bot Strategy play, including a forced play. Do not count responses or Campaign submoves. Revealing a Dispatch does not change this counter. Clear or reselect the objective earlier if achieved, unsafe or superseded.</div><details><summary>Reproduce a deck</summary><div class="seed-fields"><div class="field"><label for="seed">Shuffle seed</label><input id="seed" inputmode="numeric" maxlength="10"></div><button id="use-seed" class="small" type="button">Start with seed</button></div><p>The same faction and seed give the same Dispatch order. Starting a deck can be undone.</p></details></section>
+  <section class="panel objective"><h2 class="section-title">Current objective</h2><label class="sr-only" for="objective">Named target or state-control threshold</label><textarea id="objective" maxlength="180" placeholder="A named target or state-control threshold"></textarea><div class="hint">Optional note or manual counter. Start the counter before the play which selects this objective; that play counts as play 1.</div><div class="draw-row"><button id="save-objective" type="button" class="small">Save note</button><button id="start-objective" type="button" class="small">Start two-play objective</button><button id="complete-objective-play" type="button" class="small" disabled>Complete bot play</button></div><p id="objective-status" class="hint" role="status" aria-live="polite"></p><div class="hint">Count each completed normal bot Strategy play, including a forced play. Do not count responses or Campaign submoves. Revealing a Dispatch does not change this counter. Clear or reselect the objective earlier if achieved, unsafe or superseded.</div><details><summary>Reproduce a deck</summary><div class="seed-fields"><div class="field"><label for="seed">Shuffle seed</label><input id="seed" inputmode="numeric" maxlength="10"></div><button id="use-seed" class="small" type="button">Start with seed</button></div><p>The same faction and seed give the same Dispatch order. Starting a deck can be undone. New v0.1.2 decks mix the seed first; older saves retain their exact deck order and random state.</p></details></section>
  </aside>
 </div>
-<section class="panel lookup" aria-labelledby="lookup-heading"><h2 id="lookup-heading" class="section-title">Strategy card guidance</h2><p class="small-copy">Enter the number on a real Strategy card. Read its actual conditions and the current rules before using this original bot policy.</p><form id="lookup-form" class="lookup-top"><div class="field"><label for="card-number">Card number · 1 to 130</label><input id="card-number" type="number" min="1" max="130" step="1" inputmode="numeric" placeholder="e.g. 81"></div><button type="submit">Look up card</button></form><div id="lookup-result" class="lookup-result"><p class="empty-result">No Strategy card selected.</p></div></section>
-<section class="panel downloads" aria-labelledby="downloads-heading"><h2 id="downloads-heading" class="section-title">Print &amp; downloads</h2><p class="small-copy">Keep these PDFs beside this HTML file when using the offline package.</p><div class="download-list"><a href="For_the_People_Print_and_Play.pdf" download>Complete print-and-play packet</a><a href="For_the_People_Bot_Rules.pdf" download>Bot rules</a><a href="For_the_People_Union_Dispatches.pdf" download>Union Dispatches</a><a href="For_the_People_Confederate_Dispatches.pdf" download>Confederate Dispatches</a><a href="For_the_People_Quick_Reference.pdf" download>Quick reference</a><a href="For_the_People_Event_Guide.pdf" download>130-card event guide</a><a href="For_the_People_Battle_Aid.pdf" download>Battle prospect aid</a></div></section>
+<section class="panel lookup" aria-labelledby="lookup-heading"><h2 id="lookup-heading" class="section-title">Strategy card guidance</h2><p class="small-copy">Enter the number on a real Strategy card. Read its actual conditions and the current rules before using this original bot policy.</p><form id="lookup-form" novalidate class="lookup-top"><div class="field"><label for="card-number">Card number · 1 to 130</label><input id="card-number" type="number" min="1" max="130" step="1" inputmode="numeric" placeholder="e.g. 81"></div><button type="submit">Look up card</button></form><div id="lookup-result" class="lookup-result"><p class="empty-result">No Strategy card selected.</p></div></section>
+<section class="panel downloads" aria-labelledby="downloads-heading"><h2 id="downloads-heading" class="section-title">Print &amp; downloads</h2><p class="small-copy">Saving this HTML alone does not include the PDFs. All eight matching PDFs must be in the same folder for these links to work offline.</p><div class="download-list"><a href="For_the_People_Print_and_Play.pdf" download>Complete print-and-play packet</a><a href="For_the_People_Bot_Rules.pdf" download>Bot rules</a><a href="For_the_People_Union_Dispatches.pdf" download>Union Dispatches</a><a href="For_the_People_Confederate_Dispatches.pdf" download>Confederate Dispatches</a><a href="For_the_People_Dispatch_Backs.pdf" download>Common Dispatch backs</a><a href="For_the_People_Quick_Reference.pdf" download>Quick reference</a><a href="For_the_People_Event_Guide.pdf" download>130-card event guide</a><a href="For_the_People_Battle_Aid.pdf" download>Battle prospect aid</a></div></section>
 <footer class="footer">Unofficial supplement for Mark Herman's For the People, published by GMT Games. Requires the physical game. Resolve all actions on your board and keep the real Strategy hand at the table.<br>Version <span id="version"></span> · Source fingerprint <code id="fingerprint"></code></footer>
 </main>
 <script>
 'use strict';
 const DATA=__POLICY_DATA__;
 const STORE_KEY='ftp-house-divided-dispatch-v1';
-const RECOVERY_KEY=STORE_KEY+'-recovery';
 const APP_NAME='For the People - A House Divided';
+const SLOT_KEYS=[STORE_KEY,STORE_KEY+'-slot-2',STORE_KEY+'-slot-3'];
 const IDS=new Map(DATA.dispatches.map(c=>[c.id,c]));
 const EVENTS=new Map(DATA.events.map(c=>[c.number,c]));
 const $=id=>document.getElementById(id);
 let state,history=[],revision=0,importSequence=0,preserveLocal=false,recoveryText=null;
+let slotKey=STORE_KEY,lastSavedRaw=null,storageConflict=false,revealReadyAt=0;
 const clone=value=>JSON.parse(JSON.stringify(value));
 function faction(side){return side==='USA'?'Union':'Confederate';}
 function randomSeed(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]||1;}
+function mixedSeed(seed){let x=((seed>>>0)+0x9e3779b9)>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return (x>>>0)||0x6d2b79f5;}
 function nextRandom(s){let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
 function shuffle(items,s){for(let i=items.length-1;i>0;i--){const j=Math.floor(nextRandom(s)*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
-function fresh(side,seed){const s={side,seed:seed>>>0,rng:(seed>>>0)||1,draw:DATA.dispatches.filter(c=>c.side===side).map(c=>c.id),discard:[],current:null,draws:0,reshuffles:0,objective:'',objectivePlays:null};shuffle(s.draw,s);return s;}
+function fresh(side,seed){const s={side,seed:seed>>>0,rng:mixedSeed(seed),draw:DATA.dispatches.filter(c=>c.side===side).map(c=>c.id),discard:[],current:null,draws:0,reshuffles:0,objective:'',objectivePlays:null};shuffle(s.draw,s);return s;}
 function validInteger(n,min,max){return Number.isInteger(n)&&n>=min&&n<=max;}
 function validate(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||!['USA','CSA'].includes(raw.side))throw Error('Choose a valid Union or Confederate save.');
@@ -62,26 +67,48 @@ function validate(raw){
  if(raw.draws!==raw.reshuffles*24+raw.discard.length+(raw.current===null?0:1))throw Error('The saved reveal count does not match its deck cycle.');
  return {side:raw.side,seed:raw.seed,rng:raw.rng,draw:raw.draw.slice(),discard:raw.discard.slice(),current:raw.current,draws:raw.draws,reshuffles:raw.reshuffles,objective:raw.objective,objectivePlays};
 }
+function decodeLocal(raw){
+ const saved=JSON.parse(raw);if(!saved||saved.schema!==1)throw Error('Unsupported saved deck version.');
+ const loaded=validate(saved.state),past=[];let dropped=0;
+ if(saved.history!==undefined&&!Array.isArray(saved.history))dropped++;
+ for(const entry of Array.isArray(saved.history)?saved.history.slice(-40):[]){try{past.push(validate(entry));}catch(error){dropped++;}}
+ return {state:loaded,history:past,dropped};
+}
+function notice(message){$('notice').textContent=message;}
 function offerRecovery(text){recoveryText=text;$('recovery-save').hidden=text===null;}
+function markConflict(){
+ if(!storageConflict)revision++;
+ storageConflict=true;$('shared-warning').hidden=false;
+ $('shared-message').textContent='Another open copy changed this campaign slot. Your current deck is kept here. Save a file if needed, then load the updated deck before continuing.';
+}
+function currentStorage(){
+ if(storageConflict){notice('Load the updated deck before changing this campaign slot.');return false;}
+ try{if(localStorage.getItem(slotKey)!==lastSavedRaw){markConflict();return false;}}
+ catch(error){$('save-warning').textContent='Browser storage is unavailable. Use Save file to keep this deck.';}
+ return true;
+}
 function saveLocal(allowRecovery=false){
  if(preserveLocal){
   if(!allowRecovery)return;
-  try{localStorage.setItem(RECOVERY_KEY,recoveryText);preserveLocal=false;}
+  try{localStorage.setItem(slotKey+'-recovery',recoveryText);preserveLocal=false;}
   catch(error){$('save-warning').textContent='The previous local save is kept unchanged. Use Save file for this deck and Download recovery copy for the previous save.';return;}
  }
- try{localStorage.setItem(STORE_KEY,JSON.stringify({schema:1,state,history:history.slice(-40)}));$('save-warning').textContent='';}
+ try{const raw=JSON.stringify({schema:1,state,history:history.slice(-40)});localStorage.setItem(slotKey,raw);lastSavedRaw=raw;$('save-warning').textContent='';}
  catch(error){$('save-warning').textContent='Your browser could not save locally. Use Save file to keep this deck.';}
 }
-function notice(message){$('notice').textContent=message;}
 function pushHistory(){history.push(clone(state));if(history.length>40)history.shift();}
-function commit(next,message){const checked=validate(next);pushHistory();state=checked;revision++;render();saveLocal(true);if(message)notice(message);}
+function commit(next,message){
+ if(!currentStorage()){$('side').value=state.side;return false;}
+ const checked=validate(next);pushHistory();state=checked;revision++;render();saveLocal(true);if(message)notice(message);return true;
+}
 function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
 function render(){
- $('side').value=state.side;$('seed').value=String(state.seed);$('objective').value=state.objective;
+ $('side').value=state.side;$('slot').value=slotKey;$('seed').value=String(state.seed);$('objective').value=state.objective;
+ $('mobile-status').textContent='Campaign '+(SLOT_KEYS.indexOf(slotKey)+1)+' · '+faction(state.side)+' · '+(state.current||'setup')+' · '+state.draw.length+' Dispatches left';
  $('complete-objective-play').disabled=state.objectivePlays===null||state.objectivePlays===0;
  $('objective-status').textContent=state.objectivePlays===null?'Counter not started; review any saved note at the table.':state.objectivePlays===0?'Objective expired. Clear or reselect it after checking the normal priorities.':state.objectivePlays+' normal bot '+(state.objectivePlays===1?'play remains.':'plays remain.');
  $('remaining').textContent=state.draw.length;$('discarded').textContent=state.discard.length;$('cycles').textContent=state.reshuffles;
- $('undo').disabled=history.length===0;$('draw').textContent=state.current?'Reveal next Dispatch':'Reveal setup Dispatch';
+ $('draw').disabled=Date.now()<revealReadyAt;$('undo').disabled=history.length===0;$('draw').textContent=state.current?'Reveal next Dispatch':'Reveal setup Dispatch';
  const host=$('dispatch');host.replaceChildren();host.classList.toggle('csa',state.side==='CSA');
  if(!state.current){const blank=element('div',undefined,'blank');blank.append(element('div',faction(state.side)+' · 24 Dispatches','eyebrow'),element('h2','Ready for your campaign'),element('p','Reveal a setup Dispatch. Keep it face up for choices before the bot’s first normal Strategy round.'));host.append(blank);return;}
  const c=IDS.get(state.current);const meta=element('div',undefined,'card-meta');meta.append(element('span',faction(c.side)),element('span',c.id));
@@ -89,20 +116,42 @@ function render(){
  const orders=element('ol',undefined,'orders');for(const purpose of c.purposes)orders.append(element('li',purpose.charAt(0)+purpose.slice(1).toLowerCase()));host.append(orders);
  const foot=element('div',undefined,'card-foot');foot.append(element('div','Theatre order: '+c.theatres.map(s=>s.charAt(0)+s.slice(1).toLowerCase()).join(' → ')),element('div','Tied names: '+c.tie_direction+' · Attack policy: '+c.risk+' ('+c.normal_attack_wins_required+'/36 required outcomes)'),element('div','Acceptable defense: enemy capture and survival at most '+(36-c.normal_attack_wins_required)+'/36. Above this, attempt a legal retreat unless holding is the only immediate-result rescue.'),element('div',c.reminder));host.append(foot);
 }
-function reveal(){const next=clone(state);if(next.current)next.discard.push(next.current);if(next.draw.length===0){next.draw=shuffle(next.discard.slice(),next);next.discard=[];next.reshuffles++;}next.current=next.draw.pop();next.draws++;commit(next,'Dispatch revealed. Spend a real Strategy card when you take the bot’s action.');}
-function reset(seed){commit(fresh($('side').value,seed),'New '+faction($('side').value)+' Dispatch deck. Undo restores the previous deck.');}
+function reveal(){
+ const next=clone(state),previous=next.current;let reshuffled=false;
+ if(next.current)next.discard.push(next.current);
+ if(next.draw.length===0){next.draw=shuffle(next.discard.slice(),next);next.discard=[];next.reshuffles++;reshuffled=true;}
+ next.current=next.draw.pop();next.draws++;
+ const message=reshuffled?(next.current===previous?'Dispatches reshuffled; the same card returned. ':'All 24 Dispatches reshuffled. '):'Dispatch revealed. ';
+ commit(next,message+'Spend a real Strategy card when you take the bot’s action.');
+}
+function confirmReplacement(message){return !(state.current||state.objective||$('objective').value.trim())||typeof confirm!=='function'||confirm(message);}
+function reset(seed){
+ const side=$('side').value;
+ if(!confirmReplacement('Start a new '+faction(side)+' deck in this campaign slot? Undo can restore the previous deck.')){$('side').value=state.side;notice('New deck cancelled.');return;}
+ commit(fresh(side,seed),'New '+faction(side)+' Dispatch deck. Undo restores the previous deck.');
+}
 function showEvent(number){
  const host=$('lookup-result');host.replaceChildren();const c=EVENTS.get(number);
  if(!c){host.append(element('p','Enter a whole card number from 1 to 130.','empty-result'));return;}
- host.append(element('h3','#'+c.number+' · '+c.title,'event-title'),element('div',c.ops+' OPS · '+(c.event_side==='BOTH'?'Either faction':faction(c.event_side))+' event · '+c.window.replaceAll('_',' '),'tagline'));
+ host.append(element('h3','#'+c.number+' · '+c.title,'event-title'),element('div',c.ops+' OPS · '+(c.event_side==='BOTH'?'Either faction':faction(c.event_side))+' event · '+c.timing_text,'tagline'));
  const body=element('div',undefined,'event-body');body.append(element('p',c.guidance));
- if(DATA.selectors[c.target_selector]){body.append(element('h3','Choose a target · routine '+DATA.selector_numbers[c.target_selector]),element('p',DATA.selectors[c.target_selector]));}
+ if(DATA.selectors[c.target_selector]){body.append(element('h3','Choose a target · routine '+DATA.selector_numbers[c.target_selector]+' ('+DATA.selector_names[c.target_selector]+')'),element('p',DATA.selectors[c.target_selector]));}
  if(c.cleanup_override){body.append(element('h3','After play'),element('p',c.cleanup_override));}
  if(c.source_caution)body.append(element('p',c.source_caution,'caution'));
  body.append(element('h3','If unavailable'),element('p',c.fallback),element('p','Use only an actual held card, at its legal window. The printed card and current rules determine the effect. This lookup does not check the board.','small-copy'));host.append(body);
 }
 function downloadText(text,name){const blob=new Blob([text],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function exportFile(){downloadText(JSON.stringify({app:APP_NAME,schema:1,version:DATA.version,state},null,2)+'\n','For_the_People_'+state.side+'_Dispatch_Save.json');notice('Save file created. It contains this deck and objective note.');}
+function saveObjective(){
+ const next=clone(state);next.objective=$('objective').value.trim().slice(0,180);
+ if(next.objective===state.objective){notice('Objective note is already saved; its counter is unchanged.');return;}
+ next.objectivePlays=null;commit(next,'Objective note saved. Start the optional counter separately before its selection play.');
+}
+function exportFile(){
+ const copy=clone(state),draft=$('objective').value.trim().slice(0,180);
+ if(draft!==copy.objective){copy.objective=draft;copy.objectivePlays=null;}
+ downloadText(JSON.stringify({app:APP_NAME,schema:1,version:DATA.version,state:validate(copy)},null,2)+'\n','For_the_People_'+state.side+'_Dispatch_Save.json');
+ notice('Save file created. It contains this deck and objective note.');
+}
 async function importFile(file){
  if(!file)return;
  const request=++importSequence,startedAt=revision;
@@ -110,13 +159,52 @@ async function importFile(file){
  catch(error){if(request===importSequence)notice('Could not load save: '+error.message);}
  finally{if(request===importSequence)$('import-file').value='';}
 }
-$('draw').addEventListener('click',reveal);
-$('undo').addEventListener('click',()=>{if(history.length){const previous=validate(history[history.length-1]);history.pop();state=previous;revision++;render();saveLocal(true);notice('Previous deck state restored.');}});
+function openSlot(key){
+ slotKey=key;history=[];preserveLocal=false;storageConflict=false;offerRecovery(null);$('shared-warning').hidden=true;
+ state=fresh(state?state.side:'USA',randomSeed());let raw=null;
+ try{
+  raw=localStorage.getItem(slotKey);lastSavedRaw=raw;const recovery=localStorage.getItem(slotKey+'-recovery');if(recovery!==null)offerRecovery(recovery);
+  if(raw!==null){const loaded=decodeLocal(raw);state=loaded.state;history=loaded.history;notice(loaded.dropped?'Your deck was restored; '+loaded.dropped+' damaged Undo '+(loaded.dropped===1?'entry was':'entries were')+' skipped.':'Your previous Dispatch deck has been restored.');}
+  else notice('A fresh campaign slot is ready.');
+ }catch(error){
+  history=[];
+  if(raw!==null){preserveLocal=true;offerRecovery(raw);$('save-warning').textContent='The previous local save is kept unchanged. Download a recovery copy before replacing it.';}
+  notice('The previous local save could not be restored. A fresh deck is ready; use Load file if you have a backup.');
+ }
+ revision++;render();saveLocal();
+}
+function loadShared(){
+ try{
+  const raw=localStorage.getItem(slotKey);
+  if(raw===null)throw Error('This slot was cleared in another copy. Choose a different campaign slot or reload this page to start fresh.');
+  const loaded=decodeLocal(raw);state=loaded.state;history=loaded.history;lastSavedRaw=raw;preserveLocal=false;storageConflict=false;revision++;
+  $('shared-warning').hidden=true;render();notice('Updated deck loaded from the other copy.');
+ }catch(error){notice('Could not load the updated deck: '+error.message);}
+}
+$('draw').addEventListener('click',event=>{
+ if(event.isTrusted){if(Date.now()<revealReadyAt)return;revealReadyAt=Date.now()+700;}
+ reveal();if(event.isTrusted)setTimeout(()=>{$('draw').disabled=false;},700);
+});
+$('undo').addEventListener('click',()=>{if(history.length&&currentStorage()){const previous=validate(history[history.length-1]);history.pop();state=previous;revision++;render();saveLocal(true);notice('Previous deck state restored.');}});
 $('new-deck').addEventListener('click',()=>reset(randomSeed()));
 $('side').addEventListener('change',()=>reset(randomSeed()));
+$('slot').addEventListener('change',()=>{
+ const key=$('slot').value;if(!SLOT_KEYS.includes(key))return;
+ if(!confirmReplacement('Switch campaign slots? The current saved deck stays in its own slot.')){$('slot').value=slotKey;return;}
+ try{sessionStorage.setItem(STORE_KEY+'-selected-slot',key);}catch(error){}
+ openSlot(key);
+});
+$('reload-shared').addEventListener('click',loadShared);
+window.addEventListener?.('storage',event=>{if(event.key===slotKey||event.key===null){try{if(localStorage.getItem(slotKey)!==lastSavedRaw)markConflict();}catch(error){markConflict();}}});
 $('use-seed').addEventListener('click',()=>{const text=$('seed').value.trim();const n=Number(text);if(!/^\d{1,10}$/.test(text)||!validInteger(n,0,4294967295)){notice('Enter a whole shuffle seed from 0 to 4294967295.');return;}reset(n);});
-$('save-objective').addEventListener('click',()=>{const next=clone(state);next.objective=$('objective').value.trim().slice(0,180);if(next.objective===state.objective){notice('Objective note is already saved; its counter is unchanged.');return;}next.objectivePlays=null;commit(next,'Objective note saved. Start the optional counter separately before its selection play.');});
-$('start-objective').addEventListener('click',()=>{const objective=$('objective').value.trim().slice(0,180);if(!objective){notice('Enter a named objective before starting its counter.');return;}if(objective===state.objective&&state.objectivePlays===2){notice('This objective already has two plays remaining.');return;}const next=clone(state);next.objective=objective;next.objectivePlays=2;commit(next,'Two-play objective started. The selection play counts as play 1; mark it complete after that normal bot play.');});
+$('save-objective').addEventListener('click',saveObjective);
+$('objective').addEventListener('change',saveObjective);
+$('start-objective').addEventListener('click',()=>{
+ const objective=$('objective').value.trim().slice(0,180);
+ if(!objective){notice('Enter a named objective before starting its counter.');return;}
+ if(objective===state.objective&&state.objectivePlays>0){notice('This objective is still active. Complete its remaining play, or clear the note before selecting it again.');return;}
+ const next=clone(state);next.objective=objective;next.objectivePlays=2;commit(next,'Two-play objective started. The selection play counts as play 1; mark it complete after that normal bot play.');
+});
 $('complete-objective-play').addEventListener('click',()=>{if(state.objectivePlays===null||state.objectivePlays===0){notice('No active objective counter to advance.');return;}const next=clone(state);next.objectivePlays--;commit(next,next.objectivePlays===0?'Objective expired. Before another normal play, check priorities and clear or reselect it.':'Normal bot play counted. One play remains for this objective.');});
 $('export').addEventListener('click',exportFile);
 $('recovery-save').addEventListener('click',()=>{if(recoveryText!==null){downloadText(recoveryText,'For_the_People_Local_Save_Recovery.json');notice('Recovery copy downloaded unchanged. Keep it with your saved decks.');}});
@@ -124,24 +212,9 @@ $('import-button').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',()=>importFile($('import-file').files[0]));
 $('lookup-form').addEventListener('submit',event=>{event.preventDefault();showEvent(Number($('card-number').value));});
 $('version').textContent=DATA.version;$('fingerprint').textContent=DATA.source_sha256;
-state=fresh('USA',randomSeed());
-let localText=null;
-try{
- localText=localStorage.getItem(STORE_KEY);const recovery=localStorage.getItem(RECOVERY_KEY);if(recovery!==null)offerRecovery(recovery);
- if(localText!==null){
-  const saved=JSON.parse(localText);if(!saved||saved.schema!==1)throw Error('Unsupported saved deck version.');
-  state=validate(saved.state);let dropped=0;
-  if(saved.history!==undefined&&!Array.isArray(saved.history))dropped++;
-  for(const entry of Array.isArray(saved.history)?saved.history.slice(-40):[]){try{history.push(validate(entry));}catch(error){dropped++;}}
-  notice(dropped?'Your deck was restored; '+dropped+' damaged Undo '+(dropped===1?'entry was':'entries were')+' skipped.':'Your previous Dispatch deck has been restored.');
- }
-}catch(error){
- history=[];
- if(localText!==null){preserveLocal=true;offerRecovery(localText);$('save-warning').textContent='The previous local save is kept unchanged. Download a recovery copy before replacing it.';}
- notice('The previous local save could not be restored. A fresh deck is ready; use Load file if you have a backup.');
-}
-render();saveLocal();
-// Small deterministic test surface: only deck bookkeeping, never game decisions.
+try{const selected=sessionStorage.getItem(STORE_KEY+'-selected-slot');if(SLOT_KEYS.includes(selected))slotKey=selected;}catch(error){}
+openSlot(slotKey);
+// Deterministic bookkeeping surface; it makes no board decisions.
 window.DispatchHelper=Object.freeze({validate,fresh,reveal,importFile,showEvent,getState:()=>clone(state),getHistory:()=>clone(history)});
 </script>
 </body>

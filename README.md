@@ -2,29 +2,30 @@
 
 Unofficial card-driven solo opponents for Mark Herman's **For the People** (GMT Games), played on the physical game with normal cards, resources and rules.
 
-**Version 0.1.1 is a playtest build.** Physical usability, full Campaign play and human difficulty remain unvalidated. It is not a finished opponent.
+**Version 0.1.2 is a playtest build.** Physical usability, full Campaign play and human difficulty remain unvalidated. It is not a finished opponent.
 
 ## Use the current packet
 
-Open the [complete print-and-play packet](output/For_the_People_Print_and_Play.pdf) for the start sheet, rules, both faction decks, quick reference, battle aid and event guide in one bookmarked file. Print only the faction and references you need. Individual PDFs remain alongside it.
+Open the [complete print-and-play packet](output/For_the_People_Print_and_Play.pdf) for the start sheet, bookmarked rules, both faction decks, common card backs, quick reference, battle aid and event guide. Start with the Campaign Game or 1861 scenario. Cards are 2.48 × 3.33 inches; print at 100% and test duplex alignment before printing a full deck. Individual PDFs remain alongside the packet.
 
-Download the [offline Dispatch helper](output/For_the_People_Dispatch_Helper.html) with the PDFs in the same folder. It draws Dispatches, looks up guidance for a real Strategy card number, records an objective and tracks its two-play limit. Use the actual board and Strategy hand at the table. The paper bot hand is open to the operator; the helper does not conceal it.
+Download the [offline Dispatch helper](output/For_the_People_Dispatch_Helper.html) with all eight PDFs in the same folder. Saving the HTML alone does not include the PDF downloads. The helper draws Dispatches, looks up guidance by actual Strategy-card number, records an objective and tracks its two-play limit. Use the actual board and Strategy hand at the table. The paper bot hand is open to the operator; the helper does not conceal it.
 
-## What changed in 0.1.1
+## What changed in 0.1.2
 
-- Defined acceptable defense for interceptions, retreats and applicable interrupts: at most 9/36 enemy capture-and-survival outcomes on a cautious Dispatch, 12/36 steady, or 18/36 press.
-- Determined POLITICS spending from the actual hand and sequential legal placements. Added a concrete definition of a useful play.
-- Capped ordinary calculation at six distinct battle forecasts per purpose; inspect targets in order and stop at the first qualifying target. Forced instructions and immediate-defeat rescues retain their separate procedure.
-- Corrected Red River adjacency and optional objective conversions, and Kentucky Anarchy's allowance for up to three enemy removals. Clarified the separate Summer and Fall SW examples.
-- Matched helper target-routine numbers to the PDF. Recovered valid current decks despite damaged Undo entries, preserved unreadable local saves, exposed recovery downloads and prevented delayed loads from replacing newer play.
+- Added all 180 defense-table thresholds to the four-page Battle Aid. Use them only at the printed defender SP floors; below a floor or after a failed lookup, tally. Passing is conservative. The independent generator matches the supplied audit table and checks 98,000 force/DRM combinations. The tally grid now stores the 12 CRT results once.
+- Corrected the SW example to Step 2, Indiana's theatre, setup scope and initiative, expiring political-gain trigger, event timing and geography. Printed and digital reminders now agree. Event lookups show player phrases and numbered, named routines.
+- Mixed new typed seeds so small seeds produce varied decks. **New decks use the revised shuffle; old saved decks retain their stored piles and RNG exactly.** To reproduce an old play, load its save rather than recreate its old seed.
+- Prevented a live objective from being reset to two plays. Added three campaign save slots, stale-tab detection with explicit reload, reset confirmation, draft-note retention, short Reveal debounce and mobile status. Keep only one active writer per slot; use Save file for backups.
+- Made current verification write to `tmp/verification/` or a chosen untracked directory. It checks that tracked bytes and modification times remain unchanged and compares material hashes against the committed release receipt.
+- Printed [working assumptions](docs/WORKING_ASSUMPTIONS.md) for all seven unresolved rules/edition questions. These are declared playtest choices, not new official rulings. Actual physical card conditions take precedence.
 
-See the [audit follow-up](evidence/audit_followup_20261128/REPORT.md), [current verification receipt](evidence/audit_followup_20261128/verification.json) and [reproduction instructions](REPRODUCE.md). The full external audit report and its bundle were unavailable; this follow-up covers the supplied findings and independently reproduced save problems, not all twenty reported findings.
+See the [item-by-item follow-up](evidence/releases/v0.1.2/REPORT.md), [verification receipt](evidence/releases/v0.1.2/verification.json) and [reproduction instructions](REPRODUCE.md). This follow-up uses the full open-item text supplied after the v0.1.1 review. The earlier [v0.1.1 report](evidence/audit_followup_20261128/REPORT.md) remains historical.
 
 ## Validation and limits
 
-The current verifier runs the complete unit suite, independent component checks, real Chromium UI tests, two fresh PDF builds, a separate HTML build and every copied packet page's text, geometry and rendered-pixel comparison. It also records a seeded political-play trace. None of these adds a complete game or physical playtest.
+The current verifier runs the complete unit suite, independent component checks, real Chromium UI tests, two fresh builds of eight PDFs, a separate HTML build, and every copied packet page's text, geometry and rendered-pixel comparison. A self-contained defense proof and the supplied 180-cell reference are independent of the research engine. The seeded political-play trace is a single operator-ranked play. None of these adds a complete game or physical playtest.
 
-Earlier evidence records **one operator-guided 1861 scenario ending in a draw**, with 62 accepted records, 28 normal plays and three full turns. There are zero completed unattended games, zero completed full Campaigns and no reliable win rates. The 0.1.1 paper search and political-choice changes have not been validated by that earlier game. [SIMULATION_STATUS.md](SIMULATION_STATUS.md) and [MORNING_REPORT.md](MORNING_REPORT.md) describe the original development snapshot; their old counts and source receipts remain historical.
+Earlier evidence records **one operator-guided 1861 scenario ending in a draw**, with 62 accepted records, 28 normal plays and three full turns. There are zero completed unattended games, zero completed full Campaigns and no reliable win rates. Revised paper policies have not been validated by that earlier game. Use the [physical playtest log](docs/PHYSICAL_PLAYTEST_LOG.md) for the still-needed 1861 trial against each faction, including every judgement call and time per round. [SIMULATION_STATUS.md](SIMULATION_STATUS.md) and [MORNING_REPORT.md](MORNING_REPORT.md) describe the original development snapshot; their counts and receipts remain historical.
 
 ## Design commitments
 
@@ -40,11 +41,11 @@ GMT's 2024 core rules and all 130 Strategy-card identities are the provisional b
 
 ## Project layout
 
-- `docs/`: player procedures and references.
+- `docs/`: player procedures, assumptions and playtest log.
 - `data/`: original Dispatch and event-policy data, plus factual component metadata.
 - `src/`: helper source and developing research components.
-- `tests/`: component rules and policy checks.
-- `evidence/`: run records, receipts and reports.
-- `research/`: source concordance and independent reviews.
-- `scripts/`: deterministic builds, checks and packaging.
+- `tests/`: component rules and policy checks, including the external defense-table fixture.
+- `evidence/`: versioned run records, receipts and reports.
+- `research/`: source concordance and independent checks.
+- `scripts/`: deterministic builds, read-only verification and packaging.
 - `output/`: current PDFs and optional offline HTML helper.

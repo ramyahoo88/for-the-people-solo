@@ -1,0 +1,764 @@
+{
+  "scope": "Actual shipped JavaScript handlers in minimal Node DOM; no native browser rendering, layout, file picker or download verification",
+  "runtime": "v24.22.3",
+  "artifact_sha256": "ad954a74a90c535ffe9a18bbef9105688d8eeb9d4675a3cb494cc82facf38009",
+  "passed": 151,
+  "total": 151,
+  "checks": [
+    {
+      "check": "app initializes with24 cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "zero seed supported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seeded order matches independent BigInt shuffle",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all24 cards drawn exactly once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local reload preserves empty draw pile and random state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "25th reveal reshuffles full24",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Undo restores full RNG/deck state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat reveal after Undo is identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export omits nested history",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "side switch uses all24 matching cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "file Import restores exported state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Undo Import returns to previous faction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "50 repeatedImports remain flat40-history",
+      "passed": true,
+      "detail": "14382characters"
+    },
+    {
+      "check": "duplicate-card save rejected atomically",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "invalid state rejected s=>s.side='CSA'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "invalid state rejected s=>s.rng=0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "invalid state rejected s=>s.draws++",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "invalid state rejected s=>s.objective='x'.repeat(181)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#17",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#18",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#19",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#20",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#21",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#22",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#23",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#24",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#25",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#26",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#27",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#28",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#29",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#31",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#33",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#34",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#35",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#36",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#37",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#38",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#39",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#40",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#41",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#42",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#43",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#44",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#45",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#46",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#47",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#48",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#49",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#50",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#51",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#52",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#53",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#54",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#55",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#56",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#57",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#58",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#59",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#60",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#61",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#62",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#63",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#64",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#65",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#66",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#67",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#68",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#69",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#70",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#71",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#72",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#73",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#74",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#75",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#76",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#77",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#78",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#79",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#80",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#81",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#82",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#83",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#84",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#85",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#86",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#87",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#88",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#89",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#91",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#92",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#93",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#94",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#95",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#96",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#97",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#98",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#99",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#100",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#101",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#102",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#103",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#104",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#105",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#106",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#107",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#108",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#109",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#110",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#111",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#112",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#113",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#114",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#115",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#116",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#117",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#118",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#119",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#120",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#121",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#122",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#123",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#124",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#125",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#126",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#127",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#128",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#129",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "guidance renders#130",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unknown event rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "objective note persists as text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "invalidseed does not reset active deck",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

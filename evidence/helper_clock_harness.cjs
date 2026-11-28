@@ -40,6 +40,7 @@ async function main(){
  check('same active start is idempotent',same(start,a.api.getState())&&a.api.getHistory().length===startHistory);
  click(a,'complete-objective-play');const one=a.api.getState();
  check('selection play completion leaves one',one.objectivePlays===1&&one.objective==='Nashville'&&one.draws===start.draws);
+ const h=a.api.getHistory().length;click(a,'start-objective');check('active one-play objective cannot be rearmed',same(one,a.api.getState())&&a.api.getHistory().length===h);
  const oneHistory=a.api.getHistory().length;click(a,'save-objective');
  check('same note save cannot reset clock or add history',same(one,a.api.getState())&&a.api.getHistory().length===oneHistory);
  click(a,'draw');check('Dispatch reveal does not count normal plays',a.api.getState().objectivePlays===1);

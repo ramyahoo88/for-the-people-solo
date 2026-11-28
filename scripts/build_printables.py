@@ -15,6 +15,7 @@ from reportlab.platypus import SimpleDocTemplate,BaseDocTemplate,PageTemplate,Fr
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from build_helper import selector_numbers,player_text
+from player_text import TIMING,ROUTINE_NAMES
 
 ROOT=Path(__file__).resolve().parents[1]
 NAVY=colors.HexColor('#1c3047');GOLD=colors.HexColor('#b58a48');INK=colors.HexColor('#202b35');PALE=colors.HexColor('#f4f0e7')
@@ -49,7 +50,7 @@ def markup(text):
 def footer(c,doc):
     w,h=letter;c.saveState();c.setStrokeColor(GOLD);c.line(43,37,w-43,37)
     c.setFont('Body',7);c.setFillColor(NAVY)
-    c.drawString(43,25,'A HOUSE DIVIDED | For the People | Playtest 0.1.1')
+    c.drawString(43,25,'A HOUSE DIVIDED | For the People | Playtest 0.1.2')
     c.drawRightString(w-43,25,str(doc.page));c.restoreState()
 
 def markdown_story(text,*,skip_title=False):
@@ -88,8 +89,20 @@ def markdown_story(text,*,skip_title=False):
         else:buffer.append(line)
     flush();return story
 
+class BookmarkedDocument(SimpleDocTemplate):
+    def afterFlowable(self,item):
+        if not isinstance(item,Paragraph):return
+        levels={'BotTitle':0,'BotH1':0,'BotH2':1}
+        if item.style.name not in levels:return
+        level=levels[item.style.name]
+        if not hasattr(self,'outline_count'):self.outline_count=0;self.outline_level=0
+        level=min(level,self.outline_level+1)
+        key='heading-'+str(self.outline_count);self.outline_count+=1;self.outline_level=level
+        self.canv.bookmarkPage(key)
+        self.canv.addOutlineEntry(item.getPlainText(),key,level=level,closed=False)
+
 def document(path,story,title):
-    doc=SimpleDocTemplate(str(path),pagesize=letter,rightMargin=43,leftMargin=43,topMargin=42,bottomMargin=49,
+    doc=BookmarkedDocument(str(path),pagesize=letter,rightMargin=43,leftMargin=43,topMargin=42,bottomMargin=49,
         title=title,author='Unofficial For the People solo supplement')
     doc.build(story,onFirstPage=footer,onLaterPages=footer,canvasmaker=StableCanvas)
 
@@ -112,13 +125,42 @@ def cards_pdf(path,side,cards):
             cy=p('Theatre: '+' > '.join({'EAST':'E','CENTER':'C','WEST':'W'}[t] for t in card['theatres']),cy)
             cy=p('Attack: '+str(card['normal_attack_wins_required'])+'/36. '+card['risk'].capitalize()+'.',cy)
             cy=p('Name tie: '+('A to Z' if card['tie_direction']=='ascending' else 'Z to A')+'.',cy)
-            if cy<y+55:raise ValueError('Card content overflows '+card['id'])
-            c.setStrokeColor(GOLD);c.line(x+10,y+47,x+card_w-10,y+47)
-            p('Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook.',y+41,'SmallBot')
+            if cy<y+63:raise ValueError('Card content overflows '+card['id'])
+            c.setStrokeColor(GOLD);c.line(x+10,y+55,x+card_w-10,y+55)
+            p(card['reminder'],y+49,'SmallBot')
             c.restoreState()
-        c.setFont('Body',7);c.setFillColor(NAVY);c.drawString(40,20,'A HOUSE DIVIDED | Original bot Dispatches | Print at 100%; cut on rules')
+        c.setFont('Body',7);c.setFillColor(NAVY);c.drawString(40,20,'A HOUSE DIVIDED | Cards 2.48 x 3.33 in | Print at 100%; cut on rules')
         c.showPage()
     c.save()
+
+def card_backs_pdf(path):
+    w,h=letter;cw=178.5;ch=239.5;left=(w-3*cw)/2;top=h-35
+    c=StableCanvas(str(path),pagesize=letter);c.setTitle('A House Divided - Common Dispatch backs')
+    for offset in range(0,24,9):
+        for index in range(min(9,24-offset)):
+            row,col=divmod(index,3);x=left+col*cw;y=top-(row+1)*ch
+            c.setFillColor(colors.HexColor('#f4f0e7'));c.setStrokeColor(GOLD);c.rect(x,y,cw,ch,fill=1,stroke=1)
+            c.setStrokeColor(NAVY);c.rect(x+9,y+9,cw-18,ch-18,fill=0,stroke=1)
+            c.setFillColor(NAVY);c.setFont('Bold',15)
+            c.drawCentredString(x+cw/2,y+ch/2+25,'A HOUSE')
+            c.drawCentredString(x+cw/2,y+ch/2+5,'DIVIDED')
+            c.setFont('Body',9);c.drawCentredString(x+cw/2,y+ch/2-25,'DISPATCH')
+        c.setFont('Body',7);c.drawString(40,20,'Common backs for either faction | 2.48 x 3.33 in | Print at 100%; test duplex alignment first')
+        c.showPage()
+    c.save()
+
+class EventDocument(BaseDocTemplate):
+    def afterFlowable(self,item):
+        if hasattr(item,'card_number'):self.card_numbers.append(item.card_number)
+
+def event_page(c,doc):
+    doc.card_numbers=[];footer(c,doc)
+
+def event_page_end(c,doc):
+    c.saveState();c.setFillColor(NAVY);c.setFont('Body',7)
+    label=(f'Strategy cards {min(doc.card_numbers):03d}-{max(doc.card_numbers):03d}'
+        if doc.card_numbers else 'Event guide - target routines')
+    c.drawRightString(574,766,label);c.restoreState()
 
 def event_guide(path):
     data=json.loads((ROOT/'data/event_policy.json').read_text())
@@ -127,42 +169,28 @@ def event_guide(path):
     body=ParagraphStyle(name='EventBody',fontName='Body',fontSize=8.2,leading=11,textColor=INK,spaceAfter=5)
     small=ParagraphStyle(name='EventSmall',fontName='Italic',fontSize=7.5,leading=10,textColor=INK,spaceAfter=4)
     selectors=selector_numbers(data)
-    timing={
-      'normal':'Normal bot Strategy round.',
-      'normal_or_enemy_activation':'Normal round or the printed enemy activation window.',
-      'normal_and_forced_next_union_round':'Normal round; also follow the special next-Union-round instructions.',
-      'normal_forced_oc_union':'Union must use OC with the printed consequences.',
-      'first_eligible_own_strategy_round_or_final_oc':'First eligible own round; otherwise the official final-card OC exception.',
-      'normal_or_final_special_slot':'Use the official Special-event and late-hand sequence.',
-      'enemy_land_entry':'The printed enemy land-entry window.',
-      'enemy_land_move_before_limit_exceeded':'The printed enemy land-movement window, before its limit is exceeded.',
-      'enemy_eligible_general_activation':'The printed eligible-enemy-general activation window.',
-      'normal_or_enemy_land_entry':'Normal round or the printed enemy land-entry window.',
-      'enemy_naval_move_initiated_by_3oc':'The printed enemy 3-OC naval-movement window.',
-      'normal_or_battle_start':'Normal round or the printed battle-start window.',
-      'normal_union_or_battle_start_csa':'Union normal round; Confederate printed battle-start window.',
-      'normal_union_only':'Union normal round only.',
-      'battle_start_with_confederate_fort':'The printed Confederate-fort battle-start window.'}
     story=[Paragraph('Event guide',title),Paragraph('A House Divided - original decision policies for the 130 Strategy cards',body),
       Paragraph('Requires the physical game and actual Strategy cards. Find the real card number, check its faction, printed conditions and current official corrections, then use this policy to choose among legal options. This guide does not replace event text. It grants no event, SP or activation.',body),
       Paragraph('For an unavailable or unhelpful event, return to the main legal fallback: check useful OC plays and other eligible held events before a permitted discard. Mandatory Special-card and Union Red River restrictions take precedence. An interrupt spends an actual held card and preserves the next normal Strategy round.',body),
-      Paragraph('Playtest 0.1.1. Policies cover all identities; every event has not yet been independently played through. Target routines follow the numbered card entries.',small)]
+      Paragraph('Playtest 0.1.2. Policies cover all identities; every event has not yet been independently played through. Target routines follow the numbered card entries.',small)]
     for card in data['cards']:
         side={'USA':'Union','CSA':'Confederate','BOTH':'Both'}[card['event_side']]
+        heading=Paragraph(markup(f"{card['number']:03d} | {card['title']} | {card['ops']} OPS | {side}"),head)
+        heading.card_number=card['number']
         story.append(KeepTogether([
-            Paragraph(markup(f"{card['number']:03d} | {card['title']} | {card['ops']} OPS | {side}"),head),
-            Paragraph(markup(timing[card['window']]),small),
+            heading,
+            Paragraph(markup(TIMING[card['window']]),small),
             Paragraph(markup(player_text(card['guidance'],selectors)),body),
-            Paragraph('Use target routine '+str(selectors[card['target_selector']])+'.',small)]))
+            Paragraph('Use target routine '+str(selectors[card['target_selector']])+' ('+markup(ROUTINE_NAMES[card['target_selector']])+').',small)]))
     story.append(PageBreak());story.append(Paragraph('Target routines',title))
     story.append(Paragraph('Apply printed eligibility first. These routines rank legal choices only. When a routine still ties, use the current Dispatch theatre and printed name order.',body))
     for name,text in data['selector_definitions'].items():
-        story.append(KeepTogether([Paragraph(f'{selectors[name]}. '+markup(name.replace('_',' ').title()),head),
+        story.append(KeepTogether([Paragraph(f'{selectors[name]}. '+markup(ROUTINE_NAMES[name]),head),
             Paragraph(markup(player_text(text,selectors)),body)]))
-    doc=BaseDocTemplate(str(path),pagesize=letter,title='A House Divided - Event guide',author='Unofficial For the People solo supplement')
+    doc=EventDocument(str(path),pagesize=letter,title='A House Divided - Event guide',author='Unofficial For the People solo supplement')
     doc.addPageTemplates(PageTemplate(id='EventColumns',frames=[
         Frame(38,47,261,705,id='left',leftPadding=0,rightPadding=8,topPadding=0,bottomPadding=0),
-        Frame(313,47,261,705,id='right',leftPadding=6,rightPadding=0,topPadding=0,bottomPadding=0)],onPage=footer))
+        Frame(313,47,261,705,id='right',leftPadding=6,rightPadding=0,topPadding=0,bottomPadding=0)],onPage=event_page,onPageEnd=event_page_end))
     doc.build(story,canvasmaker=StableCanvas)
 
 def build(out):
@@ -171,7 +199,7 @@ def build(out):
     spec=(ROOT/'docs/DESIGN_SPECIFICATION.md').read_text().split('## 9. Scope and release gates')[0]
     story=[Paragraph('A House Divided',STYLES['BotTitle']),
       Paragraph('Card-driven solo opponents for For the People',STYLES['BotH1']),
-      Paragraph('Unofficial Union and Confederate decision rules. Playtest build 0.1.1.',STYLES['BodyText']),Spacer(1,10),
+      Paragraph('Unofficial Union and Confederate decision rules. Playtest build 0.1.2.',STYLES['BodyText']),Spacer(1,10),
       Paragraph('Requires the physical game. Use the normal Strategy deck, resources and official rules. This original supplement selects bot decisions; it adds no game actions or bonuses.',STYLES['BodyText']),Spacer(1,8),
       Paragraph('The rules below remain under review. Focused code and research checks do not establish complete campaign fidelity, strength or tabletop usability.',STYLES['SmallBot']),Spacer(1,12)]
     story+=markdown_story(spec,skip_title=True)
@@ -182,9 +210,13 @@ def build(out):
     responses=ROOT/'docs/REACTIONS.md'
     if responses.exists():
         story.append(PageBreak());story+=markdown_story(responses.read_text())
+    rulings=ROOT/'docs/WORKING_ASSUMPTIONS.md'
+    if rulings.exists():
+        story.append(PageBreak());story+=markdown_story(rulings.read_text())
     document(out/'For_the_People_Bot_Rules.pdf',story,'A House Divided - For the People solo rules')
     for side,name in [('USA','Union'),('CSA','Confederate')]:
         cards_pdf(out/f'For_the_People_{name}_Dispatches.pdf',side,[x for x in decks if x['side']==side])
+    card_backs_pdf(out/'For_the_People_Dispatch_Backs.pdf')
     quick_story=markdown_story((ROOT/'docs/QUICK_REFERENCE.md').read_text())
     for item in quick_story:
         if isinstance(item,Paragraph):

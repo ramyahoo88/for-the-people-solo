@@ -2,6 +2,7 @@
 """Build the original Dispatch decks. No commercial card text or artwork."""
 from pathlib import Path
 import json
+from player_text import VERSION,DISPATCH_REMINDER
 
 ROOT=Path(__file__).resolve().parents[1]
 # Each row is an ordered list of decision purposes, never extra game actions.
@@ -37,8 +38,8 @@ for side,rows in TEMPLATES.items():
     'goal':goal,'risk':risk,
     'normal_attack_wins_required':27 if risk=='cautious' else 18 if risk=='press' else 24,
     'tie_direction':'ascending' if rotation!=1 else 'descending',
-    'reminder':'Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes.'})
-(ROOT/'data/dispatch_decks.json').write_text(json.dumps({'version':'0.1.1','cards_per_side':24,'cards':cards},indent=2)+'\n')
+    'reminder':DISPATCH_REMINDER})
+(ROOT/'data/dispatch_decks.json').write_text(json.dumps({'version':VERSION,'cards_per_side':24,'cards':cards},indent=2)+'\n')
 print(f'Wrote {len(cards)} original Dispatch cards')
 
 if __name__=='__main__':

@@ -2,6 +2,7 @@
 from dataclasses import asdict
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import unittest
 
@@ -15,7 +16,7 @@ from src.simulation.event_adapter import play_normal_event
 from src.simulation.victory import campaign_checkpoint
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'evidence/simulation'
+OUT=Path(os.environ.get('FTP_VERIFY_OUTPUT',ROOT/'tmp/component-checks'))
 
 
 def run_kernel_spring_smoke():

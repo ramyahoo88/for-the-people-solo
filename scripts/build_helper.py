@@ -4,9 +4,12 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from player_text import TIMING,ROUTINE_NAMES
 
 ROOT=Path(__file__).resolve().parents[1]
-SOURCES=['src/helper.template.html','data/dispatch_decks.json','data/event_policy.json','scripts/build_helper.py']
+SOURCES=['src/helper.template.html','data/dispatch_decks.json','data/event_policy.json','scripts/build_helper.py','scripts/player_text.py']
 
 def selector_numbers(data):
     """Stable printed routine numbers, shared by both player-facing builds."""
@@ -23,11 +26,11 @@ def build(output=None):
     numbers=selector_numbers(events)
     rows=[{key:player_text(value,numbers) if key in {
         'guidance','fallback','cleanup_override','source_caution'} else value
-        for key,value in card.items()} for card in events['cards']]
+        for key,value in card.items()}|{'timing_text':TIMING[card['window']]} for card in events['cards']]
     payload={'version':dispatches['version'],'dispatches':dispatches['cards'],
              'events':rows,'selectors':{name:player_text(value,numbers)
                  for name,value in events['selector_definitions'].items()},
-             'selector_numbers':numbers,'source_sha256':digest}
+             'selector_numbers':numbers,'selector_names':ROUTINE_NAMES,'source_sha256':digest}
     serialized=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     html=(ROOT/SOURCES[0]).read_text().replace('__POLICY_DATA__',serialized)
     path=Path(output) if output else ROOT/'output/For_the_People_Dispatch_Helper.html'

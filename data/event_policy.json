@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "design_version": "0.1.1-playtest",
+  "design_version": "0.1.2-playtest",
   "title": "A House Divided - original event decision matrix",
   "scope": "All 130 For the People Strategy card identities. This file is bot policy, not a replacement for printed event effects or a validated full game engine.",
   "source_precedence": [
@@ -33,20 +33,20 @@
     "OWN_LOSS": "Apply all mandatory legal casualties. Preserve the last capital garrison, Army survival and sole supply bridge whenever legal alternatives exist; then remove from the force farthest from an enemy and current plan, preferring excess concentration that will attrit. Never evade required geographic preference or deliberately remove ineligible cavalry.",
     "PC_GAIN": "Within exact printed event envelope: immediate victory; change state-control threshold; restore friendly/cut enemy Army LOC; protect a capital; advance current plan route; then nearest unconverted relevant space. Protected resource/port/coastal-fort exclusions remain unless that exact event expressly overrides them.",
     "PC_DENIAL": "Within exact printed event envelope: immediate victory; break enemy state control; cut enemy Army LOC; relieve capital/resource pressure; impede active objective; then nearest relevant enemy PC. Never remove a nonenemy marker without a printed instruction.",
-    "OWN_PC_LOSS": "Required friendly PC loss: choose a marker that changes neither state-control threshold nor a needed LOC; then farthest from current plan; if all harmful, preserve capital/Army supply before state control, then alphabetical.",
+    "OWN_PC_LOSS": "Required friendly PC loss: choose a marker that changes neither state-control threshold nor a needed LOC; then farthest from current plan; if all harmful, preserve capital/Army supply before state control, then Dispatch name order.",
     "PC_ENEMY_SW": "Evaluate printed SW alternative against legal current end-phase SW consequences of each available PC combination; choose the greater guaranteed gain, ties direct SW. Do not count hypothetical future moves as guaranteed.",
     "FORT": "Among legal sites: endangered capital; sole supply/river gateway whose loss exposes an Army/capital; threatened resource/open port; current defensive objective; then front-line space with largest adjacent enemy force. Do not place a fort where the card/OC requires LOC or no enemy occupation unless those gates pass.",
     "NAVAL_DEFENSE": "Legal port guarding capital/Army supply first, then Mississippi gateway, threatened open blockade port, current defensive objective. Rank equal sites by current legal Union assault access, then nearby Union infantry, then place name.",
     "IRONCLAD": "Apply NAVAL_DEFENSE but prefer a placement that actually denies Union naval control along a critical supply/crossing route. Trace forts/river rules before claiming an effect, including Aquia/Washington effects where applicable.",
-    "ENEMY_IRONCLAD": "Legal enemy ironclad blocking capital/Army supply; then Mississippi control; then current naval objective; then greatest currently denied river reach; alphabetical tie.",
+    "ENEMY_IRONCLAD": "Legal enemy ironclad blocking capital/Army supply; then Mississippi control; then current naval objective; then greatest currently denied river reach; Dispatch name order tie.",
     "NAVAL_MOVE": "Filter actual legal origins/routes/destinations and printed force limits. Immediate victory or capital rescue, then open a strategic river/coastal gateway, capture an undefended resource/port when legal, reinforce current plan, then protected landing for future objectives. Require the same battle safety test as land attacks and do not assume survival through gun-running.",
     "NAVAL_PROGRAM": "Choose a legal enduring track option as stated on the card-specific guidance. Never increase past the current cap, including Foreign Intervention cap, and never take both options.",
     "ELITE_ARMY": "Legal current attack-plan Army, then threatened capital defender, then largest Army lacking an elite; higher commander offense for attack or defense for defense; respect actual marker availability and replacement/loss rules.",
     "ENEMY_ARMY_ROSTER": "Eligible Army with the highest-rated vulnerable subordinate (offense+defense), then cavalry subordinate present, then more vulnerable subordinates, then nearest current plan. Randomly choose the actual victim as instructed.",
     "DETACHED_ENEMY_CAVALRY": "Eligible cavalry brigade threatening capital/sole Army LOC, then undefended resource/current objective, then highest defense, then closest to objective. A title alone is not a legal target.",
     "SMALL_CORPS": "Use a legal printed-size infantry group with required command treatment, choose objective through the main bot operation ranking, and trace each actual Corps expenditure and response window. Do not automatically convert PC merely on entry.",
-    "COMMAND_CHANGE": "Evaluate only legally available replacements. Prefer relief producing at least one lower strategy rating or at least two greater relevant battle rating on current-plan Army; reject a change causing an immediate loss or leaving a capital without feasible defense. Pay every remaining political/promotion penalty. Ties lower strategy, greater relevant battle, higher political rating, alphabetical.",
-    "CONCENTRATION": "Choose legal receiving general/Army and legal friendly rail sources whose transferred infantry leave donor capital/Army/gateway viable; use minimum transfers needed for the accepted attack, within printed source/range limits. Receiving space/geography and compulsory attempted attack obey4.51-4.52. Then use main movement policy; no second activation.",
+    "COMMAND_CHANGE": "Evaluate only legally available replacements. Prefer relief producing at least one lower strategy rating or at least two greater relevant battle rating on current-plan Army; reject a change causing an immediate loss or leaving a capital without feasible defense. Pay every remaining political/promotion penalty. Ties lower strategy, greater relevant battle, higher political rating, Dispatch name order.",
+    "CONCENTRATION": "Choose legal receiving general/Army and legal friendly rail sources whose transferred infantry leave donor capital/Army/gateway viable; use minimum transfers needed for the accepted attack, within printed source/range limits. Receiving space/geography and compulsory attempted attack obey 4.51-4.52. Then use main movement policy; no second activation.",
     "CONCENTRATION_OR_COMMAND": "Try a legal capital-saving/winning accepted concentration attack, then a beneficial legal COMMAND_CHANGE, then another accepted current-plan concentration, otherwise OC.",
     "CONCENTRATION_OR_INTERCEPT": "Reserve for a safe important intercept when a visible enemy move can threaten capital/Army/active objective; otherwise accepted CONCENTRATION. Each alternative uses its own actual timing and restrictions.",
     "REACTION_STOP": "At a legal printed window: prevent immediate defeat/capital loss; prevent destruction of Army/resource; prevent sole Army LOC cut; stop an unfavorable battle at active objective; otherwise hold unless spending the card is more valuable than its next useful OC. Do not preview future dice or unseen cards.",
@@ -62,8 +62,8 @@
     "FORCED_RELOCATION": "Confederate chooses among legally affected Armies and printed-eligible western destinations. Preserve Richmond defense with the retained Army; move the lower eastern-defensive-value Army to rescue a threatened western capital/Army/gateway, then current western plan. General/SP constituents remain governed by actual event/rules.",
     "FORCED_RICHMOND": "For Confederate EC, first require a nonempty public Union hand count under 4.65 and an eligible non-default Union Army within four spaces of Richmond. Union chooses its eligible Army with greatest chance of reaching/capturing Richmond, then least exposure to its capital under the mandatory no-drop and approach restrictions. This is a compelled legal order, so ordinary safety veto cannot cancel it. Confederate must not select the Union Army unless actual rule grants that choice.",
     "RED_RIVER": "Use the real OC with the printed end-position test: a Union SP on or adjacent to Grand Ecore, LA. Adjacency follows actual connections, not geographic proximity. Prefer a qualifying legal plan; otherwise apply the printed consequence. Rank any optional conversions in occupied objective spaces by PC_GAIN, within the physical card's express permission. No voluntary Union discard and no extra movement.",
-    "SPECIAL_EP": "Track qualifying Union victory while card held; first required own round overrides optional plans. On forced discard check condition. Last-card OC absent trigger; end-phase reshuffle on OC/discard.",
-    "SPECIAL_FI": "Threshold and last/penultimate slot rule; When the EVENT purpose is reached, CSA prefers the eligible event, Union legally delays to try lowering threshold. Forced discard can trigger. Normal OC/discard reshuffle cleanup remains.",
+    "SPECIAL_EP": "Trigger (4.41): a Union medium or large battle victory occurs while EP is in a hand. Whoever holds EP must play it at the first required own Strategy round. A victory caused by spending EP as OC does not trigger it. Without a trigger, retain it for the last-card OC exception; OC/discard causes the prescribed reshuffle. Check the condition on forced discard.",
+    "SPECIAL_FI": "Trigger (4.42): Confederate SW is at least 110. Either holder must play the eligible event by its last required slot; if EP is also held, FI uses the penultimate slot and EP remains last unless already compulsory. CSA may prefer an earlier EVENT-purpose play; Union may legally delay while trying to reduce Confederate SW. If ineligible at that slot, use the permitted OC exception. Apply forced-discard conditions and reshuffle cleanup.",
     "ENEMY_LOSS_OR_CANCEL": "At a legal enemy-activation window apply REACTION_STOP; on own Strategy round apply the card-specific attrition alternative to ENEMY_LOSS. The alternatives are mutually exclusive and cannot be converted into a free reaction later.",
     "RANDOM_HAND": "Select uniformly from the actual nonempty opponent hand without viewing identities; discard selected card, then independently test any Special Event forced-discard condition. Ordinary next Strategy round remains, except the express Forward to Richmond sequence.",
     "CAMPAIGN": "Select the first useful legal force move through current objective/crisis policy. Fully resolve it, update public position, mark every moved SP/general/Army, then select a distinct useful eligible move. At most one ordinary naval move; a special Army naval move consumes the entire event. An interrupted force remains spent. Do not move pieces twice through transfer/pickup tricks.",
@@ -134,7 +134,7 @@
         "USA",
         "CSA"
       ],
-      "guidance": "Union: use the event only when its required Richmond advance already matches the chosen safe operation; otherwise OC. Confederate: event is unavailable if the Union has no Strategy card to discard (4.65); use only when the public Union hand count is nonzero, a non-default-commander Union Army is within four spaces of Richmond and the forced advance exposes Washington or enters an unfavorable battle; otherwise OC. Resolve the Union forced next round exactly as rule 4.6, including its special card economy.",
+      "guidance": "Union: use the event only when its required Richmond advance already matches the chosen safe operation; otherwise OC. Confederate: draw one random card from the actual Union hand without viewing its identity and discard it as instructed. The event is unavailable if the Union has no Strategy card to discard (4.65); use only when the public Union hand count is nonzero, a non-default-commander Union Army is within four spaces of Richmond and the forced advance exposes Washington or enters an unfavorable battle; otherwise OC. Resolve the Union forced next round exactly as rule 4.6, including its special card economy.",
       "target_selector": "FORCED_RICHMOND",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {
@@ -2110,7 +2110,7 @@
         "USA",
         "CSA"
       ],
-      "guidance": "Use a beneficial legal COMMAND_CHANGE, applying any remaining promotion costs; otherwise OC. Both factions select only their own printed-eligible general.",
+      "guidance": "Use a beneficial legal COMMAND_CHANGE, applying any remaining promotion costs; otherwise OC. Bot policy selects its own printed-eligible general. The printed ANY wording is not interpreted here as a verified prohibition on enemy non-commanding targets; see the working assumptions.",
       "target_selector": "COMMAND_CHANGE",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {
@@ -2222,7 +2222,7 @@
         "USA",
         "CSA"
       ],
-      "guidance": "Confederate: when the EVENT purpose is reached, prefer Foreign Intervention while eligible; higher global priorities and mandatory EP still take precedence. Union: delay while a legal operation can lower Confederate SW below the trigger, but at the required final slot play the event if still eligible; otherwise legal OC. Preserve EP as the last card if both are held.",
+      "guidance": "Confederate: prefer the eligible event when EVENT is reached, subject to higher priorities, but play it no later than the final required slot under 4.42. Union: legally delay while an operation can reduce Confederate SW below 110, then play the event if eligible at that slot. If EP is also held, FI has the penultimate slot and EP remains last unless already compulsory. If FI is ineligible, use its late-hand OC exception.",
       "target_selector": "SPECIAL_FI",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {
@@ -2785,7 +2785,7 @@
         "USA",
         "CSA"
       ],
-      "guidance": "Hold for an important safe automatic intercept if such a threat exists; otherwise use a legal CONCENTRATION attack. Union transfers still require the destination/rail restrictions of rule4.51; no-transfer activation follows that rule's exception.",
+      "guidance": "Hold for an important safe automatic intercept if such a threat exists; otherwise use a legal CONCENTRATION attack. Union transfers still require the destination/rail restrictions of rule 4.51; no-transfer activation follows that rule's exception.",
       "target_selector": "CONCENTRATION_OR_INTERCEPT",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {
@@ -3079,7 +3079,7 @@
       "eligible_sides": [
         "USA"
       ],
-      "guidance": "Use to fill the most important legal five-SP concentration by REINFORCE. Obey the actual physical card's geography: the module face says Washington DC, while the official card-list wording says capital at any location; this difference needs edition-specific resolution.",
+      "guidance": "Rank eligible five-SP reinforcement destinations by REINFORCE. The geography is New Jersey (NJ), Delaware (DE), Pennsylvania (PA), plus the current Union-capital space in the V3.0 list, or Washington, DC where that is printed on the physical card. Use the geographical alternative printed on the card in play. All other placement conditions and limits still apply.",
       "target_selector": "REINFORCE",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {
@@ -3092,7 +3092,6 @@
         ]
       },
       "review_status": "Original policy drafted against official 130-card list and provided module metadata; selected critical faces visually checked; not independently played through.",
-      "source_caution": "Module face specifies Washington DC; official GMT list allows Union capital at any location. Current physical-card wording/official correction must determine the accepted edition gate.",
       "requires_actual_card_legality_check": true,
       "event_for_opponent_side": "Not allowed as event; ordinary OC remains available subject to Specials/Red River exceptions."
     },

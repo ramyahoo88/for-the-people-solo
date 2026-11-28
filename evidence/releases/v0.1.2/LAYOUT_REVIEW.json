@@ -1,0 +1,236 @@
+{
+  "version": "0.1.2",
+  "review_date": "2026-11-28",
+  "scope": "Visual layout inspection of player artifacts; no new physical game or independent base-rules audit",
+  "passed": true,
+  "pdfs": [
+    {
+      "file": "output/For_the_People_Bot_Rules.pdf",
+      "sha256": "845772350702c3cf8a0578189449c432d5482a69aff57818aef36ba54ba39e29",
+      "pages": 22,
+      "visually_inspected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "method": "Contact sheets and individual pages; final reflowed rules pp.18-20 and aid pp.1/2/4 separately inspected",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "2aab04bb852067cb1f53a4b85dd73b03f4ada2df0c9e7ecc63cb96ef79bece8d",
+        "2": "9d113b5c5a9d30a4f27bc7f19bb165d222dc8456d030a728c34a5e8f61fdb728",
+        "3": "61da58631696517a9e25cac3473e51eba7574a32577663f240f32fa7cb45df4a",
+        "4": "45a986b6f1b2b988d7e70b619472a8093b6470a9d33a9cf50375062f2a791a66",
+        "5": "347f8f201bbecdebee42ee882dc54ab354e898e92c2635961f50e1c48f1b1aba",
+        "6": "b5add531048c50c5252ea98011874278bb2a1a8c988497fee8ffa25b897257ca",
+        "7": "d3396cf872f651e045b0ef4026ebade51483278d54ecfcc9dce6304eb41fa0e8",
+        "8": "9eee2c49a3c06fdf18f61e1e6d30762c63d10b608c9dcbf43ce6327b82f49905",
+        "9": "b0f2bc2fb9f4b696759357155ce1be47f979a73319f5c9f2a121b6fd3e6e9e64",
+        "10": "31456ab964f717190c138754f86ae4b57adae53f5bb02f82420fc9c4df53342b",
+        "11": "bdecf7d29d236c9aace29aa919775653393d951c98a93aac092311ed2533d41a",
+        "12": "6f78381364f37de9ef6ab61abfee0f8c89a035ac6863391527d6b5dcd790ad58",
+        "13": "89b99884aeddf316165af8fb2d835570d068bccd019f2157ba16bcd6cdec1b6e",
+        "14": "7ae873350d13bb8e596d19c4088dd8a58878d94c8446374603f1d7ca9ab5f347",
+        "15": "f25bc65224acbe74cdd5325994fe82cb831e2e8da05be0b06bafa2dae10a928d",
+        "16": "47c7efeb3ca2c8fcd31e7fde9e5aa197add9f019b30f1c4b55472b0c7c99eb62",
+        "17": "ae36bf45f9dfdf0992888627e4e6cdffb7fdc932294760ae66c192a7dac22d94",
+        "18": "d6e3a74e3ad7ad404bc9242a9a27bb560091326d9f24d6cf10d7c413bbd8342a",
+        "19": "92300a4580251c58d2751557f3f63d16c3e51d132fd6cde3d15c34181a8b5fe7",
+        "20": "a97a65db95815ded2cd83b7638d4b304a8185a7277a218fee95ee4382f888b28",
+        "21": "334caec697e13a7703188e6b6c09c6d93d7a84ce782e923d930cbbff0b6d55b8",
+        "22": "aa5cc55caa4c1ae7632aa971eed6fff229dd85312288ea6739161ff5220f68f4"
+      }
+    },
+    {
+      "file": "output/For_the_People_Event_Guide.pdf",
+      "sha256": "789c1e15f91c1b79b1b14607831aeeaea201796e8b79c44ec950715208ec4354",
+      "pages": 14,
+      "visually_inspected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "method": "Rendered contact sheets or individual pages",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "8cf7a6781956df77eac92450a347b7b8164a61eeb385f9b64a180306537a5f68",
+        "2": "55640ec5deafbda0bfa6618300eae7dd137dfb0a0e32e6c4b78fecf0ef905f55",
+        "3": "ba56870658b4d2ed966943e22274bdb9bb83ef503409d954a06c49964955ad0c",
+        "4": "1a22d58f1539a21c5dbdf83083e023a56dea6b51ef1ad35b91a0f2522a9d971b",
+        "5": "713387d343210fe0c40e56b02ef71c65052cd4d3d8fc7e7bad13d4249c2d425b",
+        "6": "a94c31920c77f90f8e042d01c5fb0ece2ad557cc8a1e121ad90598c2f6837492",
+        "7": "163822707304455b8270b0b187adc44b2c51a223449eb796ec414c863d382736",
+        "8": "5a3ffc552ca4da02f93fe7878e67a49a274744ba22b30d59bb80116bbcd36c43",
+        "9": "026aa2e3f96de977746227671679b4172d710095831952bf5ba0687b835a8a4b",
+        "10": "39e28f59d9e8b7096cbaa01abe5f2079984ff76fd3d74a31233ed38a9547f568",
+        "11": "e2494a3303fb75ca9a7cf9356d59b0a3dc947a7d6243fe0185e600ea1de1d744",
+        "12": "7ec4f496716fbbf64237e9c51b663c6fbecc67c182c051af74eb933f9a20817c",
+        "13": "48b153ca5fc185b34cf00811cfb7a6895d2185f091dbf1be4780156afecd3ea5",
+        "14": "bfdd79c28494fc4fc6b380ce7a78c69f0584a33732f0889c71a70dda43436d83"
+      }
+    },
+    {
+      "file": "output/For_the_People_Union_Dispatches.pdf",
+      "sha256": "75a95a7155ee17ae419879502fb6faa027ebcce8b898ed7c1f939e1b8a4bd6d1",
+      "pages": 3,
+      "visually_inspected_pages": [
+        1,
+        2,
+        3
+      ],
+      "method": "Rendered contact sheets or individual pages",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "ee8b7f25ab2e4972129f7c6f88917c923f46e391cdb0c417a290f9e36889d7fb",
+        "2": "651bfca5a87dea7f92c6338db18cab3d4bf54982668d60b2e6aec8132605af47",
+        "3": "c32af3d60479ff978fed598ae40a07ef3dd194d972d03f95bd1bed97a3fe0cfc"
+      }
+    },
+    {
+      "file": "output/For_the_People_Confederate_Dispatches.pdf",
+      "sha256": "f2e9de56799319d5787c6a7d3a40ce49abd99868c506af8b9e7d4349dc484a12",
+      "pages": 3,
+      "visually_inspected_pages": [
+        1,
+        2,
+        3
+      ],
+      "method": "Rendered contact sheets or individual pages",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "0fff62640118e4187607f200a76cc2932064f7d9c45c1a0edd05647d23119d03",
+        "2": "4ce1894f02ecf3e3a34e538d0fd5d7086ce356bfeaab865de0aaeb4a1e3ad81f",
+        "3": "e559e75bfc349b5f91caec801f1d8680981751ee01c166b85220d84cbf4612d4"
+      }
+    },
+    {
+      "file": "output/For_the_People_Dispatch_Backs.pdf",
+      "sha256": "74997b5bcd4cc4b6e3f27af6ea04a93576b955914f95ca770d3a0b6e4ce5abed",
+      "pages": 3,
+      "visually_inspected_pages": [
+        1,
+        2,
+        3
+      ],
+      "method": "Pages 1 and 3 visually inspected; page 2 is pixel-identical to page 1",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "dd1af407ef9c3108814e93c6c28a1422a30893bacc7ec1b8bfb2544e6055aeda",
+        "2": "dd1af407ef9c3108814e93c6c28a1422a30893bacc7ec1b8bfb2544e6055aeda",
+        "3": "35d89b78e90e87207dfbd42524f5ff3683d5931fc49f597fc6c87b055cd69fb2"
+      }
+    },
+    {
+      "file": "output/For_the_People_Battle_Aid.pdf",
+      "sha256": "56b82707691e33681d9ba2aaa4000256fafdf42253cef2d725aa41598f704a98",
+      "pages": 4,
+      "visually_inspected_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "Contact sheets and individual pages; final reflowed rules pp.18-20 and aid pp.1/2/4 separately inspected",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "2d4c8c3b9bb9672a644cf43bf7298e17f0ee670065adac83554df7a6800ebd8a",
+        "2": "086d2dc88d2339a53fc263d38dcb3fdfabece78543828489d4849a4cf6715690",
+        "3": "29143f4f1480d03865d8353f18ce772d05820bff68cee68c497a73052e910448",
+        "4": "61ee32947489c55451c2e4ec256ab40e888097434d9711a025f16c1abe7ab6b1"
+      }
+    },
+    {
+      "file": "output/For_the_People_Quick_Reference.pdf",
+      "sha256": "4b328e3792de2d925c005c4df3dac40a3b199fca1d2210a37c0edb2509bba97f",
+      "pages": 1,
+      "visually_inspected_pages": [
+        1
+      ],
+      "method": "Rendered contact sheets or individual pages",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "6295735e38c171d68a2015fa116817bd3868cb883c636b833e6576540433819b"
+      }
+    },
+    {
+      "file": "output/For_the_People_Print_and_Play.pdf",
+      "sha256": "8585eb1a0769ea80582bd1d608c4c32d1a301a24e2090e4612cd2923b4b8f727",
+      "pages": 51,
+      "visually_inspected_pages": [
+        1
+      ],
+      "method": "Rendered contact sheets or individual pages",
+      "render_scale": 1.2,
+      "page_pixel_hashes": {
+        "1": "3ace590d07d31b992f8bc83870a32f9601e0a01dd55640da07075606b0103976"
+      }
+    }
+  ],
+  "checks": [
+    "All rules/guide columns readable without clipping or footer collisions",
+    "Defense table floors, conservative-pass and tally fallback prominent",
+    "Aid headings spaced apart after final title-size adjustment",
+    "12 CRT result cells and 36-pair grid fit above footer",
+    "Quick reference remains one page",
+    "Card footers clear of cut lines; 24 fronts per faction and common back grid",
+    "Start-sheet contents agree with 51-page packet; component parity independently automated",
+    "Desktop 1280px and mobile 375px; seeded card and Red River lookup render",
+    "Mobile sticky status stays at viewport top after 1000px scroll; no horizontal overflow"
+  ],
+  "helper": {
+    "html_sha256": "ad954a74a90c535ffe9a18bbef9105688d8eeb9d4675a3cb494cc82facf38009",
+    "viewport_width": 375,
+    "sticky_status_top_after_1000px_scroll": 0,
+    "horizontal_overflow": false,
+    "seed": 42,
+    "lookup": 14
+  },
+  "screenshots": [
+    {
+      "file": "helper_desktop_ready.png",
+      "sha256": "4e5926c5a63b7b32dec4e6888f14425982624a1198dd2ece898d5c60e7bed413"
+    },
+    {
+      "file": "helper_mobile_ready.png",
+      "sha256": "43b4fb54c3028e60a0383f2d1e5be8caf75c2d429e33b1d11bf72937b7631d26"
+    },
+    {
+      "file": "helper_mobile_scrolled.png",
+      "sha256": "6b874f23c22e7fb98cbbe1b2d858988332b60c23812592b7ccde5ab0f7d582c6"
+    }
+  ],
+  "limits": [
+    "No physical printing, duplex alignment or tabletop usability trial",
+    "Packet component pages are covered by component inspection and exact automated pixel parity; cover separately inspected",
+    "Earlier v0.1.1 visual receipts remain historical"
+  ]
+}

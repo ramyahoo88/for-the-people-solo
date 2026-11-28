@@ -7,6 +7,7 @@ snapshot; they are not current validation stamps after a player-file change.
 This verifier records fresh evidence without rewriting historical pass ledgers.
 """
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import os
@@ -18,17 +19,56 @@ import tempfile
 import fitz
 
 ROOT=Path(__file__).resolve().parents[1]
-EVIDENCE=ROOT/'evidence/audit_followup_20261128'
+EVIDENCE=ROOT/'tmp/verification'
 sys.path.insert(0,str(ROOT/'scripts'))
 from build_helper import build as build_helper
 from build_packet import PARTS
+from player_text import ROUTINE_NAMES,VERSION
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def tracked_snapshot():
+    try:result=subprocess.run(['git','ls-files','-z'],cwd=ROOT,capture_output=True)
+    except FileNotFoundError:result=None
+    if result is None or result.returncode:
+        manifest=ROOT/'PACKAGE_MANIFEST.json'
+        names=json.loads(manifest.read_text()) if manifest.exists() else ()
+    else:names=result.stdout.decode().split('\0')
+    return {name:(sha(ROOT/name),(ROOT/name).stat().st_mtime_ns) if (ROOT/name).is_file() else None
+        for name in names if name}
+
+
+def validate_output(directory):
+    directory=Path(directory).resolve()
+    for name in tracked_snapshot():
+        if (ROOT/name).resolve().is_relative_to(directory):
+            raise ValueError('Verification output must not contain tracked files: '+str(directory))
+    return directory
+
+
+def unchanged_tracked_files(before):
+    after=tracked_snapshot()
+    changed=sorted(name for name in before.keys()|after.keys() if before.get(name)!=after.get(name))
+    if changed:raise RuntimeError('Verification rewrote tracked files: '+', '.join(changed))
+    return {'tracked_files_checked':len(before),'tracked_files_changed':0}
+
+
+def compare_reference(report,path):
+    reference=json.loads(Path(path).read_text())
+    def material(data):
+        checks={c['name']:c for c in data['checks']}
+        return {'version':data['version'],'source_hashes':data['source_hashes'],
+            'pdfs':{p['file']:p['sha256'] for p in checks['pdf_rebuilds']['outputs']},
+            'html':checks['html_rebuild']['sha256']}
+    if material(report)!=material(reference):
+        raise RuntimeError('Fresh verification differs from the committed material reference: '+str(path))
+
+
 def run(command,name):
-    result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True)
+    result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,
+        env=dict(os.environ,FTP_VERIFY_OUTPUT=str(EVIDENCE)))
     output=result.stdout+result.stderr
     (EVIDENCE/name).write_text(output)
     if result.returncode:raise RuntimeError(f'{command} failed; see {EVIDENCE/name}')
@@ -48,6 +88,7 @@ def packet_parity():
                     assert a.samples==b.samples,(name,i,'pixels')
                     rows.append({'component':name,'component_page':i+1,'packet_page':index+1})
                     index+=1
+                toc.extend([[level+1,label,index-len(part)+page_number] for level,label,page_number in part.get_toc()])
         assert len(packet)==index and packet.get_toc()==toc
         return {'pages':len(packet),'copied_pages':len(rows),
             'text_geometry_and_pixels_match':True,'bookmarks_match':True,'rows':rows}
@@ -92,17 +133,25 @@ def source_and_player_contracts():
         assert card['target_selector'] in events['selector_definitions']
     helper=(ROOT/'output/For_the_People_Dispatch_Helper.html').read_text()
     payload=json.loads(re.search(r'const DATA=(.*?);\n',helper).group(1))
-    assert payload['version']=='0.1.1' and len(payload['dispatches'])==48
+    assert payload['version']==VERSION and len(payload['dispatches'])==48
     expected={name:i+1 for i,name in enumerate(events['selector_definitions'])}
     assert payload['selector_numbers']==expected
     with fitz.open(ROOT/'output/For_the_People_Event_Guide.pdf') as doc:
         text=' '.join(' '.join(page.get_text() for page in doc).split())
     for name,number in expected.items():
-        assert f'{number}. '+name.replace('_',' ').title() in text
+        assert f'{number}. '+ROUTINE_NAMES[name] in text
+    assert 'rule4.51' not in text and 'obey4.51' not in text
+    for side in ('Union','Confederate'):
+        with fitz.open(ROOT/'output'/f'For_the_People_{side}_Dispatches.pdf') as doc:
+            face_text=' '.join(' '.join(page.get_text() for page in doc).split())
+        for card in payload['dispatches']:
+            if (card['side']=='USA')==(side=='Union'):
+                assert card['reminder'] in face_text
     # These are player-artifact checks, not evidence of all 130 event effects.
     with fitz.open(ROOT/'output/For_the_People_Bot_Rules.pdf') as doc:
         rules=' '.join(' '.join(page.get_text() for page in doc).split())
     assert 'no Summer War Weariness' in rules
+    assert 'These are both Step 2 effects' in rules and 'same Step 2 effects' in rules
     assert '9 of 36' in rules and '12 of 36' in rules and '18 of 36' in rules
     assert 'largest available OPS value for which that many placements exist' in rules
     assert 'six distinct battle forecasts per purpose' in rules
@@ -137,10 +186,16 @@ def politics_trace():
     return {key:trace[key] for key in ('seed','dispatch','chosen_card','placements','normal_plays_spent','scope')}
 
 
-def main():
+def main(argv=None):
+    global EVIDENCE
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=EVIDENCE)
+    parser.add_argument('--reference',type=Path)
+    args=parser.parse_args(argv);EVIDENCE=validate_output(args.output)
     EVIDENCE.mkdir(parents=True,exist_ok=True)
-    report={'version':'0.1.1','status':'playtest','base_commit':'c2a90a5c24fbf04d5af1e8961d4e77e62ccb7636',
-        'scope':'Audit-excerpt follow-up, complete unit suite, offline browser and player artifact checks',
+    before=tracked_snapshot()
+    report={'version':VERSION,'status':'playtest','base_commit':'35c3dd4272825e9210851ab14dd9e9c7daf8dcc9',
+        'scope':'Full supplied open-item follow-up, component suite, independent defense proof, browser and player artifacts',
         'new_games':0,'new_campaigns':0,'human_tabletop_playtests':0,'checks':[]}
     unit=run([sys.executable,'-m','unittest','discover','-s','tests','-v'],'unit_tests.txt')
     count=int(re.search(r'Ran (\d+) tests?',unit).group(1))
@@ -157,26 +212,41 @@ def main():
         result=json.loads(run([node,source],name));assert result['passed']==result['total']
         report['checks'].append({'name':source,'passed':result['passed']})
     run([sys.executable,'evidence/helper_browser_smoke.py'],'browser.txt')
-    browser=json.loads((ROOT/'evidence/helper_browser_results.json').read_text())
+    browser=json.loads((EVIDENCE/'helper_browser_results.json').read_text())
     assert browser['passed']==browser['total'] and browser['artifact_sha256']==sha(ROOT/'output/For_the_People_Dispatch_Helper.html')
     report['checks'].append({'name':'real_chromium','passed':browser['passed']})
     with tempfile.TemporaryDirectory() as temp:
         path=Path(temp)/'helper.html';build_helper(path)
         assert path.read_bytes()==(ROOT/'output/For_the_People_Dispatch_Helper.html').read_bytes()
-    report['checks'].append({'name':'html_rebuild','byte_identical':True})
+    report['checks'].append({'name':'html_rebuild','byte_identical':True,'sha256':sha(ROOT/'output/For_the_People_Dispatch_Helper.html')})
+    defense=json.loads(run([sys.executable,'research/defense_table.py','--json','--reference','tests/fixtures/defense_tables_audit.json'],'defense_proof.json'))
+    assert defense['passed'] and defense['defense_force_modifier_positions']==98000
+    report['checks'].append({'name':'independent_defense_proof','positions':98000,'audit_cells':180})
+    run([sys.executable,'evidence/battle_aid_verify.py'],'battle_aid.txt')
+    aid=json.loads((EVIDENCE/'battle_aid_verification.json').read_text())
+    assert aid['printed_pdf_cells_match_source']==180 and aid['printed_defense_cells_match_audit']==180
+    report['checks'].append({'name':'printed_battle_tables','attack_cells':180,'defense_cells':180})
     report['checks'].append({'name':'pdf_rebuilds','outputs':printable_checks()})
     report['checks'].append({'name':'packet_parity',**packet_parity()})
     report['checks'].append({'name':'player_contracts',**source_and_player_contracts()})
     report['checks'].append({'name':'politics_trace',**politics_trace()})
     report['source_hashes']={p.relative_to(ROOT).as_posix():sha(p)
-        for directory in ('docs','data','src','scripts','tests')
+        for directory in ('docs','data','src','scripts','tests','research')
         for p in sorted((ROOT/directory).rglob('*'))
         if p.is_file() and '__pycache__' not in p.parts}
-    report['known_limits']=['Claude full report and audit bundle unavailable; only the supplied findings and independently reproduced gaps are covered',
-        'No physical board trial, new complete game, full Campaign or strength estimate',
+    report['source_hashes']['requirements.txt']=sha(ROOT/'requirements.txt')
+    for name in ('evidence/helper_dom_harness.cjs','evidence/helper_clock_harness.cjs',
+                 'evidence/helper_browser_smoke.py','evidence/battle_aid_verify.py'):
+        report['source_hashes'][name]=sha(ROOT/name)
+    report['known_limits']=['No physical board trial, new complete game, full Campaign or strength estimate',
         'Actual 2024 physical card faces and complete edition equivalence remain unverified',
-        'Paper search and POLITICS policies changed; earlier research game results do not validate the new paper choices',
+        'Seven reported rules/edition questions have explicit operating choices, not new official rulings',
         'Rendered layout review is recorded separately and is not implied by text bounds']
+    report['checks'].append({'name':'tracked_file_preservation',**unchanged_tracked_files(before)})
+    reference=args.reference or ROOT/'evidence/releases/v0.1.2/verification.json'
+    if reference.exists():
+        compare_reference(report,reference)
+        report['checks'].append({'name':'committed_material_reference','matches':True})
     report['passed']=True
     (EVIDENCE/'verification.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'version':report['version'],'passed':True,'unit_tests':count,

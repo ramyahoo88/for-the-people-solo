@@ -12,6 +12,8 @@ Check the bot's held response cards once to identify the windows to watch. The s
 
 Count enemy **capture-and-survival** outcomes among the 36 battle die pairs, using the actual prospective forces and final modifiers. An acceptable defense allows at most **9/36 on a cautious Dispatch, 12/36 steady, or 18/36 press**. Use the responding bot's Dispatch. Equality is acceptable; a larger tally is an unfavorable battle. Do not substitute the enemy's raw CRT wins. Assess a proposed interception with its whole legal intercepting force and successful-interception modifier; its interception roll remains separate.
 
+Battle Aid page 4 gives a conservative shortcut when the bot's defending SP meet the floor: small 2, medium 4, large 6. A passing lookup accepts the defense. Below the floor or after a failed lookup, use the page 2 tally; a failed lookup alone does not reject the defense.
+
 Use this same limit for interception, the unfavorable-battle condition of an interrupt, and retreat before battle. Above the limit, attempt a legal retreat unless staying is the only legal chance to preserve immediate victory or avert immediate defeat/capital loss. With no legal destination, fight. A genuine immediate-defeat rescue can attempt the best legal defense even above the limit. These numbers are provisional bot policy, not added game rules.
 
 ## At each actual response window
