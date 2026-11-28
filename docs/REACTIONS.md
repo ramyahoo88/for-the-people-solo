@@ -8,6 +8,12 @@ Identify the actual moving force and movement type. Set the ordinary interceptio
 
 Check the bot's held response cards once to identify the windows to watch. The same-action payment exception may preserve a critical held response against a material public threat; it never creates a card or promises to stop an entire unknown Campaign. Use their event-guide policies and physical card conditions. A naval move requires a response explicitly permitted against that naval move; an ordinary land-movement interrupt does not acquire naval permission.
 
+## The defense test
+
+Count enemy **capture-and-survival** outcomes among the 36 battle die pairs, using the actual prospective forces and final modifiers. An acceptable defense allows at most **9/36 on a cautious Dispatch, 12/36 steady, or 18/36 press**. Use the responding bot's Dispatch. Equality is acceptable; a larger tally is an unfavorable battle. Do not substitute the enemy's raw CRT wins. Assess a proposed interception with its whole legal intercepting force and successful-interception modifier; its interception roll remains separate.
+
+Use this same limit for interception, the unfavorable-battle condition of an interrupt, and retreat before battle. Above the limit, attempt a legal retreat unless staying is the only legal chance to preserve immediate victory or avert immediate defeat/capital loss. With no legal destination, fight. A genuine immediate-defeat rescue can attempt the best legal defense even above the limit. These numbers are provisional bot policy, not added game rules.
+
 ## At each actual response window
 
 1. Apply compulsory instructions and the actual timing of a held card. An event cannot be announced retroactively after the outcome it was meant to interrupt is known.
@@ -26,6 +32,8 @@ Within those permitted choices, leave the one-SP fort garrison only if a legal i
 One ordinary attempt is spent whether the roll succeeds or fails. A successful interception causes the battle and forbids retreat before that battle. A failed interception can still be followed by a legal retreat-before-battle attempt. Do not roll a second ordinary interception at a later space of the same move.
 
 ## Retreat before battle
+
+Apply the defense test above before deciding whether to attempt retreat. At or below the limit, hold; above it, attempt a legal retreat subject to the immediate-result exception. A successful interception still commits its force to battle.
 
 Before battle use 7.24, not the post-battle 7.61 priority list. The whole force needs an adjacent friendly-controlled or neutral destination, different from the enemy entry origin and free of enemy SPs, subject to actual connection restrictions and the Union port/naval exception. Within that legal set use the bot's supplied-safety/objective/name ties. If no legal destination exists, even an automatic cavalry retreat cannot escape: resolve the battle. A failed retreat-before-battle attempt immediately causes battle; do not insert a previously unused interception attempt after that failure. A successful retreat before battle does not itself spend the player's ordinary interception opportunity: a later legal interception during the same enemy move can still be attempted if that opportunity remains unused.
 

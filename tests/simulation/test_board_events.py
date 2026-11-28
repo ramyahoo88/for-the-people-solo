@@ -95,6 +95,17 @@ class BoardEventTests(unittest.TestCase):
         self.assertIsNone(s.spaces['Lexington, KY'].pc)
         self.assertIn(42,s.deck.removed)
 
+    def test_anarchy_can_remove_three_enemy_markers_with_compulsory_own_removal(self):
+        s=fixture(42,'CSA')
+        targets=['Lexington, KY','Frankfort','Louisville']
+        for name in targets:s.spaces[name].pc='USA'
+        play_board_event(TurnDriver(s),'CSA',42,
+            {'targets':targets,'own_removal':'Columbus, KY'},CTX)
+        self.assertTrue(all(s.spaces[name].pc is None for name in targets))
+        self.assertIsNone(s.spaces['Columbus, KY'].pc)
+        self.assertIn(42,s.deck.removed)
+        self.assertEqual(s.normal_round['CSA'],1)
+
     def test_crittenden_void_and_cannot_flip_original_confederate_pc(self):
         s=fixture(29);s.emancipation=True
         with self.assertRaises(ValueError):play_board_event(TurnDriver(s),'USA',29,{'targets':['Lexington, MO','Jefferson City']},CTX)

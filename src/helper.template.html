@@ -10,34 +10,37 @@
 </style>
 </head>
 <body>
-<header><div class="masthead"><div class="eyebrow">For the People · solo opponent</div><h1 class="brand">A House Divided</h1><p class="subtitle">Campaign priorities at your table. Draw the bot's Dispatch, follow its orders, and play with your physical game.</p><span class="prototype">Development prototype · 0.1.0</span></div></header>
+<header><div class="masthead"><div class="eyebrow">For the People · solo opponent</div><h1 class="brand">A House Divided</h1><p class="subtitle">Campaign priorities at your table. Draw the bot's Dispatch, follow its orders, and play with your physical game.</p><span class="prototype">Playtest build · 0.1.1</span></div></header>
 <main>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
+<p id="save-warning" class="small-copy" role="status" aria-live="polite"></p>
 <div class="toolbar" aria-label="Deck controls">
  <div class="field"><label for="side">Bot faction</label><select id="side"><option value="USA">Union</option><option value="CSA">Confederate</option></select></div>
- <button id="new-deck" type="button">New shuffled deck</button><span class="spacer"></span>
- <button id="export" type="button">Save file</button><button id="import-button" type="button">Load file</button><input id="import-file" type="file" accept=".json,application/json" aria-label="Load a saved Dispatch deck">
+ <button id="new-deck" type="button">New deck</button><span class="spacer"></span>
+ <button id="export" type="button">Save file</button><button id="import-button" type="button">Load file</button><button id="recovery-save" type="button" hidden>Download recovery copy</button><input id="import-file" type="file" accept=".json,application/json" aria-label="Load a saved Dispatch deck">
 </div>
 <div class="grid">
  <section aria-label="Current Dispatch"><article id="dispatch" class="panel dispatch" aria-live="polite"></article><div class="draw-row"><button id="draw" class="primary" type="button">Reveal setup Dispatch</button><button id="undo" type="button" disabled>Undo</button></div><p class="small-copy" style="margin-top:.7rem">Reveal before a normal bot Strategy round. Keep this card for responses and Campaign submoves.</p></section>
  <aside class="stack">
   <section class="panel"><h2 class="section-title">At a glance</h2><div class="stats"><div class="stat"><strong id="remaining">24</strong><span>unrevealed</span></div><div class="stat"><strong id="discarded">0</strong><span>discarded</span></div><div class="stat"><strong id="cycles">0</strong><span>reshuffles</span></div></div><p class="small-copy">This helper draws Dispatches and looks up bot guidance. Keep the real Strategy hand and resolve all game actions on your board.</p><details><summary>When to reveal</summary><p>Use a setup Dispatch for choices before the first bot round. Reveal one new Dispatch before each normal bot Strategy round. Do not reveal for an interrupt, interception, retreat, reinforcement choice or Campaign submove. A Dispatch grants no free action or Strategy card.</p></details></section>
-  <section class="panel"><h2 class="section-title">Before following orders</h2><ol class="checklist"><li>Resolve a mandatory card or forced instruction.</li><li>Take a certain win or prevent immediate defeat, including a known compulsory checkpoint loss.</li><li>Protect a threatened Army or essential supply link.</li><li>Check a gain that is about to expire.</li><li>Continue a live objective, then read the orders.</li></ol><p class="small-copy">Every chosen action still needs a legal play from the bot's actual hand. If the orders offer no useful legal play, include eligible events among the useful fallbacks before discarding. Use the bot rules for targets and ties.</p></section>
+  <section class="panel"><h2 class="section-title">Before following orders</h2><ol class="checklist"><li>Resolve a mandatory card or forced instruction.</li><li>Take a certain win or prevent immediate defeat, including a known compulsory checkpoint loss.</li><li>Protect a threatened Army or essential supply link.</li><li>Check a gain that is about to expire.</li><li>Continue a live objective, then read the orders.</li></ol><p class="small-copy">Every chosen action still needs a legal play from the bot's actual hand. If the orders offer no useful legal play, include eligible events among the useful fallbacks before discarding. Use the bot rules for targets and ties.</p><details><summary>Decision reminders</summary><p>POLITICS: build up to three useful legal placements in order. Use the largest eligible held OPS value that can be fully spent; place exactly that many markers. Events use their printed count.</p><p>Inspect targets in priority order and stop at the first qualifying target. Calculate at most six distinct battle forecasts per purpose, including interceptions. Forced instructions and immediate-defeat rescues are exempt. Never assume an untested battle qualifies.</p><p>A useful play changes a named control threshold, SW result, LOC, force deficit, battle prospect, command capability or legal distance to a higher-priority target. The bot rules give the complete procedure.</p></details></section>
   <section class="panel objective"><h2 class="section-title">Current objective</h2><label class="sr-only" for="objective">Named target or state-control threshold</label><textarea id="objective" maxlength="180" placeholder="A named target or state-control threshold"></textarea><div class="hint">Optional note or manual counter. Start the counter before the play which selects this objective; that play counts as play 1.</div><div class="draw-row"><button id="save-objective" type="button" class="small">Save note</button><button id="start-objective" type="button" class="small">Start two-play objective</button><button id="complete-objective-play" type="button" class="small" disabled>Complete bot play</button></div><p id="objective-status" class="hint" role="status" aria-live="polite"></p><div class="hint">Count each completed normal bot Strategy play, including a forced play. Do not count responses or Campaign submoves. Revealing a Dispatch does not change this counter. Clear or reselect the objective earlier if achieved, unsafe or superseded.</div><details><summary>Reproduce a deck</summary><div class="seed-fields"><div class="field"><label for="seed">Shuffle seed</label><input id="seed" inputmode="numeric" maxlength="10"></div><button id="use-seed" class="small" type="button">Start with seed</button></div><p>The same faction and seed give the same Dispatch order. Starting a deck can be undone.</p></details></section>
  </aside>
 </div>
 <section class="panel lookup" aria-labelledby="lookup-heading"><h2 id="lookup-heading" class="section-title">Strategy card guidance</h2><p class="small-copy">Enter the number on a real Strategy card. Read its actual conditions and the current rules before using this original bot policy.</p><form id="lookup-form" class="lookup-top"><div class="field"><label for="card-number">Card number · 1 to 130</label><input id="card-number" type="number" min="1" max="130" step="1" inputmode="numeric" placeholder="e.g. 81"></div><button type="submit">Look up card</button></form><div id="lookup-result" class="lookup-result"><p class="empty-result">No Strategy card selected.</p></div></section>
 <section class="panel downloads" aria-labelledby="downloads-heading"><h2 id="downloads-heading" class="section-title">Print &amp; downloads</h2><p class="small-copy">Keep these PDFs beside this HTML file when using the offline package.</p><div class="download-list"><a href="For_the_People_Print_and_Play.pdf" download>Complete print-and-play packet</a><a href="For_the_People_Bot_Rules.pdf" download>Bot rules</a><a href="For_the_People_Union_Dispatches.pdf" download>Union Dispatches</a><a href="For_the_People_Confederate_Dispatches.pdf" download>Confederate Dispatches</a><a href="For_the_People_Quick_Reference.pdf" download>Quick reference</a><a href="For_the_People_Event_Guide.pdf" download>130-card event guide</a><a href="For_the_People_Battle_Aid.pdf" download>Battle prospect aid</a></div></section>
-<footer class="footer">Unofficial supplement for Mark Herman's For the People, published by GMT Games. Requires the physical game. This prototype has no board engine or concealed Strategy-hand manager.<br>Version <span id="version"></span> · Source fingerprint <code id="fingerprint"></code></footer>
+<footer class="footer">Unofficial supplement for Mark Herman's For the People, published by GMT Games. Requires the physical game. Resolve all actions on your board and keep the real Strategy hand at the table.<br>Version <span id="version"></span> · Source fingerprint <code id="fingerprint"></code></footer>
 </main>
 <script>
 'use strict';
 const DATA=__POLICY_DATA__;
 const STORE_KEY='ftp-house-divided-dispatch-v1';
+const RECOVERY_KEY=STORE_KEY+'-recovery';
+const APP_NAME='For the People - A House Divided';
 const IDS=new Map(DATA.dispatches.map(c=>[c.id,c]));
 const EVENTS=new Map(DATA.events.map(c=>[c.number,c]));
 const $=id=>document.getElementById(id);
-let state,history=[];
+let state,history=[],revision=0,importSequence=0,preserveLocal=false,recoveryText=null;
 const clone=value=>JSON.parse(JSON.stringify(value));
 function faction(side){return side==='USA'?'Union':'Confederate';}
 function randomSeed(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]||1;}
@@ -59,10 +62,19 @@ function validate(raw){
  if(raw.draws!==raw.reshuffles*24+raw.discard.length+(raw.current===null?0:1))throw Error('The saved reveal count does not match its deck cycle.');
  return {side:raw.side,seed:raw.seed,rng:raw.rng,draw:raw.draw.slice(),discard:raw.discard.slice(),current:raw.current,draws:raw.draws,reshuffles:raw.reshuffles,objective:raw.objective,objectivePlays};
 }
-function saveLocal(){try{localStorage.setItem(STORE_KEY,JSON.stringify({schema:1,state,history:history.slice(-40)}));}catch(e){notice('Your browser could not save locally. Use Save file to keep this deck.');}}
+function offerRecovery(text){recoveryText=text;$('recovery-save').hidden=text===null;}
+function saveLocal(allowRecovery=false){
+ if(preserveLocal){
+  if(!allowRecovery)return;
+  try{localStorage.setItem(RECOVERY_KEY,recoveryText);preserveLocal=false;}
+  catch(error){$('save-warning').textContent='The previous local save is kept unchanged. Use Save file for this deck and Download recovery copy for the previous save.';return;}
+ }
+ try{localStorage.setItem(STORE_KEY,JSON.stringify({schema:1,state,history:history.slice(-40)}));$('save-warning').textContent='';}
+ catch(error){$('save-warning').textContent='Your browser could not save locally. Use Save file to keep this deck.';}
+}
 function notice(message){$('notice').textContent=message;}
 function pushHistory(){history.push(clone(state));if(history.length>40)history.shift();}
-function commit(next,message){pushHistory();state=validate(next);render();saveLocal();if(message)notice(message);}
+function commit(next,message){const checked=validate(next);pushHistory();state=checked;revision++;render();saveLocal(true);if(message)notice(message);}
 function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
 function render(){
  $('side').value=state.side;$('seed').value=String(state.seed);$('objective').value=state.objective;
@@ -75,7 +87,7 @@ function render(){
  const c=IDS.get(state.current);const meta=element('div',undefined,'card-meta');meta.append(element('span',faction(c.side)),element('span',c.id));
  host.append(meta,element('h2',c.title,'card-title'),element('p',c.goal,'goal'));
  const orders=element('ol',undefined,'orders');for(const purpose of c.purposes)orders.append(element('li',purpose.charAt(0)+purpose.slice(1).toLowerCase()));host.append(orders);
- const foot=element('div',undefined,'card-foot');foot.append(element('div','Theatre order: '+c.theatres.map(s=>s.charAt(0)+s.slice(1).toLowerCase()).join(' → ')),element('div','Tied names: '+c.tie_direction+' · Attack policy: '+c.risk+' ('+c.normal_attack_wins_required+'/36 required outcomes)'),element('div',c.reminder));host.append(foot);
+ const foot=element('div',undefined,'card-foot');foot.append(element('div','Theatre order: '+c.theatres.map(s=>s.charAt(0)+s.slice(1).toLowerCase()).join(' → ')),element('div','Tied names: '+c.tie_direction+' · Attack policy: '+c.risk+' ('+c.normal_attack_wins_required+'/36 required outcomes)'),element('div','Acceptable defense: enemy capture and survival at most '+(36-c.normal_attack_wins_required)+'/36. Above this, attempt a legal retreat unless holding is the only immediate-result rescue.'),element('div',c.reminder));host.append(foot);
 }
 function reveal(){const next=clone(state);if(next.current)next.discard.push(next.current);if(next.draw.length===0){next.draw=shuffle(next.discard.slice(),next);next.discard=[];next.reshuffles++;}next.current=next.draw.pop();next.draws++;commit(next,'Dispatch revealed. Spend a real Strategy card when you take the bot’s action.');}
 function reset(seed){commit(fresh($('side').value,seed),'New '+faction($('side').value)+' Dispatch deck. Undo restores the previous deck.');}
@@ -84,20 +96,22 @@ function showEvent(number){
  if(!c){host.append(element('p','Enter a whole card number from 1 to 130.','empty-result'));return;}
  host.append(element('h3','#'+c.number+' · '+c.title,'event-title'),element('div',c.ops+' OPS · '+(c.event_side==='BOTH'?'Either faction':faction(c.event_side))+' event · '+c.window.replaceAll('_',' '),'tagline'));
  const body=element('div',undefined,'event-body');body.append(element('p',c.guidance));
- if(DATA.selectors[c.target_selector]){body.append(element('h3','Choose a target'),element('p',DATA.selectors[c.target_selector]));}
+ if(DATA.selectors[c.target_selector]){body.append(element('h3','Choose a target · routine '+DATA.selector_numbers[c.target_selector]),element('p',DATA.selectors[c.target_selector]));}
  if(c.cleanup_override){body.append(element('h3','After play'),element('p',c.cleanup_override));}
  if(c.source_caution)body.append(element('p',c.source_caution,'caution'));
  body.append(element('h3','If unavailable'),element('p',c.fallback),element('p','Use only an actual held card, at its legal window. The printed card and current rules determine the effect. This lookup does not check the board.','small-copy'));host.append(body);
 }
-function exportFile(){const blob=new Blob([JSON.stringify({app:'For the People - A House Divided',schema:1,version:DATA.version,state},null,2)+'\n'],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='For_the_People_'+state.side+'_Dispatch_Save.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notice('Save file created. It contains this deck and objective note.');}
+function downloadText(text,name){const blob=new Blob([text],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function exportFile(){downloadText(JSON.stringify({app:APP_NAME,schema:1,version:DATA.version,state},null,2)+'\n','For_the_People_'+state.side+'_Dispatch_Save.json');notice('Save file created. It contains this deck and objective note.');}
 async function importFile(file){
  if(!file)return;
- try{if(file.size>100000)throw Error('This file is too large for a Dispatch save.');const payload=JSON.parse(await file.text());if(payload.schema!==1)throw Error('This save version is not supported.');const next=validate(payload.state);commit(next,'Saved deck loaded. Undo returns to your previous deck.');}
- catch(error){notice('Could not load save: '+error.message);}
- $('import-file').value='';
+ const request=++importSequence,startedAt=revision;
+ try{if(file.size>100000)throw Error('This file is too large for a Dispatch save.');const text=await file.text();if(request!==importSequence)return;if(revision!==startedAt)throw Error('The deck changed while this file was loading. Load it again to replace the current deck.');const payload=JSON.parse(text);if(!payload||payload.schema!==1)throw Error('This save version is not supported.');if(payload.app!==undefined&&payload.app!==APP_NAME)throw Error('This file belongs to a different app.');const next=validate(payload.state);commit(next,'Saved deck loaded. Undo returns to your previous deck.');}
+ catch(error){if(request===importSequence)notice('Could not load save: '+error.message);}
+ finally{if(request===importSequence)$('import-file').value='';}
 }
 $('draw').addEventListener('click',reveal);
-$('undo').addEventListener('click',()=>{if(history.length){state=validate(history.pop());render();saveLocal();notice('Previous deck state restored.');}});
+$('undo').addEventListener('click',()=>{if(history.length){const previous=validate(history[history.length-1]);history.pop();state=previous;revision++;render();saveLocal(true);notice('Previous deck state restored.');}});
 $('new-deck').addEventListener('click',()=>reset(randomSeed()));
 $('side').addEventListener('change',()=>reset(randomSeed()));
 $('use-seed').addEventListener('click',()=>{const text=$('seed').value.trim();const n=Number(text);if(!/^\d{1,10}$/.test(text)||!validInteger(n,0,4294967295)){notice('Enter a whole shuffle seed from 0 to 4294967295.');return;}reset(n);});
@@ -105,12 +119,27 @@ $('save-objective').addEventListener('click',()=>{const next=clone(state);next.o
 $('start-objective').addEventListener('click',()=>{const objective=$('objective').value.trim().slice(0,180);if(!objective){notice('Enter a named objective before starting its counter.');return;}if(objective===state.objective&&state.objectivePlays===2){notice('This objective already has two plays remaining.');return;}const next=clone(state);next.objective=objective;next.objectivePlays=2;commit(next,'Two-play objective started. The selection play counts as play 1; mark it complete after that normal bot play.');});
 $('complete-objective-play').addEventListener('click',()=>{if(state.objectivePlays===null||state.objectivePlays===0){notice('No active objective counter to advance.');return;}const next=clone(state);next.objectivePlays--;commit(next,next.objectivePlays===0?'Objective expired. Before another normal play, check priorities and clear or reselect it.':'Normal bot play counted. One play remains for this objective.');});
 $('export').addEventListener('click',exportFile);
+$('recovery-save').addEventListener('click',()=>{if(recoveryText!==null){downloadText(recoveryText,'For_the_People_Local_Save_Recovery.json');notice('Recovery copy downloaded unchanged. Keep it with your saved decks.');}});
 $('import-button').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',()=>importFile($('import-file').files[0]));
 $('lookup-form').addEventListener('submit',event=>{event.preventDefault();showEvent(Number($('card-number').value));});
 $('version').textContent=DATA.version;$('fingerprint').textContent=DATA.source_sha256;
 state=fresh('USA',randomSeed());
-try{const saved=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(saved){if(saved.schema!==1)throw Error('Unsupported saved deck version.');const loadedState=validate(saved.state);const loadedHistory=Array.isArray(saved.history)?saved.history.slice(-40).map(validate):[];state=loadedState;history=loadedHistory;notice('Your previous Dispatch deck has been restored.');}}catch(error){history=[];notice('The previous local save could not be restored. A fresh deck is ready; use Load file if you have a backup.');}
+let localText=null;
+try{
+ localText=localStorage.getItem(STORE_KEY);const recovery=localStorage.getItem(RECOVERY_KEY);if(recovery!==null)offerRecovery(recovery);
+ if(localText!==null){
+  const saved=JSON.parse(localText);if(!saved||saved.schema!==1)throw Error('Unsupported saved deck version.');
+  state=validate(saved.state);let dropped=0;
+  if(saved.history!==undefined&&!Array.isArray(saved.history))dropped++;
+  for(const entry of Array.isArray(saved.history)?saved.history.slice(-40):[]){try{history.push(validate(entry));}catch(error){dropped++;}}
+  notice(dropped?'Your deck was restored; '+dropped+' damaged Undo '+(dropped===1?'entry was':'entries were')+' skipped.':'Your previous Dispatch deck has been restored.');
+ }
+}catch(error){
+ history=[];
+ if(localText!==null){preserveLocal=true;offerRecovery(localText);$('save-warning').textContent='The previous local save is kept unchanged. Download a recovery copy before replacing it.';}
+ notice('The previous local save could not be restored. A fresh deck is ready; use Load file if you have a backup.');
+}
 render();saveLocal();
 // Small deterministic test surface: only deck bookkeeping, never game decisions.
 window.DispatchHelper=Object.freeze({validate,fresh,reveal,importFile,showEvent,getState:()=>clone(state),getHistory:()=>clone(history)});

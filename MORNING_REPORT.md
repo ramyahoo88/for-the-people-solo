@@ -1,5 +1,7 @@
 # A House Divided — verified development result
 
+Historical evidence for the version 0.1.0 snapshot (`c2a90a5`). Current version 0.1.1 player and helper checks are recorded in [the audit follow-up](evidence/audit_followup_20261128/REPORT.md). No additional game or physical playtest is claimed.
+
 The printable development packet for both factions is ready for tabletop trials. The first complete operator-guided1861 scenario finished as a draw. The autonomous simulator and strength study remain incomplete.
 
 | Result | Actual count |

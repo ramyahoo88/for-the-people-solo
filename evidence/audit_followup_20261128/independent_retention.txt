@@ -1,0 +1,9 @@
+test_discard_cannot_claim_live_objective_followthrough (__main__.RetentionAudit.test_discard_cannot_claim_live_objective_followthrough) ... ok
+test_equal_cost_protected_card_is_saved (__main__.RetentionAudit.test_equal_cost_protected_card_is_saved) ... ok
+test_no_objective_does_not_prefer_discard (__main__.RetentionAudit.test_no_objective_does_not_prefer_discard) ... ok
+test_ordinary_lowest_adequate_ops_still_has_priority (__main__.RetentionAudit.test_ordinary_lowest_adequate_ops_still_has_priority) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

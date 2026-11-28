@@ -30,7 +30,7 @@ def build(out):
     y-=10;c.setFont('Helvetica',9)
     for text in ['Print only the pages you need. The full event guide can remain a digital lookup.',
                  'Bookmarks navigate the packet. Individual sections retain their original page numbers.',
-                 'Development 0.1.0: campaign strength and physical usability remain unvalidated.']:
+                 'Playtest 0.1.1: campaign strength and physical usability remain unvalidated.']:
         c.drawString(43,y,text);y-=15
     c.setStrokeColor(gold);c.line(43,37,569,37);c.setFont('Helvetica',7)
     c.drawString(43,25,'Unofficial supplement for Mark Herman\'s For the People, published by GMT Games.')

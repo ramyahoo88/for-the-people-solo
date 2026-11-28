@@ -1,6 +1,6 @@
 {
   "project": "For the People - A House Divided",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "started_utc": "2026-11-25T04:49:22.562962+00:00",
   "deadline_utc": "2026-11-25T14:49:22.562962+00:00",
   "scope": "Both factions, physical-board card-driven bots, unchanged human rules/resources.",
@@ -78,12 +78,12 @@
     "Pass25 actual13.2draw:62-record operator1861 scenario/28 normalplays; independent139ending+32metrics checks, fresh720root/720isolated and142materialparity; allplayerrebuilds identical, no unattended/Campaign/strength claim."
   ],
   "next": [
-    "Complete final deterministic ZIP and same-item writeback using retained version20 for this write only. Actual returned identity/xattrs govern every subsequent write.",
-    "Future development: complete autonomous paper-policy action/target/force/route/phase construction and material rules branches before unattended outcome studies.",
-    "Future tabletop validation:1861 against each faction, then Campaign-era Army/naval/interrupt/supply/endgame positions. Do not count planned tests as performed."
+    "Assess the remaining findings when the complete external audit and bundle are available.",
+    "Physical 1861 playtests against each faction, then later-Campaign Army/naval/interrupt/supply/endgame positions.",
+    "Complete material rules and autonomous research branches before unattended outcome studies."
   ],
-  "status": "Final Pass25 verified development snapshot: one operator-guided1861 DRAW/62 records/28 normal plays/3 turns;0 unattended/0Campaign/0physical. Reporting independently32checked and ending139checked; full72081.257s/isolated72080.254s; all142 material files match, sevenPDFs twice-byte-identical/helper identical. Source/game/report writers frozen; final deterministic ZIP/same-item writeback is the delivery step.",
-  "updated_utc": "2026-11-25T22:13:40.173174+00:00",
+  "status": "Version 0.1.1 playtest: supplied audit findings clarified/corrected; paper POLITICS and workload policies revised; helper save recovery and load races fixed. Fresh 723 unit methods and 39 Chromium checks pass; seven PDFs and HTML reproduce exactly. Full external audit unavailable; no new game, full Campaign, physical test or strength result.",
+  "updated_utc": "2026-11-28T19:03:48.822081+00:00",
   "active_owner": {
     "root": "Final deterministic packaging and same-item delivery only; no active gameplay/source/report/test workers."
   },
@@ -1482,5 +1482,23 @@
     "expected_current_version_for_this_final_write": 20,
     "previous_saved_archive_sha256": "f8eea3b18279158089611767f9fcd089a4919c7ab087614d7553d0f0a47cc1f7",
     "scope": "This verified archive is built before its own delivery. Actual returned LIBRARY_IDENTITY.json and ZIPxattrs are authoritative; never reuse staged guard20 after a successful replacement."
+  },
+  "audit_followup_20261128": {
+    "version": "0.1.1",
+    "base_commit": "c2a90a5c24fbf04d5af1e8961d4e77e62ccb7636",
+    "report": "evidence/audit_followup_20261128/REPORT.md",
+    "verification": "evidence/audit_followup_20261128/verification.json",
+    "unit_methods": 723,
+    "browser_checks": 39,
+    "new_complete_games": 0,
+    "new_full_campaigns": 0,
+    "physical_playtests": 0,
+    "prior_status": "Final Pass25 verified development snapshot: one operator-guided1861 DRAW/62 records/28 normal plays/3 turns;0 unattended/0Campaign/0physical. Reporting independently32checked and ending139checked; full72081.257s/isolated72080.254s; all142 material files match, sevenPDFs twice-byte-identical/helper identical. Source/game/report writers frozen; final deterministic ZIP/same-item writeback is the delivery step.",
+    "prior_next": [
+      "Complete final deterministic ZIP and same-item writeback using retained version20 for this write only. Actual returned identity/xattrs govern every subsequent write.",
+      "Future development: complete autonomous paper-policy action/target/force/route/phase construction and material rules branches before unattended outcome studies.",
+      "Future tabletop validation:1861 against each faction, then Campaign-era Army/naval/interrupt/supply/endgame positions. Do not count planned tests as performed."
+    ],
+    "history_note": "Earlier validation/pass fields and snapshot-writeback references are retained history, not current 0.1.1 evidence."
   }
 }

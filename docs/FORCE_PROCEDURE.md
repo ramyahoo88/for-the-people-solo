@@ -60,7 +60,7 @@ Rail bonuses are checked under 5.9, including controlled path, dated constructio
 
 ### Candidate limit
 
-Use at most three **eligible target spaces** for a purpose. Filter out obviously ineligible targets before counting them: no legal route or meaningful staging progress, no real payable card, wrong event conditions or already-achieved effect.
+Use at most three **eligible target spaces** for a purpose, in the main target-priority order. Finish one target before starting the next and stop at the first with a qualifying plan. Filter out obviously ineligible targets before counting them: no legal route or meaningful staging progress, no real payable card, wrong event conditions or already-achieved effect. Across the purpose, calculate at most **six distinct battle forecasts**, including forecasts against a credible interceptor. Count each full set of force, target, battle inputs and required outcome once. Skip untested battle plans when the budget is exhausted; do not assume they pass. This voluntary cap does not apply to mandatory instructions or immediate-defeat rescues.
 
 For each target, take at most two moving-formation candidates:
 
@@ -71,13 +71,13 @@ When no formation can complete the target, "progress" means reduce the remaining
 
 If the target requires a battle and both initial formations fail the voluntary battle gate, inspect at most one additional eligible formation: prefer the strongest actual offensive package after all legal commander/subordinate/cavalry effects, then more carried SP, lower real OC and printed name order. This is a failure-only rescue check. Keep the original choice whenever either initial plan qualifies; never replace a qualifying cheap force merely because another has a higher DRM. A high-DRM one-SP force may be unable to survive or capture, so the added plan must pass the same joint objective/survival gate and all route/supply screens.
 
-This is a bounded search, not an exhaustive best-move guarantee. It inspects at most two formations per target normally, and three only on that failed-battle trigger: at most six initial formation plans or nine including all rescue checks per purpose. No extra force acts and no extra card or movement is granted. Do not solve a whole campaign tree to choose the next card.
+Apply the six-forecast budget while inspecting these formations in the stated order. A rescue formation is considered only if forecasts remain. The light-package and route rules below select or reject alternatives in order; they do not require a complete matrix of every force, package and route. No extra force acts and no extra card or movement is granted. Do not solve a whole campaign tree to choose the next card.
 
 The packages and soft guards below govern voluntary movement. Interception uses the whole-force rule and actual exceptions in the separate response procedure.
 
 ## D. Exact carried SP and companion choices
 
-For each formation candidate, build at most two packages:
+For each formation candidate, select one package. First check whether the light package qualifies for the unopposed task under the conditions below; if so use it. Otherwise use the field package. Do not evaluate both packages against a battle:
 
 **Field package:** Carry the largest legal number of available SPs after the departure floors and planned necessary drops, up to the organization's real cap. Include existing cavalry with its Army unless a real command/guard restriction makes that impossible. For a Corps, prefer one available cavalry brigade as its sole optional companion if that supplies a missing cavalry intelligence/retreat benefit; otherwise carry the legal extra general with the highest offensive rating for an attack, defensive rating for an escort/support move, then political rating, then printed name order. The companion's eligibility and political restriction at the activation origin still apply. The activated general cannot be dropped.
 
@@ -93,7 +93,7 @@ An event that explicitly requires all SPs to move, forbids dropping, or imposes 
 
 ## E. Route and pickup/drop procedure
 
-For each force/package, consider the shortest legal route to the chosen endpoint and, if it fails the screen, one distinct alternative legal route. A route includes movement/conversion costs and every special connection restriction, not just the number of printed spaces crossed.
+For each force/package, consider the shortest legal route to the chosen endpoint and, only if it fails the screen, one distinct alternative legal route. Stop on the first route that passes. Both routes share the purpose's six-forecast budget. A route includes movement/conversion costs and every special connection restriction, not just the number of printed spaces crossed.
 
 Among routes of equal total movement cost: prefer the one requiring fewer contested entries, then fewer spaces from which a legal enemy interceptor can enter, then fewer uncontrolled spaces left without a usable LOC, then compare the sequence of named spaces lexicographically using the Dispatch's printed ascending/descending direction. Use full printed names including state suffixes when needed. Never create a connection from geometric proximity.
 

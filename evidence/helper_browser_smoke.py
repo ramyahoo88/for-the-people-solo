@@ -2,6 +2,8 @@
 from pathlib import Path
 import hashlib
 import json
+import os
+import shutil
 import tempfile
 from playwright.sync_api import sync_playwright
 
@@ -26,7 +28,11 @@ def reference_first_cycle(side,seed):
 
 def main():
     with sync_playwright() as p, tempfile.TemporaryDirectory() as temp:
-        browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+        executable=os.environ.get('FTP_BROWSER_EXECUTABLE')
+        if executable is None and not Path(p.chromium.executable_path).is_file():
+            executable=shutil.which('google-chrome') or shutil.which('chromium')
+        browser=p.chromium.launch(executable_path=executable,headless=True,args=['--no-sandbox'])
+        browser_version=browser.version
         context=browser.new_context(viewport={'width':1280,'height':980},accept_downloads=True)
         page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto(HTML.as_uri());checked('loads offline without console exception',not errors)
@@ -65,8 +71,85 @@ def main():
             page.locator('#card-number').fill(str(n));page.locator('#lookup-form button').click()
             checked('card lookup '+str(n),page.locator('#lookup-result').inner_text().startswith('#'+str(n)+' ·'))
         checked('all130 guidance rows render',page.evaluate("() => {for(let n=1;n<=130;n++){DispatchHelper.showEvent(n);if(!document.getElementById('lookup-result').textContent.includes('#'+n+' ·'))return false;}return true;}") )
+        checked('all130 lookups use printed routine numbers without internal names',page.evaluate("""() => {
+            const names=Object.keys(DATA.selectors);
+            const pattern=new RegExp('\\\\b('+names.join('|')+')\\\\b');
+            for(let n=1;n<=130;n++){
+                DispatchHelper.showEvent(n);
+                const text=document.getElementById('lookup-result').textContent;
+                const card=DATA.events.find(c=>c.number===n);
+                if(pattern.test(text)||!text.includes('Choose a target · routine '+DATA.selector_numbers[card.target_selector]))return false;
+            }
+            return true;
+        }"""))
+        page.evaluate('DispatchHelper.showEvent(14)')
+        red_river=page.locator('#lookup-result').inner_text()
+        checked('Red River includes adjacency and optional objective conversions',
+            'on or adjacent to Grand Ecore' in red_river and 'optional PC conversion' in red_river)
+        page.evaluate('DispatchHelper.showEvent(42)')
+        checked('Kentucky guidance considers up to three enemy removals',
+            'up to three' in page.locator('#lookup-result').inner_text())
+        checked('current Dispatch displays its own defense threshold',page.evaluate("""() => {
+            const state=DispatchHelper.getState();const card=DATA.dispatches.find(c=>c.id===state.current);
+            return document.getElementById('dispatch').textContent.includes('at most '+(36-card.normal_attack_wins_required)+'/36');
+        }"""))
         page.locator('#objective').fill('Nashville <script> & supplies');page.locator('#save-objective').click();note=snapshot(page)
         page.reload();checked('objective note survives reload as plain text',snapshot(page)==note and page.locator('#objective').input_value()=='Nashville <script> & supplies')
+        storage_key='ftp-house-divided-dispatch-v1'
+        raw=page.evaluate('(key)=>localStorage.getItem(key)',storage_key)
+        damaged=json.loads(raw);damaged['history'].append({'side':'bad'})
+        valid_undo_count=len(damaged['history'])-1
+        page.evaluate('([key,text])=>localStorage.setItem(key,text)',[storage_key,json.dumps(damaged)])
+        page.reload()
+        checked('damaged Undo entry cannot discard a valid current deck',snapshot(page)==note
+            and 'damaged Undo entry' in page.locator('#notice').inner_text())
+        checked('valid Undo entries survive history repair',
+            page.evaluate('DispatchHelper.getHistory().length')==min(valid_undo_count,39))
+        malformed='{unreadable original save'
+        page.evaluate('([key,text])=>localStorage.setItem(key,text)',[storage_key,malformed]);page.reload()
+        checked('unreadable local save is not overwritten during startup',
+            page.evaluate('(key)=>localStorage.getItem(key)',storage_key)==malformed)
+        checked('recovery download is available after startup failure',page.locator('#recovery-save').is_visible())
+        with page.expect_download() as download_info:page.locator('#recovery-save').click()
+        recovery=Path(temp)/'recovery.json';download_info.value.save_as(recovery)
+        checked('recovery file preserves original bytes',recovery.read_text()==malformed)
+        page.locator('#draw').click()
+        checked('intentional new play backs up unreadable save before writing',
+            page.evaluate('(key)=>localStorage.getItem(key+"-recovery")',storage_key)==malformed
+            and json.loads(page.evaluate('(key)=>localStorage.getItem(key)',storage_key))['state']==snapshot(page))
+        page.evaluate("""() => {window.savedStorageWriter=Storage.prototype.setItem;
+            Storage.prototype.setItem=function(){throw new DOMException('full','QuotaExceededError');};}""")
+        page.locator('#draw').click()
+        checked('storage failure remains visible alongside action notice',
+            'could not save locally' in page.locator('#save-warning').inner_text()
+            and 'Dispatch revealed' in page.locator('#notice').inner_text())
+        page.evaluate('() => {Storage.prototype.setItem=window.savedStorageWriter;}')
+        page.evaluate("""payload => {
+            window.pendingText=new Promise(resolve=>window.finishPendingText=resolve);
+            window.pendingLoad=DispatchHelper.importFile({size:100,text:()=>window.pendingText});
+            window.pendingPayload=payload;
+        }""",json.dumps(saved))
+        page.locator('#draw').click();during_load=snapshot(page)
+        page.evaluate('async () => {window.finishPendingText(window.pendingPayload);await window.pendingLoad;}')
+        checked('slow Import cannot overwrite a play made while it loads',snapshot(page)==during_load
+            and 'deck changed while' in page.locator('#notice').inner_text())
+        page.evaluate("""payload => {
+            window.pendingText=new Promise(resolve=>window.finishPendingText=resolve);
+            window.pendingLoad=DispatchHelper.importFile({size:100,text:()=>window.pendingText});
+            window.pendingPayload=payload;
+        }""",json.dumps(saved))
+        newer=dict(saved);newer['state']=dict(saved['state']);newer['state']['objective']='Latest selected file';newer['state']['objectivePlays']=None
+        newer_file=Path(temp)/'newer.json';newer_file.write_text(json.dumps(newer))
+        page.locator('#import-file').set_input_files(str(newer_file))
+        page.wait_for_function("document.getElementById('notice').textContent.startsWith('Saved deck loaded')")
+        newest=snapshot(page)
+        page.evaluate('async () => {window.finishPendingText(window.pendingPayload);await window.pendingLoad;}')
+        checked('older pending Import cannot replace a newer selected file',snapshot(page)==newest
+            and newest['objective']=='Latest selected file')
+        wrong=dict(saved);wrong['app']='Another game';bad.write_text(json.dumps(wrong))
+        page.locator('#import-file').set_input_files(str(bad))
+        page.wait_for_function("document.getElementById('notice').textContent.includes('different app')")
+        checked('save from another app is rejected without mutation',snapshot(page)==newest)
         page.screenshot(path=str(ROOT/'tmp/helper_desktop.png'),full_page=True)
         page.set_viewport_size({'width':375,'height':812});page.screenshot(path=str(ROOT/'tmp/helper_mobile.png'),full_page=True)
         checked('375px mobile has no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
@@ -74,7 +157,7 @@ def main():
         checked('no page exceptions across complete checks',not errors,str(errors))
         browser.close()
     report={'scope':'Offline Dispatch bookkeeping and guidance UI only; not complete game simulation',
-            'browser':'System Chromium via Playwright','artifact_sha256':hashlib.sha256(HTML.read_bytes()).hexdigest(),
+            'browser':'Chromium '+browser_version+' via Playwright','artifact_sha256':hashlib.sha256(HTML.read_bytes()).hexdigest(),
             'checks':RESULTS,'passed':sum(x['passed'] for x in RESULTS),'total':len(RESULTS)}
     (ROOT/'evidence/helper_browser_results.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'passed':report['passed'],'total':report['total'],'artifact_sha256':report['artifact_sha256']},indent=2))

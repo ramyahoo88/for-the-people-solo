@@ -4,7 +4,7 @@
     "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
     "evidence/combat_tables.json": "465c279d20fe243c9a4d97ccc310782bda63df80aa4b19c4d4ffc8176791ba5a",
     "research/design_combat_probe.py": "dbfe6885802cac606f771fa8394b6cbc76ece3635a97a030e00358663ef5b7e0",
-    "scripts/build_battle_aid.py": "b3f6757181ed8209c914b93d192d5f602931afcc3885924f9380622289f8a184",
+    "scripts/build_battle_aid.py": "68fa3f965fec4ceddec9a9323f3dd6a110637ee297c015b93341cf4b12eb8da6",
     "docs/BATTLE_AID.md": "33573d1c0b270b8804331898a3edd7fd87876c881c0cbf4ccf5a5e22d3e0ebcc",
     "evidence/battle_aid_verify.py": "0ed7f9223de47da4f26383272cfc0c5c7fa2ca74350eb28e7db4d5007d971f8b"
   },
@@ -15,7 +15,7 @@
   "low_sp_shortcut_conditional_forecasts": 160,
   "total_sweep_die_pairs": 2036160,
   "two_fresh_builds_and_shipped_byte_identical": true,
-  "pdf_sha256": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+  "pdf_sha256": "77fcb3bae04ca4d73b765e19190431f4c79d4d743543169046563eb4e9b1c990",
   "pdf_pages": 3,
   "pdf_text_within_page_bounds": true,
   "limits": [

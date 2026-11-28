@@ -14,6 +14,7 @@ from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate,BaseDocTemplate,PageTemplate,Frame,Paragraph,Spacer,Table,TableStyle,KeepTogether,PageBreak
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from build_helper import selector_numbers,player_text
 
 ROOT=Path(__file__).resolve().parents[1]
 NAVY=colors.HexColor('#1c3047');GOLD=colors.HexColor('#b58a48');INK=colors.HexColor('#202b35');PALE=colors.HexColor('#f4f0e7')
@@ -48,7 +49,7 @@ def markup(text):
 def footer(c,doc):
     w,h=letter;c.saveState();c.setStrokeColor(GOLD);c.line(43,37,w-43,37)
     c.setFont('Body',7);c.setFillColor(NAVY)
-    c.drawString(43,25,'A HOUSE DIVIDED | For the People | Development 0.1.0')
+    c.drawString(43,25,'A HOUSE DIVIDED | For the People | Playtest 0.1.1')
     c.drawRightString(w-43,25,str(doc.page));c.restoreState()
 
 def markdown_story(text,*,skip_title=False):
@@ -125,10 +126,7 @@ def event_guide(path):
     head=ParagraphStyle(name='EventHead',fontName='Bold',fontSize=9,leading=12,textColor=NAVY,spaceBefore=10,spaceAfter=4,keepWithNext=True)
     body=ParagraphStyle(name='EventBody',fontName='Body',fontSize=8.2,leading=11,textColor=INK,spaceAfter=5)
     small=ParagraphStyle(name='EventSmall',fontName='Italic',fontSize=7.5,leading=10,textColor=INK,spaceAfter=4)
-    selectors={name:index+1 for index,name in enumerate(data['selector_definitions'])}
-    selector_pattern=re.compile(r'\b('+'|'.join(re.escape(k) for k in sorted(selectors,key=len,reverse=True))+r')\b')
-    def player_text(text):
-        return selector_pattern.sub(lambda m:'target routine '+str(selectors[m.group(1)]),text)
+    selectors=selector_numbers(data)
     timing={
       'normal':'Normal bot Strategy round.',
       'normal_or_enemy_activation':'Normal round or the printed enemy activation window.',
@@ -148,19 +146,19 @@ def event_guide(path):
     story=[Paragraph('Event guide',title),Paragraph('A House Divided - original decision policies for the 130 Strategy cards',body),
       Paragraph('Requires the physical game and actual Strategy cards. Find the real card number, check its faction, printed conditions and current official corrections, then use this policy to choose among legal options. This guide does not replace event text. It grants no event, SP or activation.',body),
       Paragraph('For an unavailable or unhelpful event, return to the main legal fallback: check useful OC plays and other eligible held events before a permitted discard. Mandatory Special-card and Union Red River restrictions take precedence. An interrupt spends an actual held card and preserves the next normal Strategy round.',body),
-      Paragraph('Development 0.1.0. Policies cover all identities; every event has not yet been independently played through. Target routines follow the numbered card entries.',small)]
+      Paragraph('Playtest 0.1.1. Policies cover all identities; every event has not yet been independently played through. Target routines follow the numbered card entries.',small)]
     for card in data['cards']:
         side={'USA':'Union','CSA':'Confederate','BOTH':'Both'}[card['event_side']]
         story.append(KeepTogether([
             Paragraph(markup(f"{card['number']:03d} | {card['title']} | {card['ops']} OPS | {side}"),head),
             Paragraph(markup(timing[card['window']]),small),
-            Paragraph(markup(player_text(card['guidance'])),body),
+            Paragraph(markup(player_text(card['guidance'],selectors)),body),
             Paragraph('Use target routine '+str(selectors[card['target_selector']])+'.',small)]))
     story.append(PageBreak());story.append(Paragraph('Target routines',title))
     story.append(Paragraph('Apply printed eligibility first. These routines rank legal choices only. When a routine still ties, use the current Dispatch theatre and printed name order.',body))
     for name,text in data['selector_definitions'].items():
         story.append(KeepTogether([Paragraph(f'{selectors[name]}. '+markup(name.replace('_',' ').title()),head),
-            Paragraph(markup(player_text(text)),body)]))
+            Paragraph(markup(player_text(text,selectors)),body)]))
     doc=BaseDocTemplate(str(path),pagesize=letter,title='A House Divided - Event guide',author='Unofficial For the People solo supplement')
     doc.addPageTemplates(PageTemplate(id='EventColumns',frames=[
         Frame(38,47,261,705,id='left',leftPadding=0,rightPadding=8,topPadding=0,bottomPadding=0),
@@ -173,7 +171,7 @@ def build(out):
     spec=(ROOT/'docs/DESIGN_SPECIFICATION.md').read_text().split('## 9. Scope and release gates')[0]
     story=[Paragraph('A House Divided',STYLES['BotTitle']),
       Paragraph('Card-driven solo opponents for For the People',STYLES['BotH1']),
-      Paragraph('Unofficial Union and Confederate decision rules. Development prototype 0.1.0.',STYLES['BodyText']),Spacer(1,10),
+      Paragraph('Unofficial Union and Confederate decision rules. Playtest build 0.1.1.',STYLES['BodyText']),Spacer(1,10),
       Paragraph('Requires the physical game. Use the normal Strategy deck, resources and official rules. This original supplement selects bot decisions; it adds no game actions or bonuses.',STYLES['BodyText']),Spacer(1,8),
       Paragraph('The rules below remain under review. Focused code and research checks do not establish complete campaign fidelity, strength or tabletop usability.',STYLES['SmallBot']),Spacer(1,12)]
     story+=markdown_story(spec,skip_title=True)

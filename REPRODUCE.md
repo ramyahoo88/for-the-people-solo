@@ -1,33 +1,26 @@
-# Reproduce the development snapshot
+# Reproduce the current playtest
 
-Use the pinned Python packages in `requirements.txt`; `evidence/runtime.json` records the Python and font fingerprints used for the printables. The current workspace's primary runtime Python already has those packages. Node is needed for the actual-JavaScript bookkeeping harness.
+Use the pinned Python packages in `requirements.txt`, Node and DejaVu Sans fonts at `/usr/share/fonts/truetype/dejavu`. `evidence/runtime.json` retains the original printable runtime fingerprints. The Codex primary runtime already provides the required Python packages and Node.
 
-From this directory:
+From the repository root:
 
 ```sh
 python3 scripts/make_decks.py
 python3 scripts/build_helper.py
 python3 scripts/build_printables.py
-python3 -m unittest discover -s tests -v
-python3 research/design_policy_assertions.py
-python3 research/rules_combat_probe.py
-python3 research/retention_assertions.py
-python3 research/pass02_phase_assertions.py
-python3 scripts/pass02_trace_check.py
-python3 scripts/pass03_generated_turns.py
-python3 research/pass03_pilot_assertions.py
-python3 scripts/pass03_shortlist_adoption.py
-python3 research/discard_contract_study.py
-python3 evidence/battle_aid_verify.py
-node evidence/helper_dom_harness.cjs
+python3 -m src.simulation.events
 python3 scripts/verify.py
 python3 scripts/package.py
 ```
 
-`verify.py` creates two fresh PDF builds, compares them against the shipped outputs byte for byte, checks their text bounds and card inventories, and verifies current source and helper receipts. It records a scoped verification JSON. It does not run a game. Do not silently replace a failed log or describe a narrowed model as a full campaign.
+The verifier needs a real Chromium browser. Install Playwright's browser with `python3 -m playwright install chromium`, or set `FTP_BROWSER_EXECUTABLE` to an installed Chrome, Chromium or Chrome Headless Shell executable. `CODEX_PRIMARY_RUNTIME_PYTHON` and `CODEX_PRIMARY_RUNTIME_NODE` identify the bundled runtimes when needed. The November 28 check used Chrome Headless Shell 136.0.7103.25 through Playwright; this browser is not part of the project package.
 
-The workspace runtime can be selected with `CODEX_PRIMARY_RUNTIME_PYTHON` and `CODEX_PRIMARY_RUNTIME_NODE` when the system defaults lack the required libraries.
+`verify.py` runs the complete unit suite, independent policy/combat/retention and SW examples, JavaScript bookkeeping and objective-clock checks, and real-browser file/Undo/reload/recovery tests. It then builds seven PDFs twice to separate temporary paths and compares them to the shipped bytes; rebuilds the HTML separately; checks card/routine inventories and PDF text bounds; compares all copied packet pages' text, geometry and rendered pixels; and executes one supplied-policy political play with seed 28761. Results go to `evidence/audit_followup_20261128/`. Rendered-page review is recorded separately in `LAYOUT_REVIEW.json` and is not implied by a text-bounds check.
 
-For module extraction, use `research/module_extract.py` with the original user-supplied VASSAL file. Its documented CLI accepts an output root for an independent rebuild. Original commercial artwork, whole official rulebooks and source transcripts are excluded from the packaged project. Public source URLs and factual metadata remain available.
+These are component and artifact checks. They add no complete game, full Campaign, physical playtest or strength measurement. Retained original game/research records are historical; the revised paper choices are not claimed to reproduce or validate those earlier decisions.
 
-The `output/` directory contains the offline helper and its six local PDF downloads. Keep the directory together. No public site has been deployed. No real-browser, physical-playtest or campaign-strength pass is claimed.
+`scripts/verify_snapshot_0_1_0.py` retains the original snapshot verification pipeline for historical inspection. Its frozen source/layout receipts belong to version 0.1.0, commit `c2a90a5`; it is not the current release verifier. The original pipeline remains runnable at that commit under its original name, `scripts/verify.py`.
+
+For source module extraction, use `research/module_extract.py` with the original user-supplied VASSAL file. Its CLI accepts an output root for an independent rebuild. Complete official rulebooks, card artwork and source transcripts remain excluded from the package.
+
+Keep the complete `output/` directory together for the offline helper's seven PDF links. No public site has been deployed by this follow-up.

@@ -1,0 +1,156 @@
+{
+  "scope": "Actual helper objective-clock handlers in minimal Node DOM; not browser rendering or physical play",
+  "artifact_sha256": "2f497c0768042262b528186195b094909961fbc5ab57bbfe5187e45fe282db61",
+  "passed": 37,
+  "total": 37,
+  "checks": [
+    {
+      "name": "fresh objective clock is unknown",
+      "passed": true
+    },
+    {
+      "name": "complete button disabled without active clock",
+      "passed": true
+    },
+    {
+      "name": "empty objective cannot start or add history",
+      "passed": true
+    },
+    {
+      "name": "legacy Save note remains untracked",
+      "passed": true
+    },
+    {
+      "name": "explicit start sets two plays without revealing",
+      "passed": true
+    },
+    {
+      "name": "complete button enabled and visible two-play status",
+      "passed": true
+    },
+    {
+      "name": "same active start is idempotent",
+      "passed": true
+    },
+    {
+      "name": "selection play completion leaves one",
+      "passed": true
+    },
+    {
+      "name": "same note save cannot reset clock or add history",
+      "passed": true
+    },
+    {
+      "name": "Dispatch reveal does not count normal plays",
+      "passed": true
+    },
+    {
+      "name": "Undo reveal restores objective and deck",
+      "passed": true
+    },
+    {
+      "name": "second completion expires at zero",
+      "passed": true
+    },
+    {
+      "name": "expired clock is disabled with reselect instruction",
+      "passed": true
+    },
+    {
+      "name": "expired completion saturates without adding history",
+      "passed": true
+    },
+    {
+      "name": "Undo completion restores one",
+      "passed": true
+    },
+    {
+      "name": "export includes remaining clock without history",
+      "passed": true
+    },
+    {
+      "name": "local reload preserves clock and history",
+      "passed": true
+    },
+    {
+      "name": "changed note clears old counter to unknown",
+      "passed": true
+    },
+    {
+      "name": "file import restores remaining clock",
+      "passed": true
+    },
+    {
+      "name": "Undo import restores prior objective",
+      "passed": true
+    },
+    {
+      "name": "explicit restart of expired objective begins two",
+      "passed": true
+    },
+    {
+      "name": "clearing note clears active clock",
+      "passed": true
+    },
+    {
+      "name": "new deck clears objective and counter",
+      "passed": true
+    },
+    {
+      "name": "Undo new deck restores active objective",
+      "passed": true
+    },
+    {
+      "name": "old schema1 file migrates clock as unknown",
+      "passed": true
+    },
+    {
+      "name": "old schema1 local state and history migrate",
+      "passed": true
+    },
+    {
+      "name": "Undo migrated historical state remains unknown",
+      "passed": true
+    },
+    {
+      "name": "reject invalid clock -1",
+      "passed": true
+    },
+    {
+      "name": "reject invalid clock 3",
+      "passed": true
+    },
+    {
+      "name": "reject invalid clock 1.5",
+      "passed": true
+    },
+    {
+      "name": "reject invalid clock \"1\"",
+      "passed": true
+    },
+    {
+      "name": "reject invalid clock false",
+      "passed": true
+    },
+    {
+      "name": "reject invalid clock {}",
+      "passed": true
+    },
+    {
+      "name": "reject empty objective with clock 0",
+      "passed": true
+    },
+    {
+      "name": "reject empty objective with clock 1",
+      "passed": true
+    },
+    {
+      "name": "reject empty objective with clock 2",
+      "passed": true
+    },
+    {
+      "name": "invalid clock import is atomic",
+      "passed": true
+    }
+  ]
+}

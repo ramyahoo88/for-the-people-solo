@@ -1,0 +1,5 @@
+{
+  "passed": 39,
+  "total": 39,
+  "artifact_sha256": "2f497c0768042262b528186195b094909961fbc5ab57bbfe5187e45fe282db61"
+}

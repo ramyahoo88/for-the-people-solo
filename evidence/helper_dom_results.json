@@ -1,7 +1,7 @@
 {
   "scope": "Actual shipped JavaScript handlers in minimal Node DOM; no native browser rendering, layout, file picker or download verification",
   "runtime": "v24.22.3",
-  "artifact_sha256": "0a64fad2aeb5d32b7d4e6602956b59925f106e7fac359247467bb9ddeec95728",
+  "artifact_sha256": "2f497c0768042262b528186195b094909961fbc5ab57bbfe5187e45fe282db61",
   "passed": 151,
   "total": 151,
   "checks": [

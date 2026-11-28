@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "design_version": "0.1.0-research",
+  "design_version": "0.1.1-playtest",
   "title": "A House Divided - original event decision matrix",
   "scope": "All 130 For the People Strategy card identities. This file is bot policy, not a replacement for printed event effects or a validated full game engine.",
   "source_precedence": [
@@ -61,7 +61,7 @@
     "SHENANDOAH": "Test actual Union infantry occupation of all printed Valley spaces. Special destroyed markers deny the specified supply role; do not assume ordinary resource-destruction SW.",
     "FORCED_RELOCATION": "Confederate chooses among legally affected Armies and printed-eligible western destinations. Preserve Richmond defense with the retained Army; move the lower eastern-defensive-value Army to rescue a threatened western capital/Army/gateway, then current western plan. General/SP constituents remain governed by actual event/rules.",
     "FORCED_RICHMOND": "For Confederate EC, first require a nonempty public Union hand count under 4.65 and an eligible non-default Union Army within four spaces of Richmond. Union chooses its eligible Army with greatest chance of reaching/capturing Richmond, then least exposure to its capital under the mandatory no-drop and approach restrictions. This is a compelled legal order, so ordinary safety veto cannot cancel it. Confederate must not select the Union Army unless actual rule grants that choice.",
-    "RED_RIVER": "Select a legal OC action/movement using the real hand card and actual Grand Ecore condition. Achieve the objective if legal and strategically viable; otherwise incur printed penalty. No voluntary discard by Union and no extra OC plus event action.",
+    "RED_RIVER": "Use the real OC with the printed end-position test: a Union SP on or adjacent to Grand Ecore, LA. Adjacency follows actual connections, not geographic proximity. Prefer a qualifying legal plan; otherwise apply the printed consequence. Rank any optional conversions in occupied objective spaces by PC_GAIN, within the physical card's express permission. No voluntary Union discard and no extra movement.",
     "SPECIAL_EP": "Track qualifying Union victory while card held; first required own round overrides optional plans. On forced discard check condition. Last-card OC absent trigger; end-phase reshuffle on OC/discard.",
     "SPECIAL_FI": "Threshold and last/penultimate slot rule; When the EVENT purpose is reached, CSA prefers the eligible event, Union legally delays to try lowering threshold. Forced discard can trigger. Normal OC/discard reshuffle cleanup remains.",
     "ENEMY_LOSS_OR_CANCEL": "At a legal enemy-activation window apply REACTION_STOP; on own Strategy round apply the card-specific attrition alternative to ENEMY_LOSS. The alternatives are mutually exclusive and cannot be converted into a free reaction later.",
@@ -429,7 +429,7 @@
       "eligible_sides": [
         "USA"
       ],
-      "guidance": "Union must use OC and may not voluntarily discard. Select a legal OC movement ending with the required Grand Ecore presence when one exists without surrendering an immediate victory; otherwise play a legal OC and apply the printed consequence. Do not receive both OC and an independent free move. Confederate uses OC.",
+      "guidance": "Union must use OC and may not voluntarily discard. Prefer a legal OC plan whose final position has a Union SP on or adjacent to Grand Ecore, LA, under the actual map connections; an SP already there can satisfy the condition. If none qualifies without abandoning an immediate win or defeat rescue, choose the normal legal OC and apply the printed SW consequence. After the OC, take each legal optional PC conversion in the card's objective spaces occupied by Union SPs when it advances state control, supply or the named objective. The conversion is the card's express exception, not a second activation. Confederate uses ordinary OC.",
       "target_selector": "RED_RIVER",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {
@@ -1172,7 +1172,7 @@
         "USA",
         "CSA"
       ],
-      "guidance": "Compute the state-control and LOC result after both enemy removals and the mandatory friendly removal when applicable. Use only when this produces a net strategic gain by PC_DENIAL; choose own removal by OWN_PC_LOSS.",
+      "guidance": "Select up to three eligible enemy PC removals in Kentucky by PC_DENIAL. Stop at three or when no further removal advances state control, a specific LOC or the named objective. Include the compulsory one friendly PC removal when any friendly marker is present, selected by OWN_PC_LOSS. Use the event only when the complete result gives a net gain. Recalculate after each removal.",
       "target_selector": "PC_DENIAL",
       "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
       "source": {

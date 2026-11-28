@@ -53,7 +53,7 @@
   "source_review": "All130 source event descriptions reviewed for blocking requirements;32 prepared identities' supplied actual faces visually checked on25November2026. No full commercial card text/artwork distributed.",
   "source_hashes": {
     "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
-    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "data/event_policy.json": "2e68d97e7d6ae101373d3a3d8dd7e6920abe123c0ce8c6bb1f0f54d0c3670524",
     "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca"
   },
   "not_implemented": [

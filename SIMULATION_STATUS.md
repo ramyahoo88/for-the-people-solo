@@ -1,5 +1,7 @@
 # Actual simulation and validation status
 
+Historical evidence for the version 0.1.0 snapshot (`c2a90a5`). Current version 0.1.1 player and helper checks are recorded in [the audit follow-up](evidence/audit_followup_20261128/REPORT.md). No additional game or physical playtest is claimed.
+
 **One operator-guided 1861 scenario is complete: a draw under13.2.** There are zero completed unattended games or full Campaigns. Win rates and playing strength remain unmeasured. This is the original seed1 continuation, shared with earlier development starts; it is not a fresh independent sample.
 
 | Measure | Actual result |

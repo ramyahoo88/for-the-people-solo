@@ -2,6 +2,7 @@
 from pathlib import Path
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 
@@ -28,5 +29,27 @@ class HelperMetadata(unittest.TestCase):
         for card in data['cards']:
             self.assertTrue(card['guidance'])
             self.assertIn(card['target_selector'],data['selector_definitions'])
+
+    def test_player_references_handle_multiple_routines_and_word_boundaries(self):
+        self.assertEqual(builder.player_text('PC_GAIN, PC_DENIAL; PC_GAINFUL stays.',
+            {'PC_GAIN':2,'PC_DENIAL':3}),
+            'target routine 2, target routine 3; PC_GAINFUL stays.')
+
+    def test_html_routine_numbers_match_the_printed_guide_order(self):
+        source=json.loads((ROOT/'data/event_policy.json').read_text())
+        html=(ROOT/'output/For_the_People_Dispatch_Helper.html').read_text()
+        payload=json.loads(re.search(r'const DATA=(.*?);\n',html).group(1))
+        expected={key:i+1 for i,key in enumerate(source['selector_definitions'])}
+        self.assertEqual(payload['selector_numbers'],expected)
+        pattern=re.compile(r'\b('+'|'.join(map(re.escape,expected))+r')\b')
+        for card,original in zip(payload['events'],source['cards']):
+            self.assertEqual(card['number'],original['number'])
+            for field in ('guidance','fallback','cleanup_override','source_caution'):
+                if field not in card:continue
+                self.assertIsNone(pattern.search(card[field]),(card['number'],field))
+                for key in pattern.findall(original[field]):
+                    self.assertIn('target routine '+str(expected[key]),card[field])
+        for definition in payload['selectors'].values():
+            self.assertIsNone(pattern.search(definition))
 
 if __name__=='__main__':unittest.main(verbosity=2)
