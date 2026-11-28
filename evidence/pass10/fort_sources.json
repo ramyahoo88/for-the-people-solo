@@ -1,0 +1,118 @@
+{
+  "reviewed_at_utc": "2026-11-25T12:26:43.566276+00:00",
+  "scope": "Primary-source search for an explicit LAND garrisoned-fort mutual-field-elimination ruling; forage materiality in selected profile.",
+  "result": "No explicit land ruling located. Search absence is not proof of nonexistence. Keep land inference and alternate sensitivity.",
+  "sources": [
+    {
+      "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+      "title": "GMT Rules of Play, 2024 Edition",
+      "web_ref": "turn466925142view1",
+      "access": "Live PDF opened; local matching PDF examined; rendered printed31,35,45 read",
+      "rules_checked": [
+        "1.2",
+        "5.21",
+        "5.34",
+        "5.12",
+        "5.51",
+        "5.67",
+        "6.61",
+        "6.81-6.87",
+        "7.33-7.35",
+        "8.1-8.3",
+        "9.1-9.2",
+        "18"
+      ],
+      "ruling_status": "General rules plus explicit amphibious cases; no expressly land-mutual-elimination example located"
+    },
+    {
+      "url": "https://forthepeopleqa.wordpress.com/qa/",
+      "title": "Official Rules Q&A",
+      "web_ref": "turn466925142view0",
+      "access": "Live readable193lines",
+      "relevant_entry_date": "May2011",
+      "ruling_status": "Fort removal after retreats; does not answer land mutual elimination. No7.34 entry found."
+    },
+    {
+      "url": "https://www.gmtgames.com/p-1161-for-the-people-25th-anniversary-edition-2nd-printing.aspx",
+      "title": "Current GMT product page",
+      "web_ref": "turn955409731view0",
+      "access": "Live readable431lines",
+      "purpose": "Publisher lists2024rules, designer website and tournament site as resources; no separate fort ruling found on product page"
+    },
+    {
+      "url": "https://www.gmtgames.com/nnfp/ftp2_main.html",
+      "title": "Legacy GMT product page",
+      "web_ref": "turn955409731view1",
+      "access": "Live readable53lines",
+      "purpose": "Checked older publisher resource listing; no relevant errata content on page"
+    },
+    {
+      "url": "https://members.tripod.com/~MarkHerman/index.html",
+      "title": "Legacy designer website",
+      "web_ref": "turn672113478view0",
+      "access": "Tool says not accessible/internalerror; no readable source text",
+      "ruling_status": "Unavailable; no ruling inferred"
+    },
+    {
+      "url": "http://members.tripod.com/~MarkHerman/index.html",
+      "title": "Legacy designer website HTTP form",
+      "access": "Also requested in combined open/search; no readable clarification obtained",
+      "ruling_status": "Unavailable; no ruling inferred"
+    },
+    {
+      "url": "https://boardgamegeek.com/filepage/306024/battle-flow-diagram",
+      "title": "Community Battle Flow Diagram",
+      "web_ref": "turn955409731view2",
+      "access": "Direct open no readablelines; search index exposed title/version notes and comments",
+      "ruling_status": "Community aid; not treated as explicit designer land ruling"
+    },
+    {
+      "url": "https://boardgamegeek.com/thread/3504747/for-the-people-survival-tactics",
+      "title": "For the People Survival Tactics",
+      "web_ref": "turn284432031view0",
+      "access": "Direct open no readablelines; search turn968437471search0 exposed designer-labelled contribution",
+      "ruling_status": "Indexed examples do not address land mutual elimination at a fort; no claimed resolution"
+    }
+  ],
+  "representative_queries": [
+    "\"For the People\" \"7.34\" fort Herman",
+    "\"For the People\" \"fort\" \"both\" \"eliminated\" Mark Herman",
+    "\"For the People\" \"8.3\" cavalry coastal fort forage",
+    "\"For the People\" \"7.34\" \"land\"",
+    "\"For the People\" \"fort\" \"MarkHerman\" \"1-1\"",
+    "\"For the People\" \"fort\" \"both sides are eliminated\"",
+    "site.forthepeopleqa.wordpress.com \"7.34\"",
+    "site.boardgamegeek.com/thread/ \"For the People\" \"7.34\" \"fort\"",
+    "\"For the People\" \"7.34\" site:consimworld.com",
+    "\"For the People\" \"forage\" \"Fort Monroe\"",
+    "\"For the People\" \"foraging\" \"coastal\" \"Herman\""
+  ],
+  "source_snapshots_sha256": {
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_fort_elimination.md": "fcc9032a8eabcac78ff19c76bd008fd11d3e9568c5fcaa8f03276699e61eb617",
+    "research/rules_combat_review.md": "a0d31196719fe2c92e19d26f6322f4c66dfb4a57dc976760162794f0c73b672c",
+    "data/rules_profile.json": "ec6edeb40f2df019ec58980be660deaadb00a224e6940d6f735372b66c175e17",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "docs/BATTLE_AID.md": "33573d1c0b270b8804331898a3edd7fd87876c881c0cbf4ccf5a5e22d3e0ebcc"
+  },
+  "map_inspection": {
+    "path": "/workspace/scratch/b132ae4dc0a2/tmp/module-assets/FTP map-2014C BR.png",
+    "sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "temporary_crop": [
+      5700,
+      1000,
+      6500,
+      1620
+    ],
+    "finding": "Fort Monroe land approach to Williamsburg visually confirmed; no commercial image included as deliverable"
+  },
+  "communications_sent": 0,
+  "complete_games": 0,
+  "physical_playtests": 0,
+  "main_code_changes": 0,
+  "quote_accounting": {
+    "official_qa_report_quote_words": 9,
+    "official_rulebook_report_verbatim_quote_words": 20,
+    "note": "No full source reproduction was saved by this pass; report paraphrases and original arithmetic only."
+  }
+}

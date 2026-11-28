@@ -1,0 +1,48 @@
+{
+  "scope": "Independent printed-map and retained-source review of a constructed movement example, no graph engine",
+  "original_route": {
+    "from": "Bowling Green KY",
+    "via": "Clarksville TN",
+    "to": "Nashville TN",
+    "entries": 2,
+    "conversion_points": 2,
+    "total_MP": 4
+  },
+  "recommended_route": {
+    "from": "Bowling Green KY",
+    "to": "Nashville TN",
+    "entries": 1,
+    "conversion_points": 1,
+    "total_MP": 2
+  },
+  "Dover_repair": {
+    "two_land_entries_visually_verified": true,
+    "ascending_equal_cost_route": "Clarksville before Franklin",
+    "intermediate_conversion_required_for_LOC": "Not established; ordinary Cumberland Union naval control makes enemy-controlled ports supply-capable"
+  },
+  "source_hashes": {
+    "docs/FORCE_PROCEDURE.md": "4083dcbae891ceb9aae977119dc55eaa4afdf97634b8cd9aaf23ccc70a10fd33",
+    "evidence/pass05/tactical_position.json": "8beeacbbff6c901f7ab3148367d449436e08cd7674af46a06a5a735a8b6efb8e",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "full_map_graph": false,
+  "physical_trials": 0,
+  "post_fix_review": {
+    "status": "Pass: direct2MPexample and amended fixture match proposed repair",
+    "assertions": 8,
+    "tactical_priority_decisions_retained": 96,
+    "archive_files": [
+      "docs/FORCE_PROCEDURE.md",
+      "evidence/pass05/tactical_position.json",
+      "evidence/pass05/tactical_results.json",
+      "research/pass05_tactical.md"
+    ],
+    "source_hashes": {
+      "docs/FORCE_PROCEDURE.md": "3c13c1cea6f92e7d58a7f8698557b94d4c73d3606f4e7419d7c3d241155ce901",
+      "evidence/pass05/tactical_position.json": "3aaac44bea84c8d8098208bf8b8043729f0270cc7c9d5e4f81dd0f62e7735ee2",
+      "research/pass05_tactical.md": "a0cc3d2e594009ca5515a0bfe0fdbfb70126464f56b91b5da0241217890edb9e",
+      "scripts/pass05_tactical_probe.py": "c099cea85a2f99b53cdcff9b8cf68ec3a3a603744c9b32f1a0b9ec6415779453",
+      "evidence/pass05/tactical_results.json": "dbbbe0d69c4001a24aec81066dadafddca4c2a795f63cbe51100dab5714b3a1c"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Independent packet cover/index/numbered-card checks; component pixel/text parity checked separately by root",
+  "artifact_sha256": "ef7e219e619753b52283e9453affa7465de430d754778e3b85febdccb26f24f5",
+  "page_count": 44,
+  "components": [
+    {
+      "title": "Bot rules",
+      "pages": 19,
+      "first": 2,
+      "last": 20
+    },
+    {
+      "title": "Union Dispatches",
+      "pages": 3,
+      "first": 21,
+      "last": 23
+    },
+    {
+      "title": "Confederate Dispatches",
+      "pages": 3,
+      "first": 24,
+      "last": 26
+    },
+    {
+      "title": "Quick reference",
+      "pages": 1,
+      "first": 27,
+      "last": 27
+    },
+    {
+      "title": "Battle prospect aid",
+      "pages": 3,
+      "first": 28,
+      "last": 30
+    },
+    {
+      "title": "Event guide",
+      "pages": 14,
+      "first": 31,
+      "last": 44
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "Bot rules cover packet-page range",
+      "passed": true
+    },
+    {
+      "name": "Union Dispatches cover packet-page range",
+      "passed": true
+    },
+    {
+      "name": "USA contains exactly24 unique numbered cards",
+      "passed": true
+    },
+    {
+      "name": "Confederate Dispatches cover packet-page range",
+      "passed": true
+    },
+    {
+      "name": "CSA contains exactly24 unique numbered cards",
+      "passed": true
+    },
+    {
+      "name": "Quick reference cover packet-page range",
+      "passed": true
+    },
+    {
+      "name": "Battle prospect aid cover packet-page range",
+      "passed": true
+    },
+    {
+      "name": "Event guide cover packet-page range",
+      "passed": true
+    },
+    {
+      "name": "total page count matches cover plus six components",
+      "passed": true
+    },
+    {
+      "name": "bookmarks match actual section starts",
+      "passed": true
+    },
+    {
+      "name": "physical game",
+      "passed": true
+    },
+    {
+      "name": "normal hands",
+      "passed": true
+    },
+    {
+      "name": "no extra resources",
+      "passed": true
+    },
+    {
+      "name": "130-card profile",
+      "passed": true
+    },
+    {
+      "name": "24cards faction",
+      "passed": true
+    },
+    {
+      "name": "setup reveal",
+      "passed": true
+    },
+    {
+      "name": "normal reveal",
+      "passed": true
+    },
+    {
+      "name": "open bot hand",
+      "passed": true
+    },
+    {
+      "name": "human hand boundary",
+      "passed": true
+    },
+    {
+      "name": "helper limit",
+      "passed": true
+    },
+    {
+      "name": "section page number warning",
+      "passed": true
+    }
+  ],
+  "physical_trials": 0,
+  "browser_trials": 0
+}

@@ -1,0 +1,18 @@
+{
+  "library_version": 15,
+  "file_id": "file_00000000eacc81f58c0cd4eea825dbde",
+  "zip_sha256": "97a881f1502955bdd70e925e5a2d0210da8f1ab25446bc247fd00ef7b3140ebd",
+  "reason": "Exact24-record/711-method saved milestone before laterSummerplays; metadata and oldcurrentreplay preserved",
+  "files": [
+    "CHECKPOINT.json",
+    "CONTINUATION.md",
+    "SIMULATION_STATUS.md",
+    "README.md",
+    "evidence/SNAPSHOT_VERIFICATION.json",
+    "evidence/pass13/current_verification.json",
+    "evidence/pass15/release_claims_review.json",
+    "evidence/pass13/operator_pilot/journal.json",
+    "evidence/pass13/operator_pilot/private_state.json",
+    "evidence/pass13/operator_pilot/replay_current.json"
+  ]
+}

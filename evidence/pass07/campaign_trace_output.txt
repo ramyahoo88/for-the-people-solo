@@ -1,0 +1,94 @@
+{
+  "checks_passed": 27,
+  "scope": "One complete selected Confederate Minor Campaign with a legal human Union interrupt; not a turn or game",
+  "selected": "minor85-two-forces",
+  "final": {
+    "army": {
+      "space": "Manassas VA",
+      "commander": "Lee",
+      "subordinates": [
+        "Longstreet",
+        "Ewell"
+      ],
+      "infantry_ids": [
+        "ANV-i1",
+        "ANV-i2",
+        "ANV-i3",
+        "ANV-i4",
+        "ANV-i5",
+        "ANV-i6",
+        "Richmond-i1",
+        "Richmond-i2",
+        "Richmond-i3"
+      ]
+    },
+    "Richmond_guard_ids": [
+      "Richmond-i4"
+    ],
+    "Union_Culpeper_infantry": 1,
+    "CSA_hand": [
+      12,
+      15
+    ],
+    "human_private_remaining_hand_for_accounting": [
+      68
+    ],
+    "discarded": [
+      {
+        "side": "CSA",
+        "card": 85,
+        "use": "EC"
+      },
+      {
+        "side": "USA",
+        "card": 1,
+        "use": "interrupt_EC"
+      }
+    ],
+    "replacement_draws": 0,
+    "actual_battles": 0,
+    "actual_dice": [],
+    "PC_changed": [],
+    "SW": {
+      "CSA": [
+        100,
+        "+"
+      ],
+      "USA": [
+        100,
+        "-"
+      ]
+    },
+    "ordinary_bot_Strategy_plays": 1,
+    "normal_reveals_for_this_bot_round": 1,
+    "extra_Campaign_reveals": 0,
+    "completed_Campaign_activation_slots": 2,
+    "first_activation_cancelled": true,
+    "second_route": [
+      "Richmond VA",
+      "Hanover VA",
+      "Fredericksburg VA",
+      "Manassas VA"
+    ],
+    "components_used": [
+      "ANV-i1",
+      "ANV-i2",
+      "ANV-i3",
+      "ANV-i4",
+      "ANV-i5",
+      "ANV-i6",
+      "Army-ANV",
+      "Ewell",
+      "Lee",
+      "Longstreet",
+      "Richmond-i1",
+      "Richmond-i2",
+      "Richmond-i3"
+    ],
+    "human_normal_round_after_Campaign_preserved": true,
+    "objective": {
+      "target": "Culpeper VA",
+      "normal_plays_remaining": 1
+    }
+  }
+}

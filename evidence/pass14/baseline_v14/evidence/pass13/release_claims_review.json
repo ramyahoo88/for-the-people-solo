@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-25T16:50:40.078414+00:00",
+  "scope": "Read-only final documentary claims/provenance audit of Pass13 before same-item durable writeback. No new games, builds, clean extraction or engine test suite execution.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "current_unit_total_and_split",
+      "passed": true,
+      "evidence": "Current full-project execution receipt plus independent registration count; 650=544+106.",
+      "primary_reference": "evidence/SNAPSHOT_VERIFICATION.json"
+    },
+    {
+      "name": "current_scoped_review_total",
+      "passed": true,
+      "evidence": "Seven scoped groups total97; methods are not games.",
+      "primary_reference": "evidence/pass13/current_verification.json"
+    },
+    {
+      "name": "accepted_receipt_source_bindings",
+      "passed": true,
+      "evidence": "Every source-bound current receipt inspected matches its bound current files; parity-only receipt has its separate archive comparison.",
+      "primary_reference": "evidence/pass13/current_verification.json"
+    },
+    {
+      "name": "unique_operator_play_and_phase_counts",
+      "passed": true,
+      "evidence": "Eight actual paid normal plays, six mandatory phases, 216/82/4 separately scoped contracts.",
+      "primary_reference": "evidence/pass13/operator_review_verification.json"
+    },
+    {
+      "name": "exact_replay_not_new_sample",
+      "passed": true,
+      "evidence": "All14 recorded transitions match; current final private hash agrees. No independent seed/game added.",
+      "primary_reference": "evidence/pass13/operator_pilot/replay_current.json"
+    },
+    {
+      "name": "actual_saved_continuation",
+      "passed": true,
+      "evidence": "Validated saved position17USA/15CSA,103+/103+, empty hands, Summer before StepA.",
+      "primary_reference": "evidence/pass13/operator_pilot/private_state.json"
+    },
+    {
+      "name": "seed_scope_explicit",
+      "passed": true,
+      "evidence": "Current pilot is original seed1 continuation; status/readme/report explicitly exclude a fresh independent sample.",
+      "primary_reference": "SIMULATION_STATUS.md"
+    },
+    {
+      "name": "complete_game_counts_zero",
+      "passed": true,
+      "evidence": "Current game/campaign/automated counts remain0; saved position has no terminal result.",
+      "primary_reference": "evidence/pass13/current_verification.json"
+    },
+    {
+      "name": "win_rates_unmeasured",
+      "passed": true,
+      "evidence": "Current status/report explicitly say no win rates; purposeful-opponent study remains planned.",
+      "primary_reference": "SIMULATION_STATUS.md"
+    },
+    {
+      "name": "physical_and_browser_scope",
+      "passed": true,
+      "evidence": "Current documents report0physical trials and native-browser verification unverified; DOM execution is bounded separately.",
+      "primary_reference": "SIMULATION_STATUS.md"
+    },
+    {
+      "name": "human_resources_and_information_boundary",
+      "passed": true,
+      "evidence": "Read actual profile and current documents: zero faction bonuses, actual Strategy hands, own-public-view actor inputs; private snapshots are audit-only.",
+      "primary_reference": "data/rules_profile.json"
+    },
+    {
+      "name": "edition_and_options_qualified",
+      "passed": true,
+      "evidence": "2024core/all130 identities,2014source map/card evidence, physical parity unverified, four optional systems off.",
+      "primary_reference": "data/rules_profile.json"
+    },
+    {
+      "name": "printable_hash_and_build_claims",
+      "passed": true,
+      "evidence": "Seven current PDF hashes match two-build receipt; packet44total/43copied parity remains scoped.",
+      "primary_reference": "evidence/SNAPSHOT_VERIFICATION.json"
+    },
+    {
+      "name": "helper_scope_qualified",
+      "passed": true,
+      "evidence": "Fresh helper parity and151retained+37/10clock DOM checks do not claim native-browser or concealed Strategy-hand support; current helper limitations are explicit.",
+      "primary_reference": "evidence/SNAPSHOT_VERIFICATION.json"
+    },
+    {
+      "name": "clean_extraction_actually_accepted",
+      "passed": true,
+      "evidence": "Actual clean receipt passes and pins e69567...; same implementation/runtime/source-free scope retained.",
+      "primary_reference": "evidence/pass13/clean_rebuild.json"
+    },
+    {
+      "name": "candidate_manifest_and_material_parity",
+      "passed": true,
+      "evidence": "Independent read-only837manifest-entry validation and128current material-file comparison;838archive files include manifest itself.",
+      "primary_reference": "evidence/pass13/clean_source_parity.json"
+    },
+    {
+      "name": "historical_validation_preserved_after_correction",
+      "passed": true,
+      "evidence": "Exact baseline validation restored with source hash; mixed interim648/seven-play snapshot retained separately; current650/544 unchanged.",
+      "primary_reference": "CHECKPOINT.json"
+    },
+    {
+      "name": "current_vs_historical_counts_clear",
+      "passed": true,
+      "evidence": "Current650fields and status are distinct from historical297sections/validation_history; old continuation sections explicitly historical.",
+      "primary_reference": "CONTINUATION.md"
+    },
+    {
+      "name": "planned_summer_not_counted",
+      "passed": true,
+      "evidence": "SUMMER_A_USA.json is a planned choice without accepted journal entry; actual saved phase is reinforcement_A_USA.",
+      "primary_reference": "evidence/pass13/operator_pilot/journal.json"
+    },
+    {
+      "name": "unadopted_design_control_not_game_result",
+      "passed": true,
+      "evidence": "One-SP weakness and15control proposal remain explicit; no adopted guard, balanced-strength claim or retroactive action replacement.",
+      "primary_reference": "evidence/pass13/operator_review_verification.json"
+    },
+    {
+      "name": "duration_release_and_save_claims_bounded",
+      "passed": true,
+      "evidence": "Current docs do not claim ten uninterrupted hours, full autonomous play, physical/browser testing or public release. Final guarded writeback follows this pre-save audit; candidate hash is not labelled final archive hash.",
+      "primary_reference": "evidence/pass13/REPORT.md"
+    },
+    {
+      "name": "limits_failures_and_author_provenance_retained",
+      "passed": true,
+      "evidence": "Current docs retain first-action note errors, replay failure, named source/branch gaps and policy incompleteness. Reviewer authored responses/Campaign; no independent full tactical-algorithm acceptance is claimed.",
+      "primary_reference": "research/pass13_release_claims_review.md"
+    }
+  ],
+  "check_counts": {
+    "checked": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "current_verified_counts": {
+    "unit_methods": 650,
+    "simulation_methods": 544,
+    "legacy_methods": 106,
+    "separately_scoped_current_review_methods": 97,
+    "operator_normal_plays": 8,
+    "operator_mandatory_phases": 6,
+    "exact_replay_records": 14,
+    "operator_completed_spring_turns": 1,
+    "operator_contracts": {
+      "play": 216,
+      "phase": 82,
+      "global": 4
+    },
+    "completed_1861_scenarios": 0,
+    "completed_campaigns": 0,
+    "automated_games": 0,
+    "physical_playtests": 0,
+    "win_rates": null,
+    "native_browser_verification": "unverified",
+    "seed_scope": "Same original seed1 continuation, not another sample"
+  },
+  "actual_saved_position": {
+    "seed": 1,
+    "turn": 2,
+    "phase": "reinforcement_A_USA",
+    "infantry": {
+      "USA": 17,
+      "CSA": 15
+    },
+    "sw": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "hands": {
+      "USA": 0,
+      "CSA": 0
+    },
+    "game_over": false,
+    "result": null,
+    "state_hash": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01"
+  },
+  "corrected_findings": [
+    {
+      "id": "historical_snapshot_provenance",
+      "before_checkpoint_sha256": "f5433d586ae1e028f01041007d9f09d918f28ba5ce123ab6e4488c380d6d2747",
+      "before": "validation_history[0] labelled Saved Library version13 / Pass12 but included interim Pass13 fields648/seven plays/pending final run.",
+      "correction": "Root restored an exact deep copy of the actual baseline_v13/CHECKPOINT.json validation as history[0] with source hash; retained the mixed interim row as history[1] with explicit pre-final Pass13 label.",
+      "verified_corrected": true,
+      "current_checkpoint_sha256": "9d9e13156d21aa9286d944901c19519ecd8e13937463eac45ab6b669f5110965",
+      "baseline_checkpoint_sha256": "5c02590fe5a856e4b4501de9b4ba5fa7ffeef6318cf7b9933d28d370ba2a8707",
+      "baseline_validation_equal": true,
+      "gameplay_changed": false
+    }
+  ],
+  "document_hashes": {
+    "SIMULATION_STATUS.md": "ccf1cee6f7f362dd6257b1456b25b37d7ac0b8dee69e27eb8c49b5fae62a8806",
+    "README.md": "0311dcce7bd2f0d7f4f035d38daeb6acef9f29f18aca604bf596ebd5f96a74f6",
+    "CHECKPOINT.json": "9d9e13156d21aa9286d944901c19519ecd8e13937463eac45ab6b669f5110965",
+    "CONTINUATION.md": "2ff90680b2864764fac826e47b25cdcd20027e7a74fe85b6df6fd1e34935a877",
+    "evidence/pass13/REPORT.md": "183d675fdb50284ab5210802daf797610217f8a4befb52e786f8e82739fc4b0f"
+  },
+  "receipt_hashes": {
+    "evidence/SNAPSHOT_VERIFICATION.json": "5dd201ee72dde4e4fa816c57f1635b3b19f8346cf348246bf750afda74371664",
+    "evidence/pass13/current_verification.json": "69013cfa57df8a26cb7fb8436e3b73a9a48f0638babffbe4ae11659f6480c325",
+    "evidence/pass13/operator_review_verification.json": "a0d3490b98297e964a10d111a481037480811a4e6623827e0b1cde9a727443f7",
+    "evidence/pass13/clean_rebuild.json": "ad3cc86db374754d92577540f519c98496f6d874415640637a3a19d0f65bfabf",
+    "evidence/pass13/clean_source_parity.json": "923b7d089f13b9eec0f8b52d13ad016fac567856be8bc41b44c067cfa854277a",
+    "evidence/pass13/operator_pilot/replay_current.json": "d6e3006e0f8f85473237f070b6c2cbd15ad02d39c312bd76b6648e5cff28f07d",
+    "evidence/pass13/root_review_results.json": "5a5834e9affd675836454bbb83cc0678a50b4794e88231cafcdd7c041704e38f",
+    "evidence/pass13/services_review.json": "6b58b248bd00f897a175f4b4c79287981e6b0184eb12d0d6dda298f8797a1a8f",
+    "evidence/pass13/military_review.json": "3db4c124006c14f932032bf60c8e8ed09ba1daeab640418ab46ab6989cfa38e3",
+    "evidence/pass13/naval_review.json": "7d2bc67cc95eead25a1676fd9b628552de79f0b3218e8778dc1a1c0f38051859",
+    "evidence/pass13/board_events_review.json": "e6a7e98f73047b9a7e0a4c07a00fcfd5a8cb27074fcdd9047cbfcdf73e929704",
+    "evidence/pass13/battle_response_review.json": "96a7bdc79e3e45e90f816dfde7de4eca9cfee03b58835de363cec8924f754899",
+    "evidence/pass13/division_live_review.json": "caf9f6303e5ecab5e0e23419912a570009c8df939efbea04dee178612d454bf6",
+    "evidence/pass13/board_events_review_strict.json": "37c526213b6c65cb6e862a2e1d74325feca3ed3ccbe1b57c7bb028d38526bf6d"
+  },
+  "other_source_hashes": {
+    "evidence/pass13/baseline_v13/CHECKPOINT.json": "5c02590fe5a856e4b4501de9b4ba5fa7ffeef6318cf7b9933d28d370ba2a8707",
+    "evidence/pass13/coverage_review.json": "3485e97253454b24e76010d401227d25da1997cbd2adceff3e09d973c7abd1c7",
+    "research/pass13_coverage_review.md": "0dcf24ce8d413201639a4ca04c990f1f348fb7e8263cd988a97c02abd62386bf",
+    "research/pass13_release_claims_review.md": "fff7badc1ed0a66a44b30949e1ddc085e7d9478e9c2c1f26bb10ceeb2ca384b5",
+    "evidence/pass13/operator_pilot/journal.json": "353ed9e1bdf8236688dbf739c4a27595d26d1ff34202fa639e484969bfed6460",
+    "evidence/pass13/operator_pilot/private_state.json": "b359bdc3cba7460aa5dae979fd65863d384cd46ce2b3b2cc21d85b9056cac5e7",
+    "evidence/pass13/operator_pilot/replay_initial_failure.json": "682450f574915f48c388b927ec1ad1edebb91e4577791f216ff7b6b7e777e46d",
+    "evidence/pass13/operator_pilot/SUMMER_A_USA.json": "a314fda99bd639abb8a841e2c9ba07225b971a2f71c11837005a0febdaabbd80",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/rules_coverage.json": "78589ea4127e7df83044166e1c2df8d5fb5e7b0703734ef10e5dc337698499bf",
+    "scripts/verify.py": "3f24f003e1ea77a05d1cb2e557abebe405331b4d37c08491cd752ac94d152907",
+    "scripts/verify_pass13.py": "d3ad809eb621de4c93ef5d170e20c9c18d1a602f6fcf0cfa1c8dd1cbef02d115",
+    "scripts/run_operator_pilot.py": "a24b81669ab2f574c65525dbc112385808dd9fd55c6595b3cf41a07a8ca8fdbc"
+  },
+  "test_source_hashes": {
+    "tests/simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/simulation/test_administration.py": "ae5489b4defdc545579501dce5904893cfa41bd9c81aa8582b7a4a315140edbb",
+    "tests/simulation/test_battle.py": "66e0d6110e26194f62c1e16f7cd1c673ddd791bbeace911eaf8b638a7694fff8",
+    "tests/simulation/test_board_events.py": "1a155cab204bcc6b66644d0ba949501ac3c57b37f93eb463b671334e17135797",
+    "tests/simulation/test_campaign.py": "d718cf03c2c2b5a16f169b01afb34f5dd7bbf844e48fec444678862a844350a8",
+    "tests/simulation/test_controller.py": "dd2ae1e652037924d65ccdab60df24d94f8650657d641efd018b50fb800aff60",
+    "tests/simulation/test_division_live.py": "8c5cb1d9fb29490a23c0b1be9e965a4f50dc0b218e733c0a16bf21012d6c8edb",
+    "tests/simulation/test_division_move.py": "a572f7dd30ed8de7e905400dc1812d3472881c5bdbd1570a458c4d1d8e923bdb",
+    "tests/simulation/test_event_adapter.py": "6458b6a740b0664d4b9fbc3dfd9317ce5dea6173afbf9a489001ec957c6d4dc9",
+    "tests/simulation/test_events.py": "278284d8acd9f91e6d427741871bcff4070cf9f990a2cc9e86777f10e2344c05",
+    "tests/simulation/test_graph.py": "3f1e059c779e66b59a6905aa9a1d52c95da04f9f7f6a1774b40c8539b084732a",
+    "tests/simulation/test_military.py": "e15f37d821fdb186e333fd444de20cbbcd5587aaf4c2fd74cc22362fded7eb0d",
+    "tests/simulation/test_naval.py": "b4b071141f25525bbda5b8a35b19d9c4ce7b95419b2cbfc59decd2c9fee37cdf",
+    "tests/simulation/test_naval_actions.py": "e9c4b8e4184e5e02a5f8ce1ce1b4f18a30c0fdb45e59fdfccf5791c6f1908945",
+    "tests/simulation/test_naval_retreat.py": "736a7c2ca0f821b7a9b4026edc8be10adfa39efbe92883e33c062f850f6f0e97",
+    "tests/simulation/test_phase_actions.py": "0404ab83784895049b889e9a0e3b660c61b124787ecf472427e095602e6bde79",
+    "tests/simulation/test_phases.py": "c81db7686baa2da7a9491364293373c2f8e44db0c16b6b4d2df51a8ad43655df",
+    "tests/simulation/test_planner.py": "645acbab2fdb1f1b215466405a685bdbf42affacc47e833bcbcca1284c259033",
+    "tests/simulation/test_political_action.py": "2339465f90ae5a2a73d003f3a9ff551566e09f4db03ce40ff48e242ea6c74766",
+    "tests/simulation/test_reinforcements.py": "44b217a1c760f228ed03397ed074ae4333a87d85cfd24f981349dc1a74426c92",
+    "tests/simulation/test_reorganization.py": "7080dd2080465d5a631572a3955391b0b2853480f3d10311760a0a9f9ed88895",
+    "tests/simulation/test_response_policy.py": "c35e3f9767119e62164b20e3804e211c810907c894ccaaaf4fb6403abc4ff2da",
+    "tests/simulation/test_responses.py": "260fcb5d0e8a4af03d88d9c174496673fa664e9947a4e5ece9c8071068f588d9",
+    "tests/simulation/test_runner.py": "e84e9cf141b7d3716f3d37a353543f954f03d11dba183870c9dd0ab35d3bd209",
+    "tests/simulation/test_services.py": "271eb133a1e975f55889350a1c7ba66a320b50dc7e7eeaf1cd448c29617233b4",
+    "tests/simulation/test_state_control.py": "13cef5677770b10e00d0e3f137e3fe23fa2ca531f23ea0b2fdedd717c9c904b4",
+    "tests/simulation/test_state_turns.py": "7b0f62d4566f41a233d2131e78e09f9f60adbad6e673b04a0d5407cc9cb29f0b",
+    "tests/simulation/test_supply.py": "78051548ca64edca57a1c7860094aca71dc7a2df415e4122b0c053bbff0dc66d",
+    "tests/simulation/test_turn_integration.py": "b81d406eeb4e6d587691d6cff8d20404993ef772a0f4fe2db2a1ff2a510137dc",
+    "tests/simulation/test_victory.py": "3d45d9300488328b500a8bdf3128bb045d02e5a0d4f67e4104f6007918735d2d",
+    "tests/test_combat.py": "b5a713f6144d87101037c02b48c7101190590af14b0e46ad48a48669970f1dcf",
+    "tests/test_formation_search.py": "f614b467eba676f111fe336dacd8c1955861ee4dde04ae08c07c80e44df53665",
+    "tests/test_helper_metadata.py": "c47a3298513ea442f6d597708c7c36393ed84d74cec0d3e3d080bb61dab6019b",
+    "tests/test_naval_choice.py": "b6a3acf037f754f6297311e7d7e75834585cabcf6bbaf8bc9812df6cafc90964",
+    "tests/test_phase_math.py": "c89b8c597c483e2aa15d8e09a577de6fb07ecd1422080fa29e7378923565c793",
+    "tests/test_policy.py": "e348c9b757224b8cd4254456700fe1e5a6250044fcf19ecc38c0faec2646e980",
+    "tests/test_response_retention.py": "17f78469e171bfac36b433dfd53e4381fe4eed3668f88f4f8726e7d6548ec293"
+  },
+  "receipt_source_currency": [
+    {
+      "path": "evidence/SNAPSHOT_VERIFICATION.json",
+      "sha256": "5dd201ee72dde4e4fa816c57f1635b3b19f8346cf348246bf750afda74371664",
+      "bound_file_count": 13,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/current_verification.json",
+      "sha256": "69013cfa57df8a26cb7fb8436e3b73a9a48f0638babffbe4ae11659f6480c325",
+      "bound_file_count": 46,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/operator_review_verification.json",
+      "sha256": "a0d3490b98297e964a10d111a481037480811a4e6623827e0b1cde9a727443f7",
+      "bound_file_count": 17,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/clean_rebuild.json",
+      "sha256": "ad3cc86db374754d92577540f519c98496f6d874415640637a3a19d0f65bfabf",
+      "bound_file_count": 13,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/clean_source_parity.json",
+      "sha256": "923b7d089f13b9eec0f8b52d13ad016fac567856be8bc41b44c067cfa854277a",
+      "bound_file_count": 0,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/operator_pilot/replay_current.json",
+      "sha256": "d6e3006e0f8f85473237f070b6c2cbd15ad02d39c312bd76b6648e5cff28f07d",
+      "bound_file_count": 46,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/root_review_results.json",
+      "sha256": "5a5834e9affd675836454bbb83cc0678a50b4794e88231cafcdd7c041704e38f",
+      "bound_file_count": 6,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/services_review.json",
+      "sha256": "6b58b248bd00f897a175f4b4c79287981e6b0184eb12d0d6dda298f8797a1a8f",
+      "bound_file_count": 4,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/military_review.json",
+      "sha256": "3db4c124006c14f932032bf60c8e8ed09ba1daeab640418ab46ab6989cfa38e3",
+      "bound_file_count": 5,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/naval_review.json",
+      "sha256": "7d2bc67cc95eead25a1676fd9b628552de79f0b3218e8778dc1a1c0f38051859",
+      "bound_file_count": 4,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/board_events_review.json",
+      "sha256": "e6a7e98f73047b9a7e0a4c07a00fcfd5a8cb27074fcdd9047cbfcdf73e929704",
+      "bound_file_count": 6,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/battle_response_review.json",
+      "sha256": "96a7bdc79e3e45e90f816dfde7de4eca9cfee03b58835de363cec8924f754899",
+      "bound_file_count": 4,
+      "all_current": true,
+      "mismatches": []
+    },
+    {
+      "path": "evidence/pass13/division_live_review.json",
+      "sha256": "caf9f6303e5ecab5e0e23419912a570009c8df939efbea04dee178612d454bf6",
+      "bound_file_count": 7,
+      "all_current": true,
+      "mismatches": []
+    }
+  ],
+  "read_only_candidate_comparison": {
+    "candidate_archive_sha256": "e69567e7f5a32c4ee765c1bf1711a7737638399cffefd7f34bf67ea9546b33a6",
+    "manifest_entries_checked": 837,
+    "manifest_hash_failures": [],
+    "archive_file_count": 838,
+    "source_data_script_test_player_files_compared": 128,
+    "current_differences": [],
+    "scope": "Read-only candidate hash/manifest/current file comparison. No games, test suites, builds or clean extraction rerun."
+  },
+  "current_pdf_hash_comparison": [
+    {
+      "file": "For_the_People_Battle_Aid.pdf",
+      "expected_sha256": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+      "current_sha256": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Bot_Rules.pdf",
+      "expected_sha256": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+      "current_sha256": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Confederate_Dispatches.pdf",
+      "expected_sha256": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+      "current_sha256": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Event_Guide.pdf",
+      "expected_sha256": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+      "current_sha256": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Print_and_Play.pdf",
+      "expected_sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498",
+      "current_sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Quick_Reference.pdf",
+      "expected_sha256": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+      "current_sha256": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Union_Dispatches.pdf",
+      "expected_sha256": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+      "current_sha256": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+      "two_fresh_builds_byte_identical": true
+    }
+  ],
+  "original_supplied_module_sha256": "a0ce1251e7858f48f68e2274ddb1a508a2557f77540681946d64e21fc3455224",
+  "audit_execution_notes": [
+    {
+      "kind": "collector setup error",
+      "detail": "Initial unittest discovery specified an importable top-level directory although tests is not that package, raising ImportError before count collection. Corrected standard discovery counted650/544/106 without running cases.",
+      "engine_rule_defect": false
+    },
+    {
+      "kind": "baseline source correction",
+      "detail": "An initial equality comparison targeted the working ZIP after it had become Pass13 candidate e69567..., so it was not treated as a v13-source comparison. Accepted comparison uses actual baseline_v13/CHECKPOINT.json.",
+      "engine_rule_defect": false
+    }
+  ],
+  "provenance": {
+    "reviewer": "responses_engine",
+    "reviewer_authored": [
+      "src/simulation/responses.py",
+      "src/simulation/response_policy.py",
+      "src/simulation/campaign.py"
+    ],
+    "full_tactical_algorithm_independently_audited_by_this_receipt": false,
+    "same_engine_runtime": true,
+    "external_publication_or_schedule_services_queried": false,
+    "claims_review_only": true
+  },
+  "limits": [
+    "Manual source/document/receipt review and read-only hash/count checks; not a new game or physical test.",
+    "Registered-method count independently corroborates the execution receipt; it is not another execution or650games.",
+    "Clean tested candidate837manifest entries/128material-file parity are distinct from later final metadata/receipt additions.",
+    "Later guarded save confirmation and nonfunctional original_integrity.json are outside this pre-writeback receipt.",
+    "Unattended paper-policy completion, all relevant branches, complete1861ending/campaigns and strength studies remain unaccepted."
+  ]
+}

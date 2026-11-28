@@ -1,0 +1,34 @@
+{
+  "public_view_hash": "6c97cc7d589992f5b27a4d9b4a914a1bb00dc7f56e433d60ab7fc3fee0886e1f",
+  "kind": "politics",
+  "side": "USA",
+  "card_number": 35,
+  "use": "OC",
+  "purpose": "POLITICS",
+  "target": "Charleston, WV",
+  "objective": "Charleston, WV",
+  "payload": {
+    "targets": ["Charleston, WV"]
+  },
+  "policy_reason": {
+    "priority": "Finish the live Charleston,WV political-control objective on its final permitted normal play. No compulsory play, certified immediate win, immediate automatic-defeat/capital crisis or threatened Army/essential-link crisis overrides it. With one own and one opposing card remaining, inspect expiring political gains first; no legal guaranteed state-threshold rescue or harmful enemy-PC removal is available from this actual1OC hand. Follow-through under specification3.6 therefore selects the useful legal PC at supplied occupied Charleston before the new Dispatch's EVENT, POLITICS, NAVAL, SUPPORT, ATTACK purposes.",
+    "public_wv_review": "The public board has CSA PC at Franklin,WV and Grafton, both without enemy or friendly infantry, and1USA infantry at still-neutral Charleston,WV. Other WV spaces remain neutral. The official threshold is4. An ordinary1OC PC cannot flip either hostile marker without friendly supplied infantry there, and a Division from Charleston cannot enter hostile-controlled spaces in still-neutral WV under5.42. One additional empty neutral-space PC or one additional1SP occupation cannot guarantee withholding the two spaces a potentially payable opposing2+OC could add; the last opposing card identity is unknown. Do not certify either a forced Confederate threshold or a guaranteed Union prevention.",
+    "candidate_comparison": "The existing objective's occupied-space PC is legal and completes an actual control gain. Franklin/Grafton hostile-PC removal is filtered as ineligible under the current occupation and Division restrictions. A new neutral-space PC elsewhere would expose an empty marker to12.1.3's first-control cleanup while leaving the selected occupied-space objective unfinished; it does not prove threshold prevention. Moving or fortifying cannot be combined with this PC function. The potential Elite Units event on card35 is useful for the Army of the Potomac but does not outrank the live useful objective under the printed turn priority.",
+    "payment": "Spend the only actual held card35 as1OC for exactly one PC marker. Its Elite Units event does not fire, no marker is placed on the Army, and no replacement Strategy card is drawn. No response reservation, second ordinary action or extra Dispatch reveal is created.",
+    "stop_and_objective": "Place USA PC at Charleston,WV, stop, and clear the achieved objective. This is the second and final normal play of its commitment; do not refresh it. No force moves. There is no immediate state-control award, SW effect, additional protected space or guarantee that the last enemy play cannot change the board."
+  },
+  "source_checks": {
+    "information_boundary": "Used only the freshly updated own public_USA_current.json, the actual last own card35, public opponent count1 and public plays/board, plus previously read public policy and official rules. No CSA choice file, private target plan, hand identity or future random value is used. CSA's two public WV PCs are sufficient to assess the visible threat without guessing the next card.",
+    "actual_position": "Turn1 strategy, current sideUSA, completed normal rounds USA3/CSA3. USA103(+), CSA96(-). The face-up USA-14 Long War orders EVENT/POLITICS/NAVAL/SUPPORT/ATTACK, CENTER/WEST/EAST, descending name ties, steady24. Live objective Charleston,WV has1normal play remaining. No tie requiring the new theatre/name order remains after the objective priority.",
+    "pc_legality": "11.3A allows an OC PC in a space containing supplied friendly infantry; Charleston has1USA infantry and no enemy PC, SP or fort. The USA capital is not displaced, and one1OC permits exactly one placement. The space is a neutral Border State space rather than an original enemy state. No event-only PC permission or restriction is substituted for this OC.",
+    "positive_loc": "Charleston,WV retains actual Union naval control on the Ohio drainage and is an8.2 port supply source. The two new enemy PCs at inland Franklin/Grafton do not introduce a fort or ironclad on that naval path. An independent land/rail path also remains Charleston-Parkersburg-JacksonOH-WashingtonOH-Cincinnati through neutral/friendly spaces; neither new enemy PC lies on it. The lower-Mississippi New Orleans/Columbus forts and Dover do not deny this Ohio route. This is a positive LOC claim, not reliance on8.3 Division battle-supply treatment.",
+    "phase_limits": "Political control is not state control. At the later actual Political Control Phase, in-supply infantry would also place PC under11.1 if still present, but this paid play secures it now rather than assuming the intervening enemy decision is harmless. If the Confederacy later first controls WV,12.1.3 removes opposing PCs except in spaces containing opposing SPs or forts; the current occupied Charleston PC therefore has the printed retention condition if its infantry survives. No future control/retention is assumed regardless of casualties, removal events or movement.",
+    "emergency_limit": "Both capitals and the Union Army remain intact; Manassas's direct crossing into fortified Washington remains prohibited. The exposed Charleston1SP is the same recorded baseline weakness as USA003. This action does not retroactively strengthen it or adopt a new safety rule. A possible enemy battle or state gain is not an automatic game defeat. Because an opposing card remains, project no unknown final enemy play as a certain compulsory effect.",
+    "effects": "Immediate effect is only the USA PC placement and spending/discarding card35. No resource, fort, capital, Army or battle SW change occurs. No state threshold is achieved by this single USA marker. Actual following enemy play and end-turn checks remain unresolved.",
+    "references": [
+      "docs/DESIGN_SPECIFICATION.md sections3.3-3.6,4,5 POLITICS and6",
+      "data/module_cards.json card35 and data/event_policy.json card35",
+      "research/rules_2024_layout.txt rules5.42,6.6,8.1-8.3,11.1,11.3 and12.1.3-12.1.4"
+    ]
+  }
+}

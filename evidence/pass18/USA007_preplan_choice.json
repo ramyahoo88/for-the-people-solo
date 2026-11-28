@@ -1,0 +1,65 @@
+{
+  "public_view_hash": "133b447db7e7243d30fdbcb6a9e61cb20f57b081549ee583d82c7018656864d1",
+  "kind": "move",
+  "side": "USA",
+  "card_number": 13,
+  "use": "OC",
+  "purpose": "ATTACK",
+  "target": "Winchester, VA",
+  "objective": "Winchester, VA",
+  "payload": {
+    "kind": "CORPS",
+    "origin": "Washington, DC",
+    "commander": "Pope",
+    "infantry": 6,
+    "cavalry": [],
+    "companions": [],
+    "steps": [
+      {"action": "move", "destination": "Frederick", "edge_id": "east:0089", "mode": "road"},
+      {"action": "move", "destination": "Harpers Ferry", "edge_id": "east:0017", "mode": "rail"},
+      {"action": "move", "destination": "Winchester, VA", "edge_id": "east:0091", "mode": "road"}
+    ]
+  },
+  "policy_reason": {
+    "priority": "No held Special Event is compulsory and no certified immediate win, certain automatic-defeat/capital crisis or threatened Army/essential-LOC loss precedes the Dispatch. The prior WVcommitment is actually cleared, with four USAmarkers still present but the state check pending. Three cards remain on each side, so the expiring-gain shortcut is absent. New USA-07A Decisive Opening orders ATTACK,CAMPAIGN,MANEUVER,POLITICS,SUPPORT, EAST/CENTER/WEST,ascending names,press18. Select an actual payable qualifying attack rather than a later command, concentration or PCfunction.",
+    "affordable_capabilities": "Actual hand13(2OC),4(1OC),107(1OC)can activate Pope or Burnside on2OC. No held3OC/eligible naval event permits ordinary naval movement, McDowell's Army, Buell,Butler,Fremont,Halleck,Rosecrans,Banks or McClellan. There is no Campaign left. McClellan is still the protected highest-Pnoncommander, and McDowell is still Army commander; neither moves under a subordinate activation. Division entry into hostile original-CSA spaces is prohibited, so the1/2OCgeneral-free alternatives cannot be manufactured as these attacks. Card4CostlyMistake has no eligible enemy Army marker; Manassas is still a Corps concentration.",
+    "bounded_targets": [
+      {
+        "target": "Richmond",
+        "tier": 4,
+        "assessment": "Highest useful EASTunspent resource/capital, now defended by1infantry plus Stuart1cavalry and a fort. Initial strongest payable Pope6cannot pass the direct route's earlier Manassas battle; its permitted alternate through Winchester/Strasburg encounters the legal Manassas interceptor. The cheap Burnside5can approach by Franklin-Staunton-Charlottesville-Gordonsville-Hanover, but ends at Richmond without a friendly/neutral LOC through those still-hostile intermediate PCs. Its actual Medium assault is offense0,no ratioDRMbelow3:1,Stuartdefense2+fort2+out-of-supply2=defender6, giving no surviving occupation wins. Even a deliberately optimistic supplied Pope6final3/4protected-Medium capital forecast would be only8/36, below18; this upper bound is not represented as actual supplied route permission. Both initial forces fail; no third affordable eligible regular formation exists. Other distant resources/ports/gates have no presently payable complete attack or safe promised next activation from this hand; they are filtered rather than promoted by assuming a future3OC/event."
+      },
+      {
+        "target": "Manassas",
+        "tier": 5,
+        "assessment": "An enemy7-SPconcentration with four regular generals. Bragg and JJohnston now tie at the highest political8; use the legal stronger JJohnston defense2for the conservative public defense assessment, not the old Bragg-onlyD0input. Strongest payable Pope6would fight Medium13at final1/2,no ratioDRM:9/36surviving formal occupation, below18. Burnside5at final0/2is only4/36even before its route's credible interception obstacle. Both fail and no affordable third regular attacker improves the package. A companion never adds a Corps battle rating."
+      },
+      {
+        "target": "Winchester, VA",
+        "tier": 5,
+        "assessment": "Favorable now-leaderless1CSAinfantry, after the public JJohnston departure. Pope6fromWashington qualifies on the uncontested three-step northern entry route with36/36conditional ordinary surviving occupation. Burnside5is the initial cheaper/equal-cost alternative but both its shortest and one distinct alternative route pass Strasburg, where a legal JJohnston-led Manassas interception makes the battle unacceptable; it is rejected without assuming failed enemy interception. Choose the qualifying Pope plan. Winning this battle removes the actual enemy infantry; a later real held1OCmay convert the supplied occupation, count the valley space as two toward future VAcontrol and break the full-CSA-three-valley-space attrition-source condition. No current VAthreshold or SWvalue is invented."
+      }
+    ],
+    "force_and_companion": "Carry the full6-SPfield package with Pope; the target has an enemy SP, so no light package is eligible. PopeP4has no eligible optional companion at Washington with political rating at most4. Banks/RosecransP5,HalleckP6,McDowellP6and McClellanP10cannot be smuggled along; the last two also have protected Army roles. Leave5infantry and five generals in the Army at Washington, with McDowell/McClellan unchanged. This satisfies ArmyG<=S+3, retains the Army and capital guard, and leaves its actual commander/subordinate/fort defense intact.",
+    "payment": "Spend actual13Missouri Guerrilla Raids as2OC. It is the only held card that can pay Pope's strategy2; neither1OCcan perform this identical function. Its CSAevent does not fire and removes no Union PC. There is no held usable Union response or alternate same-action payment to preserve. The choice consumes the sole remaining2OCand therefore reduces future voluntary Corps flexibility; do not promise another Corps activation from the remaining1OCcards.",
+    "route_and_stop": "Use the recorded Washington-Frederick-HarpersFerry-Winchester route,3ordinary Corps MP. Make no pickup/drop, PCconversion, extra general transfer or rail bonus. Frederick's existing USA1prevents an ordinary enemy interception into that space; Manassas is not road/rail-adjacent to HarpersFerry or Winchester. Resolve actual target entry responses and battle, then stop at the named objective with survivors even if formal continuation is available. A Corps cannot convert PCwith movement. Keep the one-space objective for at most one remaining normal play if the actual surviving supplied occupation still supports a useful1OCpolitical follow-through; otherwise clear it immediately. No unrelated advance through Strasburg is appended."
+  },
+  "source_checks": {
+    "information_boundary": "Only fresh own public_USA_current.json, actual own hand[13,4,107], public opponent count3,current revealed board/generals, public policy/card/rules and pure MapGraph source queries were used. The public CSA63reorganization is used only as its current visible result. No opposing public view, private history, coordinator file, future plan, hidden card or RNG was inspected.",
+    "actual_state": "Turn2strategy,current_sideUSA,normal roundsUSA2/CSA2,SW103(+)/103(+). Washington11infantry/sixgenerals/Army/fort; Grafton5/Burnside/Buell; Winchester1CSAinfantry/no general/no fort; Manassas7infantry/Beauregard,Bragg,Smith,JJohnston/no Army; Richmond1infantry+Stuart1/fort. StateWVremainsCSA despite four current USAmarkers; no premature state gain is used as a resource.",
+    "selected_battle_inputs": "Actual land Corps6Pope versus1leaderless CSAinfantry, total7=Medium, ordinary non-resource/non-capital Winchester, no fort, supplied attacker and defender. Popeoffense1plus5:1-or-greater ratio4=final attacker5; defender0. No subordinate,cavalry-intelligence,elite,fort,amphibious or interceptionDRM applies. At6:1this is below the10:1overrun threshold and must use the actual CRT.",
+    "selected_36_pair_tally": "For final5/0Medium, the attacker's modified6-11results inflict printed2/2*/3*losses; the defender's unmodified1-6all inflict printed1attacker loss. Printed defender losses always exceed printed attacker losses, so the attacker formally wins36/36. Actual defender damage is capped to its1SPand it is eliminated; the attacking6lose1and retain5in every ordinary pair. This is conditional on the stated battle actually occurring unchanged, not immunity to a held enemy event. Rule7.72exempts the attacker from general-casualty rolls at odds3:1or greater, so this unchanged6:1battle cannot kill Pope and must not roll a fictional attacker general casualty. Any possible Pope casualty is expressly conditional on an actual response changing the forces/odds or otherwise invoking a real printed exception; recalculate only from those changed facts and never create a free replacement general. Resolve real battle dice and any actual printed stop. The surviving infantry still permits the stated1OCcontrol follow-through if its actual LOC survives.",
+    "burnside_route_rejection": "Initial alternate formation Burnside5with legal Buell companion must use Grafton-Franklin-Strasburg-Winchester(3MP), or one distinct alternative Grafton-Franklin-Staunton-Strasburg-Winchester(4MP). Both first expose the force at Strasburg to Manassas's legal6-SPCorps interception. With current highest-Ptie the enemy can select JJohnstonD2, add interception2and actual attacker-out-of-supply2, final defender6against Burnsideoffense0. The intermediate route has no friendly/neutral LOC: hostile Franklin/Staunton PCs block backtracking and the enemy WinchesterSPblocks the Harpers route. Medium5vs6at0/6produces0/36formal occupation wins. No assumption about the unseen enemy card or actual interception roll is needed for this conservative route failure. No additional detailed route beyond the shortest and this one alternative is used to approve Burnside.",
+    "selected_positive_loc": "At Winchester the force's own occupied space is excepted from the intermediate-control requirement; its road to USA-PC HarpersFerry then friendly Frederick and Washington provides the actual8.1LOC. HarpersFerry is empty but still USA-controlled, so its absence of a garrison does not presently erase this route. Washington also has its independent positive Baltimore-WilmingtonDE-Philadelphia northern rail LOC. The selected source and endpoint are positively supplied; no8.3Division exception is invoked.",
+    "future_risks": "The new Corps may face a later Manassas activation or a cut of empty HarpersFerry; this is not certified security. Arrival LOCdoes not promise an unchanged future LOC, and the remaining1OCcards cannot recreate a lost2OCactivation. If the next public reply defeats or isolates the occupation, reassess and clear the objective as required. The current common endpoint screen has no adjacent10:1automatic overrun or certain Army attrition at Winchester. Moving6out of Washington leaves an actual5-SPfortified Army rather than an empty capital; it does not claim every Union position is protected.",
+    "effects_and_timing": "Only actual movement/battle casualties and legitimate response effects may occur now. No PC is placed by entry, no resource or fort is captured at this target, and a Medium battle awards no large-battle SW. Any later Winchester PC, valley effect or VAstate contribution requires its actual paid/phase placement. No additional Strategy card or Dispatch is drawn by this activation.",
+    "references": [
+      "docs/DESIGN_SPECIFICATION.md sections3-6and ATTACKpurpose",
+      "docs/FORCE_PROCEDURE.md sectionsB-F",
+      "docs/REACTIONS.md interception and stopping",
+      "data/module_cards.json anddata/event_policy.json cards13,4,107",
+      "research/rules_2024_layout.txt rules5.22,5.29,5.32-5.36,5.72-5.73,5.81,7.31-7.44,7.53,7.7-7.10,8.1-8.2,8.4and11.3",
+      "data/simulation/map_east.json; pure MapGraph connectivity/source-ID queries"
+    ]
+  }
+}

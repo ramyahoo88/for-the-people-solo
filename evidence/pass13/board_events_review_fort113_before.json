@@ -1,0 +1,11 @@
+{
+  "finding": "WashingtonDefenses incorrectly required full2/3fort branch quantity",
+  "source_code_sha256": "4875f176491f79203c4528507e7d10e792fb8b57747abf19c461287a88a54ccc",
+  "reproduction": "Independentposition(113);USAEC113choicesbranchany_two,targets[Cincinnati]",
+  "expected": "One legal fort permitted; officialQ&A8/2004 identifies listed numbers as maxima",
+  "observed": "ValueError: Washington Defenses requires its full selected printed fort quantity",
+  "source": "https://forthepeopleqa.wordpress.com/qa/",
+  "primary_source_opened_2026_11_25": true,
+  "fix_owner": "event_engine",
+  "scope": "Confirmed event-effect defect; no full game claim"
+}

@@ -1,0 +1,52 @@
+{
+  "side": "USA",
+  "public_view_hash": "0d2d8edfaef6a9a4f2496d9fbe141868e64f2190d870678a35ba9659a820c5a7",
+  "phase": "reinforcement_B_USA",
+  "phase_choices": {
+    "strategic": [
+      {
+        "origin": "Zanesville",
+        "destination": "Washington, DC",
+        "infantry": 3,
+        "mode": "ordinary"
+      }
+    ]
+  },
+  "policy_reason": {
+    "reassessment": "Read the actual post-both-arrivals public position before selecting StepB. USA has35infantry, Washington12, Zanesville6, Urbana4; CSA has28infantry and Manassas3. No public capital/Army crisis or active objective displaces the stated useful Army concentration need. Washington's fort,12infantry and positive eastern LOC remain intact; a speculative enemy battle is not a certain capital capture. The exposed CharlestonWV1and the useful coastal garrisons are not promoted into invented Army emergencies or arbitrary reserve deficits.",
+    "ranked_need": {
+      "destination": "Washington, DC",
+      "army": "Army of the Potomac",
+      "current_infantry": 12,
+      "current_cavalry_sp": 0,
+      "required_total_infantry": 15,
+      "remaining_deficit": 3,
+      "basis": "Retain FORCE I's provisional ordinary useful-Army goal15minus cavalrySP. This is an existing Army and needs exactly3additional infantry. No future Strategy card, arriving general identity or promised operation enters this need."
+    },
+    "donor_order": "Among eligible sources with no higher-priority current need or organizational/soft guard, Zanesville has6removable infantry, Urbana4, Pittsburgh2, then the smaller eligible stacks. The rule first compares donor need priority and greatest removable surplus; Zanesville therefore wins before theatre/name ties. Its source stack has no general, Army, fort, capital or current objective-essential-gate role requiring a retained infantry floor. The choice nevertheless moves only3and leaves3there. Do not strip a named threatened field force or the capital to fill an ordinary concentration.",
+    "exact_quantity": "Transfer min(destination deficit3, Zanesville removable surplus6, actual Union capacity15)=3. After this move the destination deficit is0, source infantry3and unused strategic capacity12. Stop the satisfied need. There is no other stated concrete deficit that justifies another transfer; do not invent a reserve requirement or spend the remaining capacity merely because it exists.",
+    "movement_identity": "Move only3unmoved infantry already present in Zanesville at the start of this actual StepB. No general, cavalry, Army marker or arriving future unit moves. There is one source and one transfer, so no incoming piece is reused as a donor.",
+    "expected_result": "After this choice alone Washington has15infantry with its existing Army/commander and Zanesville has3; Urbana stays4and every other formation is unchanged. Total USA infantry remains35, no SW changes, strategic usage is3of15. No card is spent or drawn."
+  },
+  "source_checks": {
+    "information_boundary": "Only current own public_USA_current.json at reinforcement_B_USA, previously authorized public rules/policy and static map/API sources were consulted. Current own hand is empty and opponent card count0before the deal. The current visible CSA placements are public evidence, not a view into that faction's hand or next decisions. No blind general identity, Strategy deck order or future die is used.",
+    "exact_api": "StrategicTransfer fields are origin, destination, infantry and mode. phase_choices.strategic is the ordered list of those records. Mode ordinary requests the actual friendly railroad route; no unneeded army_loc or naval exception is invoked. Route proof is retained separately for review rather than adding unsupported constructor fields to the typed transfer.",
+    "route": {
+      "status": "positive all-friendly rail witness",
+      "spaces": ["Zanesville", "Coshocton", "Pittsburgh", "Johnstown", "Lewistown", "Harrisburg", "York", "Baltimore", "Washington, DC"],
+      "edge_ids": ["center:0032", "center:0036", "east:0001", "east:0002", "east:0003", "east:0005", "east:0008", "east:0018"],
+      "mode": "rail on every edge",
+      "checks": "Each actual path space is USA-controlled by current or implicit PC and free of CSA SP/fort. All links are available on turn2. This route bypasses all Confederate-controlled WV spaces and the B&O special connection. It needs no neutral-space receipt exception, naval movement, Running the Guns, future construction or optional Railroad Logistics rule."
+    },
+    "positive_supply": "Zanesville has a friendly rail LOC through ColumbusOH to the northern exit at Sidney. Washington has a friendly rail LOC via Baltimore-WilmingtonDE-Philadelphia to the northern map-edge exit. Both are supplied, and the transfer also has the specific all-friendly railroad origin-to-destination witness above; unrelated endpoint supply alone is not offered as a route proof.",
+    "organization_and_capacity": "Zanesville6minus3leaves3and no stranded general. Washington12plus3equals the actual15-SP Army capacity with cavalry0; current general density is legal. Strategic transfer count3is within the ordinary Union15-SP limit under10.22. The phase API's unmoved-source budget must mark the three original Zanesville infantry once. No arrival, general or future transfer is manufactured.",
+    "stopping_rule": "FORCE I.4 stops a need when filled, and I.3/5 require actual donor/route legality. I.1 requires a stated concrete non-Army/secondary deficit; none is invented for the seven mandatory regional surplus infantry left in Zanesville/Urbana. Unused12capacity expires under10.22. The choice is therefore exactly one3-SP transfer, not the engine's former empty smoke option and not a15-SP capacity-filling exercise.",
+    "references": [
+      "docs/FORCE_PROCEDURE.md sectionI.1-I.5",
+      "docs/DESIGN_SPECIFICATION.md section8",
+      "research/rules_2024_layout.txt rules10.21-10.24 and5.29/5.34",
+      "src/simulation/reinforcements.py StrategicTransfer,strategic_route,_source_support andresolve_strategic_movement",
+      "data/simulation/map_center.json and map_east.json; previously witnessed pure MapGraph route IDs"
+    ]
+  }
+}

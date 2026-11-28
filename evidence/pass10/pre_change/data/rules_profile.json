@@ -1,0 +1,46 @@
+{
+  "profile_id": "GMT2024-core-130-actual-cardfaces",
+  "status": "Development baseline; source differences explicitly retained",
+  "rules_edition": "GMT Rules of Play 2024 Edition",
+  "rules_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+  "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+  "strategy_cards": {
+    "included_ids": "1-130",
+    "normal_hands": true,
+    "extra_bot_strategy_cards": 0
+  },
+  "optional_general_capabilities": false,
+  "optional_cavalry_replacements": false,
+  "railroad_logistics": false,
+  "operations_queue": false,
+  "faction_bonuses": {
+    "SP": 0,
+    "actions": 0,
+    "SW": 0,
+    "movement": 0
+  },
+  "paper_bot_hand": "Open for the operator; human hand remains unavailable to bot decisions",
+  "helper_scope": "Dispatch drawer, original event guidance, objective note/manual two-play counter and save/load only",
+  "source_precedence": [
+    "Declared official rules and applicable verified official corrections",
+    "Actual physical card face under those rules",
+    "Supplied module metadata as source evidence, not executable authority"
+  ],
+  "card_face_boundaries": {
+    "39": "Use printed geography; historical Q&A Delaware versus card Maryland is flagged, not silently adopted.",
+    "40": "Use actual per-space cap; module XML lost a word and is not an authority.",
+    "102": "Use actual face's printed interception range, not abbreviated manifest wording.",
+    "114": "Use the geography on the actual physical card: module face says Washington DC, publisher-linked list says Union capital anywhere. Do not mix profiles.",
+    "42": "Kentucky Anarchy actual face removes it when event played; narrative omission does not make it an ordinary discard.",
+    "71": "Actual face permits blockade+1 OR amphibious+2; abbreviated module XML omits second option and is not authoritative.",
+    "69": "Actual face permits blockade+1 OR amphibious+2; module XML omits amphibious option. Policy already includes both; do not narrow to XML."
+  },
+  "land_fort_mutual_elimination_profile": "fort_survives; documented inference, alternate sensitivity available",
+  "campaigns_supported_as_policy": [
+    "Campaign starting 1861",
+    "1861 scenario subject to simultaneous-victory ambiguity"
+  ],
+  "full_campaign_engine": false,
+  "map_graph_complete": false,
+  "balance_validated": false
+}

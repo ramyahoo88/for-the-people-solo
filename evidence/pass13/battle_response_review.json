@@ -1,0 +1,22 @@
+{
+  "scope": "Independent source-grounded paid response/battle input contracts; no completed game",
+  "tests_run": 4,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "full_games": 0,
+  "source_question": {
+    "card": 105,
+    "question": "Does reducing an Army commander rating by2 allow negative ratings?",
+    "status": "No retrieved primary ruling; material below-zero branch now blocks",
+    "before_observed": "battle._rating silently clamped max(0,rating-commander_penalty)",
+    "pre_fix_whole_file_sha256": null,
+    "pre_fix_hash_note": "Reviewer did not capture a whole-file digest before author corrected; no invented digest"
+  },
+  "hashes": {
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "research/pass13_battle_response_review.py": "f2c61247b074b91e8ba2d1f8cf0c3c405186676be43f439f5dd9c740c140fb5c",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a"
+  }
+}

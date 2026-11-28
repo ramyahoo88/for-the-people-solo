@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T22:00:21.350551+00:00",
+  "passed": true,
+  "status": "actual_partial_prefixes_and_terminal_metadata_reconciled_without_game_changes",
+  "actual_prefix_cases": [
+    {
+      "accepted_prefix": 14,
+      "state_turn": 2,
+      "state_phase": "reinforcement_A_USA",
+      "metrics": {
+        "complete_games": 0,
+        "completed_operator_scenarios": 0,
+        "automated_games": 0,
+        "full_campaigns": 0,
+        "new_games_from_replay": 0,
+        "normal_plays_current_turn": 0,
+        "normal_plays_total": 8
+      },
+      "opaque_state_hash_unchanged": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01",
+      "idempotent": true
+    },
+    {
+      "accepted_prefix": 38,
+      "state_turn": 3,
+      "state_phase": "reinforcement_B_USA",
+      "metrics": {
+        "complete_games": 0,
+        "completed_operator_scenarios": 0,
+        "automated_games": 0,
+        "full_campaigns": 0,
+        "new_games_from_replay": 0,
+        "normal_plays_current_turn": 0,
+        "normal_plays_total": 17
+      },
+      "opaque_state_hash_unchanged": "b020fe5396283b934d25dd475b340b4762b410b6111b4b2859b2da01ae103f43",
+      "idempotent": true
+    },
+    {
+      "accepted_prefix": 62,
+      "state_turn": 3,
+      "state_phase": "game_over",
+      "metrics": {
+        "complete_games": 1,
+        "completed_operator_scenarios": 1,
+        "automated_games": 0,
+        "full_campaigns": 0,
+        "new_games_from_replay": 0,
+        "normal_plays_current_turn": 11,
+        "normal_plays_total": 28
+      },
+      "opaque_state_hash_unchanged": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19",
+      "idempotent": true
+    }
+  ],
+  "terminal_show_exports": [
+    {
+      "export": 1,
+      "metrics": {
+        "complete_games": 1,
+        "completed_operator_scenarios": 1,
+        "automated_games": 0,
+        "full_campaigns": 0,
+        "new_games_from_replay": 0,
+        "normal_plays_current_turn": 11,
+        "normal_plays_total": 28
+      },
+      "journal_sha256": "d935de0e731b50b627dd6917f04ef7458dde346b9dad64cd2d459b02419f3faf",
+      "accepted_records_canonical_sha256": "e5b16c1403d5b59023d0cfaa9fa9fa7584c19fcf0687e46cc5b380a34408628b",
+      "private_and_public_files_unchanged": true
+    },
+    {
+      "export": 2,
+      "metrics": {
+        "complete_games": 1,
+        "completed_operator_scenarios": 1,
+        "automated_games": 0,
+        "full_campaigns": 0,
+        "new_games_from_replay": 0,
+        "normal_plays_current_turn": 11,
+        "normal_plays_total": 28
+      },
+      "journal_sha256": "d935de0e731b50b627dd6917f04ef7458dde346b9dad64cd2d459b02419f3faf",
+      "accepted_records_canonical_sha256": "e5b16c1403d5b59023d0cfaa9fa9fa7584c19fcf0687e46cc5b380a34408628b",
+      "private_and_public_files_unchanged": true
+    }
+  ],
+  "changed_history_top_metadata_keys": [
+    "complete_games",
+    "completed_operator_scenarios",
+    "full_campaigns",
+    "new_games_from_replay",
+    "normal_plays_current_turn",
+    "normal_plays_total"
+  ],
+  "protected_file_sha256": {
+    "evidence/pass13/operator_pilot/private_state.json": "74ab1dd2a7dbf47b0623f14a148a47e7b75d5da583e8d5b87171be1192358f39",
+    "evidence/pass13/operator_pilot/public_USA_current.json": "4684e070528d5221034b8af73d1955441605d4667070085faacafd5bfd15077b",
+    "evidence/pass13/operator_pilot/public_CSA_current.json": "6e78be4725bf63cfbba6ef7ae9dfab42252f559e7322bb5090d8550540ebcbba",
+    "evidence/pass13/operator_pilot/private_after_014.json": "b359bdc3cba7460aa5dae979fd65863d384cd46ce2b3b2cc21d85b9056cac5e7",
+    "evidence/pass13/operator_pilot/private_after_038.json": "42c4539f535163d9f186a5000757c220a28fbe6a8df1ddb8a315b4212cd9b0d6",
+    "evidence/pass25/pre_metrics_terminal/private_state.json": "74ab1dd2a7dbf47b0623f14a148a47e7b75d5da583e8d5b87171be1192358f39",
+    "evidence/pass25/pre_metrics_terminal/journal.json": "c0f7c042674b29fe113ce9186abbc04cb4cae8e68004e90afb9a069eeb529222"
+  },
+  "protected_files_unchanged": true,
+  "accepted_records": 62,
+  "accepted_record_receipt_hashes_unchanged": true,
+  "apply_choice_source_sha256_unchanged": "1bcaa414679a5b1d1fb33bcc95623e55b70a059bfc357a5e78997e5a145a5b04",
+  "terminal_state_hash_unchanged": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19",
+  "terminal_public_outcome": {
+    "winner": "DRAW",
+    "rule": "13.2",
+    "checkpoint": "turn_end"
+  },
+  "source_hashes": {
+    "scripts/run_operator_pilot.py": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+    "scripts/verify_pass13.py": "28a109a5b1123987b8769b93c4e729a4354f87bc7401eb2f9926a125cd965f1f",
+    "scripts/verify.py": "ba5e335a3e26ad4f2cf564ca9496437bd18aefcaaee078bca06a38c82bcdeaec",
+    "scripts/recheck_legacy84.py": "eb2616291ccfa0066f21577e85e3bdd52db86db2532f067d343d4d7ed8dc0a1d"
+  },
+  "unit_methods_added": 0,
+  "new_games_from_validation": 0,
+  "scope": "Actual accepted prefixes14/38 remain incomplete; the same recorded terminal62 scenario counts once. Two reporting exports add no action, state change, policy-view field or game sample."
+}

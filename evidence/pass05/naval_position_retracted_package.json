@@ -1,0 +1,73 @@
+{
+  "scope": "RETRACTED invalidpackage witness; reconstructed from firstdraft afterreview; not a legalchoice fixture",
+  "card": 12,
+  "public_opponent_cards": 0,
+  "origins": {
+    "Cairo IL": {
+      "pc": "USA",
+      "infantry": 3
+    },
+    "Nashville TN": {
+      "pc": "USA",
+      "infantry": 3
+    }
+  },
+  "target": {
+    "name": "Clarksville TN",
+    "pc": "CSA",
+    "infantry": 0
+  },
+  "passed_fort": {
+    "name": "Dover TN",
+    "pc": "CSA",
+    "infantry": 1,
+    "general": false,
+    "ironclad": false,
+    "torpedo": false
+  },
+  "plans": [
+    {
+      "id": "Cairo",
+      "target": "Clarksville TN",
+      "card_number": 12,
+      "plays": 1,
+      "carried_sp": 3,
+      "exposed_sp": 3,
+      "conditional_favorable_pairs": 36,
+      "gun_successes": 3,
+      "requires_gun_roll": true,
+      "equivalence_key": "occupy-Clarksville-with-3",
+      "legal_and_screened": true,
+      "forced_or_emergency": false
+    },
+    {
+      "id": "Nashville",
+      "target": "Clarksville TN",
+      "card_number": 12,
+      "plays": 1,
+      "carried_sp": 3,
+      "exposed_sp": 3,
+      "conditional_favorable_pairs": 36,
+      "gun_successes": 6,
+      "requires_gun_roll": false,
+      "equivalence_key": "occupy-Clarksville-with-3",
+      "legal_and_screened": true,
+      "forced_or_emergency": false
+    }
+  ],
+  "baseline_interpretation": "Equal actual movement-point fields followed by ascending route-name selects Cairo; shortest-hop reading could already select Nashville, so no universal prior misplay claimed",
+  "comparison": {
+    "conditional_on_arrival_battle_success": "unopposed, no CRT battle",
+    "Cairo_complete_success": "3/6",
+    "Nashville_complete_success": "6/6",
+    "selected_from_Cairo_baseline": "Nashville",
+    "selected_from_Nashville_baseline": "Nashville"
+  },
+  "source_hashes": {
+    "module_map_image": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "src/naval_choice.py": "24607eceb2bdcb9d3bfd07917c55bcd8ee2a97e5e1de5ab4d2dc742d63f3603c",
+    "tests/test_naval_choice.py": "82831584baed0d474a4559eb888f15fa2825279b53d56bc05b13ca43ac3b1dae",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "invalid_premise": "Firstdraft claimed Dover1SP general-freeDivisioncouldattackoccupiedClarksville, rejectinglightpackage.5.42prohibitsenemySPentry; packagepremiseinvalid."
+}

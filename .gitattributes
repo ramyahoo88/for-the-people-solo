@@ -1,0 +1,2 @@
+# Preserve exact source, output and evidence bytes across checkouts.
+* -text

@@ -1,0 +1,173 @@
+{
+  "status": "frozen_actual54_own_public_political_review",
+  "actual_index": 54,
+  "own_public_hash_before": "86f25f18e02befd5fbf22dbf65330a7d750f8145dfb82b0588e0bdbfedb747d6",
+  "own_public_hash_after": "e5be49c13d3fdb89a3771022eea08d8debfc06fe1ffd858496215304021d8f05",
+  "checks": [
+    {
+      "name": "Exact frozen own-public plan binding and both wrapper hashes",
+      "status": "confirmed"
+    },
+    {
+      "name": "One exact ordered Missouri politics78OC payload",
+      "status": "confirmed"
+    },
+    {
+      "name": "Held78 supplies exactly3OC placements without its event",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual normal CSA Strategy turn with no own mandatory Special",
+      "status": "confirmed"
+    },
+    {
+      "name": "11.3B public capital gate: Richmond present, controlled and no enemy force",
+      "status": "confirmed"
+    },
+    {
+      "name": "Greenville, MO: empty unfortified neutral Missouri target qualifies11.3A",
+      "status": "confirmed"
+    },
+    {
+      "name": "Ironton: empty unfortified neutral Missouri target qualifies11.3A",
+      "status": "confirmed"
+    },
+    {
+      "name": "Jefferson City: empty unfortified neutral Missouri target qualifies11.3A",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exact first three eligible Missouri names in ascending order",
+      "status": "confirmed"
+    },
+    {
+      "name": "Complete spatial diff is exactly three targetPC None\u2192CSA",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual implemented political receipt has exact ordered neutral-border conversions",
+      "status": "confirmed"
+    },
+    {
+      "name": "No LOC requirement or resource/fort/weapon/SW side effect used",
+      "status": "confirmed"
+    },
+    {
+      "name": "Missouri CSA PCs1\u21924 remain below7; no state/first-control or SW award",
+      "status": "confirmed"
+    },
+    {
+      "name": "One held78 normal payment: own hand2\u21921/discard+78; no removal/replacement/opponent payment",
+      "status": "confirmed"
+    },
+    {
+      "name": "One CSA normal play4\u21925/Strategy8\u21929/nextUSA",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly six expected public fields change; all others equal",
+      "status": "confirmed"
+    },
+    {
+      "name": "No General78event, movement, Army/cavalry or geographic objective-clock mutation",
+      "status": "confirmed"
+    },
+    {
+      "name": "Still nonterminal named1861 Strategy; no early13.2/state scoring",
+      "status": "confirmed"
+    },
+    {
+      "name": "Existing adapter has11.3B gate and neutral-border branch before supplied-infantry branch",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_actual_checks_confirmed": 19,
+  "actual_targets": [
+    "Greenville, MO",
+    "Ironton",
+    "Jefferson City"
+  ],
+  "Missouri_CSA_PC_count": [
+    1,
+    4
+  ],
+  "Missouri_threshold": 7,
+  "Missouri_state_control": null,
+  "actual_SW_unchanged": {
+    "USA": {
+      "value": 102,
+      "direction": "+"
+    },
+    "CSA": {
+      "value": 96,
+      "direction": "-"
+    }
+  },
+  "payment": {
+    "card": 78,
+    "use": "OC",
+    "own_hand_counts": [
+      2,
+      1
+    ],
+    "normal_play_increment": 1,
+    "disposition": "normal_discard"
+  },
+  "unchanged_own_public_field_names": [
+    "schema",
+    "scenario",
+    "turn",
+    "phase",
+    "sw",
+    "generals",
+    "armies",
+    "cavalry",
+    "capitals",
+    "blockade",
+    "amphibious",
+    "emancipation",
+    "foreign_intervention",
+    "event_flags",
+    "own_special_eligibility",
+    "state_control",
+    "border_first_control",
+    "objectives",
+    "opponent_card_count",
+    "strategy_draw_count",
+    "strategy_removed",
+    "resolving_cards",
+    "general_pool_counts",
+    "blind_arrivals",
+    "available_forts",
+    "fort_return_track",
+    "army_return_track",
+    "cavalry_sp_return_track",
+    "destroyed_resources",
+    "mississippi_bonus_awarded",
+    "game_over",
+    "result",
+    "face_up_dispatch",
+    "dispatch_draw_count",
+    "dispatch_discards"
+  ],
+  "follow_up_scope": "One own card remains; written two-play Missouri intent is conditional. Actual public objective remainsNone/0; no extra play or stored clock claimed",
+  "source_and_input_bindings": {
+    "evidence/pass24/public_CSA_after053.json": "ddbecdc1129a5acbe765d58a6af353cd3344ea400ac01afcded6b501ce4f981f",
+    "evidence/pass24/public_CSA_after054.json": "8f82489b7e45ffab7da7b79d8526d89dc62fb1aab462af23b50e11b875f30191",
+    "evidence/pass13/operator_pilot/CSA_014.json": "3d62f25f89bcbf9492d6fd0350e7ddd592f2ead0cae1dd3c6a9772b9f0c5c544",
+    "evidence/pass24/CSA014_actual_receipt.json": "5c9f394a5bb74acc01e2bc8d53efc1148c942c59d7470d53fad8d00412404a55",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867"
+  },
+  "private_journal_other_hand_or_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false,
+  "source_test_package_edits": false,
+  "record53_reviewed": false,
+  "evidence_limit": "Public/played-receipt audit, no independent private-deck/RNG-state assertion",
+  "scenario_ending": "Not reached or adjudicated"
+}

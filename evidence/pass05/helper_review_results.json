@@ -1,0 +1,48 @@
+{
+  "scope": "Independent actual-helper transition checks in minimal Node DOM; no real-browser claim",
+  "artifact_sha256": "0a64fad2aeb5d32b7d4e6602956b59925f106e7fac359247467bb9ddeec95728",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "response and Campaign guidance lookup cannot advance objective",
+      "passed": true
+    },
+    {
+      "name": "legacy note remains unknown without guessing",
+      "passed": true
+    },
+    {
+      "name": "revealing with legacy note does not start counter",
+      "passed": true
+    },
+    {
+      "name": "Undo legacy reveal preserves migrated note",
+      "passed": true
+    },
+    {
+      "name": "invalid objective import preserves state",
+      "passed": true
+    },
+    {
+      "name": "invalid objective import preserves Undo history",
+      "passed": true
+    },
+    {
+      "name": "invalid objective import preserves saved local bytes",
+      "passed": true
+    },
+    {
+      "name": "expired zero survives local reload visibly expired",
+      "passed": true
+    },
+    {
+      "name": "explicit expired reselect starts two without drawing",
+      "passed": true
+    },
+    {
+      "name": "Undo reselect restores expired zero",
+      "passed": true
+    }
+  ]
+}

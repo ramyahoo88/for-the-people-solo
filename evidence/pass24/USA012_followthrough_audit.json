@@ -1,0 +1,273 @@
+{
+  "audit": "USA012 observed actual53 Pulaski political follow-through",
+  "recorded_utc": "2026-11-25T21:29:17.123181+00:00",
+  "verdict": "Accepted within own-public/played-receipt/static-source scope.",
+  "scope": "Only authorized own-USA after052/after053, frozen ownUSA012 choice, played receipt, original125face and static primary/source evidence. No private state, journal, RNG, opposing hand/unplayed plan, game query or unit-test rerun.",
+  "input_sha256": {
+    "evidence/pass24/public_USA_after052.json": "dac55636003afcf257bf6203b242f33f01ad586c21f1d1d08d013551f05f598d",
+    "evidence/pass24/public_USA_after053.json": "c2a64934617da4a6c9c007f49d1755853154a9975bea0b5053fd77e7fd70797f",
+    "evidence/pass13/operator_pilot/USA_012.json": "56cdbde936cb736d71704477a8ae9b85e93134232f9816287dea003ea0736032",
+    "evidence/pass24/USA012_actual_receipt.json": "97a9d859b62bbd312fb4d366d9d628c5c565b54030cd508c49d255c76e1e9c0a"
+  },
+  "source_sha256": {
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba"
+  },
+  "all_frozen_pass23_consumer_hashes_unchanged": true,
+  "original125_face_sha256": "fab4465da35e126c334228ee1684318a46ffc43770c76532b42c2d9dbd221311",
+  "fresh_visual_face_observation": "Union1OC ConfederateLocomotiveShortage; randomopponentcard-discard event and removalfromdeck explicitly only when event played; actual use isOC.",
+  "public_hashes": {
+    "before": "41b551aff4a2008bac080b5a1c8763687932e3dd829e6c655e75d7f1bd81067d",
+    "after": "a4144299ce1f0c8d2b25bc3a2508275af67a7b7f6133e233f9dcd0b4fd230702"
+  },
+  "public_hashes_independently_recomputed": true,
+  "choice_hash_matches_before": true,
+  "positive_LOC_before_conversion": {
+    "side": "USA",
+    "space": "Fort Pulaski",
+    "result": {
+      "status": "supplied",
+      "path": [
+        "Fort Pulaski"
+      ],
+      "source": "Fort Pulaski",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "coastal_sea_source",
+          "rule": "6.11/6.61/8.2",
+          "basis": "Sea-facing coastal fort;6.11/6.61/8.2 and published pp7-8 occupied-Pulaski LOC witness"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "actual_payment": {
+    "card": 125,
+    "use": "OC",
+    "ops": 1,
+    "PC_targets": [
+      "Fort Pulaski"
+    ],
+    "paid_once_normally_discarded": true,
+    "random_hand_event_not_invoked": true,
+    "opponent_card_count_unchanged": 2,
+    "Strategy_draw_count_unchanged": 100,
+    "removed_unchanged": [
+      90
+    ],
+    "replacement_draw": false
+  },
+  "actual_SW_transactions": [
+    {
+      "side": "USA",
+      "base": 1,
+      "cause": "capture Fort Pulaski",
+      "before": {
+        "value": 99,
+        "direction": "-"
+      },
+      "after": {
+        "value": 102,
+        "direction": "+"
+      }
+    },
+    {
+      "side": "CSA",
+      "base": -1,
+      "cause": "capture Fort Pulaski",
+      "before": {
+        "value": 97,
+        "direction": "-"
+      },
+      "after": {
+        "value": 96,
+        "direction": "-"
+      }
+    }
+  ],
+  "independent_fortune_arithmetic": {
+    "USA": {
+      "before": "99\u2212",
+      "fort_base": 1,
+      "minus_to_plus_Fortune": 2,
+      "after": "102+"
+    },
+    "CSA": {
+      "before": "97\u2212",
+      "fort_base": -1,
+      "same_minus_Fortune": 0,
+      "after": "96\u2212"
+    }
+  },
+  "coastal_gate": {
+    "guard": "Fort Pulaski",
+    "associated_port": "Savannah",
+    "PC_before": "implicitCSA",
+    "PC_after": "USA",
+    "positive_sea_pressure_after": [
+      "@sea",
+      "Fort Pulaski",
+      "Savannah"
+    ],
+    "Savannah_blockade_runner_after": "Closed now under10.52 because associated fort isUSA; prior occupation did not close it.",
+    "Savannah_board_state": "Unchanged1CSA infantry/implicitCSA PC; this is not a capture/movement intoSavannah.",
+    "scope": "Gate/port consequences inferred from actualPC and primary6.13/6.61/6.82/10.52/static guards; no future naval move, arrival or automatic SavannahOOS credited."
+  },
+  "public_changes": [
+    {
+      "path": "/current_side",
+      "before": "USA",
+      "after": "CSA"
+    },
+    {
+      "path": "/normal_round/USA",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "path": "/objectives/USA/plays_remaining",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "path": "/objectives/USA/target",
+      "before": "Fort Pulaski",
+      "after": null
+    },
+    {
+      "path": "/own_hand",
+      "before": [
+        125,
+        124
+      ],
+      "after": [
+        124
+      ]
+    },
+    {
+      "path": "/spaces/Fort Pulaski/pc",
+      "before": null,
+      "after": "USA"
+    },
+    {
+      "path": "/strategy_discard",
+      "before": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56,
+        30,
+        130
+      ],
+      "after": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56,
+        30,
+        130,
+        125
+      ]
+    },
+    {
+      "path": "/strategy_round",
+      "before": 7,
+      "after": 8
+    },
+    {
+      "path": "/sw/CSA/value",
+      "before": 97,
+      "after": 96
+    },
+    {
+      "path": "/sw/USA/direction",
+      "before": "-",
+      "after": "+"
+    },
+    {
+      "path": "/sw/USA/value",
+      "before": 99,
+      "after": 102
+    }
+  ],
+  "units_resources_states_and_fort_tracks_unchanged": true,
+  "no_terminal_or_reinforcement_effect": true,
+  "objective_before": {
+    "target": "Fort Pulaski",
+    "plays_remaining": 1
+  },
+  "objective_after": {
+    "target": null,
+    "plays_remaining": 0
+  },
+  "normal_round_before": {
+    "USA": 3,
+    "CSA": 4
+  },
+  "normal_round_after": {
+    "USA": 4,
+    "CSA": 4
+  },
+  "two_actual_paid_plays": {
+    "actual51": "Previously audited30OC3 naval assault; one survivor atPulaski, noPC/SW",
+    "actual53": "125OC1 political capture; onePC and basefortSWwith actualFortune",
+    "clock": "USA normal3\u21924 once; objective cleared within this paidplay, not an extraaction."
+  },
+  "limits": "No private replay, fresh seed, exhaustive global choice audit or completed-scenario certification."
+}

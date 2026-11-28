@@ -1,0 +1,1882 @@
+{
+  "scope": "144 paired declared-legal same-effect/payment-contract fixtures; not independent board positions, complete games or strategic win-rate evidence",
+  "before_source_sha256": "5861994f0f474b559a2888aa713488536c0d22b7e5054f16994346b3f0101386",
+  "after_source_sha256": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+  "cases": [
+    {
+      "dispatch": "USA-01",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "material_same_payment",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "no_public_threat",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "different_effect",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "only_payment",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "urgent_defense",
+      "expected_after_card": 1,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 1,
+        "held_response_after": false
+      }
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "downgraded_expiry",
+      "expected_after_card": 12,
+      "before": {
+        "card": 1,
+        "held_response_after": false
+      },
+      "after": {
+        "card": 12,
+        "held_response_after": true
+      }
+    }
+  ],
+  "all_after_contracts_pass": true,
+  "material_response_retained_before": 0,
+  "material_response_retained_after": 24
+}

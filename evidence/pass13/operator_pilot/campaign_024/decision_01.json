@@ -1,0 +1,25 @@
+{
+  "public_view_hash": "006c322d5777005545f8fad264e8f6329407af8cce3e9758ecd9c8199e76b54a",
+  "ledger_hash": "adc83fb55489b350e36ddf6e39941a745c39509aa1491cb9f7ce3056742b79ab",
+  "decision": {
+    "kind": "CORPS",
+    "activation_id": "USA-84-01",
+    "origin": "Washington, DC",
+    "commander": "Burnside",
+    "infantry": 6,
+    "companions": ["Buell"],
+    "cavalry": [],
+    "steps": [
+      {"action": "move", "destination": "Baltimore", "edge_id": "east:0018", "mode": "rail"},
+      {"action": "move", "destination": "York", "edge_id": "east:0008", "mode": "rail"},
+      {"action": "move", "destination": "Harrisburg", "edge_id": "east:0005", "mode": "rail"},
+      {"action": "move", "destination": "Lewistown", "edge_id": "east:0003", "mode": "rail"},
+      {"action": "move", "destination": "Johnstown", "edge_id": "east:0002", "mode": "rail"},
+      {"action": "move", "destination": "Pittsburgh", "edge_id": "east:0001", "mode": "rail"},
+      {"action": "move", "destination": "Wheeling", "edge_id": "east:0077", "mode": "road"},
+      {"action": "transfer", "drop_infantry": 1},
+      {"action": "move", "destination": "Grafton", "edge_id": "east:0019", "mode": "rail"}
+    ]
+  },
+  "reason": "Choose the actual first Campaign activation from public_request_01 only. The outer card84is already reserved and the unchanged face-up Dispatch is USA-04; there is no additional card, normal round or Dispatch payment here. The live objective is WestVirginia control(4spaces). Actual ledger slots_used0,naval_moves0andused_components[]show that Burnside,Buell and all15Washington infantry are unactivated. Carry6unmoved infantry with Burnside and exactly one companion Buell. Burnside and Buell both have political6, so the companion is legal; McDowell remains Army commander and McClellan political10remains its protected second-in-command. Washington retains9infantry and six generals, within its real Army density and capital guard requirements. The moving Corps is within6SP/two-general limits; Buell does not add a Corps battle DRM. This is the same physical first move selected by the initial public plan, now independently checked against the actual request and empty component ledger. The eight recorded movement entries cost exactly8Corps MP. The transfer instruction at Wheeling drops precisely1infantry and costs no invented movement point; no infantry or general is picked up anywhere, including Pittsburgh. The force ends with5infantry and both generals at Grafton, leaving Wheeling1. No rail bonus or B&O ordinary movement is used. The shorter southern approach remains rejected: a Strasburg interception by the actual inactive Manassas commander Bragg(P8,D0) adds2and fails the normal24/36prospect gate; Frederick itself is already USA-SPoccupied and is not an enemy ordinary interception site. The selected northern route currently has no enemy SP entry or legal adjacent enemy interceptor. Wheeling's1has an Ohio-port positiveLOC; Grafton's5can trace its occupied-endpoint exception through friendly Uniontown to Pittsburgh, independent of unconverted Wheeling or CSAFranklin. No PC is placed by either Corps entry, and no state SW or threshold is awarded now. One-SPWheeling is not certified secure against a later enemy activation; the current field package is not falsely called a safe light force. Stop this activation at Grafton after all actual responses. If an interrupt/battle changes the move, use the printed replan/stopping rule with actual remaining allowance and mark activated components spent even if cancelled. Decide no second activation until its fresh public request and ledger. References: FORCE_PROCEDURE B-F, DESIGN_SPECIFICATION3-6, REACTIONS,2024rules4.31-4.32,5.22,5.29,5.32-5.36,5.81,8.1-8.2,11.1/11.3."
+}

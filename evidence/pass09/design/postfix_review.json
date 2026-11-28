@@ -1,0 +1,65 @@
+{
+  "reviewed_utc": "2026-11-25T22:06:51.047022+00:00",
+  "method": "Final source, delivered PDF text and helper embedded-data/display-contract review; static named-position interpretation, not browser, event-engine or campaign execution",
+  "baseline_receipt_sha256": "051a585bf98d786cdb099f48ad21a19eac3d84ca9847655d7da43dabfe6aad7d",
+  "final_hashes": {
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/QUICK_REFERENCE.md": "a821c5e300f024340022731bc1f1d731b9f155f91e13ec24268a17fcc2483d06",
+    "src/helper.template.html": "3963367c8ea2443f6bdb52a9f542868237d9b1f8e0bd23eb334449658d9e81bf",
+    "output/For_the_People_Event_Guide.pdf": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+    "output/For_the_People_Dispatch_Helper.html": "0a64fad2aeb5d32b7d4e6602956b59925f106e7fac359247467bb9ddeec95728",
+    "output/For_the_People_Bot_Rules.pdf": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+    "output/For_the_People_Quick_Reference.pdf": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+    "output/For_the_People_Print_and_Play.pdf": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498"
+  },
+  "row4": {
+    "number": 4,
+    "title": "Costly Mistake",
+    "ops": 1,
+    "event_side": "BOTH",
+    "event_family": "enemy_leader_loss",
+    "window": "normal",
+    "eligible_sides": [
+      "USA",
+      "CSA"
+    ],
+    "guidance": "Use against an eligible enemy Army with at least two subordinate generals, counting cavalry generals. Rank by its highest vulnerable subordinate offense+defense, then cavalry subordinate present, then more vulnerable subordinates, then proximity to the active objective; use global Dispatch ties afterward. Randomly determine the actual victim as instructed.",
+    "target_selector": "ENEMY_ARMY_ROSTER",
+    "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC exists, use the main legal fallback, including other useful eligible held events before a permitted discard. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
+    "source": {
+      "provided_module_image": "images/4.png",
+      "image_sha256": "7b92d46973205ebf047435ea229e413d354c8525bf649c7d43d5f9f5af2bd791",
+      "official_card_list": "https://s3-us-west-2.amazonaws.com/gmtwebsiteassets/nnfp/2006FtPcards.pdf",
+      "rule_overrides": [
+        "2024 rules 4.21-4.27",
+        "actual physical card conditions"
+      ]
+    },
+    "review_status": "Original policy drafted against official 130-card list and provided module metadata; selected critical faces visually checked; not independently played through.",
+    "requires_actual_card_legality_check": true,
+    "event_for_opponent_side": "Not allowed as event; ordinary OC remains available subject to Specials/Red River exceptions."
+  },
+  "selector": "Eligible Army with the highest-rated vulnerable subordinate (offense+defense), then cavalry subordinate present, then more vulnerable subordinates, then nearest current plan. Randomly choose the actual victim as instructed.",
+  "checks": {
+    "helper_all130_events_exact_source": true,
+    "helper_all_selectors_exact_source": true,
+    "selector17_unchanged_from_frozen_baseline": true,
+    "row4_canonical_order": true,
+    "row4_minimum2_and_random_victim": true,
+    "pdf_row4_final_text": true,
+    "pdf_routine17_final_text": true,
+    "all130_fallbacks_include_other_useful_eligible_events_before_discard": true,
+    "pdf_intro_eligible_event_fallback": true,
+    "helper_ui_eligible_event_fallback": true,
+    "main_eligible_event_fallback": true,
+    "quick_eligible_event_fallback": true,
+    "original_named_witness_row_and_routine_both_columbus": true,
+    "actual_Sherman_rating_first_control_still_Cincinnati": true
+  },
+  "check_count": 14,
+  "named_witness_choice": "Columbus, OH",
+  "rating_first_control": "Cincinnati, OH",
+  "verification_note": "Initial exact-phrase checks on layout-mode PDF text had2false negatives from interleaved columns. Raw-mode extraction preserved paragraph order and passed. The final reproducible check freshly opens the actual delivered PDF with fitz and get_text(sort=False), ignoring cached text; all14checks pass. No manuscript correction was needed."
+}

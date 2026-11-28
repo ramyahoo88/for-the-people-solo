@@ -1,0 +1,23 @@
+test_1861_thresholds_draw_and_simultaneous_conditions (__main__.IndependentKernelContracts.test_1861_thresholds_draw_and_simultaneous_conditions) ... ok
+test_actual_nested_response_payment_and_printed_draw (__main__.IndependentKernelContracts.test_actual_nested_response_payment_and_printed_draw) ... ok
+test_actual_reinforcement_schedule (__main__.IndependentKernelContracts.test_actual_reinforcement_schedule) ... ok
+test_army_location_may_hold_excess_infantry (__main__.IndependentKernelContracts.test_army_location_may_hold_excess_infantry) ... ok
+test_army_space_links_must_agree (__main__.IndependentKernelContracts.test_army_space_links_must_agree) ... ok
+test_campaign_checkpoints_and_strict_thresholds (__main__.IndependentKernelContracts.test_campaign_checkpoints_and_strict_thresholds) ... ok
+test_effect_failure_rolls_back_rng_sp_sw_card_and_log (__main__.IndependentKernelContracts.test_effect_failure_rolls_back_rng_sp_sw_card_and_log) ... ok
+test_final_campaign_positive_sw_equivalents_and_cancellations (__main__.IndependentKernelContracts.test_final_campaign_positive_sw_equivalents_and_cancellations) ... ok
+test_official_full_initial_sp_and_piece_vector (__main__.IndependentKernelContracts.test_official_full_initial_sp_and_piece_vector) ... ok
+test_public_views_ignore_hidden_hand_and_future_randomness (__main__.IndependentKernelContracts.test_public_views_ignore_hidden_hand_and_future_randomness) ... ok
+test_qualified_forced_special_does_not_silently_discard (__main__.IndependentKernelContracts.test_qualified_forced_special_does_not_silently_discard) ... ok
+test_real_turn_deal_counts_and_conservation (__main__.IndependentKernelContracts.test_real_turn_deal_counts_and_conservation) ... ok
+test_saved_full_state_preserves_rng_next_card (__main__.IndependentKernelContracts.test_saved_full_state_preserves_rng_next_card) ... ok
+test_stable_zero_sp_army_is_rejected (__main__.IndependentKernelContracts.test_stable_zero_sp_army_is_rejected) ... ok
+test_structural_graph_is_not_legal_route_certification (__main__.IndependentKernelContracts.test_structural_graph_is_not_legal_route_certification) ... ok
+test_unimplemented_action_does_not_spend_real_card (__main__.IndependentKernelContracts.test_unimplemented_action_does_not_spend_real_card) ... ok
+test_unscored_terminal_claim_is_rejected_and_phase_atomic (__main__.IndependentKernelContracts.test_unscored_terminal_claim_is_rejected_and_phase_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.308s
+
+OK
+

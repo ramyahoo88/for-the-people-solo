@@ -1,0 +1,17 @@
+{
+  "scope": "Rendered layout review of current original printables, not gameplay validation",
+  "files": {
+    "For_the_People_Bot_Rules.pdf": "6447b5f6eac6e31e8b77675d97da41ccb8c2ab3056a93f0df2318a9d9d17918e",
+    "For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "For_the_People_Event_Guide.pdf": "08d36f64a40ac383cd8e7738a913c112a757c218aa10860a0ba1e8bf21e9789d",
+    "For_the_People_Quick_Reference.pdf": "314b04b510ee4b0dbdadd8575448e02e4c47979c3c25296eeec90b4081c124ae",
+    "For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589"
+  },
+  "method": [
+    "Rendered all current rules andeventguidepages ascontact sheets",
+    "Readselectedfullsizerules table,eventguidecolumns,Dispatchcards andquickreference",
+    "Checkedsource-to-PDFcardentry inventory andpagebounds inSNAPSHOT_VERIFICATION.json"
+  ],
+  "observations": "No clipped text or overlapping content observed. Deck footer clipping seen in the first layout was corrected before this snapshot. Compact quickreference is one page. Some long examples span pages; future print-usability polish remains useful.",
+  "screenshots_in_package": false
+}

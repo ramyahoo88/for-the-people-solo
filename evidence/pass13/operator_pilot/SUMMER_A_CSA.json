@@ -1,0 +1,96 @@
+{
+  "side": "CSA",
+  "public_view_hash": "83d2d0845a844b60e9485a62fd7d2d467d44f7983be4a246c1f1a3aa53a4c760",
+  "phase": "reinforcement_A_CSA",
+  "phase_choices": {
+    "arrivals": {
+      "states": [
+        "Manassas",
+        "Artesia",
+        "New Orleans",
+        "Branchville",
+        "Charlotte",
+        "Albany",
+        "Baldwin",
+        "Chattanooga",
+        "Decatur, AL"
+      ],
+      "borders": {},
+      "blockade": {
+        "North Atlantic": "Morehead City",
+        "South Atlantic": "Charleston, SC",
+        "East Gulf": "Columbus, GA",
+        "West Gulf": "Sabine City"
+      },
+      "destination_order": [
+        "Manassas",
+        "Artesia",
+        "New Orleans",
+        "Branchville",
+        "Charlotte",
+        "Albany",
+        "Baldwin",
+        "Chattanooga",
+        "Decatur, AL",
+        "Sabine City",
+        "Morehead City",
+        "Charleston, SC",
+        "Columbus, GA"
+      ]
+    }
+  },
+  "public_needs": [
+    {
+      "space": "Manassas",
+      "current_infantry": 2,
+      "required_total_infantry": 8,
+      "current_deficit": 6,
+      "priority": "Capital approach defense",
+      "concrete_basis": "The public Union Army of the Potomac now has 12 infantry at Washington. A complete legal Army can carry at most 15 total SP. Eight defenders make even 15 strictly less than twice the prebattle defending strength, so an ordinary Army battle victory at this direct Richmond approach cannot continue under 5.73. This is a finite defensive deficit in an existing Corps location, not a 15-SP non-Army concentration goal. It does not promise battle victory or require a future held card, general identity or attack.",
+      "Step_A_effect": "The Virginia arrival raises Manassas from 2 to 3. Other selected ordinary arrivals are legal friendly-rail sources able to feed the remaining five-infantry deficit at the actual later Step B; none transfers in Step A.",
+      "limits": "A different approach, an event, a prior response or battle can change the defense. Reassess actual public need at Step B after Union strategic movement. Retain Richmond's existing infantry and fort; no garrison is moved by this phase."
+    }
+  ],
+  "policy_reason": {
+    "needs_before_deal": "The capital approach is a public reinforcement need. No Strategy deal, blind-general placement or draw has occurred, and no future hand, leader identity or die is used. No active two-play Strategy objective is extended or created by these phase choices.",
+    "regular_selection": "Put the Virginia SP directly into the highest need. Each of the other eight chosen original states has a currently controlled, supplied ordinary-arrival location on a real friendly rail route to Manassas. Arkansas and Texas have no current all-friendly rail connection to that destination, so they are not selected while nine suitable original feeder states are available. Among otherwise equivalent sources in each state use the present Dispatch's ascending printed name order, excluding Pro-Union destinations. A feeder's distance imposes no invented strategic-range cap.",
+    "regular_entitlement": "All eleven original Confederate states remain CSA controlled, and CSA forts at New Orleans and Columbus, KY prevent the Union from controlling the entire Mississippi. The regular entitlement is therefore nine infantry, in exactly nine distinct original states. West Virginia control grants no 10.44 arrival; Missouri and Kentucky are uncontrolled, so borders is empty.",
+    "blockade_selection": "Choose one actual open port for each zone before any die is rolled. Each selected port except the sole available West Gulf choice can feed the capital defense by a friendly rail path. Apply current CSA-19 theatre order West, East, Center and ascending names within otherwise equivalent choices: Morehead City in North Atlantic; Charleston, SC (East before the Center ports) in South Atlantic; Columbus, GA in East Gulf. Sabine City is the only open West Gulf port because USA PC now controls the fort guarding New Orleans. Pensacola is closed by Union Fort Pickens and St. Marks has not been activated by its event.",
+    "actual_resolution": "The four blockade entries are conditional destination choices only. The orchestrator must roll the real blockade dice and apply actual 10.54 success/failure, infantry and SW effects. No result, die face or extra infantry is preselected here. Blockade arrivals are distinct from the ordinary one-SP-per-state restriction.",
+    "no_extra_actions": "This is only reinforcement Step A. No strategic transfer, general arrival, Army creation, free PC placement or normal card activation is bundled with it."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash 83d2d0845a844b60e9485a62fd7d2d467d44f7983be4a246c1f1a3aa53a4c760: turn 2, reinforcement_A_CSA, no actual held cards or opposing cards, no active objective, and the existing CSA-19 Dispatch. The requested phase decision is authorized despite current_side being null.",
+    "format": "Read the actual arrival-choice parser in src/simulation/reinforcements.py and the phase wrapper in scripts/run_operator_pilot.py. states is an ordered list of space names, borders maps controlled MO/KY to spaces, blockade maps the four exact printed zone names to ports, and destination_order is a list of space names. No private state, journal, old attempt, fixture, deck order or RNG state was read.",
+    "original_states": {
+      "Virginia": "Manassas",
+      "Mississippi": "Artesia",
+      "Louisiana": "New Orleans",
+      "South Carolina": "Branchville",
+      "North Carolina": "Charlotte",
+      "Georgia": "Albany",
+      "Florida": "Baldwin",
+      "Tennessee": "Chattanooga",
+      "Alabama": "Decatur, AL"
+    },
+    "regular_legality": "All nine chosen spaces are CSA controlled, contain no USA infantry/fort/PC, and are in distinct original CSA states. None is a Pro-Union space. Pro-Union rail nodes may occur in a feeding route but are never selected as an arrival destination. No neutral rail connection, B&O exception, dotted path or not-yet-built rail is used to establish feeder eligibility.",
+    "friendly_land_LOCs": {
+      "Manassas": ["Manassas", "Fredericksburg", "Hanover", "Richmond"],
+      "Artesia": ["Artesia", "Gainesville Jct", "Canton City", "Jackson, MS"],
+      "New Orleans": ["New Orleans", "Springfield, LA", "Holmsville", "Jackson, MS"],
+      "Branchville": ["Branchville", "Augusta"],
+      "Charlotte": ["Charlotte", "Salisbury", "Melvers", "Fayetteville, NC"],
+      "Albany": ["Albany", "Smithville", "Macon"],
+      "Baldwin": ["Baldwin", "Live Oak", "Lantin", "Thomasville", "Albany", "Smithville", "Macon"],
+      "Chattanooga": ["Chattanooga", "Tullahoma", "Murfreesboro", "Nashville"],
+      "Decatur, AL": ["Decatur, AL", "Columbia, TN", "Franklin, TN", "Nashville"],
+      "Morehead City": ["Morehead City", "New Bern", "Goldsboro", "Fayetteville, NC"],
+      "Charleston, SC": ["Charleston, SC", "Branchville", "Augusta"],
+      "Columbus, GA": ["Columbus, GA", "Macon"],
+      "Sabine City": ["Sabine City", "Nacodoches", "Marshall"]
+    },
+    "LOC_sources": "Paths are actual road/rail edges in data/simulation/map_east.json, map_center.json and map_west.json and traverse currently friendly spaces free of Union SPs. Their endpoints are actual unspent resource spaces. For the four blockade ports each witness ends at another resource, including Macon rather than the Columbus, GA resource itself.",
+    "coastal_guard": "Charleston, SC is protected by CSA-controlled, garrisoned Fort Sumter. Morehead City, Columbus, GA and Sabine City have no required enemy-held associated coastal guard. New Orleans is correctly excluded from blockade placement because Forts St. Philip/Jackson now has USA PC; its friendly land LOC still allows an ordinary Louisiana-state arrival.",
+    "rules": "2024 10.42-10.44 and 10.51-10.54, 10.21-10.22 for later feeder eligibility, 5.73 for the stated finite capital-approach defense need; docs/FORCE_PROCEDURE.md section I and docs/DESIGN_SPECIFICATION.md section 8. No optional Railroad Logistics, Operations Queue or special general capability is assumed."
+  }
+}

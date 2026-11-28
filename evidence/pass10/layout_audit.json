@@ -1,0 +1,311 @@
+{
+  "scope": "Pass10 targeted visual review of seven changed current book pages and packet cover, plus version-specific self-contained geometry/navigation checks.",
+  "renderer": {
+    "library": "PyMuPDF/fitz",
+    "version": "1.26.6",
+    "matrix": 1.5,
+    "dpi": 108
+  },
+  "visually_reviewed_pages": {
+    "For_the_People_Bot_Rules.pdf": [
+      1,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "For_the_People_Print_and_Play.pdf": [
+      1
+    ]
+  },
+  "changed_page_identification": "Root evidence/pass10/book_change_index.json; no cached page image needed to run this check script.",
+  "no_claims": [
+    "No new full-book visual review",
+    "No commercial-source equivalence audit",
+    "No browser",
+    "No physical print trial",
+    "No measured decision time",
+    "No campaign/balance result"
+  ],
+  "pdf_sha256": {
+    "For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "For_the_People_Bot_Rules.pdf": "7c972c959adc4ad772ce49e2631c23bf0456ca11892dbffb3b5a846cff561480",
+    "For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "For_the_People_Event_Guide.pdf": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+    "For_the_People_Print_and_Play.pdf": "e0a9906707267f6b3ea9c07ca240cabdec79db54b9c41a7c153a34e6cecd2937",
+    "For_the_People_Quick_Reference.pdf": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+    "For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589"
+  },
+  "source_sha256": {
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "5c9210546428e744ddeae01b87673ab358775bc2d416648663e5e52cdbcbbbb7",
+    "scripts/build_printables.py": "d14206bc5df2edc5ab67bd924ff491a20b6c52b0b5f42693936f80635e81d8ff",
+    "scripts/build_packet.py": "e191b3feb7405717d180bc6c82786660db928011dffdd7a9e84e5ea711677b68"
+  },
+  "geometry": {
+    "book_1": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 707.162109375,
+      "min_font_pt": 7.0
+    },
+    "book_9": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 731.162109375,
+      "min_font_pt": 7.0
+    },
+    "book_10": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 717.162109375,
+      "min_font_pt": 7.0
+    },
+    "book_11": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 732.162109375,
+      "min_font_pt": 7.0
+    },
+    "book_12": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 732.162109375,
+      "min_font_pt": 7.0
+    },
+    "book_13": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 722.162109375,
+      "min_font_pt": 7.0
+    },
+    "book_14": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 727.162109375,
+      "min_font_pt": 7.0
+    },
+    "packet_1": {
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "max_body_bottom_pt": 575.6909790039062,
+      "min_font_pt": 7.0
+    }
+  },
+  "checks": [
+    {
+      "name": "exact_frozen_pdf_hashes",
+      "pass": true,
+      "detail": {
+        "For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+        "For_the_People_Bot_Rules.pdf": "7c972c959adc4ad772ce49e2631c23bf0456ca11892dbffb3b5a846cff561480",
+        "For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+        "For_the_People_Event_Guide.pdf": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+        "For_the_People_Print_and_Play.pdf": "e0a9906707267f6b3ea9c07ca240cabdec79db54b9c41a7c153a34e6cecd2937",
+        "For_the_People_Quick_Reference.pdf": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+        "For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589"
+      }
+    },
+    {
+      "name": "book_packet_page_counts",
+      "pass": true,
+      "detail": [
+        19,
+        44
+      ]
+    },
+    {
+      "name": "component_profile_and_parity_limit_printed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "dated_rail_core_naval_permission_printed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_1: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_9: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_10: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_11: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_12: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_13: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_14: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "packet_1: inside_page_and_footer_clearance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_1: copied_packet_page_2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_9: copied_packet_page_10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_10: copied_packet_page_11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_11: copied_packet_page_12",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_12: copied_packet_page_13",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_13: copied_packet_page_14",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_14: copied_packet_page_15",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_exact_bookmarks",
+      "pass": true,
+      "detail": [
+        [
+          1,
+          "Start here",
+          1
+        ],
+        [
+          1,
+          "Bot rules",
+          2
+        ],
+        [
+          1,
+          "Union Dispatches",
+          21
+        ],
+        [
+          1,
+          "Confederate Dispatches",
+          24
+        ],
+        [
+          1,
+          "Quick reference",
+          27
+        ],
+        [
+          1,
+          "Battle prospect aid",
+          28
+        ],
+        [
+          1,
+          "Event guide",
+          31
+        ]
+      ]
+    },
+    {
+      "name": "packet_printed_index_ranges",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_destination_text_and_component_lengths",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Bot rules",
+          "packet_start": 2,
+          "count": 19,
+          "pass": true
+        },
+        {
+          "label": "Union Dispatches",
+          "packet_start": 21,
+          "count": 3,
+          "pass": true
+        },
+        {
+          "label": "Confederate Dispatches",
+          "packet_start": 24,
+          "count": 3,
+          "pass": true
+        },
+        {
+          "label": "Quick reference",
+          "packet_start": 27,
+          "count": 1,
+          "pass": true
+        },
+        {
+          "label": "Battle prospect aid",
+          "packet_start": 28,
+          "count": 3,
+          "pass": true
+        },
+        {
+          "label": "Event guide",
+          "packet_start": 31,
+          "count": 14,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "new_confirmed_layout_defects": []
+}

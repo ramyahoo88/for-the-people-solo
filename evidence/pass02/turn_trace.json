@@ -1,0 +1,4000 @@
+{
+  "scope": "Complete two-turn official-example accounting reconstruction, not bot-generated choices, full engine, autonomous board legality audit, or campaign strength test",
+  "source": {
+    "rulebook": "GMT2024",
+    "pages": [
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "rulebook_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "profile": {
+    "card11_removed": false,
+    "card11_profile": "Actual face and official example agree: no removal instruction; card is discarded",
+    "optional_rules": false,
+    "random_seed": null,
+    "dice": "Published explicitdice fixture, not generatedrandomness"
+  },
+  "checks": [
+    {
+      "check": "initialUSA19",
+      "passed": true
+    },
+    {
+      "check": "initialCSA13",
+      "passed": true
+    },
+    {
+      "check": "Spring setup nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card29",
+      "passed": true
+    },
+    {
+      "check": "Spring U1 #29 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card91",
+      "passed": true
+    },
+    {
+      "check": "Spring C1 #91 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card43",
+      "passed": true
+    },
+    {
+      "check": "Spring U2 #43 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card50",
+      "passed": true
+    },
+    {
+      "check": "Spring C2 #50 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card44",
+      "passed": true
+    },
+    {
+      "check": "Spring U3 #44 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card42",
+      "passed": true
+    },
+    {
+      "check": "Spring C3 #42 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card68",
+      "passed": true
+    },
+    {
+      "check": "Spring U4 #68 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card12",
+      "passed": true
+    },
+    {
+      "check": "Spring C4 #12 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "Spring PC nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "Washington DC selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Manassas VA selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Spring attrition/end nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "Springend SW96-/101+",
+      "passed": true
+    },
+    {
+      "check": "Springend totals19/12",
+      "passed": true
+    },
+    {
+      "check": "Summer reinforcements nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "Summer reinforcement totals37/24",
+      "passed": true
+    },
+    {
+      "check": "USA Washington DC has 2 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Springfield IL has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Washington DC has 3 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Pittsburgh PA has 2 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Philadelphia PA has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Cincinnati OH has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Wilmington NC has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Charleston SC has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Monroe LA has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Pensacola FL has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Mobile AL has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA New Orleans LA has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Atlanta GA has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "Union strategic10<=15",
+      "passed": true
+    },
+    {
+      "check": "CSA strategic7<=7",
+      "passed": true
+    },
+    {
+      "check": "Summer strategic movement and simultaneous arrivals nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "Summer hands/initiative nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card88",
+      "passed": true
+    },
+    {
+      "check": "CSA Fayetteville AR has 2 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Little Rock AR has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA Memphis TN has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "Summer C1 #88 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card11",
+      "passed": true
+    },
+    {
+      "check": "Summer U1 #11 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card41",
+      "passed": true
+    },
+    {
+      "check": "Summer C2 #41 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card83",
+      "passed": true
+    },
+    {
+      "check": "USA Fort Monroe VA has 2 infantry",
+      "passed": true
+    },
+    {
+      "check": "Summer U2 #83 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card60",
+      "passed": true
+    },
+    {
+      "check": "Summer C3 #60 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card84",
+      "passed": true
+    },
+    {
+      "check": "USA Washington DC has 6 infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card102",
+      "passed": true
+    },
+    {
+      "check": "CSA Winchester VA has 1 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Manassas VA has 4 infantry",
+      "passed": true
+    },
+    {
+      "check": "USA Harpers Ferry VA has 2 infantry",
+      "passed": true
+    },
+    {
+      "check": "Summer U3 #84 with #102 interrupt nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "CSA onecard after interrupt",
+      "passed": true
+    },
+    {
+      "check": "CSA actually holds card82",
+      "passed": true
+    },
+    {
+      "check": "Summer C4 #82 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card56",
+      "passed": true
+    },
+    {
+      "check": "Summer U4 #56 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "USA actually holds card71",
+      "passed": true
+    },
+    {
+      "check": "Summer U5 #71 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "All Summer hands empty",
+      "passed": true
+    },
+    {
+      "check": "BeforePC SW90-/96-",
+      "passed": true
+    },
+    {
+      "check": "Summer PC step1 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "MO reaches7 before automatic fill",
+      "passed": true
+    },
+    {
+      "check": "WV reaches5 before automatic fill",
+      "passed": true
+    },
+    {
+      "check": "KY remains6 below7",
+      "passed": true
+    },
+    {
+      "check": "Summer PC step2 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "Summer PC step3 nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "SummerSW108+/95-",
+      "passed": true
+    },
+    {
+      "check": "Summer preattrition SP34/24",
+      "passed": true
+    },
+    {
+      "check": "Frederick MD selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Cairo IL selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Nashville TN selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Manassas VA selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Springfield MO selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Columbus KY selected infantry can meet normal attrition",
+      "passed": true
+    },
+    {
+      "check": "Summer attrition/end nonnegative infantry",
+      "passed": true
+    },
+    {
+      "check": "FinalSP31/20",
+      "passed": true
+    },
+    {
+      "check": "Cavalry preserved andcountedonce",
+      "passed": true
+    },
+    {
+      "check": "No duplicate Strategy play",
+      "passed": true
+    },
+    {
+      "check": "Actualcardface removalprofile",
+      "passed": true
+    },
+    {
+      "check": "FI returns todeck becauseusedOC",
+      "passed": true
+    },
+    {
+      "check": "Eligible reshuffle124",
+      "passed": true
+    }
+  ],
+  "check_count": 95,
+  "passed": 95,
+  "ledger": [
+    {
+      "step": "Spring setup",
+      "detail": {
+        "source_pages": [
+          5,
+          11
+        ],
+        "reinforcements": "Skipped",
+        "initiative": "Union; no CSA Campaign"
+      },
+      "USA_total_SP": 19,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          100,
+          "-"
+        ],
+        "CSA": [
+          100,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          29,
+          43,
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          50,
+          91
+        ]
+      },
+      "removed_cards": [],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Harpers Ferry VA",
+          "St Louis MO"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring U1 #29",
+      "detail": {},
+      "USA_total_SP": 19,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          100,
+          "-"
+        ],
+        "CSA": [
+          100,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          43,
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          50,
+          91
+        ]
+      },
+      "removed_cards": [
+        29
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Harpers Ferry VA",
+          "Lexington KY",
+          "Louisville KY",
+          "St Louis MO"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring C1 #91",
+      "detail": {
+        "side": "CSA",
+        "reason": "Letters of Marque",
+        "base": 1,
+        "fortune": 0,
+        "before": [
+          100,
+          "+"
+        ],
+        "after": [
+          101,
+          "+"
+        ]
+      },
+      "USA_total_SP": 19,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          100,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          43,
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          50
+        ]
+      },
+      "removed_cards": [
+        29,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Harpers Ferry VA",
+          "Lexington KY",
+          "Louisville KY",
+          "St Louis MO"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring U2 #43",
+      "detail": {
+        "PC_placed_immediately": false
+      },
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          100,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          50
+        ]
+      },
+      "removed_cards": [
+        29,
+        43,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Harpers Ferry VA",
+          "Lexington KY",
+          "Louisville KY",
+          "St Louis MO"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring C2 #50",
+      "detail": {
+        "side": "USA",
+        "reason": "CSS Sumter",
+        "base": -1,
+        "fortune": 0,
+        "before": [
+          100,
+          "-"
+        ],
+        "after": [
+          99,
+          "-"
+        ]
+      },
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          99,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42
+        ]
+      },
+      "removed_cards": [
+        29,
+        43,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Harpers Ferry VA",
+          "Lexington KY",
+          "Louisville KY",
+          "St Louis MO"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring U3 #44",
+      "detail": {},
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          99,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          68
+        ],
+        "CSA": [
+          12,
+          42
+        ]
+      },
+      "removed_cards": [
+        29,
+        43,
+        44,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Lexington KY",
+          "Louisville KY",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring C3 #42",
+      "detail": {
+        "card_face_removal_applied": true
+      },
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          99,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 0,
+      "hands": {
+        "USA": [
+          68
+        ],
+        "CSA": [
+          12
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring U4 #68",
+      "detail": {},
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          99,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [],
+        "CSA": [
+          12
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring C4 #12",
+      "detail": {
+        "side": "USA",
+        "reason": "Cabinet Intrigue",
+        "base": -3,
+        "fortune": 0,
+        "before": [
+          99,
+          "-"
+        ],
+        "after": [
+          96,
+          "-"
+        ]
+      },
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring PC",
+      "detail": {
+        "state_conversion": [],
+        "war_weariness": false,
+        "war_guilt": false
+      },
+      "USA_total_SP": 20,
+      "CSA_total_SP": 13,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 5
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Kansas City MO",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Spring attrition/end",
+      "detail": {
+        "losses": [
+          {
+            "space": "Washington DC",
+            "before": 5,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 4
+          },
+          {
+            "space": "Manassas VA",
+            "before": 3,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 2
+          }
+        ],
+        "all_other_stacks_at_most2": true,
+        "continue_to_Summer": true
+      },
+      "USA_total_SP": 19,
+      "CSA_total_SP": 12,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          101,
+          "+"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 1,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 2,
+          "Washington DC": 4
+        },
+        "CSA": {
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 2,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 1,
+          "Richmond VA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Kansas City MO",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer reinforcements",
+      "detail": {
+        "Union_new": 18,
+        "CSA_state_new": 9,
+        "CSA_blockade_new": 3,
+        "blockade_dice": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "blockade_SW": {
+          "side": "CSA",
+          "reason": "North Atlantic blockade roll1 does not exceed level1",
+          "base": -2,
+          "fortune": -3,
+          "before": [
+            101,
+            "+"
+          ],
+          "after": [
+            96,
+            "-"
+          ]
+        }
+      },
+      "USA_total_SP": 37,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 1,
+          "Cincinnati OH": 7,
+          "Columbus OH": 1,
+          "Fort Monroe VA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "Philadelphia PA": 1,
+          "Pittsburgh PA": 2,
+          "Springfield IL": 1,
+          "St Louis MO": 6,
+          "Washington DC": 12
+        },
+        "CSA": {
+          "Atlanta GA": 1,
+          "Charleston SC": 1,
+          "Columbus KY": 1,
+          "Dover TN": 1,
+          "Fayetteville AR": 2,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 3,
+          "Memphis TN": 1,
+          "Mobile AL": 2,
+          "Monroe LA": 1,
+          "Nashville TN": 2,
+          "New Orleans LA": 1,
+          "Pensacola FL": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Wilmington NC": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {},
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Kansas City MO",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer strategic movement and simultaneous arrivals",
+      "detail": {
+        "US_moves": [
+          [
+            "Washington DC",
+            "Fort Monroe VA",
+            2
+          ],
+          [
+            "Springfield IL",
+            "Cairo IL",
+            1
+          ],
+          [
+            "Washington DC",
+            "Cairo IL",
+            3
+          ],
+          [
+            "Pittsburgh PA",
+            "Columbus OH",
+            2
+          ],
+          [
+            "Philadelphia PA",
+            "Cairo IL",
+            1
+          ],
+          [
+            "Cincinnati OH",
+            "Cairo IL",
+            1
+          ]
+        ],
+        "CSA_moves": [
+          [
+            "Wilmington NC",
+            "Manassas VA",
+            1
+          ],
+          [
+            "Charleston SC",
+            "Manassas VA",
+            1
+          ],
+          [
+            "Monroe LA",
+            "Nashville TN",
+            1
+          ],
+          [
+            "Pensacola FL",
+            "Columbus KY",
+            1
+          ],
+          [
+            "Mobile AL",
+            "Columbus KY",
+            1
+          ],
+          [
+            "New Orleans LA",
+            "Manassas VA",
+            1
+          ],
+          [
+            "Atlanta GA",
+            "Knoxville TN",
+            1
+          ]
+        ],
+        "arrivals_given_reveals": {
+          "USA": {
+            "Cincinnati OH": [
+              "Buell",
+              "Rosecrans"
+            ],
+            "Cairo IL": [
+              "Halleck",
+              "Pope"
+            ],
+            "Frederick MD": [
+              "McClellan"
+            ],
+            "Harpers Ferry VA": [
+              "Banks"
+            ],
+            "Washington DC": [
+              "Burnside"
+            ]
+          },
+          "CSA": {
+            "Manassas VA": [
+              "Stuart"
+            ],
+            "Knoxville TN": [
+              "Smith"
+            ],
+            "Nashville TN": [
+              "Bragg"
+            ]
+          }
+        },
+        "identity_used_to_select_destination": false,
+        "Stuart_conversion": "1 infantry becomes1 cavalry; total unchanged"
+      },
+      "USA_total_SP": 37,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Columbus OH": 3,
+          "Fort Monroe VA": 3,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "St Louis MO": 6,
+          "Washington DC": 7
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fayetteville AR": 2,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 5,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 3,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Kansas City MO",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer hands/initiative",
+      "detail": {
+        "CSA_first_requires_actual_Campaign": 88
+      },
+      "USA_total_SP": 37,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          11,
+          56,
+          71,
+          83,
+          84
+        ],
+        "CSA": [
+          41,
+          60,
+          82,
+          88,
+          102
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Columbus OH": 3,
+          "Fort Monroe VA": 3,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "St Louis MO": 6,
+          "Washington DC": 7
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fayetteville AR": 2,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Little Rock AR": 1,
+          "Manassas VA": 5,
+          "Memphis TN": 1,
+          "Mobile AL": 1,
+          "Nashville TN": 3,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Kansas City MO",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer C1 #88",
+      "detail": {
+        "moves": [
+          {
+            "general": "Price",
+            "published_route": [
+              "Fayetteville AR",
+              "Clarksville AR",
+              "Little Rock AR",
+              "Clarksville AR",
+              "Fayetteville AR",
+              "Springfield MO"
+            ],
+            "pickups": {
+              "Little Rock AR": 1
+            },
+            "end_SP": 3
+          },
+          {
+            "general": "Polk",
+            "published_endpoints": [
+              "Memphis TN",
+              "New Madrid MO"
+            ],
+            "end_SP": 1
+          }
+        ],
+        "activation_components_disjoint": true
+      },
+      "USA_total_SP": 37,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          11,
+          56,
+          71,
+          83,
+          84
+        ],
+        "CSA": [
+          41,
+          60,
+          82,
+          102
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Columbus OH": 3,
+          "Fort Monroe VA": 3,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "St Louis MO": 6,
+          "Washington DC": 7
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 5,
+          "Mobile AL": 1,
+          "Nashville TN": 3,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Kansas City MO",
+          "Parkersburg WV",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer U1 #11",
+      "detail": {
+        "removal_profile": "actual depicted/module face; discard"
+      },
+      "USA_total_SP": 37,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          56,
+          71,
+          83,
+          84
+        ],
+        "CSA": [
+          41,
+          60,
+          82,
+          102
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Columbus OH": 3,
+          "Fort Monroe VA": 3,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "St Louis MO": 6,
+          "Washington DC": 7
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 5,
+          "Mobile AL": 1,
+          "Nashville TN": 3,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer C2 #41",
+      "detail": {},
+      "USA_total_SP": 37,
+      "CSA_total_SP": 26,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          56,
+          71,
+          83,
+          84
+        ],
+        "CSA": [
+          60,
+          82,
+          102
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Columbus OH": 3,
+          "Fort Monroe VA": 3,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Kansas City MO": 1,
+          "St Louis MO": 6,
+          "Washington DC": 7
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 5,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer U2 #83",
+      "detail": {
+        "activation1": "Fremont takes4, picksup KC1, drops JeffCity2/Rolla2/Ironton1, returns to StLouis and its2stationarySP",
+        "activation2": "Division3fromColumbusOH dropsWheeling1 andendsLewisburg2",
+        "activation3": "Naval2fromFortMonroe assaultsFortPulaski",
+        "campaign_components_disjoint": true,
+        "naval_activations": 1,
+        "battle": {
+          "a_SP": 2,
+          "d_SP": 0,
+          "fort": true,
+          "naval": true,
+          "a_die": 1,
+          "d_die": 2,
+          "a_final_DRM": 4,
+          "d_final_DRM": 2,
+          "printed_losses": [
+            1,
+            1
+          ],
+          "actual_losses": [
+            1,
+            0
+          ],
+          "winner": "USA",
+          "occupant": "USA",
+          "PC_still_CSA_until_phase": true
+        }
+      },
+      "USA_total_SP": 36,
+      "CSA_total_SP": 26,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          56,
+          71,
+          84
+        ],
+        "CSA": [
+          60,
+          82,
+          102
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lewisburg WV": 2,
+          "Rolla MO": 2,
+          "St Louis MO": 2,
+          "Washington DC": 7,
+          "Wheeling WV": 1
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 5,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {}
+      }
+    },
+    {
+      "step": "Summer C3 #60",
+      "detail": {
+        "Army_creation_OPS": 2,
+        "creation_SW": 0,
+        "strength": 5
+      },
+      "USA_total_SP": 36,
+      "CSA_total_SP": 26,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          56,
+          71,
+          84
+        ],
+        "CSA": [
+          82,
+          102
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Cincinnati OH": 6,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frederick MD": 1,
+          "Harpers Ferry VA": 2,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lewisburg WV": 2,
+          "Rolla MO": 2,
+          "St Louis MO": 2,
+          "Washington DC": 7,
+          "Wheeling WV": 1
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 5,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3,
+          "Winchester VA": 1
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Washington DC",
+            "commander": "McDowell"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer U3 #84 with #102 interrupt",
+      "detail": {
+        "activation1": {
+          "route": [
+            "Washington DC",
+            "Frederick MD",
+            "Manassas VA"
+          ],
+          "interception_route": [
+            "Winchester VA",
+            "Strasburg VA",
+            "Manassas VA"
+          ],
+          "intercepted_by": "J Johnston with1SP",
+          "battle": {
+            "a_SP": 6,
+            "d_SP": 7,
+            "a_die": 5,
+            "d_die": 3,
+            "a_final_DRM": 1,
+            "d_final_DRM": 4,
+            "printed_losses": [
+              2,
+              2
+            ],
+            "actual_losses": [
+              2,
+              2
+            ],
+            "winner": "CSA",
+            "leader_casualty_check": false
+          },
+          "retreat": "Army4returnsFrederick andabsorbsMcClellan+1SP; now5"
+        },
+        "activation2": "Banks2fromHarpersFerry toWinchester",
+        "activation3": "Buell6plusRosecrans: Cincinnati/Falmouth/Lexington/Somerset/Lexington/Frankfort/Louisville/Lebanon; oneinfantry at eachof6KYsites",
+        "response_spends_real_CSA_card": 102,
+        "CSA_next_normal_round_preserved": true,
+        "campaign_components_disjoint": true
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          56,
+          71
+        ],
+        "CSA": [
+          82
+        ]
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McDowell",
+            "subordinates": [
+              "McClellan"
+            ]
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer C4 #82",
+      "detail": {
+        "last_card": true,
+        "FI_qualified": false,
+        "Army_creation_SW": 0,
+        "deck_reshuffle_required_after_turn": true
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          96,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          56,
+          71
+        ],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McDowell",
+            "subordinates": [
+              "McClellan"
+            ]
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer U4 #56",
+      "detail": {
+        "relieved": "McDowell",
+        "returns": "Fall1861",
+        "SW": {
+          "side": "USA",
+          "reason": "full McDowell relief; medium defeat gives no large-battle discount",
+          "base": -6,
+          "fortune": 0,
+          "before": [
+            96,
+            "-"
+          ],
+          "after": [
+            90,
+            "-"
+          ]
+        }
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          90,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 1,
+      "hands": {
+        "USA": [
+          71
+        ],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McClellan"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer U5 #71",
+      "detail": {
+        "chosen_option": "blockade+1",
+        "amphibious_change": 0,
+        "CSA_hand_already_empty": true
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          90,
+          "-"
+        ],
+        "CSA": [
+          96,
+          "-"
+        ]
+      },
+      "blockade": 2,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Kansas City MO",
+          "Lexington MO",
+          "Parkersburg WV",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McClellan"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer PC step1",
+      "detail": {
+        "new_Union_PCs": [
+          "Jefferson City MO",
+          "Rolla MO",
+          "Wheeling WV",
+          "Lewisburg WV",
+          "Falmouth KY",
+          "Lexington KY",
+          "Frankfort KY",
+          "Louisville KY",
+          "Somerset KY",
+          "Lebanon KY",
+          "Winchester VA",
+          "Fort Pulaski GA"
+        ],
+        "new_CSA_PCs": [
+          "Springfield MO"
+        ],
+        "fort_SW_effects": [
+          {
+            "side": "USA",
+            "reason": "FortPulaski capture onPC placement",
+            "base": 1,
+            "fortune": 2,
+            "before": [
+              90,
+              "-"
+            ],
+            "after": [
+              93,
+              "+"
+            ]
+          },
+          {
+            "side": "CSA",
+            "reason": "FortPulaski capture onPC placement",
+            "base": -1,
+            "fortune": 0,
+            "before": [
+              96,
+              "-"
+            ],
+            "after": [
+              95,
+              "-"
+            ]
+          }
+        ],
+        "capital_replacement": null
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          93,
+          "+"
+        ],
+        "CSA": [
+          95,
+          "-"
+        ]
+      },
+      "blockade": 2,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Falmouth KY",
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Fort Pulaski GA",
+          "Frankfort KY",
+          "Grafton WV",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Jefferson City MO",
+          "Kansas City MO",
+          "Lebanon KY",
+          "Lewisburg WV",
+          "Lexington KY",
+          "Lexington MO",
+          "Louisville KY",
+          "Parkersburg WV",
+          "Rolla MO",
+          "Somerset KY",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV",
+          "Wheeling WV",
+          "Winchester VA"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO",
+          "Springfield MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McClellan"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer PC step2",
+      "detail": {
+        "state_conversions": [
+          "WV",
+          "MO"
+        ],
+        "state_SW": [
+          {
+            "side": "USA",
+            "reason": "WestVirginia firstUnioncontrol",
+            "base": 5,
+            "fortune": 0,
+            "before": [
+              93,
+              "+"
+            ],
+            "after": [
+              98,
+              "+"
+            ]
+          },
+          {
+            "side": "USA",
+            "reason": "Missouri firstUnioncontrol",
+            "base": 10,
+            "fortune": 0,
+            "before": [
+              98,
+              "+"
+            ],
+            "after": [
+              108,
+              "+"
+            ]
+          }
+        ],
+        "automatic_PCs": [
+          "Franklin WV",
+          "Charleston WV",
+          "Greenville MO"
+        ],
+        "enemy_occupied_exclusions": [
+          "Springfield MO",
+          "New Madrid MO"
+        ],
+        "Kentucky_not_converted": true
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          108,
+          "+"
+        ],
+        "CSA": [
+          95,
+          "-"
+        ]
+      },
+      "blockade": 2,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Charleston WV",
+          "Falmouth KY",
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Fort Pulaski GA",
+          "Frankfort KY",
+          "Franklin WV",
+          "Grafton WV",
+          "Greenville MO",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Jefferson City MO",
+          "Kansas City MO",
+          "Lebanon KY",
+          "Lewisburg WV",
+          "Lexington KY",
+          "Lexington MO",
+          "Louisville KY",
+          "Parkersburg WV",
+          "Rolla MO",
+          "Somerset KY",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV",
+          "Wheeling WV",
+          "Winchester VA"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO",
+          "Springfield MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McClellan"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer PC step3",
+      "detail": {
+        "fall": false,
+        "war_weariness": 0,
+        "war_guilt": 0,
+        "emancipation": false
+      },
+      "USA_total_SP": 34,
+      "CSA_total_SP": 24,
+      "SW": {
+        "USA": [
+          108,
+          "+"
+        ],
+        "CSA": [
+          95,
+          "-"
+        ]
+      },
+      "blockade": 2,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 7,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 5,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 3,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 4,
+          "Mobile AL": 1,
+          "Nashville TN": 5,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 3
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Charleston WV",
+          "Falmouth KY",
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Fort Pulaski GA",
+          "Frankfort KY",
+          "Franklin WV",
+          "Grafton WV",
+          "Greenville MO",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Jefferson City MO",
+          "Kansas City MO",
+          "Lebanon KY",
+          "Lewisburg WV",
+          "Lexington KY",
+          "Lexington MO",
+          "Louisville KY",
+          "Parkersburg WV",
+          "Rolla MO",
+          "Somerset KY",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV",
+          "Wheeling WV",
+          "Winchester VA"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO",
+          "Springfield MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McClellan"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "Summer attrition/end",
+      "detail": {
+        "Union_losses": [
+          {
+            "space": "Frederick MD",
+            "before": 5,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 4
+          },
+          {
+            "space": "Cairo IL",
+            "before": 7,
+            "normal_loss": 2,
+            "forage_loss": 0,
+            "after": 5
+          }
+        ],
+        "CSA_losses": [
+          {
+            "space": "Nashville TN",
+            "before": 5,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 4
+          },
+          {
+            "space": "Manassas VA",
+            "before": 5,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 4
+          },
+          {
+            "space": "Springfield MO",
+            "before": 3,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 2
+          },
+          {
+            "space": "Columbus KY",
+            "before": 3,
+            "normal_loss": 1,
+            "forage_loss": 0,
+            "after": 2
+          }
+        ],
+        "all_other_stacks_at_most2": true,
+        "forage_losses": 0,
+        "scenario_complete": false,
+        "automatic_victory": false,
+        "advance_to": "Fall1861",
+        "reshuffle": true
+      },
+      "USA_total_SP": 31,
+      "CSA_total_SP": 20,
+      "SW": {
+        "USA": [
+          108,
+          "+"
+        ],
+        "CSA": [
+          95,
+          "-"
+        ]
+      },
+      "blockade": 2,
+      "hands": {
+        "USA": [],
+        "CSA": []
+      },
+      "removed_cards": [
+        29,
+        42,
+        43,
+        44,
+        68,
+        91
+      ],
+      "infantry": {
+        "USA": {
+          "Cairo IL": 5,
+          "Falmouth KY": 1,
+          "Fort Monroe VA": 1,
+          "Fort Pulaski GA": 1,
+          "Frankfort KY": 1,
+          "Frederick MD": 4,
+          "Indianapolis IN": 1,
+          "Ironton MO": 1,
+          "Jefferson City MO": 2,
+          "Lebanon KY": 1,
+          "Lewisburg WV": 2,
+          "Lexington KY": 1,
+          "Louisville KY": 1,
+          "Rolla MO": 2,
+          "Somerset KY": 1,
+          "St Louis MO": 2,
+          "Washington DC": 1,
+          "Wheeling WV": 1,
+          "Winchester VA": 2
+        },
+        "CSA": {
+          "Columbus KY": 2,
+          "Dover TN": 1,
+          "Fort Morgan AL": 1,
+          "Fort Sumter SC": 1,
+          "Knoxville TN": 1,
+          "Manassas VA": 3,
+          "Mobile AL": 1,
+          "Nashville TN": 4,
+          "New Madrid MO": 1,
+          "Richmond VA": 1,
+          "Savannah GA": 1,
+          "Springfield MO": 2
+        }
+      },
+      "cavalry": {
+        "Manassas VA": 1
+      },
+      "explicit_PCs": {
+        "USA": [
+          "Charleston WV",
+          "Falmouth KY",
+          "Fort Monroe VA",
+          "Fort Pickens FL",
+          "Fort Pulaski GA",
+          "Frankfort KY",
+          "Franklin WV",
+          "Grafton WV",
+          "Greenville MO",
+          "Harpers Ferry VA",
+          "Ironton MO",
+          "Jefferson City MO",
+          "Kansas City MO",
+          "Lebanon KY",
+          "Lewisburg WV",
+          "Lexington KY",
+          "Lexington MO",
+          "Louisville KY",
+          "Parkersburg WV",
+          "Rolla MO",
+          "Somerset KY",
+          "St Joseph MO",
+          "St Louis MO",
+          "Weston WV",
+          "Wheeling WV",
+          "Winchester VA"
+        ],
+        "CSA": [
+          "Columbus KY",
+          "New Madrid MO",
+          "Springfield MO"
+        ]
+      },
+      "armies": {
+        "USA": {
+          "Potomac": {
+            "space": "Frederick MD",
+            "commander": "McClellan"
+          }
+        },
+        "CSA": {
+          "Tennessee": {
+            "space": "Nashville TN",
+            "commander": "A S Johnston",
+            "subordinates": [
+              "Bragg"
+            ]
+          },
+          "Northern Virginia": {
+            "space": "Manassas VA",
+            "commander": "J Johnston",
+            "subordinates": [
+              "Beauregard",
+              "Stuart"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "spent_cards": [
+    {
+      "side": "USA",
+      "card": 29,
+      "use": "EC",
+      "removed": true
+    },
+    {
+      "side": "CSA",
+      "card": 91,
+      "use": "EC",
+      "removed": true
+    },
+    {
+      "side": "USA",
+      "card": 43,
+      "use": "EC",
+      "removed": true
+    },
+    {
+      "side": "CSA",
+      "card": 50,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "USA",
+      "card": 44,
+      "use": "EC",
+      "removed": true
+    },
+    {
+      "side": "CSA",
+      "card": 42,
+      "use": "EC",
+      "removed": true
+    },
+    {
+      "side": "USA",
+      "card": 68,
+      "use": "EC",
+      "removed": true
+    },
+    {
+      "side": "CSA",
+      "card": 12,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "CSA",
+      "card": 88,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "USA",
+      "card": 11,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "CSA",
+      "card": 41,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "USA",
+      "card": 83,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "CSA",
+      "card": 60,
+      "use": "OC",
+      "removed": false
+    },
+    {
+      "side": "USA",
+      "card": 84,
+      "use": "EC",
+      "removed": false
+    },
+    {
+      "side": "CSA",
+      "card": 102,
+      "use": "interrupt EC",
+      "removed": false
+    },
+    {
+      "side": "CSA",
+      "card": 82,
+      "use": "OC",
+      "removed": false
+    },
+    {
+      "side": "USA",
+      "card": 56,
+      "use": "OC",
+      "removed": false
+    },
+    {
+      "side": "USA",
+      "card": 71,
+      "use": "EC",
+      "removed": false
+    }
+  ],
+  "eligible_reshuffle_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+  ],
+  "final_board": {
+    "step": "Summer attrition/end",
+    "detail": {
+      "Union_losses": [
+        {
+          "space": "Frederick MD",
+          "before": 5,
+          "normal_loss": 1,
+          "forage_loss": 0,
+          "after": 4
+        },
+        {
+          "space": "Cairo IL",
+          "before": 7,
+          "normal_loss": 2,
+          "forage_loss": 0,
+          "after": 5
+        }
+      ],
+      "CSA_losses": [
+        {
+          "space": "Nashville TN",
+          "before": 5,
+          "normal_loss": 1,
+          "forage_loss": 0,
+          "after": 4
+        },
+        {
+          "space": "Manassas VA",
+          "before": 5,
+          "normal_loss": 1,
+          "forage_loss": 0,
+          "after": 4
+        },
+        {
+          "space": "Springfield MO",
+          "before": 3,
+          "normal_loss": 1,
+          "forage_loss": 0,
+          "after": 2
+        },
+        {
+          "space": "Columbus KY",
+          "before": 3,
+          "normal_loss": 1,
+          "forage_loss": 0,
+          "after": 2
+        }
+      ],
+      "all_other_stacks_at_most2": true,
+      "forage_losses": 0,
+      "scenario_complete": false,
+      "automatic_victory": false,
+      "advance_to": "Fall1861",
+      "reshuffle": true
+    },
+    "USA_total_SP": 31,
+    "CSA_total_SP": 20,
+    "SW": {
+      "USA": [
+        108,
+        "+"
+      ],
+      "CSA": [
+        95,
+        "-"
+      ]
+    },
+    "blockade": 2,
+    "hands": {
+      "USA": [],
+      "CSA": []
+    },
+    "removed_cards": [
+      29,
+      42,
+      43,
+      44,
+      68,
+      91
+    ],
+    "infantry": {
+      "USA": {
+        "Cairo IL": 5,
+        "Falmouth KY": 1,
+        "Fort Monroe VA": 1,
+        "Fort Pulaski GA": 1,
+        "Frankfort KY": 1,
+        "Frederick MD": 4,
+        "Indianapolis IN": 1,
+        "Ironton MO": 1,
+        "Jefferson City MO": 2,
+        "Lebanon KY": 1,
+        "Lewisburg WV": 2,
+        "Lexington KY": 1,
+        "Louisville KY": 1,
+        "Rolla MO": 2,
+        "Somerset KY": 1,
+        "St Louis MO": 2,
+        "Washington DC": 1,
+        "Wheeling WV": 1,
+        "Winchester VA": 2
+      },
+      "CSA": {
+        "Columbus KY": 2,
+        "Dover TN": 1,
+        "Fort Morgan AL": 1,
+        "Fort Sumter SC": 1,
+        "Knoxville TN": 1,
+        "Manassas VA": 3,
+        "Mobile AL": 1,
+        "Nashville TN": 4,
+        "New Madrid MO": 1,
+        "Richmond VA": 1,
+        "Savannah GA": 1,
+        "Springfield MO": 2
+      }
+    },
+    "cavalry": {
+      "Manassas VA": 1
+    },
+    "explicit_PCs": {
+      "USA": [
+        "Charleston WV",
+        "Falmouth KY",
+        "Fort Monroe VA",
+        "Fort Pickens FL",
+        "Fort Pulaski GA",
+        "Frankfort KY",
+        "Franklin WV",
+        "Grafton WV",
+        "Greenville MO",
+        "Harpers Ferry VA",
+        "Ironton MO",
+        "Jefferson City MO",
+        "Kansas City MO",
+        "Lebanon KY",
+        "Lewisburg WV",
+        "Lexington KY",
+        "Lexington MO",
+        "Louisville KY",
+        "Parkersburg WV",
+        "Rolla MO",
+        "Somerset KY",
+        "St Joseph MO",
+        "St Louis MO",
+        "Weston WV",
+        "Wheeling WV",
+        "Winchester VA"
+      ],
+      "CSA": [
+        "Columbus KY",
+        "New Madrid MO",
+        "Springfield MO"
+      ]
+    },
+    "armies": {
+      "USA": {
+        "Potomac": {
+          "space": "Frederick MD",
+          "commander": "McClellan"
+        }
+      },
+      "CSA": {
+        "Tennessee": {
+          "space": "Nashville TN",
+          "commander": "A S Johnston",
+          "subordinates": [
+            "Bragg"
+          ]
+        },
+        "Northern Virginia": {
+          "space": "Manassas VA",
+          "commander": "J Johnston",
+          "subordinates": [
+            "Beauregard",
+            "Stuart"
+          ]
+        }
+      }
+    }
+  }
+}

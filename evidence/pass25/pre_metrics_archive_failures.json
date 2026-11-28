@@ -1,0 +1,24 @@
+{
+  "scope": "Pre-metrics archive harness only, not game/replay failures",
+  "failed_runs": [
+    {
+      "raw_error": "AssertionError, <stdin> line3",
+      "cause": "Used get(command) instead of legacy get(command,play); reported24 ratherthan28",
+      "correction": "Treat missingcommandrecords1\u20134 asplay exactlylikeoriginalreplayer"
+    },
+    {
+      "raw_error": "AssertionError, <stdin> line8",
+      "cause": "Labeled finished-turn normalcounter by post-turn snapshot.turn;14alreadyturn2 and38alreadyturn3, dictionaryoverwroteSummer",
+      "correction": "Use actual turn_end receipt.details.turn (1/2/3); preserve normalcounters8/9/11"
+    }
+  ],
+  "corrected_count": 28,
+  "legacy_records_without_command": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "accepted_rows_unchanged": true,
+  "full62_replay_itself_passed": true
+}

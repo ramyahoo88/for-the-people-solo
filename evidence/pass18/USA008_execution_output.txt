@@ -1,0 +1,100 @@
+{
+  "accepted": true,
+  "index": 30,
+  "turn": 2,
+  "phase": "strategy",
+  "receipt": {
+    "action_id": "normal-oc-political-placement",
+    "rule_sections": [
+      "4.1F",
+      "11.3A-C",
+      "8.1",
+      "6.7",
+      "6.84",
+      "12.2",
+      "12.4",
+      "12.11",
+      "17.21"
+    ],
+    "implemented": true,
+    "details": {
+      "adapter": "explicit_normal_oc_pc_v1",
+      "targets": [
+        "Winchester, VA"
+      ],
+      "ops": 1,
+      "conversions": [
+        {
+          "space": "Winchester, VA",
+          "side": "USA",
+          "eligibility": "own_supplied_infantry_11.3A",
+          "before_control": "CSA",
+          "after_control": "USA"
+        }
+      ],
+      "resources_destroyed": [],
+      "coastal_captures": [],
+      "weapons_removed": [],
+      "sw_transactions": [],
+      "supply_checks": [
+        {
+          "side": "USA",
+          "space": "Winchester, VA",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Winchester, VA",
+              "Harpers Ferry",
+              "Chambersburg",
+              "Harrisburg"
+            ],
+            "source": "Harrisburg",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "north_edge_union_rail",
+                "rule": "8.2"
+              },
+              "links": [
+                {
+                  "from": "Winchester, VA",
+                  "to": "Harpers Ferry",
+                  "source_record_id": "east:0091",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Harpers Ferry",
+                  "to": "Chambersburg",
+                  "source_record_id": "east:0081",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Chambersburg",
+                  "to": "Harrisburg",
+                  "source_record_id": "east:0004",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        }
+      ],
+      "terminal_result": null,
+      "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+    }
+  }
+}
+{"turn": 2, "phase": "strategy", "current_side": "CSA", "normal_plays": 7, "accepted_operator_choices": 30, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

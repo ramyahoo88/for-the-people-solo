@@ -1,0 +1,381 @@
+{
+  "scope": "Eight numeric witnesses; two legal order alternatives from one supplied PC position, with and without later mandatory weariness. No complete phase or victory engine.",
+  "asserted_cases": 8,
+  "cases": [
+    {
+      "name": "summer_gain_first",
+      "initial": [
+        104,
+        "+"
+      ],
+      "ordinary_transactions": [
+        5,
+        -5
+      ],
+      "expected_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          109,
+          "+"
+        ],
+        [
+          101,
+          "-"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          109,
+          "+"
+        ],
+        [
+          101,
+          "-"
+        ]
+      ]
+    },
+    {
+      "name": "summer_loss_first",
+      "initial": [
+        104,
+        "+"
+      ],
+      "ordinary_transactions": [
+        -5,
+        5
+      ],
+      "expected_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          96,
+          "-"
+        ],
+        [
+          103,
+          "+"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          96,
+          "-"
+        ],
+        [
+          103,
+          "+"
+        ]
+      ]
+    },
+    {
+      "name": "fall_gain_first",
+      "initial": [
+        104,
+        "+"
+      ],
+      "ordinary_transactions": [
+        5,
+        -5,
+        -5
+      ],
+      "expected_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          109,
+          "+"
+        ],
+        [
+          101,
+          "-"
+        ],
+        [
+          96,
+          "-"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          109,
+          "+"
+        ],
+        [
+          101,
+          "-"
+        ],
+        [
+          96,
+          "-"
+        ]
+      ]
+    },
+    {
+      "name": "fall_loss_first",
+      "initial": [
+        104,
+        "+"
+      ],
+      "ordinary_transactions": [
+        -5,
+        5,
+        -5
+      ],
+      "expected_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          96,
+          "-"
+        ],
+        [
+          103,
+          "+"
+        ],
+        [
+          95,
+          "-"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          96,
+          "-"
+        ],
+        [
+          103,
+          "+"
+        ],
+        [
+          95,
+          "-"
+        ]
+      ]
+    },
+    {
+      "name": "negative_start_gain_first",
+      "initial": [
+        104,
+        "-"
+      ],
+      "ordinary_transactions": [
+        5,
+        -5
+      ],
+      "expected_states": [
+        [
+          104,
+          "-"
+        ],
+        [
+          111,
+          "+"
+        ],
+        [
+          103,
+          "-"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "-"
+        ],
+        [
+          111,
+          "+"
+        ],
+        [
+          103,
+          "-"
+        ]
+      ]
+    },
+    {
+      "name": "negative_start_loss_first",
+      "initial": [
+        104,
+        "-"
+      ],
+      "ordinary_transactions": [
+        -5,
+        5
+      ],
+      "expected_states": [
+        [
+          104,
+          "-"
+        ],
+        [
+          99,
+          "-"
+        ],
+        [
+          106,
+          "+"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "-"
+        ],
+        [
+          99,
+          "-"
+        ],
+        [
+          106,
+          "+"
+        ]
+      ]
+    },
+    {
+      "name": "interleaving_loses_extra_point",
+      "initial": [
+        104,
+        "+"
+      ],
+      "ordinary_transactions": [
+        -2,
+        2,
+        -3,
+        3
+      ],
+      "expected_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          99,
+          "-"
+        ],
+        [
+          103,
+          "+"
+        ],
+        [
+          97,
+          "-"
+        ],
+        [
+          102,
+          "+"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          99,
+          "-"
+        ],
+        [
+          103,
+          "+"
+        ],
+        [
+          97,
+          "-"
+        ],
+        [
+          102,
+          "+"
+        ]
+      ]
+    },
+    {
+      "name": "grouped_same_effects",
+      "initial": [
+        104,
+        "+"
+      ],
+      "ordinary_transactions": [
+        -2,
+        -3,
+        2,
+        3
+      ],
+      "expected_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          99,
+          "-"
+        ],
+        [
+          96,
+          "-"
+        ],
+        [
+          100,
+          "+"
+        ],
+        [
+          103,
+          "+"
+        ]
+      ],
+      "observed_states": [
+        [
+          104,
+          "+"
+        ],
+        [
+          99,
+          "-"
+        ],
+        [
+          96,
+          "-"
+        ],
+        [
+          100,
+          "+"
+        ],
+        [
+          103,
+          "+"
+        ]
+      ]
+    }
+  ],
+  "semantic_checks": [
+    "Summer loss-before-gain beats gain-before-loss by2SW",
+    "Fall gain-before-loss beats loss-before-gain by1SW after mandatory Step3loss"
+  ],
+  "limitations": [
+    "Events and legal step membership supplied externally",
+    "No reorder of gains/losses across 3.42 steps",
+    "No full map, campaign or strategic-strength conclusion"
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "scope": "Timestamped selected-Campaign coverage addendum. Read-only source/receipt/record inventory plus authorized manifest metadata update; no repeated game tests, suites or replay.",
+  "captured_utc": "2026-11-25T18:00:22.339693+00:00",
+  "manifest_updated_utc": "2026-11-25T17:58:51.209111+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "full_prior_manifest_reconstructs_original_hash",
+      "passed": true
+    },
+    {
+      "name": "status_counts_unchanged",
+      "passed": true
+    },
+    {
+      "name": "narrow_implemented_components_unchanged",
+      "passed": true
+    },
+    {
+      "name": "readiness_false",
+      "passed": true
+    },
+    {
+      "name": "registry_counts_not_added_or_cards_promoted",
+      "passed": true
+    },
+    {
+      "name": "actual711_full_suite_output",
+      "passed": true
+    },
+    {
+      "name": "historical650_artifact_receipt_separate",
+      "passed": true
+    },
+    {
+      "name": "nine_historical_normals_not_three_new_games",
+      "passed": true
+    },
+    {
+      "name": "actual_three_distinct_modes_one_naval_slot",
+      "passed": true
+    },
+    {
+      "name": "three_fresh_public_ledger_bound_decisions",
+      "passed": true
+    },
+    {
+      "name": "actual24_record_same_seed_exact_replay",
+      "passed": true
+    },
+    {
+      "name": "independent_actual_audit_observed_and_bounded",
+      "passed": true
+    },
+    {
+      "name": "no_completed_summer_or_game",
+      "passed": true
+    }
+  ],
+  "check_counts": {
+    "checked": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "prior_manifest": {
+    "audit_id": "simulation_coverage_audit_v4_pass13_inventory",
+    "audited_utc": "2026-11-25T16:35:45.999507+00:00",
+    "original_raw_sha256": "78589ea4127e7df83044166e1c2df8d5fb5e7b0703734ef10e5dc337698499bf",
+    "complete_snapshot_location": "data/simulation/rules_coverage.json:review_history[-1].manifest_snapshot",
+    "reconstructed_original_bytes_match_hash": true,
+    "status_counts": {
+      "implemented": 4,
+      "partial": 29,
+      "blocked": 0
+    },
+    "acceptance_snapshot": {
+      "scope": "Timestamped current implementation and scoped receipt inventory; final all-project count pending root verification. Later pilot/phase results are recorded separately.",
+      "full_project_unit_methods": null,
+      "full_project_count_status": "pending_root_final_run",
+      "complete_games": 0,
+      "full_campaigns": 0,
+      "physical_trials": 0,
+      "win_rates": null,
+      "operator_pilot_unique_normal_plays": 8,
+      "historical_counts": "Prior acceptance_snapshot is preserved verbatim inside review_history; repeated reruns do not create additional games.",
+      "provenance": "This inventory does not rerun all author suites or claim independent algorithm review of its own response/Campaign source.",
+      "operator_pilot_scope": "Eight unique actual paid manually selected Spring normal plays; both hands exhausted. First four have separately scoped independent checks. As-of snapshot only; mandatory phase completion is separate root-owned evidence. No completed automated bot turn, scenario or game is counted.",
+      "scope_as_of_utc": "2026-11-25T16:35:45.999507+00:00"
+    },
+    "scope": "Historical values retained exactly; pending counts not restamped as current."
+  },
+  "current_manifest": {
+    "path": "data/simulation/rules_coverage.json",
+    "sha256": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "audit_id": "simulation_coverage_audit_v5_selected_campaign",
+    "audited_utc": "2026-11-25T17:58:51.209111+00:00",
+    "status_counts": {
+      "implemented": 4,
+      "partial": 29,
+      "blocked": 0
+    },
+    "readiness": {
+      "all_critical_systems_accepted": false,
+      "may_run_until_first_blocker": true,
+      "unattended_fullgame_ready": false,
+      "full_paper_policy_ready": false,
+      "published_win_rate_ready": false
+    },
+    "changed_rows": [
+      "A01",
+      "A02",
+      "D01",
+      "E03",
+      "N01",
+      "Q01",
+      "Q02",
+      "Q03",
+      "R01",
+      "T01",
+      "E01"
+    ],
+    "status_warning": "4narrow components/29partial systems is not a completion percentage."
+  },
+  "unit_evidence": {
+    "methods": 711,
+    "passed": true,
+    "source": "evidence/pass14/all_project_unit_output.txt",
+    "sha256": "1874d66011f521afabfa3ec4e4a1202644564c1a2fd38dc9a8fe9e16ceb28741",
+    "observed_summary": "Ran711tests; OK",
+    "scope": "Actual recorded full suite; not rerun for this addendum. Source method groups overlap:38facade includes29new+9original, so do not sum reported component totals as unique new methods.",
+    "earlier_artifact_verifier": {
+      "methods": 650,
+      "receipt": "evidence/SNAPSHOT_VERIFICATION.json",
+      "sha256_at_capture": "5dd201ee72dde4e4fa816c57f1635b3b19f8346cf348246bf750afda74371664",
+      "scope": "Earlier artifact receipt observed at capture. A later root artifact/clean rebuild has its own new receipt; this does not claim650is the current full-suite count."
+    }
+  },
+  "selected_actual_trace": {
+    "journal_record": 24,
+    "card_number": 84,
+    "use": "EC",
+    "historical_normal_plays": 9,
+    "summer_normals": {
+      "USA": 1,
+      "CSA": 0
+    },
+    "unique_record_count": 24,
+    "activation_count": 3,
+    "adapters": [
+      "MILITARY",
+      "NAVAL",
+      "DIVISION"
+    ],
+    "one_outer_normal_card": true,
+    "naval_slots_used": 1,
+    "slots_used": 3,
+    "public_and_ledger_bound_decisions": 3,
+    "exact_replay_records": 24,
+    "same_seed": 1,
+    "summary": {
+      "Corps": {
+        "origin": "Washington, DC",
+        "activated_infantry": 6,
+        "drop_Wheeling": 1,
+        "Grafton": 5,
+        "generals": [
+          "Burnside",
+          "Buell"
+        ]
+      },
+      "Naval": {
+        "origin": "Cairo",
+        "Parkersburg": 1
+      },
+      "Division": {
+        "origin": "Harpers Ferry",
+        "Washington": 2
+      },
+      "infantry": {
+        "USA": 35,
+        "CSA": 27
+      },
+      "sw": {
+        "USA": {
+          "value": 103,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 103,
+          "direction": "+"
+        }
+      }
+    },
+    "scope": "Actual selected one-card branch; not completeSummer/scenario/campaign, a new independent seed or unattended game."
+  },
+  "independent_trace_evidence": {
+    "preplan": {
+      "receipt": "evidence/pass15/operator_review_USA005_preplan.json",
+      "checks": 40,
+      "scope": "Selected plan source review; explicitly not actual execution certification."
+    },
+    "actual": {
+      "receipt": "evidence/pass15/operator_review_USA005_actual.json",
+      "sha256": "8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac",
+      "checks": 61,
+      "checked_utc": "2026-11-25T17:56:34.869510+00:00",
+      "status": "actual3moveCampaignacceptedandexactisolatedreplayverified",
+      "limits": [
+        "Threeactualunopposedmoves; battle/interrupt/cancellation/failedgunsbranchesnotexercisedbythistrace",
+        "Recordedownpublicoperatorchoicesarenotanautonomousall-actionsbotplanner",
+        "Sourceandbookkeepingacceptanceisnotguaranteedstrategyorbalancedstrength",
+        "EarlierexplanationerrorsandbaselineoneSPendpointweaknessremainrecorded",
+        "Onecardreplaydoesnotaddanothernormalplayorgamesample"
+      ]
+    },
+    "status_observation_history": [
+      {
+        "observed_utc": "2026-11-25T17:56:35.853831+00:00",
+        "status": "pending_in_initial_inventory_draft",
+        "scope": "Actual receipt not yet read by inventory author."
+      },
+      {
+        "observed_utc": "2026-11-25T17:58:51.209111+00:00",
+        "status": "accepted_bounded_actual_trace",
+        "checks": 61
+      }
+    ],
+    "scope": "Same selected card and same engine/runtime; review/replay instances do not create another normal play/game."
+  },
+  "source_hashes": {
+    "src/simulation/campaign_live.py": "18568cac21375d9a813175f65390fa528364800702576756abd242c1ec632f84",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/division_live.py": "e20e8eb1b5c96985fddd11eec66703c498135cad8761be9e38630ab455bd8d87",
+    "src/simulation/naval_actions.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "scripts/operator_campaign_choices.py": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "tests/simulation/test_campaign_live.py": "f7209cc7b4035410967b2950eaa2e275bb8495a99486c04a076ee30b3fc5bc71",
+    "tests/simulation/test_campaign.py": "d718cf03c2c2b5a16f169b01afb34f5dd7bbf844e48fec444678862a844350a8",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/rules_coverage.json": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "research/pass15_coverage_addendum.md": "b96dc964d8ec9c3b3761bf90fe5f75de88e07e384303a1e37081a7bd2c682b1d"
+  },
+  "receipt_hashes_at_capture": {
+    "evidence/pass14/all_project_unit_output.txt": "1874d66011f521afabfa3ec4e4a1202644564c1a2fd38dc9a8fe9e16ceb28741",
+    "evidence/SNAPSHOT_VERIFICATION.json": "5dd201ee72dde4e4fa816c57f1635b3b19f8346cf348246bf750afda74371664",
+    "evidence/pass14/campaign_live_current.json": "a9b4c419790c9965b3b33bb45b987db64e9b2807073f4fd4a712afdf8832feaf",
+    "evidence/pass14/naval_campaign_receipt.json": "c89845bf186d74d4d2aeafeacd6cfa5cd6f0e9d16337945d19a9dd7ba6cbecf8",
+    "evidence/pass13/campaign_division_receipt.json": "e9d1b5eb74a8b3dfb040f0868eba40f2489878794b1bd2d14e71f5a9d4e0c390",
+    "evidence/pass14/campaign_face_read.json": "ce7af05061fe19c592c930bad64b1fbee7764efa1d7842583e09a9363c2070f1",
+    "evidence/pass13/operator_pilot/journal.json": "e5760f1038026a33733564051bf96a33c8a03c7dfda42589669e8d3cd723c8e4",
+    "evidence/pass13/operator_pilot/replay_current.json": "828703092ac2daf5f89839ea83eb3bbf01dcb10c0efc09230957c68b55102159",
+    "evidence/pass13/operator_pilot/private_state.json": "c3a98b6d008d98099ea030926f37dd9cd07465c25be18a9c7087800610e639a8",
+    "evidence/pass13/operator_pilot/campaign_024/decisions.json": "fa073a6c728cacdb6f9f752b1d062fb4e28b0cc6b473892e4994d53659767cf3",
+    "evidence/pass15/operator_review_USA005_preplan.json": "086754bb21cd1e53f6604d6a9413eafb35750c0bde3450a9a8c9127d07c82a80",
+    "evidence/pass15/operator_review_USA005_actual.json": "8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac"
+  },
+  "provenance": {
+    "inventory_author": "responses_engine",
+    "inventory_author_also_authored_response_campaign_source": true,
+    "independent_full_algorithm_audit": false,
+    "separate_actual_trace_reviewer": true,
+    "actual_trace_review_is_second_rules_engine": false,
+    "reported_counts_are_methods_or_assertions_not_games": true
+  },
+  "unchanged_claim_limits": {
+    "completed_1861_scenarios": 0,
+    "completed_campaigns": 0,
+    "automated_games": 0,
+    "completed_summer_turns": 0,
+    "win_rates": null,
+    "physical_playtests": 0,
+    "unattended_fullgame_ready": false,
+    "full_paper_policy_ready": false,
+    "published_win_rate_ready": false
+  },
+  "limitations": [
+    "No event-registry counts were added and eight Campaign faces were not promoted to complete cards.",
+    "Actual84 is three unopposed moves; battle/interrupt/cancellation/failed-guns branches were not exercised by that actual trace.",
+    "Source-controlled component tests and separate peer suites retain their own authored/independent provenance and overlaps.",
+    "Complete autonomous priorities/routes/force/event/command/phase selectors, within-move strategic replanning and material remaining branches are still partial.",
+    "All prior manifests, counts and acceptance snapshots remain in full history. Later receipts may supersede point-in-time bindings without restamping this addendum."
+  ]
+}

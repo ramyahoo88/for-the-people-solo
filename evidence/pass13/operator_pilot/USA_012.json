@@ -1,0 +1,24 @@
+{
+  "public_view_hash": "41b551aff4a2008bac080b5a1c8763687932e3dd829e6c655e75d7f1bd81067d",
+  "kind": "politics",
+  "side": "USA",
+  "card_number": 125,
+  "use": "OC",
+  "purpose": "POLITICS",
+  "target": "Fort Pulaski",
+  "objective": "Fort Pulaski",
+  "payload": {"targets": ["Fort Pulaski"]},
+  "policy_reason": {
+    "priority": "Finish the live Pulaski control objective on its final normal play. No compulsory own card,certified immediate victory,certain capital/automatic defeat,threatened Army destruction or lost essential Army/capital LOCoverrides follow-through. Own2/opposing2cards does not meet the at-most1opposing-card expiring-gain condition. The fresh USA-01POLITICSfirst Dispatch is consistent with this action,although the live objective priority already selects it before any new state search.",
+    "payment": "Use actual125as1OC,the lowest cost that pays this identical one-marker function. Actual124is2OCand remains available. Neither is a usable response whose preservation changes payment priority. Card125's optional random enemy-hand event is useful while the opponent has cards,but it is not compulsory and does not replace the useful live objective. Its event does not fire: do not inspect/randomly discard an opposing card,draw a replacement or apply its event-only removal. Discard125normally for OCuse.",
+    "target_and_tradeoff": "Actual Pulaski has1supplied USAinfantry after the real assault and still implicitCSA PC. Place the real USAmarker now rather than leaving military occupation politically incomplete. A different PC/event/movement cannot be combined with this payment. Spending125asOCforgoes its optional hand-loss event; that is the actual cost of completing the existing two-play commitment. Card124cannot perform the same marker function more cheaply.",
+    "public_review": "The newly built Memphisfort consumes the last CSAfort counter but changes no actual SWor infantry and lies off Pulaski's sea LOC. Washington12/fort/Army and its eastern LOCremain intact; Richmond's12-SPArmy remains a possible future military threat,not a certain present capital capture or Army elimination. No unseen opposing card or future battle is presumed. Nothing here retroactively changes the original garrison policy.",
+    "result_and_stop": "Flip Pulaski toUSA,complete/clear the objective,and stop. No unit moves or battle occurs. Apply its actual fortcaptureSWand associated Savannah access/port consequences only now; no previous military-occupation backdating. No Georgia state award or reinforcement beyond the1861scenario endpoint is credited."
+  },
+  "source_checks": {
+    "boundary": "Only fresh own public_USA_current.json,actual hand[125,124],public opponent count2and authorized public policy/card/rules were used. No opposing choices/reports/private history/journal/plan/hand or future RNGwas read. Current turn3strategyUSA,normal roundsUSA3/CSA4,USA99minus/CSA97minus,FortPulaskiobjective1playleft.",
+    "legality_and_loc": "Official11.3Apermits a PCflip where friendly supplied infantry is present. Pulaski hasUSA1/CSA0,no enemy general/weapon,and its printed coastal fort; pc:null/home_side:CSAmeans implicit enemy control. The direct outward Atlantic sea LOCto friendly Union ports remains positive,with the occupied endpoint excepted from intermediate-control requirements. Savannah's infantry at the associated port does not block the seaward fort LOC. Washington's capital is not displaced. Event-only PCrestrictions do not prohibit this actual OCplacement.",
+    "actual_effects": "12.11givesUSA+1andCSA-1when this Confederate coastal fort is actually captured by political control. CurrentUSA99minus reverses to102plus under12.4; currentCSA97minusbecomes96minuswithout another reversal. Savannah's guarded-port condition changes now under6.13/6.82/10.52. The printed coastal fort persists and does not return a counter; availableCSAforts stays0. This is no resource destruction,Army/battleSWor Georgia state effect.",
+    "endpoint": "13.2stillchecks only after the actual Fallturn procedures. USA102plus/CSA96minuswould not itself satisfy either scenario's winning conditions. Known Fallweariness5with a plus-to-minus reversal would leaveUSA94minusif no intervening effect changes those inputs,above85; remaining opposing actions are unresolved. No later blockade-arrival benefit or full Campaign continuation is counted."
+  }
+}

@@ -1,0 +1,774 @@
+{
+  "accepted": true,
+  "index": 29,
+  "turn": 2,
+  "phase": "strategy",
+  "receipt": {
+    "action_id": "land-corps-Manassas-Charleston, WV",
+    "rule_sections": [
+      "4.1A",
+      "5.11-5.15",
+      "5.21-5.29",
+      "5.31-5.37",
+      "5.51-5.55",
+      "5.66",
+      "5.7-5.10",
+      "6.24-6.26",
+      "6.81",
+      "11.22",
+      "12.2",
+      "12.6",
+      "12.11"
+    ],
+    "implemented": true,
+    "details": {
+      "plan": {
+        "side": "CSA",
+        "card_number": 115,
+        "kind": "CORPS",
+        "origin": "Manassas",
+        "commander": "Smith",
+        "army": null,
+        "infantry": 6,
+        "cavalry": [],
+        "generals": [
+          "Smith",
+          "Beauregard"
+        ],
+        "second_in_command": null,
+        "steps": [
+          {
+            "action": "move",
+            "destination": "Culpepper",
+            "edge_id": "east:0022",
+            "mode": "rail",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Gordonsville",
+            "edge_id": "east:0023",
+            "mode": "rail",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Charlottesville",
+            "edge_id": "east:0024",
+            "mode": "rail",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Lynchburg",
+            "edge_id": "east:0026",
+            "mode": "rail",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Wytheville",
+            "edge_id": "east:0027",
+            "mode": "rail",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Lewisburg",
+            "edge_id": "east:0104",
+            "mode": "road",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Charleston, WV",
+            "edge_id": "east:0103",
+            "mode": "road",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          }
+        ],
+        "movement_allowance": 8,
+        "rail_bonus": false,
+        "pre_state_hash": "f3fcf827e1ba590fdab4c10f5a391b5eca9646ed7486a8ccf803c6eb96ce4612",
+        "reserved_state_hash": "863031056b32978fcc802e9f75737b8fd3fce6d8a13afe039308b3e691ec38f1",
+        "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+        "activation_use": "OC",
+        "elite": 0
+      },
+      "endpoint": "Charleston, WV",
+      "formation": {
+        "kind": "CORPS",
+        "side": "CSA",
+        "commander": "Smith",
+        "army": null,
+        "infantry": 5,
+        "cavalry": [],
+        "generals": [
+          "Smith",
+          "Beauregard"
+        ],
+        "elite": 0,
+        "space": "Charleston, WV"
+      },
+      "movement_spent": 7,
+      "movement_allowance": 8,
+      "stopped": null,
+      "steps_executed": [
+        {
+          "index": 0,
+          "action": "move",
+          "space": "Culpepper",
+          "movement_spent": 1
+        },
+        {
+          "index": 1,
+          "action": "move",
+          "space": "Gordonsville",
+          "movement_spent": 2
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "space": "Charlottesville",
+          "movement_spent": 3
+        },
+        {
+          "index": 3,
+          "action": "move",
+          "space": "Lynchburg",
+          "movement_spent": 4
+        },
+        {
+          "index": 4,
+          "action": "move",
+          "space": "Wytheville",
+          "movement_spent": 5
+        },
+        {
+          "index": 5,
+          "action": "move",
+          "space": "Lewisburg",
+          "movement_spent": 6
+        },
+        {
+          "index": 6,
+          "action": "move",
+          "space": "Charleston, WV",
+          "movement_spent": 7
+        }
+      ],
+      "entries": [
+        {
+          "kind": "response",
+          "window": "activation",
+          "from": "Manassas",
+          "to": "Manassas",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Manassas",
+          "to": "Culpepper",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Manassas",
+          "to": "Culpepper",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Culpepper",
+          "to": "Gordonsville",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Culpepper",
+          "to": "Gordonsville",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Gordonsville",
+          "to": "Charlottesville",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Gordonsville",
+          "to": "Charlottesville",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Charlottesville",
+          "to": "Lynchburg",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Charlottesville",
+          "to": "Lynchburg",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Lynchburg",
+          "to": "Wytheville",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Lynchburg",
+          "to": "Wytheville",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Wytheville",
+          "to": "Lewisburg",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Wytheville",
+          "to": "Lewisburg",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Lewisburg",
+          "to": "Charleston, WV",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Lewisburg",
+          "to": "Charleston, WV",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": [
+              {
+                "action": "retreat_before_battle",
+                "destination": "Alton",
+                "success": false,
+                "automatic": false,
+                "die": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "response",
+          "window": "battle_start",
+          "from": "Lewisburg",
+          "to": "Charleston, WV",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false,
+              "responses": []
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "battle",
+          "details": {
+            "source_sections": [
+              "7.3",
+              "7.4",
+              "7.5",
+              "7.6",
+              "7.7",
+              "7.8",
+              "12.3",
+              "12.7"
+            ],
+            "inputs": {
+              "attacker_sp": 6,
+              "defender_sp": 1,
+              "attacker_drm": 5,
+              "defender_drm": 0,
+              "resource_or_capital": false,
+              "defender_fort": false,
+              "defender_general": false,
+              "naval": false,
+              "attacker_force": "corps",
+              "land_fort_mutual_elimination_profile": "fort_survives"
+            },
+            "drm": {
+              "CSA": {
+                "parts": {
+                  "commander": 1,
+                  "subordinates": 0,
+                  "elite": 0,
+                  "ratio": 4,
+                  "fort": 0,
+                  "interception": 0,
+                  "opponent_out_of_supply": 0,
+                  "event": 0
+                },
+                "total": 5,
+                "subordinates": [],
+                "commander": "Smith"
+              },
+              "USA": {
+                "parts": {
+                  "commander": 0,
+                  "subordinates": 0,
+                  "elite": 0,
+                  "ratio": 0,
+                  "fort": 0,
+                  "interception": 0,
+                  "opponent_out_of_supply": 0,
+                  "event": 0
+                },
+                "total": 0,
+                "subordinates": [],
+                "commander": null
+              }
+            },
+            "supply_evidence": {
+              "CSA": {
+                "actual_query_space": "Lewisburg",
+                "battle_approach": "Lewisburg",
+                "result": {
+                  "status": "supplied",
+                  "path": [
+                    "Lewisburg",
+                    "Franklin, WV",
+                    "Staunton",
+                    "Charlottesville",
+                    "Gordonsville",
+                    "Hanover",
+                    "Richmond"
+                  ],
+                  "source": "Richmond",
+                  "reason": "Actual positive LOC witness under8.1/8.2",
+                  "evidence": {
+                    "rule_sections": [
+                      "8.1",
+                      "8.2",
+                      "8.11"
+                    ],
+                    "source_evidence": {
+                      "type": "paired_confederate_resource",
+                      "paired_source_path": [
+                        "Richmond",
+                        "Drewys Bluff",
+                        "Suffolk",
+                        "Weldon",
+                        "Goldsboro",
+                        "Fayetteville, NC"
+                      ],
+                      "links": [
+                        {
+                          "from": "Richmond",
+                          "to": "Drewys Bluff",
+                          "source_record_id": "east:0117",
+                          "mode": "land",
+                          "rule": "8.1/8.11/8.12",
+                          "reason": "Friendly/neutral unoccupied path space"
+                        },
+                        {
+                          "from": "Drewys Bluff",
+                          "to": "Suffolk",
+                          "source_record_id": "east:0119",
+                          "mode": "land",
+                          "rule": "8.1/8.11/8.12",
+                          "reason": "Friendly/neutral unoccupied path space"
+                        },
+                        {
+                          "from": "Suffolk",
+                          "to": "Weldon",
+                          "source_record_id": "east:0045",
+                          "mode": "land",
+                          "rule": "8.1/8.11/8.12",
+                          "reason": "Friendly/neutral unoccupied path space"
+                        },
+                        {
+                          "from": "Weldon",
+                          "to": "Goldsboro",
+                          "source_record_id": "east:0050",
+                          "mode": "land",
+                          "rule": "8.1/8.11/8.12",
+                          "reason": "Friendly/neutral unoccupied path space"
+                        },
+                        {
+                          "from": "Goldsboro",
+                          "to": "Fayetteville, NC",
+                          "source_record_id": "east:0126",
+                          "mode": "land",
+                          "rule": "8.1/8.11/8.12",
+                          "reason": "Friendly/neutral unoccupied path space"
+                        }
+                      ]
+                    },
+                    "links": [
+                      {
+                        "from": "Lewisburg",
+                        "to": "Franklin, WV",
+                        "source_record_id": "east:0098",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Franklin, WV",
+                        "to": "Staunton",
+                        "source_record_id": "east:0096",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Staunton",
+                        "to": "Charlottesville",
+                        "source_record_id": "east:0025",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Charlottesville",
+                        "to": "Gordonsville",
+                        "source_record_id": "east:0024",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Gordonsville",
+                        "to": "Hanover",
+                        "source_record_id": "east:0039",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Hanover",
+                        "to": "Richmond",
+                        "source_record_id": "east:0036",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      }
+                    ],
+                    "excluded_spaces": [],
+                    "coastal_OOS_immunity_used_as_LOC": false
+                  }
+                }
+              },
+              "USA": {
+                "actual_query_space": "Charleston, WV",
+                "battle_approach": "Lewisburg",
+                "result": {
+                  "status": "supplied",
+                  "path": [
+                    "Charleston, WV"
+                  ],
+                  "source": "Charleston, WV",
+                  "reason": "Actual positive LOC witness under8.1/8.2",
+                  "evidence": {
+                    "rule_sections": [
+                      "8.1",
+                      "8.2",
+                      "8.12"
+                    ],
+                    "source_evidence": {
+                      "type": "naval_controlled_port",
+                      "rule": "8.2"
+                    },
+                    "links": [],
+                    "excluded_spaces": [
+                      "Lewisburg"
+                    ],
+                    "coastal_OOS_immunity_used_as_LOC": false
+                  }
+                }
+              }
+            },
+            "rolls": [
+              {
+                "purpose": "battle",
+                "attacker_die": 3,
+                "defender_die": 1
+              }
+            ],
+            "outcome": {
+              "attacker_die": 3,
+              "defender_die": 1,
+              "attacker_modified": 8,
+              "defender_modified": 1,
+              "raw_crt_against_attacker": 1,
+              "raw_crt_against_defender": 2,
+              "asterisk_printed": true,
+              "asterisk_effective": true,
+              "battle_winner": "attacker",
+              "attacker_sp_before_retreat": 5,
+              "defender_sp_before_retreat": 0,
+              "occupation": "attacker",
+              "may_continue_before_other_checks": true,
+              "mutual_elimination_rescue": false,
+              "possible_general_casualty_window": false
+            },
+            "casualties": {
+              "CSA": {
+                "infantry_losses": 1,
+                "cavalry_losses": [],
+                "general_casualty": null
+              },
+              "USA": {
+                "infantry_losses": 1,
+                "cavalry_losses": [],
+                "general_casualty": null
+              }
+            },
+            "retreats": {},
+            "sw_transactions": [],
+            "winner": "CSA",
+            "occupation": "attacker",
+            "continue_allowed": true,
+            "operation_capture_dependencies": [
+              "actual counter-fort removal/return and12.11SW",
+              "actual11.22capital consequences at the correct battle-win condition",
+              "later separate Army/OC/phase PC conversion; occupation does not flip PC"
+            ]
+          }
+        }
+      ],
+      "sw_transactions": [],
+      "crossing_checks": [],
+      "supply_checks": [],
+      "scope": "Actual ordinary land operation with explicit response/battle dependencies; not policy generation or a complete game"
+    }
+  }
+}
+{"turn": 2, "phase": "strategy", "current_side": "USA", "normal_plays": 6, "accepted_operator_choices": 29, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

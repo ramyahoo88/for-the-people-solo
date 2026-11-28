@@ -1,0 +1,103 @@
+{
+  "accepted": true,
+  "index": 21,
+  "turn": 2,
+  "phase": "deal",
+  "receipt": {
+    "action_id": "reinforcement-general-reveal",
+    "rule_sections": [
+      "10.61-10.64",
+      "5.54",
+      "7.32",
+      "12.7"
+    ],
+    "implemented": true,
+    "details": {
+      "revealed": [
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 1,
+          "first_for_leaderless_army": false,
+          "general": "Buell"
+        },
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 2,
+          "first_for_leaderless_army": false,
+          "general": "Pope"
+        },
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 3,
+          "first_for_leaderless_army": false,
+          "general": "Burnside"
+        },
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 4,
+          "first_for_leaderless_army": false,
+          "general": "Rosecrans"
+        },
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 5,
+          "first_for_leaderless_army": false,
+          "general": "Halleck"
+        },
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 6,
+          "first_for_leaderless_army": false,
+          "general": "Banks"
+        },
+        {
+          "side": "USA",
+          "pool": "regular",
+          "space": "Washington, DC",
+          "slot": 7,
+          "first_for_leaderless_army": false,
+          "general": "McClellan"
+        },
+        {
+          "side": "CSA",
+          "pool": "regular",
+          "space": "Manassas",
+          "slot": 8,
+          "first_for_leaderless_army": false,
+          "general": "Bragg"
+        },
+        {
+          "side": "CSA",
+          "pool": "regular",
+          "space": "Manassas",
+          "slot": 9,
+          "first_for_leaderless_army": false,
+          "general": "Smith"
+        },
+        {
+          "side": "CSA",
+          "pool": "cavalry",
+          "space": "Manassas",
+          "slot": 10,
+          "first_for_leaderless_army": false,
+          "general": "Stuart"
+        }
+      ],
+      "forts_returned": [],
+      "army_markers_returned": []
+    }
+  }
+}
+{"turn": 2, "phase": "deal", "current_side": null, "normal_plays": 8, "accepted_operator_choices": 21, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

@@ -1,0 +1,25 @@
+--- before/src/simulation/battle.py
++++ after/src/simulation/battle.py
+@@ -754,14 +754,18 @@
+     context = context or {}
+     if type(count) is not int or count < 0:
+         raise ValueError("Actual losses must be a nonnegative integer")
+-    force = defending_formation(state, side, space)
+-    if count > _sp(force):
++    # These losses use actual SP identities, not a combat rating/commander.
++    # A tied Corps command must still be chosen when a battle needs it.
++    stack = state.spaces[space]
++    infantry = stack.infantry[side]
++    cavalry = tuple(c for c in stack.cavalry if state.cavalry[c]["side"] == side)
++    if count > infantry + len(cavalry):
+         raise ValueError("Cannot lose more actual SP than present")
+     cav = tuple(cavalry_losses)
+-    if len(set(cav)) != len(cav) or any(c not in force["cavalry"] for c in cav) or len(cav) > count:
++    if len(set(cav)) != len(cav) or any(c not in cavalry for c in cav) or len(cav) > count:
+         raise ValueError("Selected cavalry losses must be present distinct SPs")
+     infantry_loss = count - len(cav)
+-    if infantry_loss > force["infantry"]:
++    if infantry_loss > infantry:
+         raise RulesBlocked("Actual loss requires the owning cavalry-SP choice", subsystem="casualty_choice")
+     transactions = []
+     state.spaces[space].infantry[side] -= infantry_loss

@@ -1,0 +1,7 @@
+{
+ "classification": "Retracted exploratory input, not game evidence",
+ "wrong_input": "Nashville resource benefit3 was used in the initial72-decision priority probe",
+ "correct_input": "Nashville printedresourcevalue5; published2024example printedp9 explicitly awards5 for its destruction",
+ "effect": "Initial priority assertions passed despite wrong sourceparameter; sourcevalue corrected before final96-case record and immediate-wincontrol added",
+ "retained_limit": "No fullboard sourceoracle or campaign claim"
+}

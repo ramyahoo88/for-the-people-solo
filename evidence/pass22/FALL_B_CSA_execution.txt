@@ -1,0 +1,256 @@
+{
+  "accepted": true,
+  "index": 40,
+  "turn": 3,
+  "phase": "reinforcement_C_USA",
+  "receipt": {
+    "action_id": "reinforcement-B-CSA",
+    "rule_sections": [
+      "3.1.B",
+      "10.21-10.24",
+      "5.29",
+      "5.34"
+    ],
+    "implemented": true,
+    "details": {
+      "transfers": [
+        {
+          "origin": "Mobile",
+          "destination": "Richmond",
+          "infantry": 2,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Mobile",
+              "Pollard",
+              "Greenville, AL",
+              "Montgomery",
+              "Opelika",
+              "Newnan",
+              "Atlanta",
+              "Kingston, GA",
+              "Dalton",
+              "Cleveland, TN",
+              "Knoxville",
+              "Rodgersville",
+              "Saltville",
+              "Wytheville",
+              "Lynchburg",
+              "Appomattox Court House",
+              "Burkeville",
+              "Amelia C.H.",
+              "Richmond"
+            ],
+            "edge_ids": [
+              "center:0109",
+              "center:0108",
+              "center:0107",
+              "center:0106",
+              "center:0085",
+              "center:0084",
+              "center:0072",
+              "center:0071",
+              "center:0059",
+              "center:0055",
+              "center:0053",
+              "center:0054",
+              "east:0028",
+              "east:0027",
+              "east:0030",
+              "east:0031",
+              "east:0032",
+              "east:0035"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:CSA:0:0:Mobile",
+            "turn3:CSA:0:1:Mobile"
+          ]
+        },
+        {
+          "origin": "New Orleans",
+          "destination": "Richmond",
+          "infantry": 2,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "New Orleans",
+              "Springfield, LA",
+              "Holmsville",
+              "Jackson, MS",
+              "Canton City",
+              "Winona",
+              "Grenada",
+              "Oxford",
+              "Grand Jct",
+              "Corinth",
+              "Tuscumbia",
+              "Decatur, AL",
+              "Steven",
+              "Chattanooga",
+              "Missionary Ridge",
+              "Cleveland, TN",
+              "Knoxville",
+              "Rodgersville",
+              "Saltville",
+              "Wytheville",
+              "Lynchburg",
+              "Appomattox Court House",
+              "Burkeville",
+              "Amelia C.H.",
+              "Richmond"
+            ],
+            "edge_ids": [
+              "west:0072",
+              "west:0049",
+              "west:0048",
+              "west:0047",
+              "west:0040",
+              "west:0039",
+              "west:0038",
+              "center:0070",
+              "center:0069",
+              "center:0062",
+              "center:0063",
+              "center:0061",
+              "center:0060",
+              "center:0057",
+              "center:0056",
+              "center:0055",
+              "center:0053",
+              "center:0054",
+              "east:0028",
+              "east:0027",
+              "east:0030",
+              "east:0031",
+              "east:0032",
+              "east:0035"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:CSA:1:0:New Orleans",
+            "turn3:CSA:1:1:New Orleans"
+          ]
+        },
+        {
+          "origin": "Charleston, SC",
+          "destination": "Richmond",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Charleston, SC",
+              "Kingston, SC",
+              "Florence",
+              "Marion, SC",
+              "Wilmington, NC",
+              "Strickland Depot",
+              "Goldsboro",
+              "Weldon",
+              "Hickford Jct",
+              "Petersburg",
+              "Richmond"
+            ],
+            "edge_ids": [
+              "east:0065",
+              "east:0066",
+              "east:0067",
+              "east:0068",
+              "east:0069",
+              "east:0070",
+              "east:0050",
+              "east:0046",
+              "east:0042",
+              "east:0037"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:CSA:2:0:Charleston, SC"
+          ]
+        },
+        {
+          "origin": "Morehead City",
+          "destination": "Richmond",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Morehead City",
+              "New Bern",
+              "Goldsboro",
+              "Weldon",
+              "Hickford Jct",
+              "Petersburg",
+              "Richmond"
+            ],
+            "edge_ids": [
+              "east:0073",
+              "east:0072",
+              "east:0050",
+              "east:0046",
+              "east:0042",
+              "east:0037"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:CSA:3:0:Morehead City"
+          ]
+        },
+        {
+          "origin": "Chattanooga",
+          "destination": "Manassas",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Chattanooga",
+              "Missionary Ridge",
+              "Cleveland, TN",
+              "Knoxville",
+              "Rodgersville",
+              "Saltville",
+              "Wytheville",
+              "Lynchburg",
+              "Charlottesville",
+              "Gordonsville",
+              "Culpepper",
+              "Manassas"
+            ],
+            "edge_ids": [
+              "center:0057",
+              "center:0056",
+              "center:0055",
+              "center:0053",
+              "center:0054",
+              "east:0028",
+              "east:0027",
+              "east:0026",
+              "east:0024",
+              "east:0023",
+              "east:0022"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:CSA:4:0:Chattanooga"
+          ]
+        }
+      ],
+      "used": 7,
+      "limit": 7,
+      "before_infantry": 24,
+      "after_infantry": 24,
+      "scope": "Chosen real infantry transfers; no general/cavalry strategic movement"
+    }
+  }
+}
+{"turn": 3, "phase": "reinforcement_C_USA", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 40, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

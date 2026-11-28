@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:56:33.216188+00:00",
+  "status": "source_review_of_selected_plan_only_not_executed",
+  "choice": "USA_005",
+  "checks_passed": 40,
+  "checks": [
+    "exact original ownpublic input hash",
+    "originalhalt beforestate unchanged and selected payload retained",
+    "ownhandonlynoopponentidentityorfutureRNG",
+    "actualheld84ordinaryMajorCampaignEC",
+    "actualvisuallyreadface hashmatchesimmutablemoduleidentity",
+    "currentDispatch MANEUVERfirstEastbeforeotherstateTheatres",
+    "no ownmandatorySpecialEventorRedRiverOC",
+    "upTo3plannedslots andactualrecheck required",
+    "selectedfirstactualCorpsBurnside6Buell only",
+    "actualArmy15existingcommanderMcDowell",
+    "uniquehighestnoncommanderMcClellanP10stays",
+    "onecompanionP6nohigherthanactiveP6",
+    "ordinaryactivationcostthenascendingchoosesBurnside",
+    "escortdefensethenpoliticalthennamechoosesBuell",
+    "remainingArmy9SPsixgenerals legalsoftcapitalguard",
+    "exactnorthern8MProute nohiddenextraentry",
+    "sourcequalifiededge Washington, DC to Baltimore",
+    "sourcequalifiededge Baltimore to York",
+    "sourcequalifiededge York to Harrisburg",
+    "sourcequalifiededge Harrisburg to Lewistown",
+    "sourcequalifiededge Lewistown to Johnstown",
+    "sourcequalifiededge Johnstown to Pittsburgh",
+    "sourcequalifiededge Pittsburgh to Wheeling",
+    "sourcequalifiededge Wheeling to Grafton",
+    "oneactualroadandenemyPCprecludeunearnedrailbonus",
+    "allselectedentriesfreeofenemytroopsforts",
+    "nocurrentlegaladjacentinterceptoratselectedunoccupiedentries",
+    "drop1onlyafterWheelingbeforeGrafton",
+    "bothprojectedgarrisonsactualpositiveLOCnotfreePC",
+    "GraftonpositivefriendlyoutgoingpaththroughUniontown",
+    "firstprojectedSPandgeneralidentitiesconserved",
+    "only1navalconditional component distinctCairoSP",
+    "thirdconditionalDivision2untouchedHarperssource",
+    "plannedthird2MPwithinCampaignDivisioncapacity",
+    "actualretained3OCcanpaylater3politicalplacements",
+    "WVthresholdneeds3actualnewPCnotmereoccupation",
+    "counterfactualinactiveManassascommanderBraggD0",
+    "directArmycomparison24pairsbutnot2to1continuation",
+    "correctedrejectedrouteinputsremaingatefailures",
+    "actualprestateunchangedbypureaudit"
+  ],
+  "public_view_hash": "4caa521f708248257fac1f116e3f507873bd44d0ecfaadfb7b9f7fe842c7b9e8",
+  "original_halt_beforestate": "f3b2c025c2eab51d049792dde67151cee372aebd0f5c7c45635dce3f7585aaa0",
+  "actual_card_face_confirmed": "84allowsuptothreemoves; differentforce/noSPgeneralArmymarkertwice; onespecialArmynavalmovealternative",
+  "first_route": [
+    "Washington, DC",
+    "Baltimore",
+    "York",
+    "Harrisburg",
+    "Lewistown",
+    "Johnstown",
+    "Pittsburgh",
+    "Wheeling",
+    "Grafton"
+  ],
+  "source_edges": [
+    "east:0018",
+    "east:0008",
+    "east:0005",
+    "east:0003",
+    "east:0002",
+    "east:0001",
+    "east:0077",
+    "east:0019"
+  ],
+  "pure_projected_supply": {
+    "Wheeling": {
+      "status": "supplied",
+      "path": [
+        "Wheeling"
+      ],
+      "source": "Wheeling",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Grafton": {
+      "status": "supplied",
+      "path": [
+        "Grafton",
+        "Uniontown",
+        "Pittsburgh"
+      ],
+      "source": "Pittsburgh",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "north_edge_union_rail",
+          "rule": "8.2"
+        },
+        "links": [
+          {
+            "from": "Grafton",
+            "to": "Uniontown",
+            "source_record_id": "east:0079",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Uniontown",
+            "to": "Pittsburgh",
+            "source_record_id": "east:0078",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "policy_findings": [
+    {
+      "kind": "rejected_route_comparison_explanation_error",
+      "original": "Manassas6SPinterceptor commandingdefense1 plus2",
+      "source_corrected": "InactivehighestPBraggP8hasdefense0; interceptionadds2. Corps6vs6A0D2=4/36, Army14vs6A3D2=18/36, bothfail24/36gate.",
+      "selected_payload_unchanged": true
+    }
+  ],
+  "actual_campaign_payment_or_moves_certified": false,
+  "adapters_inspected_or_certified": false,
+  "planned_slots2and3_conditional_only": true,
+  "completed_games": 0,
+  "source_hashes": {
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/REACTIONS.md": "344c28a66c445f16bb974bc6cd42949bf6457d0b65dccbe10b441b497c1039df",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "evidence/pass15/operator_review_084.png": "b4f514ae223c69641d0eb784f02ed99d72d9f675ba709741db5a45e5d61e052d",
+    "evidence/pass13/operator_pilot/USA_005.json": "0874a0090e7311dbb4aa6e74d5367b88cc484c96cedb59c2765fad43e44fb377",
+    "evidence/pass13/operator_pilot/halt_024.json": "392941c7f6f23b7163d6df43387b358f8251f4aea64dbab42155769d3460beb6"
+  },
+  "limits": [
+    "NoactualCampaignexecutionorreactionadaptercertification; activeownersnotinspected",
+    "SourceupTo3permitsfewercompletedmoves; nozeromoveeventinterpretationcertified",
+    "ConditionalcounterfactualbattletalliesnotprobabilitiesofwholeCampaignsuccess",
+    "StatepolicyrequiresactualresponsesreplanpermoveandlaterrealPCtiming",
+    "OneSPendpointweaknessofbaselinepolicyremainsunadoptedproposal,notretroactivelyfixed"
+  ]
+}

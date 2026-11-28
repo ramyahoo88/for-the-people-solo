@@ -1,0 +1,86 @@
+{
+  "scope": "Independent static information-boundary/adversarial reading; seven conceptual boundary positions, not newly executed tests, legal engine or games",
+  "reviewed_utc": "2026-11-25T12:50:56.690299+00:00",
+  "confirmed_findings": [],
+  "conceptual_positions": [
+    {
+      "id": "public_capability_not_unseen_payment",
+      "position": "Same public enemy force/route and opponent hand count; concealed enemy OC values differ.",
+      "boundary": "One-ordinary-activation threat and light-package screen.",
+      "expected": "Use public force capability without claiming the enemy actually has its payment.",
+      "observed": "Explicitly prescribed in FORCE D and main priority3. No concealed identity input is required.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    },
+    {
+      "id": "unseen_interrupt",
+      "position": "Same known battle inputs; concealed enemy hand contains Empty Haversacks in one possible world and an ordinary OC in another.",
+      "boundary": "Prospect certification and response timing.",
+      "expected": "Conditional battle tally stays conditional; unseen response cannot be used to certify certain operation success. Respond only to actual event reveal.",
+      "observed": "Main ATTACK and FORCE F disclaim held responses/operation certainty; REACTIONS resolves actual windows and recomputes. No hidden response is previewed.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    },
+    {
+      "id": "blind_random_discard_special",
+      "position": "Opponent has nonempty concealed hand; the blindly selected random discard may turn out to be Special Event81.",
+      "boundary": "Random-hand event selection and post-selection trigger.",
+      "expected": "No identity ranking before selection; independently apply Special Event trigger after lawful reveal.",
+      "observed": "RANDOM_HAND and rows25/27/119/125 explicitly retain blind selection and Special triggers.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    },
+    {
+      "id": "blind_general_permutation",
+      "position": "Two regular arriving identities exchanged within same eligible blind pool, with identical public needs.",
+      "boundary": "Destination commitment and commander assignment.",
+      "expected": "Announce destinations before draw/reveal, simultaneous reveal, first designated Army arrival commands without ex-post reranking.",
+      "observed": "Main8 and FORCE H explicitly prescribe this sequence. This retains earlier worked example; no new executed permutation batch.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    },
+    {
+      "id": "expired_objective_restart",
+      "position": "A target remains superficially attractive after its two normal plays, but all inspected routes fail or no held card supports its promised next step.",
+      "boundary": "Objective timeout and same-target reselection.",
+      "expected": "Clear prior commitment; no free announcement action, no useless movement loop, no assumed future draw/event.",
+      "observed": "Main4 and FORCE A/C/E/F require actual progress, discard stale commitment and resume current priorities. Same-target reselection is permitted only if it wins fresh priorities.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    },
+    {
+      "id": "human_choice_not_bot_choice",
+      "position": "An event assigns Union losses or Confederate forced-relocation choice to the human faction.",
+      "boundary": "Card-specific choice ownership.",
+      "expected": "Bot policy applies only to the faction actually assigned the choice.",
+      "observed": "Rows31/39/65/122 and FORCED_RICHMOND preserve ownership explicitly; main forced-retreat priority does likewise.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    },
+    {
+      "id": "ordinary_fallback_without_future_draw",
+      "position": "No current Dispatch purpose succeeds, yet a useful eligible held event exists; all moving candidates are rejected.",
+      "boundary": "Fallback and real resource conservation.",
+      "expected": "Use current legal fallback, including held eligible event, before permitted discard; never invent pass or future card.",
+      "observed": "Main3.7 and all130 fallback references align after pass09. Policy API returns only from supplied real held candidates, never creates a resource.",
+      "kind": "source-reviewed thought experiment, not executed fixture"
+    }
+  ],
+  "source_hashes": {
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "5c9210546428e744ddeae01b87673ab358775bc2d416648663e5e52cdbcbbbb7",
+    "docs/REACTIONS.md": "344c28a66c445f16bb974bc6cd42949bf6457d0b65dccbe10b441b497c1039df",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "output/For_the_People_Bot_Rules.pdf": "7c972c959adc4ad772ce49e2631c23bf0456ca11892dbffb3b5a846cff561480",
+    "output/For_the_People_Event_Guide.pdf": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f"
+  },
+  "code_interface_review": {
+    "PublicContext": "Only own_hand identities; opponent_cards_left is a public count. No enemy hand or Strategy deck-order field.",
+    "Candidate": "External legal/effect/certainty certification; cannot independently establish whole-board legality.",
+    "choose": "Ranks supplied candidates; no future Strategy draw or opponent hand read."
+  },
+  "unresolved_or_accepted_limits": [
+    "Human operator sees paper bot hand; already explicitly disclosed, helper does not conceal Strategy hand.",
+    "Public-information threat screens conservatively treat legal one-activation capability as available without knowing enemy OC; this is policy rather than actual hand knowledge.",
+    "No campaign strategy or fixed-tie exploit resistance established by this review.",
+    "No all130 event effect execution, physical usability or browser claim."
+  ],
+  "full_games": 0,
+  "new_executed_fixtures": 0,
+  "production_files_modified": []
+}

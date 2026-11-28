@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "methods": 25,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "research/pass13_naval_review.py": "7c6b4382b6ffc193e6c3d044281a45545c849941ae93d6ef3e725802de63da85"
+  },
+  "new_unique_cases": {
+    "headwater_methods": 3,
+    "guard_destination_methods": 5,
+    "names": [
+      "test_682_all_eight_guarded_destinations_require_actual_fort_control",
+      "test_682_destination_gate_covers_strategic_and_retreat_without_blocking_legal_loc",
+      "test_682_initial_upriver_destination_denied_but_transit_to_guard_permitted",
+      "test_682_occupation_of_guard_does_not_substitute_for_its_pc_conversion",
+      "test_682_prepared_paid_naval_action_rejects_guarded_destination_before_payment",
+      "test_pressure_heads_do_not_create_two_new_naval_ports_or_navigation",
+      "test_primary_qa_pittsburgh_head_fort_and_louisville_cut_ohio_pressure",
+      "test_visually_sourced_lafayette_head_and_vincennes_bracket_terre_haute"
+    ]
+  },
+  "scope": "Independent bounded source cases including24gun-face executions;8new unique methods coverpressureheadwaterandguardeddestinationcorrections; no complete game, fullmapcertification or strength result"
+}

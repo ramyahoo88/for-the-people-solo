@@ -1,0 +1,210 @@
+{
+  "reviewed_at_utc": "2026-11-25T12:25:40.540755+00:00",
+  "scope": "Card 78 Personal Advisor ownership ambiguity; primary-source research only",
+  "status": "unresolved_no_explicit_primary_ruling_retrieved",
+  "policy_recommendation": "Retain own-side conservative operational policy; do not authorize enemy removal and do not claim official resolution.",
+  "source_image_independently_viewed": true,
+  "source_image_copied_to_deliverables": false,
+  "event_execution_performed": false,
+  "complete_games_performed": false,
+  "main_files_mutated": false,
+  "sources": [
+    {
+      "url": "https://forthepeopleqa.wordpress.com/qa/",
+      "web_ref": "turn151043936view0",
+      "find_ref": "turn109604444view0",
+      "result": "Retrieved full question list; no match for Advisor. Historical 2014-current label remains stale; no current-completeness inference."
+    },
+    {
+      "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+      "web_ref": "turn664355400search8",
+      "section_refs": [
+        "turn109604444view1",
+        "turn109604444view2"
+      ],
+      "sections_reviewed": [
+        "1.4",
+        "4.21-4.27",
+        "5.22",
+        "5.61-5.64"
+      ],
+      "result": "No explicit card78 faction clarification in reviewed sections; ordinary command context supports inference only."
+    },
+    {
+      "url": "https://www.gmtgames.com/p-1161-for-the-people-25th-anniversary-edition-2nd-printing.aspx",
+      "web_ref": "turn209636527view0",
+      "result": "Current publisher resources and true designer link checked; no separate card78 erratum retrieved."
+    },
+    {
+      "url": "https://www.gmtgames.com/nnfp/ftp2_main.html",
+      "web_ref": "turn209636527view1",
+      "result": "Historical publisher page; no card78 clarification."
+    },
+    {
+      "url": "https://ftp-tournament.wixsite.com/forthepeople/ressources",
+      "web_ref": "turn323499582view1",
+      "result": "Historical Q&A copy and discussion links; no new Advisor ruling in retrieved material."
+    },
+    {
+      "url": "https://boardgamegeek.com/boardgame/833/for-the-people/forums/66",
+      "web_ref": "turn283215542search0",
+      "result": "Search-index lead only: recent #78 Personal Advisor thread by Pollux12. No actual thread contents or designer identity verified."
+    }
+  ],
+  "failed_accesses": [
+    {
+      "url": "https://boardgamegeek.com/boardgame/833/for-the-people/forums/66",
+      "web_ref": "turn301335468view0",
+      "result": "HTTP403 in web open; urllib also403"
+    },
+    {
+      "url": "https://boardgamegeek.com/boardgame/833/for-the-people/forums/0",
+      "web_ref": "turn860909191view0",
+      "result": "HTTP403"
+    },
+    {
+      "url": "https://www.boardgamegeek.com/boardgame/833/for-the-people/forums/66",
+      "web_ref": "turn860909191view1",
+      "result": "inaccessible via web tool"
+    },
+    {
+      "url": "https://boardgamegeek.com/boardgame/833/for-the-people/forums/66?sort=recent",
+      "web_ref": "turn860909191view2",
+      "result": "inaccessible via web tool; urllib403"
+    },
+    {
+      "url": "https://boardgamegeek.com/xmlapi2/forumlist?id=833&type=thing",
+      "result": "urllib HTTP401; no authentication attempted"
+    },
+    {
+      "url": "https://members.tripod.com/~MarkHerman/index.html",
+      "web_ref": "turn323499582view0",
+      "result": "inaccessible"
+    },
+    {
+      "url": "http://members.tripod.com/~MarkHerman/ftphome.html",
+      "web_ref": "turn232208461view0",
+      "result": "publisher-linked actual designer URL inaccessible; HTTPS variant also inaccessible"
+    },
+    {
+      "url": "https://talk.consimworld.com/WebX/?8@@.ee6c9ab=",
+      "web_ref": "turn477832999view1",
+      "result": "Login page; no thread contents retrieved or sign-in attempted"
+    },
+    {
+      "url": "https://www.gmtgames.com/gmt0bts.htm",
+      "web_ref": "turn477832999view2",
+      "result": "Historical Mark Herman link returned404"
+    },
+    {
+      "url": "https://s3-us-west-2.amazonaws.com/gmtwebsiteassets/nnfp/2006FtPcards.pdf",
+      "web_ref": "turn323499582view2",
+      "result": "fresh retrieval inaccessible; reviewed preexisting local publisher extraction"
+    },
+    {
+      "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/2006FtPcards.pdf",
+      "web_ref": "turn477832999view0",
+      "result": "fresh alternate URL retrieval inaccessible"
+    }
+  ],
+  "query_batches": [
+    {
+      "engine": "system2",
+      "queries": [
+        "\"For the People\" \"Personal Advisor\" Herman",
+        "\"For the People\" \"Personal Advisor\" enemy",
+        "\"For the People\" \"Personal Advisor\" opponent"
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "\"For the People\" \"#78 Personal Advisor\"",
+        "\"For the People\" \"Personal Advisor\" \"Herman\"",
+        "\"For the People\" \"Personal Advisor\" \"general\""
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "site:boardgamegeek.com/thread/ \"Personal Advisor\" \"78\"",
+        "site:gmtgames.com \"Personal Advisor\"",
+        "site:forthepeopleqa.wordpress.com \"Personal Advisor\""
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system2",
+      "queries": [
+        "\"78 Personal Advisor\" Pollux12",
+        "\"Personal Advisor\" \"non-commanding\" \"Herman\"",
+        "\"Personal Advisor\" \"For the People\" -site:boardgamegeek.com -site:cnn.com -site:yahoo.com -site:thepostil.com -site:iongamedesign.com",
+        "\"For the People\" \"Personal Adviser\""
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "\"#78 Personal Advisor\" boardgamegeek thread",
+        "site:boardgamegeek.com \"Personal Advisor\" \"Pollux12\"",
+        "site:boardgamegeek.com \"Personal Advisor\" \"Mark\"",
+        "site:consimworld.com \"Personal Advisor\""
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "For the People GMT 2024 FAQ Personal Advisor card 78",
+        "\"Personal Advisor\" \"non-commanding\" general",
+        "\"Personal Advisor\" \"For the People\" -\"Pollux12\" -\"forums\"",
+        "\"Personal Advisor\" \"Herman\" game"
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system2",
+      "queries": [
+        "\"Mark Herman\" \"For the People\" \"Designer Website\"",
+        "\"For the People\" Personal Advisor generals remove enemy",
+        "\"For the People\" \"Personal Advisor\" Union Confederate"
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "site:members.tripod.com/~MarkHerman \"Advisor\"",
+        "\"Personal Advisor\" \"For the People\" \"enemy\"",
+        "\"Personal Advisor\" \"For the People\" \"opponent\"",
+        "\"Personal Advisor\" \"For the People\" \"own\""
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    },
+    {
+      "engine": "system1",
+      "queries": [
+        "\"For the People\" \"Personal Advisor\" \"remove\"",
+        "\"For the People\" \"Personal Advisor\" \"Lee\"",
+        "\"For the People\" \"Personal Advisor\" \"Jackson\"",
+        "\"Personal Advisor\" \"noncommanding\""
+      ],
+      "result": "No explicit primary card78 faction ruling retrieved; BGG index lead or unrelated results."
+    }
+  ],
+  "exact_web_quotations": "No web-source quotations duplicated in this receipt. Short source quotations appear only in research/pass10_advisor.md.",
+  "inputs_sha256": {
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "research/pass04_events.md": "abb4790374559bbb54ed09984a9ace5730a5934963c8859cdf6802cec8bde23a",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/event_cards_manifest.pdf": "490f10f80ae22e9b9f7ce9f2301f8c3f4bea2a0998c9b4e84e5d65be8305961c",
+    "research/event_cards_manifest.txt": "4c40be70035fe6a8682cd567e5f82ee95058616f95e4dfe5e50d3199e3f7ddbf",
+    "research/module_card_text_internal.json": "9f9c95fedd5ea9e8414d79d3860b6308d0a7130eee1c525052d5b4f07615f557",
+    "tmp/pass04_event_faces/078.png": "05d4bf8e451671f491f852ed60f9a1b55a342572878e8554afbb9567b10917b2"
+  },
+  "deliverable": "research/pass10_advisor.md"
+}

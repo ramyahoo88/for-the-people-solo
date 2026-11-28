@@ -1,0 +1,126 @@
+{
+  "campaigns": 0,
+  "cases": [
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 11,
+      "independent_raw_win_pairs": 11,
+      "inputs": [
+        3,
+        6,
+        2,
+        3,
+        false
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 9,
+      "independent_raw_win_pairs": 9,
+      "inputs": [
+        3,
+        6,
+        2,
+        3,
+        true
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 6,
+      "independent_raw_win_pairs": 6,
+      "inputs": [
+        6,
+        3,
+        0,
+        0,
+        false
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 6,
+      "independent_raw_win_pairs": 6,
+      "inputs": [
+        6,
+        3,
+        0,
+        0,
+        true
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 30,
+      "independent_raw_win_pairs": 30,
+      "inputs": [
+        6,
+        3,
+        4,
+        0,
+        false
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 2,
+      "independent_raw_win_pairs": 2,
+      "inputs": [
+        6,
+        3,
+        0,
+        4,
+        false
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 2,
+      "independent_raw_win_pairs": 2,
+      "inputs": [
+        12,
+        12,
+        4,
+        8,
+        false
+      ]
+    },
+    {
+      "equal": true,
+      "evaluator_raw_win_pairs": 30,
+      "independent_raw_win_pairs": 30,
+      "inputs": [
+        12,
+        12,
+        8,
+        4,
+        false
+      ]
+    }
+  ],
+  "component_sweep": {
+    "die_pairs": 61344,
+    "force_pairs": 213,
+    "forecasts": 1704,
+    "modifier_pairs": 4,
+    "protected_profiles": 2
+  },
+  "examples": {
+    "cases": 12,
+    "die_pairs": 432
+  },
+  "human_playtests": 0,
+  "model": "0.1.0",
+  "official_rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+  "passed": true,
+  "printed_tables": {
+    "die_pairs": 21600,
+    "entries": 600,
+    "tables": 6
+  },
+  "seed": "None: all36 independent d6 pairs enumerated exactly per forecast.",
+  "source_sha256": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+  "tests": 24,
+  "tests_sha256": "b5a713f6144d87101037c02b48c7101190590af14b0e46ad48a48669970f1dcf",
+  "verification": "Independent raw-CRT probe comparison only; probe omits survival/occupation."
+}

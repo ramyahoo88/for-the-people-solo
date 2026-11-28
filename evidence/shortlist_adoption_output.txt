@@ -1,0 +1,194 @@
+{
+  "scope": "Six matched conditional shortlist cases from two constructed named positions; no campaign or win-rate estimate",
+  "source_hash": "bee613621dceab8acf0c668a715c58e3d6750e7ff66595d7705ec7f1a1a9a3e9",
+  "comparisons": [
+    {
+      "fixture": "Nashville-middle-army-01",
+      "threshold": 18,
+      "before": {
+        "initial": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "qualified": [],
+        "fallback_examined": false
+      },
+      "adopted": {
+        "initial": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Burnside Corps",
+          "McDowell Army with Grant and Sherman"
+        ],
+        "qualified": [
+          "McDowell Army with Grant and Sherman"
+        ],
+        "fallback_examined": true
+      }
+    },
+    {
+      "fixture": "Nashville-middle-army-01",
+      "threshold": 24,
+      "before": {
+        "initial": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "qualified": [],
+        "fallback_examined": false
+      },
+      "adopted": {
+        "initial": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Burnside Corps",
+          "McDowell Army with Grant and Sherman"
+        ],
+        "qualified": [
+          "McDowell Army with Grant and Sherman"
+        ],
+        "fallback_examined": true
+      }
+    },
+    {
+      "fixture": "Nashville-middle-army-01",
+      "threshold": 27,
+      "before": {
+        "initial": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "qualified": [],
+        "fallback_examined": false
+      },
+      "adopted": {
+        "initial": [
+          "Banks Corps",
+          "Burnside Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Burnside Corps",
+          "McDowell Army with Grant and Sherman"
+        ],
+        "qualified": [
+          "McDowell Army with Grant and Sherman"
+        ],
+        "fallback_examined": true
+      }
+    },
+    {
+      "fixture": "Nashville-high-DRM-low-SP-regression-01",
+      "threshold": 18,
+      "before": {
+        "initial": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "qualified": [
+          "Grant Corps"
+        ],
+        "fallback_examined": false
+      },
+      "adopted": {
+        "initial": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "qualified": [
+          "Grant Corps"
+        ],
+        "fallback_examined": false
+      }
+    },
+    {
+      "fixture": "Nashville-high-DRM-low-SP-regression-01",
+      "threshold": 24,
+      "before": {
+        "initial": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "qualified": [
+          "Grant Corps"
+        ],
+        "fallback_examined": false
+      },
+      "adopted": {
+        "initial": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "qualified": [
+          "Grant Corps"
+        ],
+        "fallback_examined": false
+      }
+    },
+    {
+      "fixture": "Nashville-high-DRM-low-SP-regression-01",
+      "threshold": 27,
+      "before": {
+        "initial": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "qualified": [],
+        "fallback_examined": false
+      },
+      "adopted": {
+        "initial": [
+          "Banks Corps",
+          "Grant Corps"
+        ],
+        "examined": [
+          "Banks Corps",
+          "Grant Corps",
+          "Sherman Army with McPherson and Thomas"
+        ],
+        "qualified": [],
+        "fallback_examined": true
+      }
+    }
+  ],
+  "initial_acceptable_plans_preserved": true,
+  "additional_inspection_only_after_initial_failure": true
+}

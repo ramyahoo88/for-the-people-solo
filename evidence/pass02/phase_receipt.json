@@ -1,0 +1,325 @@
+{
+  "scope": "Ordinary attrition/forage and ordered ordinary SW arithmetic only; no full phase/game legality or victory engine",
+  "python": "3.12.14",
+  "unit_tests_passed": 16,
+  "unit_tests_failed": 0,
+  "source_rulebook": {
+    "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+    "sections": [
+      "9.1",
+      "9.2",
+      "12.2",
+      "12.3",
+      "12.4",
+      "12.7"
+    ],
+    "printed_pages_rendered_and_read": [
+      35,
+      40
+    ],
+    "sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "source_hashes": {
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "tests/test_phase_math.py": "c89b8c597c483e2aa15d8e09a577de6fb07ecd1422080fa29e7378923565c793"
+  },
+  "attrition_numeric_rows": [
+    {
+      "in_supply": true,
+      "initial_sp": 0,
+      "normal_loss": 0,
+      "after_normal": 0,
+      "forage_loss": 0,
+      "final_sp": 0
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 1,
+      "normal_loss": 0,
+      "after_normal": 1,
+      "forage_loss": 0,
+      "final_sp": 1
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 2,
+      "normal_loss": 0,
+      "after_normal": 2,
+      "forage_loss": 0,
+      "final_sp": 2
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 3,
+      "normal_loss": 1,
+      "after_normal": 2,
+      "forage_loss": 0,
+      "final_sp": 2
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 4,
+      "normal_loss": 1,
+      "after_normal": 3,
+      "forage_loss": 0,
+      "final_sp": 3
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 5,
+      "normal_loss": 1,
+      "after_normal": 4,
+      "forage_loss": 0,
+      "final_sp": 4
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 6,
+      "normal_loss": 1,
+      "after_normal": 5,
+      "forage_loss": 0,
+      "final_sp": 5
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 7,
+      "normal_loss": 2,
+      "after_normal": 5,
+      "forage_loss": 0,
+      "final_sp": 5
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 8,
+      "normal_loss": 2,
+      "after_normal": 6,
+      "forage_loss": 0,
+      "final_sp": 6
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 9,
+      "normal_loss": 2,
+      "after_normal": 7,
+      "forage_loss": 0,
+      "final_sp": 7
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 10,
+      "normal_loss": 2,
+      "after_normal": 8,
+      "forage_loss": 0,
+      "final_sp": 8
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 11,
+      "normal_loss": 2,
+      "after_normal": 9,
+      "forage_loss": 0,
+      "final_sp": 9
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 12,
+      "normal_loss": 2,
+      "after_normal": 10,
+      "forage_loss": 0,
+      "final_sp": 10
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 13,
+      "normal_loss": 2,
+      "after_normal": 11,
+      "forage_loss": 0,
+      "final_sp": 11
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 14,
+      "normal_loss": 2,
+      "after_normal": 12,
+      "forage_loss": 0,
+      "final_sp": 12
+    },
+    {
+      "in_supply": true,
+      "initial_sp": 15,
+      "normal_loss": 2,
+      "after_normal": 13,
+      "forage_loss": 0,
+      "final_sp": 13
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 0,
+      "normal_loss": 0,
+      "after_normal": 0,
+      "forage_loss": 0,
+      "final_sp": 0
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 1,
+      "normal_loss": 0,
+      "after_normal": 1,
+      "forage_loss": 0,
+      "final_sp": 1
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 2,
+      "normal_loss": 0,
+      "after_normal": 2,
+      "forage_loss": 0,
+      "final_sp": 2
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 3,
+      "normal_loss": 1,
+      "after_normal": 2,
+      "forage_loss": 0,
+      "final_sp": 2
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 4,
+      "normal_loss": 1,
+      "after_normal": 3,
+      "forage_loss": 1,
+      "final_sp": 2
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 5,
+      "normal_loss": 1,
+      "after_normal": 4,
+      "forage_loss": 1,
+      "final_sp": 3
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 6,
+      "normal_loss": 1,
+      "after_normal": 5,
+      "forage_loss": 1,
+      "final_sp": 4
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 7,
+      "normal_loss": 2,
+      "after_normal": 5,
+      "forage_loss": 1,
+      "final_sp": 4
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 8,
+      "normal_loss": 2,
+      "after_normal": 6,
+      "forage_loss": 1,
+      "final_sp": 5
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 9,
+      "normal_loss": 2,
+      "after_normal": 7,
+      "forage_loss": 2,
+      "final_sp": 5
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 10,
+      "normal_loss": 2,
+      "after_normal": 8,
+      "forage_loss": 2,
+      "final_sp": 6
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 11,
+      "normal_loss": 2,
+      "after_normal": 9,
+      "forage_loss": 2,
+      "final_sp": 7
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 12,
+      "normal_loss": 2,
+      "after_normal": 10,
+      "forage_loss": 2,
+      "final_sp": 8
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 13,
+      "normal_loss": 2,
+      "after_normal": 11,
+      "forage_loss": 2,
+      "final_sp": 9
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 14,
+      "normal_loss": 2,
+      "after_normal": 12,
+      "forage_loss": 2,
+      "final_sp": 10
+    },
+    {
+      "in_supply": false,
+      "initial_sp": 15,
+      "normal_loss": 2,
+      "after_normal": 13,
+      "forage_loss": 2,
+      "final_sp": 11
+    }
+  ],
+  "ordered_army_examples": {
+    "USA": [
+      {
+        "value": 100,
+        "direction": "+"
+      },
+      {
+        "value": 87,
+        "direction": "-"
+      },
+      {
+        "value": 92,
+        "direction": "+"
+      }
+    ],
+    "CSA": [
+      {
+        "value": 100,
+        "direction": "+"
+      },
+      {
+        "value": 92,
+        "direction": "-"
+      },
+      {
+        "value": 97,
+        "direction": "+"
+      }
+    ]
+  },
+  "full_campaigns": 0,
+  "tabletop_playtests": 0,
+  "limits": [
+    "Caller supplies actual LOC and explicit eligibility/exemptions",
+    "8.3 lone-cavalry/coastal-fort forage wording is not resolved",
+    "Normal thresholds only: no optional railroad logistics effect inference",
+    "No map PC/state control or event eligibility",
+    "No special scenario adjustments excluding fortune impact",
+    "No victory detection and no intermediate-zero termination",
+    "Caller guards prior resource destruction and actual printed values"
+  ]
+}

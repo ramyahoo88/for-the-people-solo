@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-25T19:02:33.372061+00:00",
+  "passed": true,
+  "index": 30,
+  "choice": "USA_008",
+  "scope": "Bounded source/accounting audit of actual30 only; one exact clone replay is the same card, not a new game/sample.",
+  "checks": [
+    "actual row30 matches frozen own USA008 choice",
+    "immutable029 is actual Union Summer strategy position",
+    "actual action is exactly107OC1 for one Winchester PC",
+    "actual supplied107 identity/CSA alignment/1OC bound to immutable original face bytes",
+    "both held cards can pay1PC and enemy107 precedes BOTH4 under ordinary thrift",
+    "no current CSA Army target makes CostlyMistake a competing actual event effect",
+    "required normal preparation advances completedUSA07 to currentUSA16",
+    "normal preparation consumes exactly one Dispatch with no reshuffle",
+    "normal Dispatch preparation changes no opposing Dispatch Strategy zone or game randomness",
+    "immutable029 plus required normal Dispatch preparation equals exact row30 prehash",
+    "same normal Dispatch preparation is idempotent",
+    "actual own-public actor view matches frozen USA008 hash",
+    "actual actor input excludes opposing identities future decks and RNG",
+    "live Winchester follow-through has exactly one normal play left despite new Dispatch purpose order",
+    "Union capital remains at friendly Washington; no captured-government OC prohibition",
+    "actual Winchester implicitCSA control has5 friendly infantry and Pope with no enemy fort force or Army",
+    "Winchester is not a resource or coastal-fort capture",
+    "fresh nonmutating positive LOC has actual HarpersFerry Chambersburg Harrisburg witness",
+    "Harpers Ferry: independent8.1 intermediate control and enemy-free check",
+    "Chambersburg: independent8.1 intermediate control and enemy-free check",
+    "Harrisburg: independent8.1 intermediate control and enemy-free check",
+    "Harrisburg is sourced north-exit rail; empty HarpersFerry remains friendly",
+    "LOC actual edge witness east:0091",
+    "LOC actual edge witness east:0081",
+    "LOC actual edge witness east:0004",
+    "before PC all three valley spaces haveCSA political control despite enemy Winchester occupation",
+    "one same-card clone replay reproduces complete recorded receipt",
+    "same-card replay matches exact immutable030 poststate and journal hash",
+    "one actual1OC normalfunction pays exactly one PC",
+    "only board change is actual null-to-USA Winchester PC; no SP/general/Army move",
+    "actual conversion uses11.3A supplied infantry once",
+    "receipt retains same actual positive LOC once",
+    "armies: no unrelated effect",
+    "generals: no unrelated effect",
+    "cavalry: no unrelated effect",
+    "capitals: no unrelated effect",
+    "state_control: no unrelated effect",
+    "border_first_control: no unrelated effect",
+    "destroyed_resources: no unrelated effect",
+    "event_flags: no unrelated effect",
+    "available_forts: no unrelated effect",
+    "fort_return_track: no unrelated effect",
+    "army_return_track: no unrelated effect",
+    "cavalry_sp_return_track: no unrelated effect",
+    "blockade: no unrelated effect",
+    "amphibious: no unrelated effect",
+    "emancipation: no unrelated effect",
+    "foreign_intervention: no unrelated effect",
+    "used_strategic_infantry: no unrelated effect",
+    "no SW/state/resource/fort/battle or fortune award",
+    "receipt grants no resource/coastal/weapon/terminal consequence",
+    "exactly107 leaves own hand for ordinary discard; no event removal/replacement/reshuffle/opposing-hand change",
+    "postaction own4 retained and opposing hand count unchanged",
+    "one real normal/strategy round advances and play alternates",
+    "second normal objective play expires Winchester without ticking CSA objective",
+    "actual PC effect reveals no additional Dispatch",
+    "no dice or general random state consumed",
+    "one normal107OC receipt only; no event response or extra function",
+    "actual political flip now breaks all-three-CSA valley attrition-source condition",
+    "Winchester adds2 to future Virginia threshold count without immediate state/SW award",
+    "unrelated WV threshold/state check remains pending and unchanged",
+    "immutable source snapshots unchanged by clone replay"
+  ],
+  "isolated_same_card_replays": 1,
+  "completed_games": 0,
+  "new_game_samples": 0,
+  "pilot_mutated": false,
+  "current_views_read": false,
+  "future_CSA008_choice_read": false,
+  "opposing_hand_identities_written": false,
+  "source_author_overlap": "Reviewer authored response/Campaign services, not political_action.py or the USA008 actor choice. Uses the same executable runtime; not a second independent game engine.",
+  "information_handling_error": "An exploratory diagnostic printed the permitted immutable029 USA Dispatch internal draw/RNG structure before failing on nonexistent SpaceState.to_dict. Reported immediately to coordinator; values were not passed to an actor or used to select/revise any choice. They are not reprinted or copied into these artifacts. This audit does not claim the reviewer never encountered immutable hidden random-state data. Later diagnostics and evidence use only hashes/counts/current face.",
+  "journal_row_sha256": "77bbefb83a9606d72e3f5a872588c48d375ee7286f944e408aabc0981fc2093f",
+  "finished_utc": "2026-11-25T19:02:33.780414+00:00",
+  "checks_passed": 62,
+  "observations": {
+    "immutable029_hash": "16ef39db02c4c7a529cc428c939b7e6eb85ae64d8d57f0f049d14b2fbb5f52a0",
+    "row30_before": "f2f77314129fae4c05766c0a22b583097a87d2fc7d57c0d2cfe127ca1ce0fef7",
+    "row30_after": "b56cd463de6001c993d236abaec9375f5a76f89ec6effd6b418fbad24e8f40c0",
+    "own_public_hash": "60b59da9600c69b004843848866678d178cfe2b34eaf512034f1ab24a331abab",
+    "actual_card_face_sha256": "869291fb76153d251ea3f9d11382ddb5088b1c5ba36df515c49028252f3d79a4",
+    "normal_dispatch": {
+      "from": "USA-07",
+      "to": "USA-16",
+      "required_preparation_reveals": 1,
+      "effect_extra_reveals": 0
+    },
+    "changed_spaces": {
+      "Winchester, VA": {
+        "pc": [
+          null,
+          "USA"
+        ]
+      }
+    },
+    "positive_supply": {
+      "status": "supplied",
+      "path": [
+        "Winchester, VA",
+        "Harpers Ferry",
+        "Chambersburg",
+        "Harrisburg"
+      ],
+      "source": "Harrisburg",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "north_edge_union_rail",
+          "rule": "8.2"
+        },
+        "links": [
+          {
+            "from": "Winchester, VA",
+            "to": "Harpers Ferry",
+            "source_record_id": "east:0091",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Harpers Ferry",
+            "to": "Chambersburg",
+            "source_record_id": "east:0081",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Chambersburg",
+            "to": "Harrisburg",
+            "source_record_id": "east:0004",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "valley_all_CSA_before": true,
+    "valley_all_CSA_after": false,
+    "future_VA_weighted_count_before": 2,
+    "future_VA_weighted_count_after": 4,
+    "actual_VA_state": "CSA",
+    "actual_WV_state": "CSA",
+    "normal_round": {
+      "USA": 4,
+      "CSA": 3
+    },
+    "strategy_round": 7,
+    "USA_objective": {
+      "target": null,
+      "plays_remaining": 0
+    },
+    "SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "infantry_totals": {
+      "USA": 33,
+      "CSA": 25
+    },
+    "hand_counts": {
+      "USA": 1,
+      "CSA": 2
+    },
+    "effect_receipt": {
+      "action_id": "normal-oc-political-placement",
+      "rule_sections": [
+        "4.1F",
+        "11.3A-C",
+        "8.1",
+        "6.7",
+        "6.84",
+        "12.2",
+        "12.4",
+        "12.11",
+        "17.21"
+      ],
+      "implemented": true,
+      "details": {
+        "adapter": "explicit_normal_oc_pc_v1",
+        "targets": [
+          "Winchester, VA"
+        ],
+        "ops": 1,
+        "conversions": [
+          {
+            "space": "Winchester, VA",
+            "side": "USA",
+            "eligibility": "own_supplied_infantry_11.3A",
+            "before_control": "CSA",
+            "after_control": "USA"
+          }
+        ],
+        "resources_destroyed": [],
+        "coastal_captures": [],
+        "weapons_removed": [],
+        "sw_transactions": [],
+        "supply_checks": [
+          {
+            "side": "USA",
+            "space": "Winchester, VA",
+            "result": {
+              "status": "supplied",
+              "path": [
+                "Winchester, VA",
+                "Harpers Ferry",
+                "Chambersburg",
+                "Harrisburg"
+              ],
+              "source": "Harrisburg",
+              "reason": "Actual positive LOC witness under8.1/8.2",
+              "evidence": {
+                "rule_sections": [
+                  "8.1",
+                  "8.2",
+                  "8.12"
+                ],
+                "source_evidence": {
+                  "type": "north_edge_union_rail",
+                  "rule": "8.2"
+                },
+                "links": [
+                  {
+                    "from": "Winchester, VA",
+                    "to": "Harpers Ferry",
+                    "source_record_id": "east:0091",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Harpers Ferry",
+                    "to": "Chambersburg",
+                    "source_record_id": "east:0081",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Chambersburg",
+                    "to": "Harrisburg",
+                    "source_record_id": "east:0004",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  }
+                ],
+                "excluded_spaces": [],
+                "coastal_OOS_immunity_used_as_LOC": false
+              }
+            }
+          }
+        ],
+        "terminal_result": null,
+        "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+      }
+    }
+  },
+  "source_stable": true,
+  "source_hashes": {
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "evidence/pass13/operator_pilot/private_after_029.json": "501992ef1c1ee107f3476063d03fe387cf05b3c85805db56f36e67bc6ba64bbd",
+    "evidence/pass13/operator_pilot/private_after_030.json": "a6f2cb90de65eb074a1d80a78c67229e95e1bdea0698e2fb8f0dec5bd615ddbc",
+    "evidence/pass13/operator_pilot/USA_008.json": "a357f8588640724e34f41f3ac6f5735f56a76d6fc87e5b98bf5b22817881e78a",
+    "evidence/pass18/USA008_actual_check.py": "a8988b613b754df20c83056c21698eb5022d8f1fd7f36bac1d4171e7b0c33be7"
+  },
+  "source_basis": {
+    "rules": "GMT2024 8.1/8.2,8.41-8.43,11.3A-C,12.1; paper objective and hand-thrift rules",
+    "official_pdf_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "face_basis": "107 metadata and SHA binding to actual supplied original module bytes; no new claim of current-printing visual parity"
+  },
+  "limits": [
+    "Actual30 only; same implementation clone replay is not a new sample/game",
+    "No current view or prospective CSA008 plan read",
+    "No whole-campaign strength/win-rate/physical-playtest claim",
+    "Valley control changes its attrition-only eligibility; ordinary CSA LOCs still require separate tracing",
+    "Future state-count contribution is not an immediate VP/SW/state award",
+    "Exploratory immutable Dispatch internal-data output disclosed above; no clean information-handling claim for reviewer"
+  ]
+}

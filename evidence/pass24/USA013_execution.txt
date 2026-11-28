@@ -1,0 +1,236 @@
+{
+  "accepted": true,
+  "index": 55,
+  "turn": 3,
+  "phase": "strategy",
+  "receipt": {
+    "action_id": "land-corps-Grafton-Charleston, WV",
+    "rule_sections": [
+      "4.1A",
+      "5.11-5.15",
+      "5.21-5.29",
+      "5.31-5.37",
+      "5.51-5.55",
+      "5.66",
+      "5.7-5.10",
+      "6.24-6.26",
+      "6.81",
+      "11.22",
+      "12.2",
+      "12.6",
+      "12.11"
+    ],
+    "implemented": true,
+    "details": {
+      "plan": {
+        "side": "USA",
+        "card_number": 124,
+        "kind": "CORPS",
+        "origin": "Grafton",
+        "commander": "Burnside",
+        "army": null,
+        "infantry": 4,
+        "cavalry": [],
+        "generals": [
+          "Burnside",
+          "Buell"
+        ],
+        "second_in_command": null,
+        "steps": [
+          {
+            "action": "move",
+            "destination": "Weston",
+            "edge_id": "east:0099",
+            "mode": "road",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "transfer",
+            "destination": null,
+            "edge_id": null,
+            "mode": null,
+            "pickup_infantry": 0,
+            "drop_infantry": 1,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          },
+          {
+            "action": "move",
+            "destination": "Charleston, WV",
+            "edge_id": "east:0101",
+            "mode": "road",
+            "pickup_infantry": 0,
+            "drop_infantry": 0,
+            "pickup_cavalry": [],
+            "drop_cavalry": [],
+            "pickup_generals": [],
+            "drop_generals": []
+          }
+        ],
+        "movement_allowance": 8,
+        "rail_bonus": false,
+        "pre_state_hash": "18f0dccaf4898893276a368103a7c8a4c22505180380b91860000b2b2dc291de",
+        "reserved_state_hash": "df12bf98e254009eeab735133216c5edee858ea83f7aa4fa1cc5aea5c0050394",
+        "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+        "activation_use": "OC",
+        "elite": 0
+      },
+      "endpoint": "Charleston, WV",
+      "formation": {
+        "kind": "CORPS",
+        "side": "USA",
+        "commander": "Burnside",
+        "army": null,
+        "infantry": 3,
+        "cavalry": [],
+        "generals": [
+          "Burnside",
+          "Buell"
+        ],
+        "elite": 0,
+        "space": "Charleston, WV"
+      },
+      "movement_spent": 2,
+      "movement_allowance": 8,
+      "stopped": null,
+      "steps_executed": [
+        {
+          "index": 0,
+          "action": "move",
+          "space": "Weston",
+          "movement_spent": 1
+        },
+        {
+          "index": 1,
+          "action": "transfer",
+          "space": "Weston",
+          "formation": {
+            "kind": "CORPS",
+            "side": "USA",
+            "commander": "Burnside",
+            "army": null,
+            "infantry": 3,
+            "cavalry": [],
+            "generals": [
+              "Burnside",
+              "Buell"
+            ],
+            "elite": 0,
+            "space": "Weston"
+          }
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "space": "Charleston, WV",
+          "movement_spent": 2
+        }
+      ],
+      "entries": [
+        {
+          "kind": "response",
+          "window": "activation",
+          "from": "Grafton",
+          "to": "Grafton",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Grafton",
+          "to": "Weston",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Grafton",
+          "to": "Weston",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "before_expenditure",
+          "from": "Weston",
+          "to": "Charleston, WV",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "decisions": []
+          }
+        },
+        {
+          "kind": "response",
+          "window": "entry",
+          "from": "Weston",
+          "to": "Charleston, WV",
+          "details": {
+            "implemented": true,
+            "source_sections": [
+              "4.25",
+              "5.81-5.83",
+              "7.2",
+              "7.6"
+            ],
+            "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+            "battle_context": {
+              "intercepted": false
+            },
+            "decisions": []
+          }
+        }
+      ],
+      "sw_transactions": [],
+      "crossing_checks": [],
+      "supply_checks": [],
+      "scope": "Actual ordinary land operation with explicit response/battle dependencies; not policy generation or a complete game"
+    }
+  }
+}
+{"turn": 3, "phase": "strategy", "current_side": "CSA", "normal_plays": 10, "accepted_operator_choices": 55, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

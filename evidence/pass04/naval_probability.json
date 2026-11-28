@@ -1,0 +1,124 @@
+{
+  "scope": "Conditional arithmetic only, not games or route legality",
+  "source_sha256": "81a302679b642c3f881ea573f197e3200bf514c00307406d79bc75ff36ca5063",
+  "combinations": 16,
+  "rows": [
+    {
+      "gun_modifier": 0,
+      "gun_successes_of6": 3,
+      "supplied_favorable_battle_pairs_of36": 18,
+      "joint_favorable_triples": 54,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 0,
+      "gun_successes_of6": 3,
+      "supplied_favorable_battle_pairs_of36": 24,
+      "joint_favorable_triples": 72,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 0,
+      "gun_successes_of6": 3,
+      "supplied_favorable_battle_pairs_of36": 27,
+      "joint_favorable_triples": 81,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 0,
+      "gun_successes_of6": 3,
+      "supplied_favorable_battle_pairs_of36": 36,
+      "joint_favorable_triples": 108,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": -1,
+      "gun_successes_of6": 2,
+      "supplied_favorable_battle_pairs_of36": 18,
+      "joint_favorable_triples": 36,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": -1,
+      "gun_successes_of6": 2,
+      "supplied_favorable_battle_pairs_of36": 24,
+      "joint_favorable_triples": 48,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": -1,
+      "gun_successes_of6": 2,
+      "supplied_favorable_battle_pairs_of36": 27,
+      "joint_favorable_triples": 54,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": -1,
+      "gun_successes_of6": 2,
+      "supplied_favorable_battle_pairs_of36": 36,
+      "joint_favorable_triples": 72,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 2,
+      "gun_successes_of6": 5,
+      "supplied_favorable_battle_pairs_of36": 18,
+      "joint_favorable_triples": 90,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 2,
+      "gun_successes_of6": 5,
+      "supplied_favorable_battle_pairs_of36": 24,
+      "joint_favorable_triples": 120,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 2,
+      "gun_successes_of6": 5,
+      "supplied_favorable_battle_pairs_of36": 27,
+      "joint_favorable_triples": 135,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 2,
+      "gun_successes_of6": 5,
+      "supplied_favorable_battle_pairs_of36": 36,
+      "joint_favorable_triples": 180,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 1,
+      "gun_successes_of6": 4,
+      "supplied_favorable_battle_pairs_of36": 18,
+      "joint_favorable_triples": 72,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 1,
+      "gun_successes_of6": 4,
+      "supplied_favorable_battle_pairs_of36": 24,
+      "joint_favorable_triples": 96,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 1,
+      "gun_successes_of6": 4,
+      "supplied_favorable_battle_pairs_of36": 27,
+      "joint_favorable_triples": 108,
+      "total_triples": 216
+    },
+    {
+      "gun_modifier": 1,
+      "gun_successes_of6": 4,
+      "supplied_favorable_battle_pairs_of36": 36,
+      "joint_favorable_triples": 144,
+      "total_triples": 216
+    }
+  ],
+  "limits": [
+    "Battle fraction supplied",
+    "No retreat/casualty/SW or response model",
+    "No strategic ranking engine"
+  ]
+}

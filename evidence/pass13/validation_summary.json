@@ -1,0 +1,68 @@
+{
+  "checked_utc": "2026-11-25T16:41:19.540571+00:00",
+  "scope": "Actual current Spring milestone; component methods and operator records are not games",
+  "unit_methods": 650,
+  "simulation_unit_methods": 544,
+  "legacy_unit_methods": 106,
+  "scoped_current_review_methods": 97,
+  "operator_normal_plays": 8,
+  "operator_mandatory_phases": 6,
+  "operator_completed_turns": 1,
+  "operator_play_contracts": 216,
+  "operator_phase_contracts": 82,
+  "operator_final_contracts": 4,
+  "design_guard_controls_not_adopted": 15,
+  "complete_games": 0,
+  "full_campaigns": 0,
+  "automated_games": 0,
+  "win_rates": null,
+  "state": {
+    "turn": 2,
+    "phase": "reinforcement_A_USA",
+    "infantry": {
+      "USA": 17,
+      "CSA": 15
+    },
+    "SW": {
+      "USA": "103+",
+      "CSA": "103+"
+    }
+  },
+  "artifact_rebuilds": [
+    {
+      "file": "For_the_People_Battle_Aid.pdf",
+      "sha256": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Bot_Rules.pdf",
+      "sha256": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Confederate_Dispatches.pdf",
+      "sha256": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Event_Guide.pdf",
+      "sha256": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Print_and_Play.pdf",
+      "sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Quick_Reference.pdf",
+      "sha256": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+      "two_fresh_builds_byte_identical": true
+    },
+    {
+      "file": "For_the_People_Union_Dispatches.pdf",
+      "sha256": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+      "two_fresh_builds_byte_identical": true
+    }
+  ]
+}

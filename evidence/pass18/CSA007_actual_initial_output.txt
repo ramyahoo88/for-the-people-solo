@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "checks_run": 40,
+  "checks_passed": 39,
+  "checks_failed": 1,
+  "error": {
+    "type": "AssertionError",
+    "message": "IndependentCSA battle approach LOC reaches intact Lynchburg resource"
+  },
+  "isolated_same_choice_replays": 0,
+  "new_historical_actions": 0,
+  "complete_games": 0
+}

@@ -1,0 +1,166 @@
+{
+  "scope": "Arithmeticledgerfromactualimmutable62snapshots;no futureRNG/cardvaluesinspected; recordlegalityrestswithscopedreviewsanddeclaredprofile",
+  "initial": {
+    "USA": {
+      "infantry": 19,
+      "cavalry_SP": 0,
+      "total_SP": 19
+    },
+    "CSA": {
+      "infantry": 13,
+      "cavalry_SP": 0,
+      "total_SP": 13
+    }
+  },
+  "recorded_SP_increases": {
+    "USA": 18,
+    "CSA": 16
+  },
+  "recorded_SP_losses": {
+    "USA": 15,
+    "CSA": 6
+  },
+  "final": {
+    "USA": {
+      "infantry": 22,
+      "cavalry_SP": 0,
+      "total_SP": 22
+    },
+    "CSA": {
+      "infantry": 22,
+      "cavalry_SP": 1,
+      "total_SP": 23
+    }
+  },
+  "nonzero_record_deltas": [
+    {
+      "index": 1,
+      "action_id": "naval-St. Louis-Forts St. Philip/Jackson",
+      "command": "play",
+      "card_number": 58,
+      "total_SP_delta": {
+        "USA": -1,
+        "CSA": 0
+      }
+    },
+    {
+      "index": 2,
+      "action_id": "normal-board-event-17",
+      "command": "play",
+      "card_number": 17,
+      "total_SP_delta": {
+        "USA": 0,
+        "CSA": 3
+      }
+    },
+    {
+      "index": 13,
+      "action_id": "attrition-with-physical-casualties",
+      "command": "phase",
+      "card_number": null,
+      "total_SP_delta": {
+        "USA": -1,
+        "CSA": -1
+      }
+    },
+    {
+      "index": 15,
+      "action_id": "reinforcement-A-USA",
+      "command": "phase",
+      "card_number": null,
+      "total_SP_delta": {
+        "USA": 18,
+        "CSA": 0
+      }
+    },
+    {
+      "index": 16,
+      "action_id": "reinforcement-A-CSA",
+      "command": "phase",
+      "card_number": null,
+      "total_SP_delta": {
+        "USA": 0,
+        "CSA": 13
+      }
+    },
+    {
+      "index": 28,
+      "action_id": "land-corps-Washington, DC-Winchester, VA",
+      "command": "play",
+      "card_number": 13,
+      "total_SP_delta": {
+        "USA": -1,
+        "CSA": -1
+      }
+    },
+    {
+      "index": 29,
+      "action_id": "land-corps-Manassas-Charleston, WV",
+      "command": "play",
+      "card_number": 115,
+      "total_SP_delta": {
+        "USA": -1,
+        "CSA": -1
+      }
+    },
+    {
+      "index": 37,
+      "action_id": "attrition-with-physical-casualties",
+      "command": "phase",
+      "card_number": null,
+      "total_SP_delta": {
+        "USA": -5,
+        "CSA": -1
+      }
+    },
+    {
+      "index": 47,
+      "action_id": "naval-Washington, DC-Fort Fisher",
+      "command": "play",
+      "card_number": 93,
+      "total_SP_delta": {
+        "USA": -1,
+        "CSA": 0
+      }
+    },
+    {
+      "index": 51,
+      "action_id": "naval-Fort Fisher-Fort Pulaski",
+      "command": "play",
+      "card_number": 30,
+      "total_SP_delta": {
+        "USA": -1,
+        "CSA": 0
+      }
+    },
+    {
+      "index": 61,
+      "action_id": "attrition-with-physical-casualties",
+      "command": "phase",
+      "card_number": null,
+      "total_SP_delta": {
+        "USA": -4,
+        "CSA": -2
+      }
+    }
+  ],
+  "infantry_to_cavalry_conversions": [
+    {
+      "index": 21,
+      "side": "CSA",
+      "infantry_delta": -1,
+      "cavalry_SP_delta": 1
+    }
+  ],
+  "normal_card_count": 28,
+  "cards_dealt_each": 15,
+  "cards_dealt_total": 30,
+  "normal_plays_by_side": {
+    "USA": 13,
+    "CSA": 15
+  },
+  "additional_paid_Union_response": 1,
+  "forced_Union_discard": 1,
+  "no_extra_hand_cards": true,
+  "win_rates_inferred": false
+}

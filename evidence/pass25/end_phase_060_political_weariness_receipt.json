@@ -1,0 +1,26 @@
+{
+  "action_id": "Fall-weariness-and-guilt",
+  "rule_sections": [
+    "3.42.3",
+    "12.9",
+    "12.4"
+  ],
+  "implemented": true,
+  "details": {
+    "transactions": [
+      {
+        "side": "USA",
+        "base": -5,
+        "cause": "Fall war weariness",
+        "before": {
+          "value": 107,
+          "direction": "+"
+        },
+        "after": {
+          "value": 99,
+          "direction": "-"
+        }
+      }
+    ]
+  }
+}

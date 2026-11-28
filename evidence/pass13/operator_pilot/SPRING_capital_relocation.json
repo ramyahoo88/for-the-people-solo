@@ -1,0 +1,7 @@
+{
+  "side": "CSA",
+  "public_view_hash": "1e26a246b49f1ad31284ac5c2b399ea23eb7f5e3b7c0305d45aeefe9b8b8f74a",
+  "phase": "capital_relocation",
+  "phase_choices": {},
+  "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+}

@@ -1,0 +1,13 @@
+{
+  "finding": "Nonnavigable northern river pressure could bypass a Confederate fort inPittsburgh",
+  "source_code_sha256": "d03d1c574df21c2cb2171b3442b3478212687a4541b839010ce43413e223296d",
+  "source_network_sha256": "efa26199e73de59c48b3e1900a1ed849bfd196ff6535e45353016b3767acfd0a",
+  "reproduction_state_sha256": "13e920d61d38968424fedf87786bc6337753851a96c789f9df352eb6de7d2d75",
+  "reproduction": "InitialstatewithUnionPittsburghgarrisonremoved,CSAfortsandPCatPittsburghandLouisville; fortcounteravailabilityreducedby2",
+  "expected": "WheelingUNCfalse: northernOhio pressureblockedatPittsburgh,andwesternpressureblockedatLouisville",
+  "observed": "naval_control(Wheeling)==True",
+  "source": "https://forthepeopleqa.wordpress.com/qa/",
+  "source_ruling": "March2017non-navigablerivercontinuationscarrypressure; explicitlynamesPittsburghfort",
+  "fix": "Addednon-portpressure-onlyPittsburghandvisuallysourcedLaFayetteWabashheadstations; neitherbecomesanavalport",
+  "scope": "Confirmed pressure defect before correction; other printed examples did not expose missingheadwaterblockers"
+}

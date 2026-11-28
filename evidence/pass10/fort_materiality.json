@@ -1,0 +1,193 @@
+{
+  "created_at_utc": "2026-11-25T12:27:14.908154+00:00",
+  "kind": "Original conditional sensitivity arithmetic, not a rules oracle or full-game test",
+  "profile_id": "GMT2024-core-130-actual-cardfaces",
+  "optional_general_capabilities": false,
+  "forage_rows": [
+    {
+      "initial_sp": 1,
+      "normal_loss": 0,
+      "after_normal": 1,
+      "forage_loss_if_required": 0,
+      "final_if_exempt": 1,
+      "final_if_required": 1
+    },
+    {
+      "initial_sp": 2,
+      "normal_loss": 0,
+      "after_normal": 2,
+      "forage_loss_if_required": 0,
+      "final_if_exempt": 2,
+      "final_if_required": 2
+    },
+    {
+      "initial_sp": 3,
+      "normal_loss": 1,
+      "after_normal": 2,
+      "forage_loss_if_required": 0,
+      "final_if_exempt": 2,
+      "final_if_required": 2
+    },
+    {
+      "initial_sp": 4,
+      "normal_loss": 1,
+      "after_normal": 3,
+      "forage_loss_if_required": 1,
+      "final_if_exempt": 3,
+      "final_if_required": 2
+    },
+    {
+      "initial_sp": 7,
+      "normal_loss": 2,
+      "after_normal": 5,
+      "forage_loss_if_required": 1,
+      "final_if_exempt": 5,
+      "final_if_required": 4
+    },
+    {
+      "initial_sp": 9,
+      "normal_loss": 2,
+      "after_normal": 7,
+      "forage_loss_if_required": 2,
+      "final_if_exempt": 7,
+      "final_if_required": 5
+    }
+  ],
+  "forage_reading_first_difference_initial_sp": 4,
+  "land_one_die_pair": {
+    "inputs": {
+      "attacker_sp": 1,
+      "defender_sp": 1,
+      "attacker_final_drm": 3,
+      "defender_final_drm": 2,
+      "attacker_die": 4,
+      "defender_die": 2,
+      "defender_fort": true,
+      "naval": false,
+      "resource_or_capital": false
+    },
+    "results": {
+      "fort_survives": {
+        "attacker_die": 4,
+        "defender_die": 2,
+        "attacker_modified": 7,
+        "defender_modified": 4,
+        "raw_crt_against_attacker": 1,
+        "raw_crt_against_defender": 1,
+        "asterisk_printed": true,
+        "asterisk_effective": true,
+        "battle_winner": "attacker",
+        "attacker_sp_before_retreat": 0,
+        "defender_sp_before_retreat": 0,
+        "occupation": "defender",
+        "may_continue_before_other_checks": false,
+        "mutual_elimination_rescue": false,
+        "possible_general_casualty_window": false
+      },
+      "mutual_rescue": {
+        "attacker_die": 4,
+        "defender_die": 2,
+        "attacker_modified": 7,
+        "defender_modified": 4,
+        "raw_crt_against_attacker": 1,
+        "raw_crt_against_defender": 1,
+        "asterisk_printed": true,
+        "asterisk_effective": true,
+        "battle_winner": "attacker",
+        "attacker_sp_before_retreat": 1,
+        "defender_sp_before_retreat": 0,
+        "occupation": "attacker",
+        "may_continue_before_other_checks": false,
+        "mutual_elimination_rescue": true,
+        "possible_general_casualty_window": false
+      }
+    }
+  },
+  "land_36_pair_sensitivity": {
+    "fort_survives": {
+      "model_version": "0.1.0",
+      "scope": "Conditional one-battle CRT prospects with immediate SP/occupation exceptions; not a legal-action generator or full battle/game engine. All survivors are before retreat and leader-casualty effects.",
+      "inputs": {
+        "attacker_sp": 1,
+        "defender_sp": 1,
+        "attacker_drm": 3,
+        "defender_drm": 2,
+        "resource_or_capital": false,
+        "defender_fort": true,
+        "defender_general": false,
+        "naval": false,
+        "attacker_force": "corps",
+        "land_fort_mutual_elimination_profile": "fort_survives"
+      },
+      "battle_size": "small",
+      "die_pairs": 36,
+      "battle_win_pairs": 18,
+      "capture_pairs": 0,
+      "attacker_alive_pairs": 0,
+      "defender_alive_pairs": 0,
+      "attacker_continuation_pairs": 0,
+      "mutual_rescue_pairs": 0,
+      "general_casualty_window_pairs": 0,
+      "battle_win_fraction": "1/2",
+      "capture_fraction": "0",
+      "mean_attacker_sp_loss_before_retreat": "1",
+      "mean_defender_sp_loss_before_retreat": "1",
+      "omissions": [
+        "legality of the attack, participating force, route or final DRMs",
+        "interception, retreat before battle and event-card effects before rolls",
+        "retreat destination, extra retreat losses and surrender",
+        "general casualties, including a killed Army commander stopping movement",
+        "elite-unit removal, cavalry/general identity and Army organizational effects",
+        "Strategic Will, PC placement, Emancipation qualification and campaign timing",
+        "remaining movement allowance and other permissions to continue movement",
+        "events changing resolution beyond the supplied final DRMs"
+      ],
+      "interpretation": {
+        "land_fort_mutual_elimination": "Default fort_survives profile extends the surviving zero-SP fort principle from glossary/6.81 and the explicit amphibious cases in 18 to land battles. This is a documented inference, not a designer ruling. The alternate mutual_rescue profile permits sensitivity checks. Naval fort cases follow the explicit section18 result in both profiles."
+      }
+    },
+    "mutual_rescue": {
+      "model_version": "0.1.0",
+      "scope": "Conditional one-battle CRT prospects with immediate SP/occupation exceptions; not a legal-action generator or full battle/game engine. All survivors are before retreat and leader-casualty effects.",
+      "inputs": {
+        "attacker_sp": 1,
+        "defender_sp": 1,
+        "attacker_drm": 3,
+        "defender_drm": 2,
+        "resource_or_capital": false,
+        "defender_fort": true,
+        "defender_general": false,
+        "naval": false,
+        "attacker_force": "corps",
+        "land_fort_mutual_elimination_profile": "mutual_rescue"
+      },
+      "battle_size": "small",
+      "die_pairs": 36,
+      "battle_win_pairs": 18,
+      "capture_pairs": 18,
+      "attacker_alive_pairs": 36,
+      "defender_alive_pairs": 18,
+      "attacker_continuation_pairs": 0,
+      "mutual_rescue_pairs": 36,
+      "general_casualty_window_pairs": 0,
+      "battle_win_fraction": "1/2",
+      "capture_fraction": "1/2",
+      "mean_attacker_sp_loss_before_retreat": "0",
+      "mean_defender_sp_loss_before_retreat": "1/2",
+      "omissions": [
+        "legality of the attack, participating force, route or final DRMs",
+        "interception, retreat before battle and event-card effects before rolls",
+        "retreat destination, extra retreat losses and surrender",
+        "general casualties, including a killed Army commander stopping movement",
+        "elite-unit removal, cavalry/general identity and Army organizational effects",
+        "Strategic Will, PC placement, Emancipation qualification and campaign timing",
+        "remaining movement allowance and other permissions to continue movement",
+        "events changing resolution beyond the supplied final DRMs"
+      ],
+      "interpretation": {
+        "land_fort_mutual_elimination": "Default fort_survives profile extends the surviving zero-SP fort principle from glossary/6.81 and the explicit amphibious cases in 18 to land battles. This is a documented inference, not a designer ruling. The alternate mutual_rescue profile permits sensitivity checks. Naval fort cases follow the explicit section18 result in both profiles."
+      }
+    }
+  },
+  "warning": "The land profile comparison proves implementation sensitivity only. Neither branch is made authoritative by this computation. No full fort, legal route, leader identity, retreat, supply or SW engine is verified."
+}

@@ -1,0 +1,1 @@
+{"turn": 3, "phase": "game_over", "current_side": null, "normal_plays": 11, "accepted_operator_choices": 62, "complete_games": 1, "completed_operator_scenarios": 1, "automated_games": 0, "full_campaigns": 0, "new_games_from_replay": 0, "normal_plays_current_turn": 11, "normal_plays_total": 28, "game_over_flag": true}

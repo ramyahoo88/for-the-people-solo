@@ -1,0 +1,177 @@
+{
+  "status": "frozen_actual50_own_public_face_and_receipt_only",
+  "actual_index": 50,
+  "own_public_hash_before": "f61479124ef8fc318f38c502ff1ace64d250057efd8e0446ed8b9581a278f8a8",
+  "own_public_hash_after": "f639b3f4758aade73148db662484927ff934642bae7f8119e00f42221fd96920",
+  "checks": [
+    {
+      "name": "Both own-public view hashes validate and frozen choice uses exact before view",
+      "status": "confirmed"
+    },
+    {
+      "name": "No private hand/deck/random zones in supplied own-public views",
+      "status": "confirmed"
+    },
+    {
+      "name": "Frozen choice is one ordinary CSA90EC with empty payload",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual normal event occurs in CSA Strategy window with no mandatory own Special",
+      "status": "confirmed"
+    },
+    {
+      "name": "Visually inspected actual90 face hash matches card metadata and played receipt",
+      "status": "confirmed"
+    },
+    {
+      "name": "Held90 is a CSA event whose printed disposition is removal",
+      "status": "confirmed"
+    },
+    {
+      "name": "Existing source90 ordinary delta is Union\u22122, matching visually read face",
+      "status": "confirmed"
+    },
+    {
+      "name": "Played receipt is exactly implemented normal event90 under12.4",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual one effect is base\u22122 plus3fortunes:104plus\u219299minus",
+      "status": "confirmed"
+    },
+    {
+      "name": "Confederate97minus and all other SW data unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Event preconditions bind actual strategy/CSA/Union104plus",
+      "status": "confirmed"
+    },
+    {
+      "name": "No pending or resolved random effect is part of event90",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly90 paid from CSA hand4\u21923 and permanently removed",
+      "status": "confirmed"
+    },
+    {
+      "name": "No normal discard, replacement draw, opponent payment or resolving residue",
+      "status": "confirmed"
+    },
+    {
+      "name": "One CSA normal play2\u21923, Strategy4\u21925, nextUSA",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly six expected public fields changed and every other public field is equal",
+      "status": "confirmed"
+    },
+    {
+      "name": "All Army48 structures/SP/generals/cavalry/resources/PC/movement data remain unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "No early13.2 ending or material non-SW event effect claimed",
+      "status": "confirmed"
+    },
+    {
+      "name": "Existing adapter gives zero replacement draws and applies printed removal",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_actual_checks_confirmed": 19,
+  "actual_face": {
+    "path": "tmp/simulation_events/090.png",
+    "sha256": "678171d8a66da489910a3400979fc4b7c44077d5ff36541456b0cc822ac4d9b5",
+    "visually_reviewed": true,
+    "printed_Union_SW_loss": 2,
+    "printed_event_disposition": "removed"
+  },
+  "actual_SW": {
+    "Union_before": {
+      "value": 104,
+      "direction": "+"
+    },
+    "Union_after": {
+      "value": 99,
+      "direction": "-"
+    },
+    "Confederate_unchanged": {
+      "value": 97,
+      "direction": "-"
+    },
+    "base_loss": 2,
+    "fortune_loss": 3
+  },
+  "actual_payment": {
+    "card": 90,
+    "use": "EC",
+    "own_hand_counts": [
+      4,
+      3
+    ],
+    "disposition": "removed",
+    "replacement_draws": 0,
+    "normal_play_increment": 1
+  },
+  "unchanged_own_public_field_names": [
+    "schema",
+    "scenario",
+    "turn",
+    "phase",
+    "spaces",
+    "generals",
+    "armies",
+    "cavalry",
+    "capitals",
+    "blockade",
+    "amphibious",
+    "emancipation",
+    "foreign_intervention",
+    "event_flags",
+    "own_special_eligibility",
+    "state_control",
+    "border_first_control",
+    "objectives",
+    "opponent_card_count",
+    "strategy_draw_count",
+    "strategy_discard",
+    "resolving_cards",
+    "general_pool_counts",
+    "blind_arrivals",
+    "available_forts",
+    "fort_return_track",
+    "army_return_track",
+    "cavalry_sp_return_track",
+    "destroyed_resources",
+    "mississippi_bonus_awarded",
+    "game_over",
+    "result",
+    "face_up_dispatch",
+    "dispatch_draw_count",
+    "dispatch_discards"
+  ],
+  "source_and_input_bindings": {
+    "evidence/pass24/public_CSA_after049.json": "2dd5181853db8d0f6262309b931356ce8a63fbc05adb0285f3290c832c01c9ad",
+    "evidence/pass24/public_CSA_after050.json": "3da2f295eac711d03a832bcf12837aa3a7e67bf2a166e7af5c1c717891326712",
+    "evidence/pass13/operator_pilot/CSA_012.json": "ffddcc0cb7ae820054200f1ab4360fdfb362d291050ee3c35380e4711ab07dc4",
+    "evidence/pass24/CSA012_actual_receipt.json": "3c1b0787538fa5ea4d150e23dcfeb84465f6118d64dde64fcc07657b3c9cc67f",
+    "tmp/simulation_events/090.png": "678171d8a66da489910a3400979fc4b7c44077d5ff36541456b0cc822ac4d9b5",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75"
+  },
+  "rough_amount_correction": "Frozen choice already states printed\u22122 and acknowledges corrected rough\u22123 recollection; face, pre-existing source table and actual receipt agree",
+  "Army48_precheck_actual_evidence": "Not modified or rerun; original18+16contracts remain separately scoped",
+  "private_journal_opponent_hand_or_future_RNG_read": false,
+  "game_action_phase_or_test_execution": false,
+  "source_test_package_edits": false,
+  "evidence_limit": "Own-public/played-receipt comparison, not an independent private-RNG check or global strategy audit",
+  "scenario_ending": "Not reached or adjudicated"
+}

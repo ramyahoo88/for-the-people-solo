@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-11-25T12:11:39.840131+00:00",
+  "original_module_sha256": "a0ce1251e7858f48f68e2274ddb1a508a2557f77540681946d64e21fc3455224",
+  "matches_initial_inventory": true,
+  "rules_pdf_matches_declared_profile": true,
+  "rules_pdf_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+  "limits": "Hash integrity only; not a new edition/content audit"
+}

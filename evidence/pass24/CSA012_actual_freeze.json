@@ -1,0 +1,18 @@
+{
+  "status": "frozen_actual50_own_public_face_receipt_only",
+  "actual_index": 50,
+  "own_public_hash_before": "f61479124ef8fc318f38c502ff1ace64d250057efd8e0446ed8b9581a278f8a8",
+  "own_public_hash_after": "f639b3f4758aade73148db662484927ff934642bae7f8119e00f42221fd96920",
+  "bounded_actual_checks_confirmed": 19,
+  "all_input_source_bindings_unchanged": true,
+  "Army48_frozen_actual_artifacts_unchanged": true,
+  "artifacts": {
+    "research/pass24_CSA012_event_review.md": "04e0680dfe1fa12368e336dd3901ace5338bcecf60ae82f0829580da1917b4cf",
+    "evidence/pass24/CSA012_actual_review.py": "68d4824db8dece65e961ef2e4780126198260901101422ce6906ee974ceaf70a",
+    "evidence/pass24/CSA012_actual_review.json": "c3735555718a5950abad5302a9b28fc0e39cfbd189bc49d7f79ab2892d446a34"
+  },
+  "private_journal_other_hand_or_future_RNG_read": false,
+  "game_action_phase_or_test_execution": false,
+  "source_test_package_edits": false,
+  "scenario_ending_adjudicated": false
+}

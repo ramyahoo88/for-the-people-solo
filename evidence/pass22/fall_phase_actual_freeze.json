@@ -1,0 +1,21 @@
+{
+  "status": "frozen_read_only_actual40_through45",
+  "actual_indices": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "artifacts": {
+    "research/pass22_Fall_phase_actual_review.md": "1be82bc5d84a4f1b32dea2a6819613c8af397ec98fec79e7eec9735d1cc56e18",
+    "evidence/pass22/fall_phase_actual_review.py": "ef2e9bb0f235bde90e51eb14cf117a6fc668ae996cccc50cfa2198ecfc090e3d",
+    "evidence/pass22/fall_phase_actual_review.json": "0c72041d8825e84d5efc57b468c11654f12565e011b47ffe20150688aed5f24f"
+  },
+  "source_and_immutable_journal_bindings_unchanged": true,
+  "game_phase_action_execution": false,
+  "hidden_hand_or_RNG_values_output": false,
+  "private_information_sent_to_actors": false,
+  "actual_ending_adjudicated": false
+}

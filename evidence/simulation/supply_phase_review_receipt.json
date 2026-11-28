@@ -1,0 +1,51 @@
+{
+  "audit_id": "supply_phase_review_v1",
+  "reviewed_utc": "2026-11-25T13:54:12.623758+00:00",
+  "independent_tests": 17,
+  "author_tests": 49,
+  "current_status_counts": {
+    "implemented": 4,
+    "partial": 22,
+    "blocked": 7
+  },
+  "complete_games": 0,
+  "full_campaigns": 0,
+  "physical_trials": 0,
+  "source_sha256": {
+    "src/simulation/state.py": "425ca7d89ea945438ea726660fc80b5863c0d062d08ed39617a4304bb3623a88",
+    "src/simulation/turns.py": "825c9b6f57dcaa9a71bc6f7c8e7753f6f4e7ad44f8185771cf4b3abe1c29fccb",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "6f8924b7880daf9708aba96db065f4f2c00d15541e59c9ad46b4a91d3c2d56af",
+    "src/simulation/phases.py": "2a7db1c6e4a266f6dc9d676380a5f940083b5db9c7b0308182d95047716d3e73",
+    "evidence/simulation/supply_phase_review_assertions.py": "771b5ad50c44a2438b6e2d811731bb858246c8f62a008cff36cf812e25a0d95e"
+  },
+  "report_sha256": "a2490fdb6abf89849e0f3930f89774981925ac0a2150dfc7b44034235bb40429",
+  "coverage_sha256": "066ba61eab969eb8a926ef6d8a754abae6985d23583934cc17a1f8f3df4061a9",
+  "findings": [
+    {
+      "id": "SP01",
+      "status": "fixed",
+      "meaning": "UnknownriverclassificationcannotinventcoastalUSS",
+      "before": "supply_phase_review_unknown_port_before.json"
+    },
+    {
+      "id": "SP02",
+      "status": "fixed",
+      "meaning": "Missingguardedgecannotinventunguardedcoastalport",
+      "before": "supply_phase_review_unknown_guard_before.json"
+    },
+    {
+      "id": "SP03",
+      "status": "fixed",
+      "meaning": "CavalryremovalmustenabledependentinfantryPCfixedpoint",
+      "before": "supply_phase_review_cavalry_before.json"
+    }
+  ],
+  "conservative_branches": [
+    "Enemy-PCnorth-exit remainsUNKNOWN pendingverifiedruling; noillegalban asserted",
+    "Materialcoastalforage remainsexplicitsharedprofile",
+    "3SPnormal\u21922 skipsimmaterialLOCquerywithoutpositivecertificate"
+  ],
+  "checker_correction": "Firstindependent17-test run had1canonicalidentifierKeyError(Aquia officialtext vs moduleAcquia); preserved andfixedwithnoproductiondefectclaim.",
+  "separate_review_pending": "P04 statecontrol/Mississippi; no statuspromotion here"
+}

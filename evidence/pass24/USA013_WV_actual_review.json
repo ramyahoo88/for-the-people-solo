@@ -1,0 +1,423 @@
+{
+  "audit": "USA013 observed actual55 lastUnion normal corps/WV occupation",
+  "recorded_utc": "2026-11-25T21:44:10.450347+00:00",
+  "verdict": "Accepted for observed selected move and bounded conditional public-state PC forecast.",
+  "scope": "Only authorized own-USA after054/after055, frozen ownUSA013 choice, played receipt and static primary/source/card/map evidence. No private state, journal, opposing held hand/unplayed plan, RNG, game execution/query or unit-test rerun. Earlier49/51/53 audit files left unchanged.",
+  "input_sha256": {
+    "evidence/pass24/public_USA_after054.json": "bc895ed077513ddffd4c369aca613499d24ceee4d1390de386109a132cc05d24",
+    "evidence/pass24/public_USA_after055.json": "390f2db6d7a84a6c6f382655cca3ea47adb0fce41b4420fcb4787383c551cb4d",
+    "evidence/pass13/operator_pilot/USA_013.json": "df61a7ea4c2a4808a972c1598c2e38a724b12780f0e47d21ea486cedd6c887a5",
+    "evidence/pass24/USA013_actual_receipt.json": "3afc6d2ad76ef197c9ca39e26427357a61189717332abb67650e3ebcb83065f4"
+  },
+  "source_sha256": {
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba"
+  },
+  "all_frozen_pass23_consumers_unchanged": true,
+  "original124_face_sha256": "c18fb66d0ff16407a2f8990a3ed804a9420faf9c7f2d778e83ebbda8db4888f5",
+  "visual_observations": [
+    "Original124face: Union2OC ConfederateDesertions; attrition/forage event and removalonlyifEC",
+    "Originalmap: Grafton\u2013Weston\u2013CharlestonWV are two roads; CharlestonOport; printedWV4-of7/SW5"
+  ],
+  "public_hashes": {
+    "before": "8b674a8ae7ebd9c78b38c9df7c3378184e9d2d5baa3ec9312e1a5fa1fed54362",
+    "after": "1cb9be65ad27ea4cba22b8de4787c67b6c1fa825b782dfd26deca8369139e475"
+  },
+  "public_hashes_independently_recomputed": true,
+  "choice_hash_matches": true,
+  "payment": {
+    "card": 124,
+    "use": "OC",
+    "ops": 2,
+    "activated_general_strategy": 2,
+    "paid_once_discarded": true,
+    "event_attrition_not_applied": true,
+    "event_permanent_removal_not_applied": true,
+    "replacement_draw": false,
+    "own_hand_after": [],
+    "opponent_card_count_after": 1
+  },
+  "organization": {
+    "kind": "CORPS",
+    "sourceArmy": null,
+    "commander": "Burnside",
+    "companion": "Buell",
+    "political_ratings": [
+      6,
+      6
+    ],
+    "infantry_carried": 4,
+    "capacity": 6,
+    "movement_spent": 2,
+    "allowance": 8,
+    "source_after": "Grafton0SP/0generals/noArmy",
+    "Weston_after": "1infantry/0generals",
+    "Charleston_after": "3infantry/2generals,2<=3+1",
+    "no_cavalry_or_additional_general": true,
+    "FORCE_BCD": "No actualGrafton organizational floor/adjacentenemyanchor guard; field4 is all available undercap; carryBuell avoids stranding him when sourceempties; Weston1 is recorded PC-chain/buffer drop."
+  },
+  "actual_route_edges": [
+    {
+      "source_record_id": "east:0099",
+      "a": "Grafton",
+      "b": "Weston",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grafton": false,
+        "Weston": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "source_record_id": "east:0101",
+      "a": "Weston",
+      "b": "Charleston, WV",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Weston": false,
+        "Charleston, WV": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    }
+  ],
+  "recorded_transfer": {
+    "action": "transfer",
+    "destination": null,
+    "edge_id": null,
+    "mode": null,
+    "pickup_infantry": 0,
+    "drop_infantry": 1,
+    "pickup_cavalry": [],
+    "drop_cavalry": [],
+    "pickup_generals": [],
+    "drop_generals": []
+  },
+  "responses": "Five implemented windows with no played response; selected entries have no enemy SP/general/fort and no adjacent public CSA general. No battle or CRT recorded.",
+  "public_changes": [
+    {
+      "path": "/current_side",
+      "before": "USA",
+      "after": "CSA"
+    },
+    {
+      "path": "/generals/Buell/space",
+      "before": "Grafton",
+      "after": "Charleston, WV"
+    },
+    {
+      "path": "/generals/Burnside/space",
+      "before": "Grafton",
+      "after": "Charleston, WV"
+    },
+    {
+      "path": "/normal_round/USA",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "path": "/objectives/USA/plays_remaining",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "path": "/objectives/USA/target",
+      "before": null,
+      "after": "West Virginia control (4 spaces)"
+    },
+    {
+      "path": "/own_hand",
+      "before": [
+        124
+      ],
+      "after": []
+    },
+    {
+      "path": "/spaces/Charleston, WV/generals",
+      "before": [],
+      "after": [
+        "Burnside",
+        "Buell"
+      ]
+    },
+    {
+      "path": "/spaces/Charleston, WV/infantry/USA",
+      "before": 0,
+      "after": 3
+    },
+    {
+      "path": "/spaces/Grafton/generals",
+      "before": [
+        "Burnside",
+        "Buell"
+      ],
+      "after": []
+    },
+    {
+      "path": "/spaces/Grafton/infantry/USA",
+      "before": 4,
+      "after": 0
+    },
+    {
+      "path": "/spaces/Weston/infantry/USA",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "path": "/strategy_discard",
+      "before": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56,
+        30,
+        130,
+        125,
+        78
+      ],
+      "after": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56,
+        30,
+        130,
+        125,
+        78,
+        124
+      ]
+    },
+    {
+      "path": "/strategy_round",
+      "before": 9,
+      "after": 10
+    }
+  ],
+  "infantry_totals": {
+    "USA": [
+      26,
+      26
+    ],
+    "CSA": [
+      24,
+      24
+    ]
+  },
+  "PC_SW_state_unchanged": {
+    "Weston_PC": "CSA",
+    "Charleston_PC": "CSA",
+    "WV_state": "CSA",
+    "SW": {
+      "USA": {
+        "value": 102,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 96,
+        "direction": "-"
+      }
+    }
+  },
+  "last_normal_clock": {
+    "before": {
+      "USA": 4,
+      "CSA": 5
+    },
+    "after": {
+      "USA": 5,
+      "CSA": 5
+    },
+    "strategy_round": [
+      9,
+      10
+    ],
+    "current_side": "CSA",
+    "phase": "strategy",
+    "opponent_card_count": 1,
+    "no_extra_action": true
+  },
+  "conditional_PC_forecast": {
+    "not_executed": true,
+    "condition": "Only if necessary occupations/control/LOC remain through the unresolved finalCSA play.",
+    "Weston_positive_land_LOC": [
+      "Weston",
+      "Grafton",
+      "Wheeling",
+      "Pittsburgh"
+    ],
+    "ultimate_source": "Pittsburgh north-edge rail exit",
+    "Weston_then_Charleston_land_LOC": [
+      "Charleston, WV",
+      "Weston",
+      "Grafton",
+      "Wheeling",
+      "Pittsburgh"
+    ],
+    "LOC_edge_evidence": [
+      {
+        "a": "Grafton",
+        "b": "Weston",
+        "modes": [
+          "road"
+        ],
+        "river": null,
+        "naval_control_crossing": false,
+        "blue_bar_at_endpoints": {
+          "Grafton": false,
+          "Weston": false
+        },
+        "available_from_turn": 1,
+        "ordinary_strategy_movement": true,
+        "source": "2014map visual",
+        "reviewed": true,
+        "notes": []
+      },
+      {
+        "a": "Wheeling",
+        "b": "Grafton",
+        "modes": [
+          "rail"
+        ],
+        "river": null,
+        "naval_control_crossing": false,
+        "blue_bar_at_endpoints": {
+          "Wheeling": false,
+          "Grafton": false
+        },
+        "available_from_turn": 1,
+        "ordinary_strategy_movement": true,
+        "source": "2014map visual",
+        "reviewed": true,
+        "notes": []
+      },
+      {
+        "a": "Wheeling",
+        "b": "Pittsburgh",
+        "modes": [
+          "road"
+        ],
+        "river": null,
+        "naval_control_crossing": false,
+        "blue_bar_at_endpoints": {
+          "Wheeling": false,
+          "Pittsburgh": false
+        },
+        "available_from_turn": 1,
+        "ordinary_strategy_movement": true,
+        "source": "2014map visual",
+        "reviewed": true,
+        "notes": []
+      },
+      {
+        "a": "Weston",
+        "b": "Charleston, WV",
+        "modes": [
+          "road"
+        ],
+        "river": null,
+        "naval_control_crossing": false,
+        "blue_bar_at_endpoints": {
+          "Weston": false,
+          "Charleston, WV": false
+        },
+        "available_from_turn": 1,
+        "ordinary_strategy_movement": true,
+        "source": "2014map visual",
+        "reviewed": true,
+        "notes": []
+      }
+    ],
+    "Charleston_independent_naval_source": [
+      "@north_ohio",
+      "Pittsburgh",
+      "Wheeling",
+      "Parkersburg",
+      "@kanawha_mouth",
+      "Charleston, WV"
+    ],
+    "naval_source_reason": "Unblocked northernOhio pressure reaches theCharlestonport; publicfort/ironclad absent.8.2/8.1 own-origin exception supports current occupied port despite enemyPC.",
+    "fixedpoint_source": "Unchanged_phases._pc_impl repeatedly evaluates supplied occupied spaces asPC changes; no phasehandlercalled.",
+    "current_USA_WV_PCs": [
+      "Wheeling",
+      "Grafton",
+      "Parkersburg"
+    ],
+    "prospective_USA_PCs_after11_1": [
+      "Wheeling",
+      "Grafton",
+      "Parkersburg",
+      "Weston",
+      "Charleston, WV"
+    ],
+    "prospective_count": 5,
+    "threshold": 4,
+    "one_point_buffer": 1,
+    "state_SW_value": 5,
+    "no_state_or_SW_award_now": true,
+    "not_guaranteed": "One extra prospective point is not safety against a final enemy Campaign,event,casualty,LOCcut or multiple marker changes; no enemy identity/action or finalwinner inferred."
+  },
+  "limits": "Bounded selected-force/move audit; alternativePope/global target choice and a private/full-scenario replay are not certified."
+}

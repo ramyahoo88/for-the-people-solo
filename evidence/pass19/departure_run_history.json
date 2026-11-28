@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-25T18:59:06.842351+00:00",
+  "failed_harness_runs": [
+    {
+      "run": 1,
+      "failure": "ImportError resolve_pair nonexistent; use actual resolve_roll",
+      "candidate_preparation_calls_before_failure": 0
+    },
+    {
+      "run": 2,
+      "failure": "KeyError attacker_losses; actual API returns survivor counts",
+      "candidate_preparation_calls_before_failure": 2
+    },
+    {
+      "run": 3,
+      "failure": "KeyError attacker_sp_losses; corrected to actual survivor fields",
+      "candidate_preparation_calls_before_failure": 2
+    },
+    {
+      "run": 4,
+      "failure": "Union destination Baltimore was0SP, despite protocol requiring a staffed destination; moved1existingUrbanaSP in constructed fixture",
+      "candidate_preparation_calls_before_failure": 4
+    },
+    {
+      "run": 5,
+      "failure": "Corps preparation defers support until displacement; added independent reference-position organization validation",
+      "candidate_preparation_calls_before_failure": 6
+    }
+  ],
+  "successful_full_catalogue_runs": 2,
+  "last_run_reason": "Regenerate final result/wording artifact after defer-adoption conclusion; same9cases, notnewcoverage",
+  "candidate_preparation_calls_successful_runs": 36,
+  "separate_two_call_diagnostic": 2,
+  "total_candidate_preparation_calls_in_this_investigation": 52,
+  "unique_fixture_cases": 9,
+  "unique_candidate_bindings": 18,
+  "unique_conditional_CRT_inputs": 3,
+  "unique_CRT_pairs": 108,
+  "conditional_CRT_pair_evaluations_per_successful_run": 144,
+  "total_pair_evaluations_including_failed_prefix_repetitions": 576,
+  "state_control_component_resolutions_in_successful_runs": 4,
+  "new_seeds": [],
+  "completed_games": 0,
+  "baseline_engine_failures_found": 0,
+  "not_a_winrate_study": true
+}

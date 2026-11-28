@@ -1,0 +1,25 @@
+{
+  "reviewed_utc": "2026-11-25T11:14:38.007350+00:00",
+  "independent_methods_passed": 5,
+  "trace_internal_checks": 27,
+  "confirmed_new_rule_violations": 0,
+  "scope": "One complete selected CSA MinorCampaign interrupted by legal humanUnion card1; not turn/game",
+  "source_hashes": {
+    "scripts/pass07_campaign_trace.py": "7d1b7086c724debb7fc4e1d6a6093fb5b0b6b0b47febf12401116a8ee57d5377",
+    "evidence/pass07/campaign_plan.json": "7efc0e50ae6e84b6fee673953a3c26af26cf607612b7488075930901383068f7",
+    "evidence/pass07/campaign_trace.json": "09cd23b179640fae4f549c7be7b1757793a9194722e7db5091837fbc3cb314df",
+    "research/pass07_campaign_review_assertions.py": "d330b1b280cf81d7262d49d80d85f61f459911307b6d47d158f11f16e1194960",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501"
+  },
+  "manual_sources": "Actual immutable module map and card1/85 plus Lee/Longstreet/Ewell faces; recorded member identities in campaign_review_source.json",
+  "limits": [
+    "Full LOC and interceptor absence are source-stipulated public inputs",
+    "No complete history reconstruction or legal-action generator",
+    "Conditional planned battle not executed after cancellation",
+    "Human remaining identities only for controller reproduction, absent from policycontext",
+    "No global strength/optimality/physical/browser claims"
+  ]
+}

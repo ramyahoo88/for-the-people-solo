@@ -1,0 +1,11 @@
+{
+  "accepted": false,
+  "halt": {
+    "message": "Naval event needs its complete actual printed exceptions/effects",
+    "subsystem": "naval_event",
+    "details": {
+      "card": 93
+    }
+  }
+}
+{"turn": 3, "phase": "strategy", "current_side": "USA", "normal_plays": 1, "accepted_operator_choices": 46, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

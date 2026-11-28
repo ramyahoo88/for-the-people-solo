@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "complete_games": 0,
+  "checks": 15,
+  "started_incomplete_attempts": 2,
+  "event_effects": {
+    "effect_builder_complete": 27,
+    "partial_effect_builder": 5,
+    "blocked": 98
+  }
+}

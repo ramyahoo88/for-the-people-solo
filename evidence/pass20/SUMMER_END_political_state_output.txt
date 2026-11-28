@@ -1,0 +1,37 @@
+{
+  "accepted": true,
+  "index": 35,
+  "turn": 2,
+  "phase": "political_weariness",
+  "receipt": {
+    "action_id": "state-control-and-Mississippi",
+    "rule_sections": [
+      "3.42.2",
+      "8.43",
+      "12.1.1-12.1.4",
+      "12.4",
+      "12.8"
+    ],
+    "implemented": true,
+    "details": {
+      "state_changes": [],
+      "border_pc_changes": [],
+      "conditions": [],
+      "mississippi": {
+        "status": "denied",
+        "witness": "Columbus, KY",
+        "source": "12.8 actualfort/ironclad"
+      },
+      "sw_transactions": {
+        "USA": [],
+        "CSA": []
+      },
+      "known_later_weariness_tail": {
+        "USA": [],
+        "CSA": []
+      },
+      "ordering_policy": "legal same-step groupedorders throughactualknownFalltail; notextraSW"
+    }
+  }
+}
+{"turn": 2, "phase": "political_weariness", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 35, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

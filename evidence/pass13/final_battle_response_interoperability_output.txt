@@ -1,0 +1,9 @@
+test_actual_siege_response_suppresses_only_fort_and_replaces_once (__main__.BattleResponseReview.test_actual_siege_response_suppresses_only_fort_and_replaces_once) ... ok
+test_detached_cavalry_actual_army_reduces_commander_and_excludes_cavalry_only (__main__.BattleResponseReview.test_detached_cavalry_actual_army_reduces_commander_and_excludes_cavalry_only) ... ok
+test_detached_cavalry_below_zero_source_question_blocks_without_committing (__main__.BattleResponseReview.test_detached_cavalry_below_zero_source_question_blocks_without_committing) ... ok
+test_real_sigel_payment_adds_exactly_two_to_confederate_battle_input (__main__.BattleResponseReview.test_real_sigel_payment_adds_exactly_two_to_confederate_battle_input) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.199s
+
+OK

@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T18:24:16.676580+00:00",
+  "pilot_seed": 1,
+  "accepted_actual_index": 27,
+  "choice": "CSA_006",
+  "checks_passed": 36,
+  "checks": [
+    "exactimmutableactualbeforeafterhashes",
+    "exactactualownpublicselectionhash",
+    "noopponentidentitiesorRNGinowninput",
+    "actual5.65reorganizationratherthanCorpsactivation",
+    "oneactuallyheld63paidanddiscardedonce",
+    "anyOCpermittedactual2islowestremaining",
+    "enemy63eventnotfiredbynormalOC",
+    "opponenthandunchangednoextradrawshuffleorremoval",
+    "oneactualnormalplayproperalternation",
+    "noDispatchorbattlegeneraldicerandomstep",
+    "exactselectedandactualsingleJohnstontransfer",
+    "actualrevealedregularsourcegeneralandnoArmyrestriction",
+    "actualavailableallroadedge Winchester, VA to Strasburg",
+    "actualavailableallroadedge Strasburg to Culpepper",
+    "actualavailableallroadedge Culpepper to Wilderness",
+    "actualavailableallroadedge Wilderness to Manassas",
+    "legal4of10roadbudgetnotmixedrailshortcut",
+    "noresponseorinterceptionrollforlonegeneral5.66",
+    "exactonlygeneralrosterchangesallSPPCfortsunchanged",
+    "onlyJohnstongeneralspacefieldchanges",
+    "sourceoneinfantryretainednogeneralstranded",
+    "Manassas7infantryfourregulargeneralslegal",
+    "inactiveP8tiepermitsJohnstonD2ratherthanBraggD0",
+    "nobonusArmyappointmentrelieforcombinedCorpsratings",
+    "RichmondStuartandcapitaldefenseuntouched",
+    "actualinfantryandcavalrytotalsconserved",
+    "noSWcapitalstatefortresourcechange",
+    "bothactualsourceendpointremainpositivelysupplied",
+    "RichmondstalegoalreassessedbeforefreshManassasgoal",
+    "previousRichmondTTLnotreusedandnoopponentclocktick",
+    "isolatedsamechoiceexactreceipt",
+    "isolatedsamechoiceexactactualafterstate",
+    "immutablebeforeworldunchangedbyreplay",
+    "twelvehistoricalnormalplaysnotreplayasnewgame",
+    "actualstatecardphysicalinvariants",
+    "nocompleteSummerturnscenarioorCampaign"
+  ],
+  "public_view_hash": "377ae5fccfdffe65fdf17eacd8826533cc7b2d96fee83ebafcda8663d38d53e3",
+  "before_state": "fe641e7fe08277239ed2ad7eaecc0f84451b7ccb5d055f9657759e367c21f9b3",
+  "after_state": "af502f4d30379ae7aa8a3d45fd22aec27b4dcb365ae47ee94878dd420f7dc752",
+  "actual_general_transfer": {
+    "general": "J. Johnston",
+    "route": [
+      "Winchester, VA",
+      "Strasburg",
+      "Culpepper",
+      "Wilderness",
+      "Manassas"
+    ],
+    "edge_ids": [
+      "east:0092",
+      "east:0094",
+      "east:0105",
+      "east:0106"
+    ],
+    "mode": "road"
+  },
+  "inactive_command": {
+    "eligible_highest_political": [
+      "Bragg",
+      "J. Johnston"
+    ],
+    "political": 8,
+    "intended_legal_tie_choice": "J. Johnston",
+    "defense": 2,
+    "rating_not_yet_used_in_battle": true
+  },
+  "actual_positive_supply": {
+    "Winchester, VA": {
+      "status": "supplied",
+      "path": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Gordonsville",
+        "Hanover",
+        "Richmond"
+      ],
+      "source": "Richmond",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Richmond",
+            "Drewys Bluff",
+            "Suffolk",
+            "Weldon",
+            "Goldsboro",
+            "Fayetteville, NC"
+          ],
+          "links": [
+            {
+              "from": "Richmond",
+              "to": "Drewys Bluff",
+              "source_record_id": "east:0117",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Drewys Bluff",
+              "to": "Suffolk",
+              "source_record_id": "east:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Suffolk",
+              "to": "Weldon",
+              "source_record_id": "east:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Weldon",
+              "to": "Goldsboro",
+              "source_record_id": "east:0050",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Goldsboro",
+              "to": "Fayetteville, NC",
+              "source_record_id": "east:0126",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Winchester, VA",
+            "to": "Strasburg",
+            "source_record_id": "east:0092",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Strasburg",
+            "to": "Culpepper",
+            "source_record_id": "east:0094",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Culpepper",
+            "to": "Gordonsville",
+            "source_record_id": "east:0023",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Gordonsville",
+            "to": "Hanover",
+            "source_record_id": "east:0039",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Hanover",
+            "to": "Richmond",
+            "source_record_id": "east:0036",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Manassas": {
+      "status": "supplied",
+      "path": [
+        "Manassas",
+        "Fredericksburg",
+        "Hanover",
+        "Richmond"
+      ],
+      "source": "Richmond",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Richmond",
+            "Drewys Bluff",
+            "Suffolk",
+            "Weldon",
+            "Goldsboro",
+            "Fayetteville, NC"
+          ],
+          "links": [
+            {
+              "from": "Richmond",
+              "to": "Drewys Bluff",
+              "source_record_id": "east:0117",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Drewys Bluff",
+              "to": "Suffolk",
+              "source_record_id": "east:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Suffolk",
+              "to": "Weldon",
+              "source_record_id": "east:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Weldon",
+              "to": "Goldsboro",
+              "source_record_id": "east:0050",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Goldsboro",
+              "to": "Fayetteville, NC",
+              "source_record_id": "east:0126",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Manassas",
+            "to": "Fredericksburg",
+            "source_record_id": "east:0110",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Fredericksburg",
+            "to": "Hanover",
+            "source_record_id": "east:0040",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Hanover",
+            "to": "Richmond",
+            "source_record_id": "east:0036",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "observed_bot_memory": {
+    "before": {
+      "USA": {
+        "target": null,
+        "plays_remaining": 0
+      },
+      "CSA": {
+        "target": "Richmond",
+        "plays_remaining": 1
+      }
+    },
+    "after": {
+      "USA": {
+        "target": null,
+        "plays_remaining": 0
+      },
+      "CSA": {
+        "target": "Manassas",
+        "plays_remaining": 1
+      }
+    }
+  },
+  "paper_memory_note": "AchievedRichmonddeliverywasexplicitlyreassessedandabandoned; newManassasdeliverystarts2andticks1. SinceJohnstonarrived, theknownrunnerfalse-preactionflagagainleavesachievedgoalpending; nextfreshCSAdecisionmustclearitwithoutanothercardortick.",
+  "physical_result": {
+    "USA_infantry": 35,
+    "CSA_infantry": 27,
+    "CSA_cavalry_SP": 1,
+    "Winchester_infantry": 1,
+    "Manassas_infantry": 7,
+    "Manassas_regular_generals": 4,
+    "SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    }
+  },
+  "isolated_same_card_replays": 1,
+  "new_game_samples_from_replay": 0,
+  "historical_normal_plays": 12,
+  "Summer_normal_plays": {
+    "USA": 2,
+    "CSA": 2
+  },
+  "completed_games": 0,
+  "hand_identities_written": false,
+  "source_hashes": {
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "evidence/pass13/operator_pilot/CSA_006.json": "ca31e08bab8d98d57f9f1efdee2d15813d36ef94415ff1a65737c62bb490427d",
+    "evidence/pass13/operator_pilot/private_after_026.json": "0d14c6b2e5b659b141c94a39a29dc39ffc68d9bdb015fb5588b44aa8ec81cdbf",
+    "evidence/pass13/operator_pilot/private_after_027.json": "e139b89318ab84baeb106093f600a75c94e197dc1470414a452b19c0375f6405"
+  },
+  "limits": [
+    "Onegeneral-onlyreorganizationnotSPactivationorautomaticArmycommandpromotion",
+    "TiedinactiveCorpscommandchoiceislegal; nobattle/interceptionhasuseditsratingyet",
+    "Knownpostreceiptobjectiveclearinggapremainsvisible; norewriteofactual27",
+    "Nocurrentviewfuturechoiceornewseedused; isolatedreplayissameactualcard"
+  ]
+}

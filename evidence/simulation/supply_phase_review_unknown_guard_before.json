@@ -1,0 +1,29 @@
+{
+  "scope": "Actual244-spaceWorldState with partialcoastalassociationgraph; no game",
+  "expected": "unknown: noverifiedguardassociationdoesnotmeanunguarded; actualFortMorganisCSActrl",
+  "actual_guard_control": "CSA",
+  "observed": {
+    "status": "supplied",
+    "path": [
+      "Mobile"
+    ],
+    "source": "Mobile",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.12"
+      ],
+      "source_evidence": {
+        "type": "coastal_sea_source",
+        "rule": "6.11/6.61/8.2",
+        "basis": "Union-controlled sea-facing port with its associated fort controlled;8.2"
+      },
+      "links": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "supply_sha256": "e568dd70dc4a8fadddafafae3bcfb7806bedb9d7e97d644b5fe5e578db0450fd",
+  "source": "8.2UnioncoastalportrequiresitsassociatedfortUnioncontrol;6.62.4Morgan-Mobile"
+}

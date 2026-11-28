@@ -1,0 +1,99 @@
+{
+  "action_id": "state-control-and-Mississippi",
+  "rule_sections": [
+    "3.42.2",
+    "8.43",
+    "12.1.1-12.1.4",
+    "12.4",
+    "12.8"
+  ],
+  "implemented": true,
+  "details": {
+    "state_changes": [
+      {
+        "state": "Missouri",
+        "before": null,
+        "after": "CSA",
+        "first": "CSA"
+      },
+      {
+        "state": "West Virginia",
+        "before": "CSA",
+        "after": "USA",
+        "first": "CSA"
+      }
+    ],
+    "border_pc_changes": [
+      {
+        "space": "Springfield, MO",
+        "before": null,
+        "after": "CSA"
+      },
+      {
+        "space": "St. Joseph",
+        "before": null,
+        "after": "CSA"
+      },
+      {
+        "space": "St. Louis",
+        "before": "USA",
+        "after": "CSA"
+      }
+    ],
+    "conditions": [],
+    "mississippi": {
+      "status": "denied",
+      "witness": "Columbus, KY",
+      "source": "12.8 actualfort/ironclad"
+    },
+    "sw_transactions": {
+      "USA": [
+        {
+          "cause": "convert CSA-first West Virginia",
+          "base": 5,
+          "before": {
+            "value": 102,
+            "direction": "+"
+          },
+          "after": {
+            "value": 107,
+            "direction": "+"
+          }
+        }
+      ],
+      "CSA": [
+        {
+          "cause": "lose CSA-first West Virginia",
+          "base": -5,
+          "before": {
+            "value": 96,
+            "direction": "-"
+          },
+          "after": {
+            "value": 91,
+            "direction": "-"
+          }
+        },
+        {
+          "cause": "first control Missouri",
+          "base": 10,
+          "before": {
+            "value": 91,
+            "direction": "-"
+          },
+          "after": {
+            "value": 103,
+            "direction": "+"
+          }
+        }
+      ]
+    },
+    "known_later_weariness_tail": {
+      "USA": [
+        -5
+      ],
+      "CSA": []
+    },
+    "ordering_policy": "legal same-step groupedorders throughactualknownFalltail; notextraSW"
+  }
+}

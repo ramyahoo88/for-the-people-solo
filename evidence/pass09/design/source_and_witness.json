@@ -1,0 +1,140 @@
+{
+  "created_utc": "2026-11-25T12:03:58.453825+00:00",
+  "method": "Static paper-procedure interpretation and supplied-face review; not event-engine execution or campaign play",
+  "source_hashes": {
+    "for-the-people/data/event_policy.json": "6d3be89b50d635d559cbd175e7ced197e4d1e824f5befe13217ae40c2fff0f4e",
+    "for-the-people/data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "for-the-people/data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "for-the-people/output/For_the_People_Event_Guide.pdf": "eca6d9ae1308d94bcc3faa1dd48b0b3da5cb90e885cb9920477624c92f6e4766",
+    "for-the-people/output/For_the_People_Dispatch_Helper.html": "b5d288dc01e69a3e7f072b4a3cc43a0e14b62ac8ee4aac74c44d13e86ea6309b",
+    "for-the-people/research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "row4": {
+    "number": 4,
+    "title": "Costly Mistake",
+    "ops": 1,
+    "event_side": "BOTH",
+    "event_family": "enemy_leader_loss",
+    "window": "normal",
+    "eligible_sides": [
+      "USA",
+      "CSA"
+    ],
+    "guidance": "Use against a legally eligible enemy Army whose subordinate roster contains an important cavalry brigade or the highest offensive/defensive-rated subordinate; rank Armies by that rating, then number of such subordinates, then proximity to the active objective. The actual victim remains random.",
+    "target_selector": "ENEMY_ARMY_ROSTER",
+    "fallback": "Use as OC through the main bot action procedure when event is unavailable, unhelpful or reserved; if no legal useful OC, use the main legal-discard fallback. Exceptions #14/#81/#82 prohibit specified voluntary discards.",
+    "source": {
+      "provided_module_image": "images/4.png",
+      "image_sha256": "7b92d46973205ebf047435ea229e413d354c8525bf649c7d43d5f9f5af2bd791",
+      "official_card_list": "https://s3-us-west-2.amazonaws.com/gmtwebsiteassets/nnfp/2006FtPcards.pdf",
+      "rule_overrides": [
+        "2024 rules 4.21-4.27",
+        "actual physical card conditions"
+      ]
+    },
+    "review_status": "Original policy drafted against official 130-card list and provided module metadata; selected critical faces visually checked; not independently played through.",
+    "requires_actual_card_legality_check": true,
+    "event_for_opponent_side": "Not allowed as event; ordinary OC remains available subject to Specials/Red River exceptions."
+  },
+  "selector": "Eligible Army with the highest-rated vulnerable subordinate (offense+defense), then cavalry subordinate present, then more vulnerable subordinates, then nearest current plan. Randomly choose the actual victim as instructed.",
+  "dispatch": {
+    "id": "CSA-06",
+    "side": "CSA",
+    "title": "Political Endurance",
+    "purposes": [
+      "EVENT",
+      "POLITICS",
+      "SECURE",
+      "SUPPORT",
+      "MANEUVER"
+    ],
+    "theatres": [
+      "EAST",
+      "CENTER",
+      "WEST"
+    ],
+    "goal": "Preserve Strategic Will and complete control before the political phase.",
+    "risk": "steady",
+    "normal_attack_wins_required": 24,
+    "tie_direction": "ascending",
+    "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+  },
+  "position": {
+    "turn": "Fall1863 Campaign Game",
+    "side": "CSA",
+    "own_hand": [
+      4,
+      68,
+      69
+    ],
+    "opponent_card_count": 3,
+    "objective": null,
+    "public_overrides": "No mandatory instruction, immediate win/defeat, capital/Army/LOC emergency or expiring gain; ordinary EVENT procedure reached",
+    "armies": [
+      {
+        "space": "Cincinnati, OH",
+        "army": "Army of the Cumberland",
+        "commander": "Grant",
+        "infantry": 6,
+        "subordinates": [
+          "Meade",
+          "McPherson",
+          "Curtis"
+        ],
+        "subordinate_scores": {
+          "Meade": 3,
+          "McPherson": 3,
+          "Curtis": 1
+        },
+        "highest_score": 3,
+        "vulnerable_count": 3,
+        "cavalry_present": false,
+        "total_sp": 6,
+        "general_count": 4
+      },
+      {
+        "space": "Columbus, OH",
+        "army": "Army of the Potomac",
+        "commander": "Hooker",
+        "infantry": 6,
+        "subordinates": [
+          "Pleasonton",
+          "Stoneman"
+        ],
+        "subordinate_scores": {
+          "Pleasonton": 3,
+          "Stoneman": 2
+        },
+        "highest_score": 3,
+        "vulnerable_count": 2,
+        "cavalry_present": true,
+        "total_sp": 8,
+        "general_count": 3
+      }
+    ]
+  },
+  "observed_interpretations": {
+    "row_choice": "Cincinnati, OH",
+    "selector_choice": "Columbus, OH"
+  },
+  "control": {
+    "change": "Replace Meade with Sherman in Cincinnati Army, actual offense+defense6",
+    "row_choice": "Cincinnati, OH",
+    "selector_choice": "Cincinnati, OH"
+  },
+  "inspected_faces": {
+    "McPherson.png": "b237b8f2e3edd37baa36e1c9cb8e2b6c970ca6c5ef898a80f5cd5dc464bd5e66",
+    "4.png": "7b92d46973205ebf047435ea229e413d354c8525bf649c7d43d5f9f5af2bd791",
+    "Meade.png": "8f228fe945da64d0ce5827d4a51cf3806c228bceab90ffcbe7b8b9ee0bdc1bba",
+    "Hooker.png": "dd0be62f30b98133123c20734548d5e53e0df35c0fcc631bfa2bf67a981125aa",
+    "Curtis.png": "0358fbcd373ecab7c60198e17e4c59727a489b4fc22f5fe274f74c9ceb89a380",
+    "Grant.png": "c5b54565e36a2efd62502fc5ef435fa9b34a6f707c9256e0c17d242030d26fa9",
+    "Stoneman.png": "d7fc155ae02c85e127e2f2d7ac6cf50b7d60f86f3d3ef0cdd892d54b829a266c",
+    "Pleasonton.png": "13a784ee1e5148e6b249705c3018ae0c1655994ac30ce452adc94407cb75bdd0"
+  },
+  "rule_facts": [
+    "CostlyMistake face requires at least2 enemyArmy subordinategenerals, includingcavalry; targetgeneral remainsrandom, then actual1-3kill/4-6wound",
+    "2024rules5.29 Armygeneralcount<=totalSP+3; cavalry counts as1general and1SP",
+    "2024rules15.1/15.2 demonstrate multiple cavalry in Army; constructedposition is not scenario replay"
+  ]
+}

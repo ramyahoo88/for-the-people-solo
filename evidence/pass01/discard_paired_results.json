@@ -1,0 +1,1018 @@
+{
+  "scope": "144 paired externally legal candidate-ranking fixtures; no board generation, full games, random trials or win-rate inference",
+  "source_before": "4d3b12a91bac8061216ea7eb324b9e6855dfdf92318ef26c2cea6ff7236ffad7",
+  "source_after": "5861994f0f474b559a2888aa713488536c0d22b7e5054f16994346b3f0101386",
+  "before_pass": 48,
+  "after_pass": 144,
+  "total": 144,
+  "cases": [
+    {
+      "dispatch": "USA-01",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-01",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-02",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-03",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-04",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-05",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-06",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-07",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-08",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-09",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-10",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-11",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-12",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-13",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-14",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-15",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-16",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-17",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-18",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-19",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-20",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-21",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-22",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-23",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "USA-24",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-01",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-01",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-01",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-02",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-02",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-02",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-03",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-03",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-03",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-04",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-04",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-04",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-05",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-05",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-05",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-06",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-06",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-06",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-07",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-07",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-07",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-08",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-08",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-08",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-09",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-09",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-09",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-10",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-10",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-10",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-11",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-11",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-11",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-12",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-12",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-12",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-13",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-13",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-13",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-14",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-14",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-14",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-15",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-15",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-15",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-16",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-16",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-16",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-17",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-17",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-17",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-18",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-18",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-18",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-19",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-19",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-19",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-20",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-20",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-20",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-21",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-21",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-21",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-22",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-22",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-22",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-23",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-23",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-23",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-24",
+      "fixture": "live_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-24",
+      "fixture": "expired_objective",
+      "expected": "useful",
+      "before": "useful",
+      "after": "useful"
+    },
+    {
+      "dispatch": "CSA-24",
+      "fixture": "useless_objective",
+      "expected": "useful",
+      "before": "discard",
+      "after": "useful"
+    }
+  ]
+}

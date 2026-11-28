@@ -1,0 +1,73 @@
+{
+  "choice_number": 9,
+  "public_view_hash": "779ed90460c0926303a8b08cec18d3ea0da12d2c9a13d4c6afd81b55e9ff669c",
+  "kind": "event",
+  "side": "CSA",
+  "card_number": 49,
+  "use": "EC",
+  "purpose": "EVENT",
+  "target": "USA SW",
+  "payload": { "choices": {} },
+  "objective": "West Virginia",
+  "objective_achieved": false,
+  "execution_status": "PLANNED ONLY. The actor has not spent the card or applied SW, PC, control, attrition or end-turn effects. Freeze this choice and notes for acceptance.",
+  "objective_reassessment": {
+    "current_target": "West Virginia",
+    "status": "Charleston's completed activation is not repeated. The current political-holding objective has one play remaining: five supplied CSA infantry occupy its still-USA PC, and the state flag is still CSA. Its phase effect is pending, not already awarded.",
+    "new_information": "The current public discard shows the opposing last card was ordinary #4. Both Special flags remain false, resolving_cards is empty and the opposing count is zero. There is no remaining hidden ordinary Union decision before the political phase.",
+    "decision": "Retain the actual holding position and spend the final real card for a useful printed SW effect. Do not spend OC merely to restate a conversion already compelled at the approaching checkpoint. The second normal holding play exhausts the commitment; actual objective completion is assessed at the prescribed political phase, without an invented third play."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "This is the last actual held Strategy card, not a free action. No own mandatory instruction or automatic victory overrides its printed legal use.",
+      "Project every known compulsory end-phase effect before following the Dispatch. With the board retained, none produces an otherwise certain automatic defeat requiring a rescue; Charleston's real occupation conversion prevents the pending four-space Union WV takeover.",
+      "The expiring political hold and known SW effect take precedence over later speculative preparation. The selected event keeps the required garrison/LOC intact and adds a real, immediately payable benefit rather than spending a card only to announce that the force will stay.",
+      "The current Dispatch is SECURE, SUPPORT, FORT, MANEUVER, EVENT. The choice does not pretend EVENT is printed first: earlier mandatory/emergency/expiring-gain checks and actual known-benefit ranking select this final political/SW play. No additional normal play is granted for a fort or movement afterward."
+    ],
+    "actual_event": "Held #49 CSS Alabama / Commerce Raider is an eligible normal Confederate EC with the printed effect Union SW reduced by two. It has no target prerequisite, naval unit placement, force move, replacement draw or extra activation. Resolve its actual ordinary SW adjustment once.",
+    "OC_comparators": [
+      {
+        "function": "Political placement, including Charleston",
+        "assessment": "A three-OC Charleston flip is legal because the CSA infantry are supplied, but adds no approaching phase result: the same flip is compulsory with the existing unchanged garrison and no enemy card remaining. Kentucky and Missouri each have only one CSA PC and require seven; one three-OC card cannot complete either threshold. Extra PC there do not outweigh the current known SW effect by creating an invented state-control award. Winchester's enemy-held PC cannot be flipped by OC without an eligible friendly supplied infantry presence."
+      },
+      {
+        "function": "Fort at Manassas",
+        "assessment": "This is physically legal: supplied CSA control, no fort or enemy SP there, an available counter, and the actual three-OC payment. Its real defense improvement against the public nearby Union forces is acknowledged. It changes no current compulsory political/state result or SW checkpoint, and no opposing normal card remains before that check. It is a later FORT-purpose preparation rather than the selected expiring known political/SW benefit. Do not falsely call the fort illegal or claim its defense is unchanged."
+      },
+      {
+        "function": "Support, reorganization or Army creation",
+        "assessment": "No unpaid movement or command deficit is needed to preserve the already supplied five-infantry political hold. A redistribution that leaves it supplied produces no additional current threshold. Creating an Army at Charleston is a separate legal OC function with its actual appointment costs, not a free PC conversion, and cannot share the card with an activation or event. Moving a leader or cavalry away from another completed defense is not required for the guaranteed phase result."
+      },
+      {
+        "function": "Further hostile movement",
+        "assessment": "An attack on the five-SP Grafton Corps lacks the present cautious27 gate. Parkersburg requires ending through Charleston's still-enemy PC without a current friendly LOC, and there is no remaining held card to promise a next-normal supply restoration. A cavalry-only entry cannot place new infantry PC. Do not replace the certain supplied hold with a speculative raid or certify a future die result."
+      }
+    ],
+    "payment_and_window": "Use the sole held actual #49 as EC. There is no OC thrift comparison with another hand card and no critical held response to reserve. Do not also spend its three OC. Both hands then have zero actual cards; proceed under the real turn sequence to Political Control, without an invented pass or another Dispatch/card draw.",
+    "resources_and_safety": "Retain Charleston five infantry/Smith/Beauregard, Manassas one infantry/J. Johnston/Bragg, Richmond infantry/Stuart/fort and every other unit/counter. No battle, movement, retreat, source guard relaxation, command hierarchy change or naval permission is invoked."
+  },
+  "expected_immediate_event_if_accepted": {
+    "before": { "USA": { "value": 103, "direction": "+" }, "CSA": { "value": 103, "direction": "+" } },
+    "printed_USA_loss": 2,
+    "ordinary_changing_fortunes_loss": 3,
+    "after": { "USA": { "value": 98, "direction": "-" }, "CSA": { "value": 103, "direction": "+" } },
+    "basis": "2024 12.4 adds three to an ordinary SW loss changing direction from plus to minus. This ordinary Commerce Raider adjustment has no exemption. It does not create an equal Confederate gain. These are expected consequences for the executor, not actor-applied state changes."
+  },
+  "known_compulsory_phase_projection_after_this_event": {
+    "step_1_occupation": "The actual five supplied CSA infantry compel Charleston, WV's USA PC to flip to CSA. Its LOC is Charleston-Lewisburg-Wytheville-Lynchburg through current friendly spaces after the force's own space. The current Union occupations already have their USA PC. No Union force occupies a new CSA resource space or national capital; Winchester has resource value zero.",
+    "step_2_WV": "Charleston's conversion gives CSA Franklin, Weston, Lewisburg and Charleston, four PC; USA retains Wheeling, Grafton and Parkersburg, three PC. Union lacks the required four-space takeover, so the existing CSA WV state flag remains. This is no second first-control +5 award, and no actual -5/+5 state change occurs on the projected retained position.",
+    "other_SW_and_control": "Kentucky and Missouri remain uncontrolled under their actual counts. No new resource destruction, fort capture, government flight or Army removal is owed. Actual CSA forts at New Orleans, Columbus, KY and other listed river gates prevent full Union Mississippi naval control, so no one-time Mississippi bonus is due.",
+    "step_3": "It is Summer turn 2, so neither Fall Union War Weariness nor Fall Confederate War Guilt applies. No eligible Special trigger remains unresolved from the actual ordinary discard. Do not import a future reinforcement/blockade roll into this political step.",
+    "attrition_after_politics": "Charleston's five infantry lose one to ordinary attrition, leaving four, after its mandatory PC conversion. This does not erase the completed political result. Its two generals remain supported. Manassas's one infantry still supports its two generals; the capital's two total SP suffer no normal attrition. No CSA Army exists to be eliminated by compulsory attrition. Resolve every actual remaining stack by the official table, not by advancing this loss early.",
+    "known_end_position_SW": { "USA": { "value": 98, "direction": "-" }, "CSA": { "value": 103, "direction": "+" } },
+    "victory_check": "No known compulsory effect creates an automatic defeat or victory. The 1861 scenario is scored at the conclusion of Fall turn 3, not Summer turn 2. This event does not certify a full-scenario score or future outcome. Apply each actual checkpoint in order."
+  },
+  "source_checks": {
+    "public_input": "Only current public_CSA_current.json, hash 779ed90460c0926303a8b08cec18d3ea0da12d2c9a13d4c6afd81b55e9ff669c: current_side CSA, strategy, turn 2, normal_round CSA4, own_hand [49], opposing count zero; current CSA-04, West Virginia objective/one-play note; public ordinary #4 discard; no resolving card or Special flag.",
+    "actual_face": "Unchanged original module images/049.png, previously viewed directly at tmp/actor_card_faces/049.png: CSS Alabama / Commerce Raider, Union SW reduced by two. data/module_cards.json/event_policy.json confirm the held Confederate normal event and ordinary discard disposition.",
+    "phase_sources": "Official 2024 3.32/3.42/3.5/3.6 actual remaining-card and phase order; 11.1 compulsory supplied occupation conversion; 12.1.3-12.1.4 state threshold; 12.4 ordinary fortunes arithmetic; 12.8 actual fort witnesses; 12.9 Summer/Fall timing; 9.1-9.2 later attrition; 13.2 actual scenario end.",
+    "LOC": ["Charleston, WV", "Lewisburg", "Wytheville", "Lynchburg"],
+    "LOC_evidence": "Factual map_east.json road/rail connections and the current own public control/forces. The resource is connected to the intact CSA supply network; no future PC flip is required to supply the garrison now.",
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md last-card mandatory phase projection, expiring gain/holding and known SW target tier, live objective reassessment, EVENT/actual payment; data/event_policy.json #49 direct Union SW pressure. No new guard, free action, hypothetical hand or hidden intended move is introduced."
+  }
+}

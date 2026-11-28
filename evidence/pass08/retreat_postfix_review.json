@@ -1,0 +1,19 @@
+{
+  "reviewed_utc": "2026-11-25T11:55:27.789700+00:00",
+  "scope": "Final manual scoped manuscript review; no new game/engine tests",
+  "accepted": true,
+  "paragraphs": {
+    "docs/DESIGN_SPECIFICATION.md": {
+      "paragraph": "For forced retreat after battle, use 7.61 priorities and its assigned chooser. Within the highest available official priority, when the bot legally chooses, first select an actual automatic win or avoid an otherwise certain automatic defeat, including real Army-consolidation/removal SW effects at the actual checkpoint. Then, as victorious chooser, prefer harm to the defeated opponent's supply, the bot's objective and name order; for its own retreat use supplied safety, retained objective and name order. Never skip a required priority or let the bot choose a destination assigned to the human.",
+      "paragraph_sha256": "8b8c20bd21c3c0151054316239fc27579f8404594100a75383db272d849989bd"
+    },
+    "docs/REACTIONS.md": {
+      "paragraph": "For a forced retreat, follow official priorities before the bot's safety/name ties. When the rules give the human the destination choice, the human chooses. Within the highest available official priority, when the bot is the legal chooser, first select an actual automatic win or avoid an otherwise certain automatic defeat; then apply its supply/objective/name ties. Include the real Army-consolidation/removal SW effects and the actual victory checkpoint. This applies to its own destination choice and to a victorious choice over an enemy retreat. The human still chooses every destination the rules assign to that faction. Do not transfer choice merely because the bot is automated.",
+      "paragraph_sha256": "655dc25687eb1db42763059034e5baf52f22f0e5dfa08603666234517268ace0"
+    },
+    "docs/QUICK_REFERENCE.md": {
+      "paragraph": "Check held interrupts at their printed windows; pay the real card. The next normal bot Strategy round remains. One interception attempt per player per enemy move. Successful interception forbids retreat-before-battle; failure may still permit it. Use 7.24 destinations before battle and 7.61 priorities after battle; respect which faction legally chooses. Within the required retreat tier, the bot checks an actual automatic win or avoidance of certain defeat before its other destination ties.",
+      "paragraph_sha256": "49b8f1344a64a8229db345618408ed8587835e3fde26bf52209bbe72f1aa5b17"
+    }
+  }
+}

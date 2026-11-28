@@ -1,0 +1,943 @@
+{
+  "action_id": "campaign-land-99",
+  "rule_sections": [
+    "4.25",
+    "4.31",
+    "4.32",
+    "5.14"
+  ],
+  "implemented": true,
+  "details": {
+    "campaign_ledger": {
+      "side": "CSA",
+      "card_number": 99,
+      "maximum": 2,
+      "slots_used": 2,
+      "naval_moves": 0,
+      "special_army_naval": false,
+      "used_components": [
+        "cavalry:Stuart",
+        "general:Beauregard",
+        "general:Smith",
+        "general:Stuart",
+        "general:Van Dorn",
+        "infantry:Charleston, WV:1",
+        "infantry:Charleston, WV:2",
+        "infantry:Charleston, WV:3",
+        "infantry:Charleston, WV:4",
+        "infantry:Richmond:1",
+        "infantry:Richmond:2",
+        "infantry:Richmond:3",
+        "infantry:Richmond:4",
+        "infantry:Richmond:5"
+      ],
+      "infantry_positions": {
+        "infantry:Charleston, WV:1": "Richmond",
+        "infantry:Charleston, WV:2": "Richmond",
+        "infantry:Charleston, WV:3": "Richmond",
+        "infantry:Charleston, WV:4": "Richmond",
+        "infantry:Columbus, GA:1": "Columbus, GA",
+        "infantry:Columbus, KY:1": "Columbus, KY",
+        "infantry:Decatur, AL:1": "Decatur, AL",
+        "infantry:Dover, TN:1": "Dover, TN",
+        "infantry:Fayetteville, AR:1": "Fayetteville, AR",
+        "infantry:Fort Sumter:1": "Fort Sumter",
+        "infantry:Little Rock:1": "Little Rock",
+        "infantry:Manassas:1": "Manassas",
+        "infantry:Manassas:2": "Manassas",
+        "infantry:Memphis:1": "Memphis",
+        "infantry:Nashville:1": "Nashville",
+        "infantry:Richmond:1": "Richmond",
+        "infantry:Richmond:2": "Richmond",
+        "infantry:Richmond:3": "Richmond",
+        "infantry:Richmond:4": "Richmond",
+        "infantry:Richmond:5": "Richmond",
+        "infantry:Richmond:6": "Richmond",
+        "infantry:Richmond:7": "Richmond",
+        "infantry:Sabine City:1": "Sabine City",
+        "infantry:Savannah:1": "Savannah"
+      },
+      "losses": [],
+      "activations": [
+        {
+          "id": "CSA-99-01",
+          "origin": "Richmond",
+          "components": [
+            "cavalry:Stuart",
+            "general:Stuart",
+            "general:Van Dorn",
+            "infantry:Richmond:1",
+            "infantry:Richmond:2",
+            "infantry:Richmond:3",
+            "infantry:Richmond:4",
+            "infantry:Richmond:5"
+          ],
+          "infantry_tokens": [
+            "infantry:Richmond:1",
+            "infantry:Richmond:2",
+            "infantry:Richmond:3",
+            "infantry:Richmond:4",
+            "infantry:Richmond:5"
+          ],
+          "movement_mode": "land",
+          "slots_consumed": 1,
+          "cancelled": true,
+          "receipt": "land-corps-Richmond-Richmond",
+          "infantry_updates": []
+        },
+        {
+          "id": "CSA-99-02",
+          "origin": "Charleston, WV",
+          "components": [
+            "general:Beauregard",
+            "general:Smith",
+            "infantry:Charleston, WV:1",
+            "infantry:Charleston, WV:2",
+            "infantry:Charleston, WV:3",
+            "infantry:Charleston, WV:4"
+          ],
+          "infantry_tokens": [
+            "infantry:Charleston, WV:1",
+            "infantry:Charleston, WV:2",
+            "infantry:Charleston, WV:3",
+            "infantry:Charleston, WV:4"
+          ],
+          "movement_mode": "land",
+          "slots_consumed": 1,
+          "cancelled": false,
+          "receipt": "land-corps-Charleston, WV-Richmond",
+          "infantry_updates": [
+            [
+              "infantry:Charleston, WV:1",
+              "Richmond"
+            ],
+            [
+              "infantry:Charleston, WV:2",
+              "Richmond"
+            ],
+            [
+              "infantry:Charleston, WV:3",
+              "Richmond"
+            ],
+            [
+              "infantry:Charleston, WV:4",
+              "Richmond"
+            ]
+          ]
+        }
+      ]
+    },
+    "selections": [
+      {
+        "activation_id": "CSA-99-01",
+        "own_public_view_hash": "045f0708325614bfff3e07807f3cca89a7e37b806438dbce79d0a570f6ce7198",
+        "plan": {
+          "side": "CSA",
+          "card_number": 99,
+          "kind": "CORPS",
+          "origin": "Richmond",
+          "commander": "Van Dorn",
+          "army": null,
+          "infantry": 5,
+          "cavalry": [
+            "Stuart"
+          ],
+          "generals": [
+            "Van Dorn",
+            "Stuart"
+          ],
+          "second_in_command": null,
+          "steps": [
+            {
+              "action": "move",
+              "destination": "Hanover",
+              "edge_id": "east:0036",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Fredericksburg",
+              "edge_id": "east:0040",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Manassas",
+              "edge_id": "east:0110",
+              "mode": "road",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            }
+          ],
+          "movement_allowance": 8,
+          "rail_bonus": false,
+          "pre_state_hash": "53363643244f4ed92f9466c6ec27ea184773353795e473e7600161140ab8ed6b",
+          "reserved_state_hash": "53363643244f4ed92f9466c6ec27ea184773353795e473e7600161140ab8ed6b",
+          "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+          "activation_use": "EC",
+          "elite": 0
+        }
+      },
+      {
+        "activation_id": "CSA-99-02",
+        "own_public_view_hash": "357ab1015099e8d723e981e82e4e5950ebade42bc0108aa5b8291468101178fd",
+        "plan": {
+          "side": "CSA",
+          "card_number": 99,
+          "kind": "CORPS",
+          "origin": "Charleston, WV",
+          "commander": "Smith",
+          "army": null,
+          "infantry": 4,
+          "cavalry": [],
+          "generals": [
+            "Smith",
+            "Beauregard"
+          ],
+          "second_in_command": null,
+          "steps": [
+            {
+              "action": "move",
+              "destination": "Lewisburg",
+              "edge_id": "east:0103",
+              "mode": "road",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Wytheville",
+              "edge_id": "east:0104",
+              "mode": "road",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Lynchburg",
+              "edge_id": "east:0027",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Appomattox Court House",
+              "edge_id": "east:0030",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Burkeville",
+              "edge_id": "east:0031",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Amelia C.H.",
+              "edge_id": "east:0032",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            },
+            {
+              "action": "move",
+              "destination": "Richmond",
+              "edge_id": "east:0035",
+              "mode": "rail",
+              "pickup_infantry": 0,
+              "drop_infantry": 0,
+              "pickup_cavalry": [],
+              "drop_cavalry": [],
+              "pickup_generals": [],
+              "drop_generals": []
+            }
+          ],
+          "movement_allowance": 8,
+          "rail_bonus": false,
+          "pre_state_hash": "e4be53b6422c3874f085d65cd07b0920ff1c1d6206f6132a4c2c6e0ea3da5562",
+          "reserved_state_hash": "e4be53b6422c3874f085d65cd07b0920ff1c1d6206f6132a4c2c6e0ea3da5562",
+          "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+          "activation_use": "EC",
+          "elite": 0
+        }
+      }
+    ],
+    "activations": [
+      {
+        "activation_id": "CSA-99-01",
+        "adapter": "MILITARY",
+        "receipt": {
+          "action_id": "land-corps-Richmond-Richmond",
+          "rule_sections": [
+            "4.1A",
+            "5.11-5.15",
+            "5.21-5.29",
+            "5.31-5.37",
+            "5.51-5.55",
+            "5.66",
+            "5.7-5.10",
+            "6.24-6.26",
+            "6.81",
+            "11.22",
+            "12.2",
+            "12.6",
+            "12.11"
+          ],
+          "implemented": true,
+          "details": {
+            "plan": {
+              "side": "CSA",
+              "card_number": 99,
+              "kind": "CORPS",
+              "origin": "Richmond",
+              "commander": "Van Dorn",
+              "army": null,
+              "infantry": 5,
+              "cavalry": [
+                "Stuart"
+              ],
+              "generals": [
+                "Van Dorn",
+                "Stuart"
+              ],
+              "second_in_command": null,
+              "steps": [
+                {
+                  "action": "move",
+                  "destination": "Hanover",
+                  "edge_id": "east:0036",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Fredericksburg",
+                  "edge_id": "east:0040",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Manassas",
+                  "edge_id": "east:0110",
+                  "mode": "road",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                }
+              ],
+              "movement_allowance": 8,
+              "rail_bonus": false,
+              "pre_state_hash": "53363643244f4ed92f9466c6ec27ea184773353795e473e7600161140ab8ed6b",
+              "reserved_state_hash": "53363643244f4ed92f9466c6ec27ea184773353795e473e7600161140ab8ed6b",
+              "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+              "activation_use": "EC",
+              "elite": 0
+            },
+            "endpoint": "Richmond",
+            "formation": {
+              "kind": "CORPS",
+              "side": "CSA",
+              "commander": "Van Dorn",
+              "army": null,
+              "infantry": 5,
+              "cavalry": [
+                "Stuart"
+              ],
+              "generals": [
+                "Van Dorn",
+                "Stuart"
+              ],
+              "elite": 0
+            },
+            "movement_spent": 0,
+            "movement_allowance": 8,
+            "stopped": "response_cancelled",
+            "steps_executed": [],
+            "entries": [
+              {
+                "kind": "response",
+                "window": "activation",
+                "from": "Richmond",
+                "to": "Richmond",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "cancelled": true,
+                  "movement_limit": null,
+                  "decisions": [
+                    {
+                      "action": "cancel_activation",
+                      "side": "USA",
+                      "card": 1,
+                      "need": {
+                        "public_view_hash": "3f41fa76b587f62ad67aab65d3105783e4670e5de54a664d48c32247741c0f4e",
+                        "prevents_defeat": false,
+                        "protects_capital": false,
+                        "saves_army": false,
+                        "protects_objective": false,
+                        "cuts_army_loc": false,
+                        "prevents_unfavorable_battle": true,
+                        "changes_battle_result": false,
+                        "source": "Declared public-force reachable-threat/conditional-capture convention; no future route or opponent identities",
+                        "implemented": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "sw_transactions": [],
+            "crossing_checks": [],
+            "supply_checks": [],
+            "scope": "Actual ordinary land operation with explicit response/battle dependencies; not policy generation or a complete game"
+          }
+        },
+        "pickups": []
+      },
+      {
+        "activation_id": "CSA-99-02",
+        "adapter": "MILITARY",
+        "receipt": {
+          "action_id": "land-corps-Charleston, WV-Richmond",
+          "rule_sections": [
+            "4.1A",
+            "5.11-5.15",
+            "5.21-5.29",
+            "5.31-5.37",
+            "5.51-5.55",
+            "5.66",
+            "5.7-5.10",
+            "6.24-6.26",
+            "6.81",
+            "11.22",
+            "12.2",
+            "12.6",
+            "12.11"
+          ],
+          "implemented": true,
+          "details": {
+            "plan": {
+              "side": "CSA",
+              "card_number": 99,
+              "kind": "CORPS",
+              "origin": "Charleston, WV",
+              "commander": "Smith",
+              "army": null,
+              "infantry": 4,
+              "cavalry": [],
+              "generals": [
+                "Smith",
+                "Beauregard"
+              ],
+              "second_in_command": null,
+              "steps": [
+                {
+                  "action": "move",
+                  "destination": "Lewisburg",
+                  "edge_id": "east:0103",
+                  "mode": "road",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Wytheville",
+                  "edge_id": "east:0104",
+                  "mode": "road",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Lynchburg",
+                  "edge_id": "east:0027",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Appomattox Court House",
+                  "edge_id": "east:0030",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Burkeville",
+                  "edge_id": "east:0031",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Amelia C.H.",
+                  "edge_id": "east:0032",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                },
+                {
+                  "action": "move",
+                  "destination": "Richmond",
+                  "edge_id": "east:0035",
+                  "mode": "rail",
+                  "pickup_infantry": 0,
+                  "drop_infantry": 0,
+                  "pickup_cavalry": [],
+                  "drop_cavalry": [],
+                  "pickup_generals": [],
+                  "drop_generals": []
+                }
+              ],
+              "movement_allowance": 8,
+              "rail_bonus": false,
+              "pre_state_hash": "e4be53b6422c3874f085d65cd07b0920ff1c1d6206f6132a4c2c6e0ea3da5562",
+              "reserved_state_hash": "e4be53b6422c3874f085d65cd07b0920ff1c1d6206f6132a4c2c6e0ea3da5562",
+              "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+              "activation_use": "EC",
+              "elite": 0
+            },
+            "endpoint": "Richmond",
+            "formation": {
+              "kind": "CORPS",
+              "side": "CSA",
+              "commander": "Smith",
+              "army": null,
+              "infantry": 4,
+              "cavalry": [],
+              "generals": [
+                "Smith",
+                "Beauregard"
+              ],
+              "elite": 0,
+              "space": "Richmond"
+            },
+            "movement_spent": 7,
+            "movement_allowance": 8,
+            "stopped": null,
+            "steps_executed": [
+              {
+                "index": 0,
+                "action": "move",
+                "space": "Lewisburg",
+                "movement_spent": 1
+              },
+              {
+                "index": 1,
+                "action": "move",
+                "space": "Wytheville",
+                "movement_spent": 2
+              },
+              {
+                "index": 2,
+                "action": "move",
+                "space": "Lynchburg",
+                "movement_spent": 3
+              },
+              {
+                "index": 3,
+                "action": "move",
+                "space": "Appomattox Court House",
+                "movement_spent": 4
+              },
+              {
+                "index": 4,
+                "action": "move",
+                "space": "Burkeville",
+                "movement_spent": 5
+              },
+              {
+                "index": 5,
+                "action": "move",
+                "space": "Amelia C.H.",
+                "movement_spent": 6
+              },
+              {
+                "index": 6,
+                "action": "move",
+                "space": "Richmond",
+                "movement_spent": 7
+              }
+            ],
+            "entries": [
+              {
+                "kind": "response",
+                "window": "activation",
+                "from": "Charleston, WV",
+                "to": "Charleston, WV",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Charleston, WV",
+                "to": "Lewisburg",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Charleston, WV",
+                "to": "Lewisburg",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Lewisburg",
+                "to": "Wytheville",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Lewisburg",
+                "to": "Wytheville",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Wytheville",
+                "to": "Lynchburg",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Wytheville",
+                "to": "Lynchburg",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Lynchburg",
+                "to": "Appomattox Court House",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Lynchburg",
+                "to": "Appomattox Court House",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Appomattox Court House",
+                "to": "Burkeville",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Appomattox Court House",
+                "to": "Burkeville",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Burkeville",
+                "to": "Amelia C.H.",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Burkeville",
+                "to": "Amelia C.H.",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "before_expenditure",
+                "from": "Amelia C.H.",
+                "to": "Richmond",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "decisions": []
+                }
+              },
+              {
+                "kind": "response",
+                "window": "entry",
+                "from": "Amelia C.H.",
+                "to": "Richmond",
+                "details": {
+                  "implemented": true,
+                  "source_sections": [
+                    "4.25",
+                    "5.81-5.83",
+                    "7.2",
+                    "7.6"
+                  ],
+                  "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                  "battle_context": {
+                    "intercepted": false
+                  },
+                  "decisions": []
+                }
+              }
+            ],
+            "sw_transactions": [],
+            "crossing_checks": [],
+            "supply_checks": [],
+            "scope": "Actual ordinary land operation with explicit response/battle dependencies; not policy generation or a complete game"
+          }
+        },
+        "pickups": []
+      }
+    ],
+    "scope": "Selected adaptive actual Campaign; not complete Campaign policy or a game"
+  }
+}

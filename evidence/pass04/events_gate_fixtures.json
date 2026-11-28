@@ -1,0 +1,33 @@
+{
+  "scope": "Manual rule-derived boundary specifications only, not executed event-engine tests",
+  "source": "Official2024 rules4.61/4.63/4.65 renderedp15",
+  "cases": [
+    {
+      "id": "FTR-0",
+      "faction": "CSA",
+      "held_card": 3,
+      "union_hand_count": 0,
+      "eligible_nondefault_union_army_within4": true,
+      "event_allowed": false,
+      "expected": "Ordinary legalOC fallback; no forced Union round"
+    },
+    {
+      "id": "FTR-1",
+      "faction": "CSA",
+      "held_card": 3,
+      "union_hand_count": 1,
+      "eligible_nondefault_union_army_within4": true,
+      "event_allowed": true,
+      "expected": "Random real Unioncard discarded; Union uses3 as nextcardplay, not independent extraOC"
+    },
+    {
+      "id": "FTR-2",
+      "faction": "CSA",
+      "held_card": 3,
+      "union_hand_count": 1,
+      "eligible_nondefault_union_army_within4": false,
+      "event_allowed": false,
+      "expected": "No eligibleArmy: ordinary legalOC fallback"
+    }
+  ]
+}

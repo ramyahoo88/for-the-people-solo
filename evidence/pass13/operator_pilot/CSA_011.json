@@ -1,0 +1,21 @@
+{
+  "kind": "army",
+  "side": "CSA",
+  "card_number": 76,
+  "use": "OC",
+  "purpose": "SECURE",
+  "target": "Richmond",
+  "payload": {
+    "space": "Richmond",
+    "army_name": "Army of Northern Virginia",
+    "commander": "Smith"
+  },
+  "public_view_hash": "e40ee5d595b539fbcb1266ce1fa3fa1635ccdfabc464dadc9fe87af73da043cb",
+  "notes": [
+    "Fresh actual view after USA's Fort Fisher operation shows Richmond11 infantry plus Stuart, Manassas2, Washington's Army12, and Pope4 at Winchester. Choose capital defense before the new CSA-13 ATTACK purpose: the public Union Army still has an ordinary approach through Manassas toward Richmond, while Army organization makes the supplied capital defense materially stronger without moving its infantry.",
+    "Official5.21 permits Army creation with a2-or3-value OC in this friendly-controlled, supplied space with a general and at least five SP. Use actual enemy-event76, the lowest adequate held ordinary OC. Its Union event does not fire. The standard Army of Northern Virginia marker is absent from the actual public armies and empty Army return track.",
+    "Smith has the highest local political rating6 and must command under5.22. Existing Van Dorn, Pemberton, Beauregard and Stuart become legal subordinates; all11 infantry plus Stuart's1SP form the12-SP Army. This provides real Army command/subordinate/cavalry rules rather than a bonus to a Corps. No activation, movement, relief, fort construction, extra SP or second card function is bundled into creation.",
+    "A Johnston10 and J Johnston/Bragg8 remain higher-P generals on the map outside Army displays. Apply5.22's single flat2-SW creation penalty, then the actual3-SW plus-to-minus fortunes effect: CSA103(+) becomes98(-), regardless of how many higher-P generals exist. This stays above the1861 Confederate-SW<80 Union victory condition; no present MO/KY/WV control combination gives an immediate scenario win. The Fall endpoint remains the actual13.2 checkpoint, with future political choices and known Fall weariness resolved at their proper time.",
+    "The actual held103 remains available for a legal material response; no opposing hand or future card/RNG information was inspected. Freeze this one legal Army-creation action; reassess from the next actual own-public view."
+  ]
+}

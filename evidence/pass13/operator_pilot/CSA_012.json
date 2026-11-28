@@ -1,0 +1,17 @@
+{
+  "kind": "event",
+  "side": "CSA",
+  "card_number": 90,
+  "use": "EC",
+  "purpose": "EVENT",
+  "target": "Union SW",
+  "payload": {},
+  "public_view_hash": "f61479124ef8fc318f38c502ff1ace64d250057efd8e0446ed8b9581a278f8a8",
+  "notes": [
+    "Fresh own-public view shows CSA-06 Political Endurance, with EVENT before POLITICS/SECURE, four actual CSA cards and three opposing cards. Richmond's supplied12-SP Army is now organized under Smith. No compulsory own card, immediate automatic win or newly worsened public capital/Army crisis supersedes a useful eligible event.",
+    "Play held CSA event90, Lincoln Suspends the writ of Habeas Corpus. The verified actual090 face prints UnionSW minus2 and event removal. Correct the initial rough recollection of minus3 to this printed minus2; the separate plus-to-minus fortunes penalty is three.",
+    "From the actual Union104(+) apply the printed2-SW loss plus the actual3-SW direction reversal: Union becomes99(-). Confederate97(-) is unchanged. Remove Card90 after its event; draw no replacement and grant no movement, PC placement or extra operation.",
+    "This permanent direct SW pressure satisfies the fresh Dispatch's first useful purpose. The actual held103 remains for a legal material response;78 does not currently improve the capital command enough to precede direct SW pressure, and130 is an opposing event usable only as ordinary OC by CSA.",
+    "The event's effect is completed this play and starts no geographic follow-through objective. Under1861 scenario13.2, UnionSW99 is still above the CSA victory threshold of less than85; known Fall weariness later has its proper political-phase timing. This is not an immediate scenario victory claim, and no unknown opposing card or future draw was inspected."
+  ]
+}

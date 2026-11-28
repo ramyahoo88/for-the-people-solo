@@ -1,0 +1,2259 @@
+{
+  "schema": "a-house-divided.bounded-preplan-review.v1",
+  "created_utc": "2026-11-25T18:50:56.449873+00:00",
+  "result": "PASS",
+  "action": "CSA007 proposed only; no payment or execution",
+  "public_view_hash": "6bfae3cc3418dabd2ce3e8eed08428a86c7b5f53f19360b77bd99824d2f82d63",
+  "checks_passed": 58,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "sole own-public content bound to frozen choice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no private deck opposing hand or RNG in input",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual own hand and public enemy count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual current strategy clocks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual Dispatch RAID first press18 descending",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "previous Manassas delivery actually achieved and cleared by proposed policy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected real115 as OC only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "115 lowest actual affordable OC for Smith2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual source7infantry4regulars noArmyCavalry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "named source inferred from actual Smith position",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "active Smith6 and exactly Beau companion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "SmithP6 can take BeauP5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "P8 generals cannot accompany origin Smith",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "remaining source1SP2generals exactly satisfies5.34",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "maxfield6 respects Corps two-general movement cap",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Smith descending commander tie among samepayoffense1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no companion combat DRM",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Richmond infantry cavalry fort retained by selected payload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge1 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge2 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge3 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge4 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge5 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge6 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected edge7 available ordinary land no river crossing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact seven-space southern route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "five rail plus two road cost7 within8 no railbonus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no pickup drop or conversion instructions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Culpepper",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Gordonsville",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Charlottesville",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Lynchburg",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Wytheville",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Lewisburg",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no actual adjacent ordinary USA interceptor at Charleston, WV",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Grafton real5SP2generals can intercept rejected Franklin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "short nominated alternative real but exposes Franklin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Division cannot use safe7point mixed route within5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CSA attacker supplied through actual friendly Lewisburg approach",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CSA endpoint enemyPC excepted and all later LOC friendly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ultimateCSA resource has second intact resource link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "USA defender supplied excluding Lewisburg",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "target is actual unled1infantry nofortcavalryArmy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no ordinary prebattle retreat organization or general",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "target unprotected resource or capital for CRT",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordinary no adjacent automatic-overrun endpoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "36 independent primary/legacy pairs agree: selected_Smith6_Charleston1",
+      "passed": true,
+      "detail": {
+        "surviving_formal_wins": 36,
+        "surviving_occupations": 36
+      }
+    },
+    {
+      "name": "36 independent primary/legacy pairs agree: ordinary_Grafton6vs5",
+      "passed": true,
+      "detail": {
+        "surviving_formal_wins": 11,
+        "surviving_occupations": 11
+      }
+    },
+    {
+      "name": "36 independent primary/legacy pairs agree: intercepted_Grafton5",
+      "passed": true,
+      "detail": {
+        "surviving_formal_wins": 7,
+        "surviving_occupations": 7
+      }
+    },
+    {
+      "name": "36 independent primary/legacy pairs agree: Pittsburgh5vs2_OOS",
+      "passed": true,
+      "detail": {
+        "surviving_formal_wins": 9,
+        "surviving_occupations": 12
+      }
+    },
+    {
+      "name": "36 independent primary/legacy pairs agree: Pittsburgh5vs2_withoutOOS",
+      "passed": true,
+      "detail": {
+        "surviving_formal_wins": 12,
+        "surviving_occupations": 12
+      }
+    },
+    {
+      "name": "selected7SPmedium6to1belowoverrun",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Smith1 plusratio4 is5 defender0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all selected36 pairs yield5CSA0USA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "7.72 exempts both attacker generals unchanged6to1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no freePC/SW/state gain in proposed timing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exactfourUSAWVPCremainbeforeactualpoliticalresolution",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source has actual activation expenditure entry battle response hooks",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "conditional_pair_evaluations": 180,
+  "selected_battle_pair_evaluations": 36,
+  "battle_forecasts": [
+    {
+      "name": "selected_Smith6_Charleston1",
+      "attacker_sp": 6,
+      "defender_sp": 1,
+      "attacker_drm": 5,
+      "defender_drm": 0,
+      "surviving_formal_win_pairs": 36,
+      "surviving_occupation_pairs": 36,
+      "rows": [
+        {
+          "attacker_die": 1,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 3,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        }
+      ]
+    },
+    {
+      "name": "ordinary_Grafton6vs5",
+      "attacker_sp": 6,
+      "defender_sp": 5,
+      "attacker_drm": 1,
+      "defender_drm": 1,
+      "surviving_formal_win_pairs": 11,
+      "surviving_occupation_pairs": 11,
+      "rows": [
+        {
+          "attacker_die": 1,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 3,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        }
+      ]
+    },
+    {
+      "name": "intercepted_Grafton5",
+      "attacker_sp": 6,
+      "defender_sp": 5,
+      "attacker_drm": 1,
+      "defender_drm": 3,
+      "surviving_formal_win_pairs": 7,
+      "surviving_occupation_pairs": 7,
+      "rows": [
+        {
+          "attacker_die": 1,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 5,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 4,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 3,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 3,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 3,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 5,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 3,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 3,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 3,
+          "occupation": "defender"
+        }
+      ]
+    },
+    {
+      "name": "Pittsburgh5vs2_OOS",
+      "attacker_sp": 5,
+      "defender_sp": 2,
+      "attacker_drm": 1,
+      "defender_drm": 2,
+      "surviving_formal_win_pairs": 9,
+      "surviving_occupation_pairs": 12,
+      "rows": [
+        {
+          "attacker_die": 1,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 2,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 2,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 2,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 2,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 3,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 2,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 2,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 3,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 3,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "defender",
+          "attacker_survivors": 2,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        }
+      ]
+    },
+    {
+      "name": "Pittsburgh5vs2_withoutOOS",
+      "attacker_sp": 5,
+      "defender_sp": 2,
+      "attacker_drm": 1,
+      "defender_drm": 0,
+      "surviving_formal_win_pairs": 12,
+      "surviving_occupation_pairs": 12,
+      "rows": [
+        {
+          "attacker_die": 1,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 1,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 2,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 3,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 4,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 1,
+          "formal_winner": "defender",
+          "attacker_survivors": 4,
+          "defender_survivors": 1,
+          "occupation": "defender"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 5,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 1,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 2,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 3,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 4,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 5,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        },
+        {
+          "attacker_die": 6,
+          "defender_die": 6,
+          "raw_crt_against_attacker": 1,
+          "raw_crt_against_defender": 2,
+          "formal_winner": "attacker",
+          "attacker_survivors": 4,
+          "defender_survivors": 0,
+          "occupation": "attacker"
+        }
+      ]
+    }
+  ],
+  "origin": "Manassas",
+  "route": [
+    "Manassas",
+    "Culpepper",
+    "Gordonsville",
+    "Charlottesville",
+    "Lynchburg",
+    "Wytheville",
+    "Lewisburg",
+    "Charleston, WV"
+  ],
+  "ordinary_interception_origins": {
+    "Culpepper": [],
+    "Gordonsville": [],
+    "Charlottesville": [],
+    "Lynchburg": [],
+    "Wytheville": [],
+    "Lewisburg": [],
+    "Charleston, WV": []
+  },
+  "attacker_approach_loc": [
+    "Lewisburg",
+    "Wytheville",
+    "Lynchburg",
+    "Charlottesville",
+    "Gordonsville",
+    "Hanover",
+    "Richmond"
+  ],
+  "endpoint_loc": [
+    "Charleston, WV",
+    "Lewisburg",
+    "Wytheville",
+    "Lynchburg",
+    "Charlottesville",
+    "Gordonsville",
+    "Hanover",
+    "Richmond"
+  ],
+  "defender_loc": [
+    "Charleston, WV",
+    "Parkersburg",
+    "Grafton",
+    "Wheeling",
+    "Pittsburgh"
+  ],
+  "linked_second_resource": [
+    "Richmond",
+    "Petersburg",
+    "Hickford Jct",
+    "Weldon",
+    "Raleigh",
+    "Fayetteville, NC"
+  ],
+  "preexecution_material_corrections": [],
+  "initial_audit_harness_errors": [
+    "First invocation had one unmatched closing parenthesis; syntax corrected before any check/execution. This was a new audit-script error, not an engine or game-rule failure."
+  ],
+  "response_contract": "1 actual activation window,7 before-expenditure,7 entry and target battle-start windows; own-held actual legal responses must be resolved by executor. Static absence of ordinary interceptors does not establish absence of card responses. No response policy was run in this review.",
+  "provenance": "Reviewer authored response/Campaign source, not military.py/battle.py/combat.py; response-author overlap explicitly prevents claiming independent response algorithm acceptance. Literal primary medium CRT checked against older separate transcription, not new battle.py.",
+  "limits": [
+    "No live payment/execution/card draw/RNG",
+    "Own publicCSA input only; no private state/opposing hand/future plan",
+    "180 conditional pairs across5forecasts are not played battles/games",
+    "No exhaustive global policy optimality proof",
+    "Actual response or changed-force branches must be recomputed in execution",
+    "No full-game sample/win rate/physical playtest"
+  ],
+  "bindings_sha256": {
+    "evidence/pass18/CSA007_preplan_public.json": "237e4a19e9432cb1da24d1609e26938775e5c53a3b091d2a65de418ba52ecf13",
+    "evidence/pass18/CSA007_preplan_choice.json": "f9e137b68e5b2841523b0a7139ea7a15dffcf74d514bf6705b52e8f32b77ee62",
+    "evidence/pass18/CSA007_preplan_check.py": "9d370101d129ace8dc2fc282a677d41398cfdce3a2112e15442cd4e461178759",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/REACTIONS.md": "344c28a66c445f16bb974bc6cd42949bf6457d0b65dccbe10b441b497c1039df",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392"
+  }
+}

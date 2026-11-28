@@ -1,0 +1,78 @@
+{
+  "choice_number": 6,
+  "public_view_hash": "377ae5fccfdffe65fdf17eacd8826533cc7b2d96fee83ebafcda8663d38d53e3",
+  "kind": "reorganization",
+  "side": "CSA",
+  "card_number": 63,
+  "use": "OC",
+  "purpose": "SUPPORT",
+  "target": "Manassas",
+  "payload": {
+    "transfers": [
+      {
+        "general": "J. Johnston",
+        "route": ["Winchester, VA", "Strasburg", "Culpepper", "Wilderness", "Manassas"],
+        "edge_ids": ["east:0092", "east:0094", "east:0105", "east:0106"],
+        "mode": "road"
+      }
+    ]
+  },
+  "objective": "Manassas",
+  "objective_achieved": false,
+  "execution_status": "PLANNED ONLY; not executed. Freeze this choice and actor notes for the orchestrator's acceptance.",
+  "objective_reassessment": {
+    "previous_target": "Richmond",
+    "public_bookkeeping": "The current runner still shows Richmond with one play remaining, but Stuart is already publicly at Richmond with its infantry and fort.",
+    "paper_status": "Richmond delivery was achieved by the accepted previous play. Clear that completed objective before evaluating current priorities. Do not spend a card following through on an already completed delivery.",
+    "new_target": "Manassas",
+    "new_clock": "This is the first of at most two normal plays for the new command-support objective. After actual resolution, clear it if Johnston arrives and the legal political-rank tie permits his defensive command. Do not let the previous Richmond counter extend or constrain this new objective. No official resource is created by correcting the objective note."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "The completed Richmond objective is cleared before priorities, rather than mechanically following the runner's stale commitment.",
+      "The actual hand has no compulsory play or immediate automatic win/rescue. Richmond now has its infantry, Stuart as sole general and a fort; the newly identified Grafton approach has received the prior defensive response. The direct Washington Army remains eleven infantry, twelve with its nearby Frederick pickup, below twice Manassas's seven. No new immediate capital/Army/essential-connection emergency requires another SECURE action.",
+      "The Union now holds four actual WV PC, with state-control consequences deferred to the Political Control Phase. With four own cards and three opposing cards, the expiring-gain trigger does not apply, and the pending five-SW state loss is not an automatic defeat.",
+      "The current Dispatch orders SECURE, SUPPORT, FORT, MANEUVER, EVENT. After no new SECURE emergency, SUPPORT has useful lawful general movement: improve the existing field force facing the eleven-SP enemy Army."
+    ],
+    "targets_considered": [
+      { "space": "Manassas", "tier": 6, "reason": "Concrete command improvement at the seven-infantry force facing the public Washington Army. Existing inactive commander Bragg has defense 0; an eligible tied-political defensive commander changes that actual defense." },
+      { "space": "Nashville", "reason": "Center theatre alone does not create a need. The supplied resource already has A. Johnston, political 10/defense 1, and no public adjacent threat requiring a concrete extra-infantry deficit. Moving a lower-political regular there does not improve its inactive Corps commander; do not invent an unlimited reinforcement reserve." },
+      { "space": "New Orleans", "reason": "The real river gate retains two infantry and its fort against the currently one-SP Union force. It has no new capital/Army/supply emergency and no matching immediate unmet command-support requirement above the threatened eastern field force. No speculative future Union concentration is presumed." }
+    ],
+    "movement_comparators": [
+      {
+        "kind": "Corps concentration",
+        "plan": "J. Johnston and his one Winchester infantry could move via Strasburg to Manassas on two ordinary road/rail steps using two OC.",
+        "assessment": "Legal, supplied, no stranded general, and would add defense 2 and one infantry. No additional infantry deficit is required for the selected command-support effect, however; it exposes and relocates one infantry unnecessarily compared with the general-only plan."
+      },
+      {
+        "kind": "General-only reorganization",
+        "plan": "Selected: J. Johnston alone, four all-road spaces, any ordinary OC value, zero SP.",
+        "assessment": "Completes the same required defensive command improvement this play while exposing no infantry and leaving Winchester's one infantry in place. FORCE F's fewer-exposed-SP comparison precedes movement-point ties. Both plans use the same lowest payable actual card."
+      }
+    ],
+    "other_legal_functions": "A paid Army creation at Manassas is physically possible, but is a separate COMMAND function with its real political appointment/SW consequences; it is not bundled into this SUPPORT movement. FORT and eligible direct-SW/random-discard events are later purposes. The first useful lawful SUPPORT plan already exists. No unsupported-command or supported-menu preference changes this choice.",
+    "cavalry_comparator": "Returning Stuart would move a real SP and undo the completed capital defense. It also would not give Manassas Stuart's defense-2 rating while its regular generals remain: 7.44's sole-general condition would fail. The selected regular-general move preserves Richmond's current defense and achieves the actual Manassas command effect without moving cavalry.",
+    "command_choice": "After delivery, Bragg and J. Johnston each have political 8, above Smith 6 and Beauregard 5. At the actual inactive Corps command determination, choose J. Johnston in that legal tie for his defense 2. This is no Army relief, appointment, invented subordinate DRM or free transfer. His sole Corps rating then supplies the actual defense and potential ordinary interception threshold.",
+    "route_and_organization": "Move exactly one general and no infantry, cavalry, Army or fort. All four edges are road, within the general's ten-space road range. Do not mix the shorter rail link into a general reorganization. Every route space is friendly and free of enemy SPs/forts. Winchester retains one infantry and no general; Manassas ends with seven infantry and four regular generals, satisfying G <= S+1. Richmond is untouched.",
+    "payment": "Any ordinary OC can pay the reorganization. The actual hand's lowest OC is two: enemy #63 outranks own #115 before descending-number ties. #49 and #27 have three OC and useful own events. Spend #63 only as OC; its Union event does not fire. No critical held Confederate response is consumed.",
+    "safety_and_clock": "A general moving alone is not a force and cannot be intercepted under 5.66. No battle, PC conversion or immediate SW occurs. The new Manassas objective is marked unachieved in this planned file; check the actual receipt and clear it when delivered, rather than leaving a completed target active at the next decision."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash 377ae5fccfdffe65fdf17eacd8826533cc7b2d96fee83ebafcda8663d38d53e3: turn 2, strategy, current_side CSA; actual own hand [49,27,63,115], opposing count three; current CSA-12; no future hand, opposing plan or RNG.",
+    "actual_counts": "Richmond one infantry plus Stuart, fort; Manassas seven infantry, Beauregard/Bragg/Smith, no cavalry or Army; Winchester one infantry and J. Johnston. All are supplied. No counter at either source is newly inferred from an earlier state.",
+    "rank_and_ratings": "Current public generals: J. Johnston political 8/defense 2, Bragg political 8/defense 0, Smith political 6/defense 1, Beauregard political 5/defense 1. A. Johnston remains political 10 at Nashville.",
+    "rules": [
+      "2024 5.65: an OC of any value may move generals without SPs; no cavalry brigade; road, rail and naval modes cannot be combined; the road range is ten spaces. Army commander/second-in-command restrictions do not apply to this Corps source.",
+      "2024 5.66: a lone general cannot enter enemy-controlled or enemy-occupied/fortified spaces and cannot be intercepted.",
+      "2024 5.31: the inactive Corps general with highest political rating commands, with owner choice on a tie.",
+      "2024 5.34: stationary Corps general count cannot exceed actual SPs plus one, and an unsupported inactive general may not be stranded.",
+      "2024 7.44: non-Army combat uses only the commanding general; the cavalry rating requires its sole-general exception."
+    ],
+    "route_sources": "data/simulation/map_east.json supplies the exact all-road route. The orchestrator provided only factual canonical IDs east:0092, east:0094, east:0105, east:0106 and the accepted GeneralTransfer dictionary schema; no hidden game data accompanied them.",
+    "Manassas_LOC": ["Manassas", "Fredericksburg", "Hanover", "Richmond"],
+    "Winchester_LOC": ["Winchester, VA", "Strasburg", "Culpepper", "Gordonsville", "Charlottesville", "Lynchburg"],
+    "supply": "These actual friendly land connections reach the connected unspent Confederate resource network and remain unchanged by general-only movement. No hostile river, B&O exception or not-yet-built rail is used.",
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3-6: clear an achieved objective, SUPPORT by lawful movement, actual held-card payment. docs/FORCE_PROCEDURE.md A, B, C and F: objective clock, literal organization/guards, bounded targets and movement comparisons, supplied endpoint, fewer exposed SPs."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "path": "/workspace/scratch/b132ae4dc0a2/for-the-people/output/For_the_People_Dispatch_Helper.html",
+  "bytes": 224418,
+  "sha256": "1adfa284e063e55f6dde322ab53d925b9025edfed0e1a38af73d16212933366f",
+  "source_sha256": "be75de6cad0ddacd89885a4b991c3945a09a9f450602fc2d53f07e5f2e8957c9",
+  "dispatch_count": 48,
+  "event_count": 130
+}

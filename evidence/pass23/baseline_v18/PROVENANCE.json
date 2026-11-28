@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "4756895c933c63e7f1e27bd935576dd14409ec870ea744c1573b7e03906e9668",
+  "actual_saved_version": 18,
+  "actual_file_id": "file_00000000c0b881f5b5668f8e531e2418",
+  "basis": "Exactsaved46-record715-methodsourcebeforeStrategyBoardimplementationandactual47halt",
+  "members": {
+    "CHECKPOINT.json": "6d95a3191811fa29a6b8ddf51e5a3c4b8fd766d9bfc12b9e21836e8d5fad6840",
+    "CONTINUATION.md": "a4e31b408a76735ccc48a6f503ffc845c9ee70f043b76b0e08ec9a339118b4a4",
+    "SIMULATION_STATUS.md": "150696301bbad013846408b3d16ce4b733b5927bd8bf288365f333925ef98539",
+    "README.md": "525e3bf1e6c31d70d9ab0d0fee41375c9489afc691d9790dc0c3461b089c49a9",
+    "evidence/pass13/operator_pilot/journal.json": "aa43e7f8e0f714cd89ac3379db72e3732f531047b7ac3ff6a3286c15a941925d",
+    "evidence/pass13/operator_pilot/private_state.json": "e9d31c2a248ba9c46037de443f886a23f3d7617eb64b408bed4e36bedd698ab2",
+    "evidence/pass13/operator_pilot/replay_current.json": "32eb7e076ca71454037258bba879460faebbd25ae10103ac1c6d663cc4f004a1",
+    "src/simulation/naval_actions.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "evidence/unit_test_output.txt": "60cdc4d744b4381ba43dd9c8f6f705d1bb9a712d8fe3e873a09038c219ed8b95",
+    "evidence/SNAPSHOT_VERIFICATION.json": "7215b0dad51c540bcc469a2469b2271494fff17f8e34b43899c3e056033da4b3",
+    "evidence/pass13/current_verification.json": "e2512082061df2ec93b3613af32949f3e1e4751b3afd1f43a3abe37a2fe2c3e1",
+    "scripts/verify_pass13.py": "b8634c2dedb2f4e9d6673e38efd5c91dd707eec6f908748f642b610f8a559b9c"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-25T18:49:18.761185+00:00",
+  "hypothesis": "Preferwithdrawinganunneededunfortifiedsole1infantrywithitsonlyregularGeneralwhenactualsamecardendpointcommandgoalguardsandsafetypermit; notuniversaldominance",
+  "unadopted": true,
+  "baseline_unchanged": true,
+  "planned_fixture_cases": [
+    "actual_CSA026",
+    "Union_samecard_and_cheaper_reorg",
+    "remaining_general_needs_SP",
+    "capital_guard",
+    "field_fort_source",
+    "Army_protected_commander",
+    "cheaper_CSA_reorganization",
+    "PC_retention_first_control",
+    "Corps_route_interception"
+  ],
+  "fixture_experiments_completed_at_freeze": 0,
+  "new_seeds": [],
+  "completed_games": 0,
+  "hypothesis_text_sha256": "c2252d8f6e3e1f1f98003b02efbc8ffc452d846c31286356e65ec7a597e423dc",
+  "witness_sha256": "f79e0131bdca5f55a29d143988de8dc135cb3728e778043b24697ed31de48889",
+  "source_hashes": {
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "evidence/pass13/operator_pilot/private_after_026.json": "0d14c6b2e5b659b141c94a39a29dc39ffc68d9bdb015fb5588b44aa8ec81cdbf",
+    "evidence/pass13/operator_pilot/private_after_027.json": "e139b89318ab84baeb106093f600a75c94e197dc1470414a452b19c0375f6405",
+    "evidence/pass13/operator_pilot/private_after_028.json": "6c8ca7cd9a183fc02a6a2c252e69795080080d5ba78c54565dbd2f4b6675aef8"
+  },
+  "measurement_plan": [
+    "actuallegalpreparationsforbothcandidatefunctions",
+    "SP/general/card/LOC/capconservation",
+    "conditionalCRToutcomeswithandwithoutsourcegarrison,includingattackerloss",
+    "knownPC/fort/sourcebenefitsandexistingguards",
+    "administrativeburdenandclearexceptions"
+  ],
+  "exclusions": [
+    "Noalternatefullgameornewseed",
+    "NoPolicyadoptionorchangesduringbaseline",
+    "Noall-possible-responseorhuman-strengthclaim",
+    "Nocounterfactualactorforcedtorepeatactual28choice"
+  ]
+}

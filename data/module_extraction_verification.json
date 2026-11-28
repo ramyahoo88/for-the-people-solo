@@ -1,0 +1,42 @@
+{
+  "method": "Independent-directory deterministic extraction of supplied source, not game simulation",
+  "files": [
+    {
+      "path": "data/module_cards.json",
+      "bytes": 68607,
+      "sha256": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+      "byte_identical": true
+    },
+    {
+      "path": "data/module_spaces.json",
+      "bytes": 91273,
+      "sha256": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+      "byte_identical": true
+    },
+    {
+      "path": "data/module_generals.json",
+      "bytes": 26046,
+      "sha256": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+      "byte_identical": true
+    },
+    {
+      "path": "data/module_properties.json",
+      "bytes": 50872,
+      "sha256": "e9a15f10cdb25dfcc6c9bc4ff8bdc2c41128e4e1b08d899a5646e07564dddd1b",
+      "byte_identical": true
+    },
+    {
+      "path": "data/module_inventory.json",
+      "bytes": 1700,
+      "sha256": "437461c8e756db4faa984c4de872dd6f2701027484e5a647fc006a52591f3ebd",
+      "byte_identical": true
+    },
+    {
+      "path": "research/module_card_text_internal.json",
+      "bytes": 36617,
+      "sha256": "9f9c95fedd5ea9e8414d79d3860b6308d0a7130eee1c525052d5b4f07615f557",
+      "byte_identical": true
+    }
+  ],
+  "all_byte_identical": true
+}

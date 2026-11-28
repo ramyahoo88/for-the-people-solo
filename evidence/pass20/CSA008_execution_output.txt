@@ -1,0 +1,31 @@
+{
+  "accepted": true,
+  "index": 31,
+  "turn": 2,
+  "phase": "strategy",
+  "receipt": {
+    "action_id": "normal-board-event-27",
+    "rule_sections": [
+      "4.21",
+      "4.24",
+      "4.27",
+      "Strategy card 27"
+    ],
+    "implemented": true,
+    "details": {
+      "card": 27,
+      "side": "CSA",
+      "scope": "Explicit board-event branch; not legal action generation or a complete game",
+      "random_hand_discard": {
+        "side": "USA",
+        "card": 4,
+        "random_index": 0,
+        "eligible_special_trigger": false,
+        "selection": "uniform real hand index after reservation; policy sees no opposing identities"
+      },
+      "source_face_sha256": "67d3b037fb5914d26dafaee2889746a748fd919a07717af44fab06ba73abd0bc",
+      "card_disposition": "discard"
+    }
+  }
+}
+{"turn": 2, "phase": "strategy", "current_side": "CSA", "normal_plays": 8, "accepted_operator_choices": 31, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

@@ -1,0 +1,21 @@
+{
+  "accepted": true,
+  "index": 22,
+  "turn": 2,
+  "phase": "initiative",
+  "receipt": {
+    "action_id": "strategy-deal",
+    "rule_sections": [
+      "3.2"
+    ],
+    "details": {
+      "turn": 2,
+      "hand_size": {
+        "USA": 5,
+        "CSA": 5
+      },
+      "private_identities": "Kept in private state; each actor receives only its own hand"
+    }
+  }
+}
+{"turn": 2, "phase": "initiative", "current_side": null, "normal_plays": 0, "accepted_operator_choices": 22, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

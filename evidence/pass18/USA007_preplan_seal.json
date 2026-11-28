@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-11-25T18:36:21.889621+00:00",
+  "status": "FROZEN_PREEXECUTION_REVIEW",
+  "claims": "46 bounded checks,180 conditional pair evaluations across5scenarios;36 selected ordinary pairs;0 live actions/payments/RNG draws/games",
+  "sha256": {
+    "research/pass18_USA007_preplan.md": "55f91f11a84583743ca669997cbd86a1b1ee04be6e2baedc7a1f80e7b48df4c3",
+    "evidence/pass18/USA007_preplan_check.py": "727ee51f6aba2d7c1cfe98ef559e8c596fbb705e12d7686406afc26bf31b1046",
+    "evidence/pass18/USA007_preplan_choice.json": "aaa56d07d39b01f569324dd4602612532735cc0850aa51f3a23474b23b307fbd",
+    "evidence/pass18/USA007_preplan_public.json": "235795ffa45a49f350b5cf4d3d39e8e0487a9f35b70a8a13f7cdfd1a24cdff30",
+    "evidence/pass18/USA007_preplan_review.json": "260c4a5bd83649c4ad86f468c27b4efde875788a5cc9f10508fa3a3df0cac0a5"
+  },
+  "choice_still_matches_frozen_actor_file": true
+}

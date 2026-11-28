@@ -1,0 +1,1882 @@
+{
+  "status": "frozen_actual_records40_through45_only",
+  "scope": "Read-only actual accounting/positive route queries; no actor advice or future action execution",
+  "actual_record_indices_reviewed": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "immutable_bindings": {
+    "private_after_039.json": {
+      "canonical_sha256": "4caea7d32010fb6c9fd35d726869750260595482f6fddade30519cd5796e4fd3",
+      "file_sha256": "fcde973acd9562b347489c4d8f4b8cc18e683f9f38e9d216c1ac353329091a15"
+    },
+    "private_after_040.json": {
+      "canonical_sha256": "fe4aa1717687d70e26312c6c8e5a16da6e1e24736d107923ee70cbfe7294c021",
+      "file_sha256": "83788109ae60006f174c7039fa36c9cf1a068f5a02d7d19df4931c72d7056bca"
+    },
+    "private_after_041.json": {
+      "canonical_sha256": "91a705b457e02c4f2110fece0997cfc6f3d44707f56445b23e54246007c609ad",
+      "file_sha256": "ee9295f6a9e6d19cfa452919b4b39cee7ce8e059dd5cb09b4f56a3e83f8629f1"
+    },
+    "private_after_042.json": {
+      "canonical_sha256": "a1d7f1046a91f79259cdb2fcdb2b8f9edde774cba6456a25572da5937be84414",
+      "file_sha256": "731e387dcace57990f49addde869b905caf8fa27be9fef1a136988d3f9ecc106"
+    },
+    "private_after_043.json": {
+      "canonical_sha256": "546cd976b2ac1c8abc9a744d98e362a5a357ca17386d4015f8d17f7c45380f7b",
+      "file_sha256": "e44d0032f2cb7b530e03a9c94e0b18dc983ea25681cb48f3ce8e0769c94c9501"
+    },
+    "private_after_044.json": {
+      "canonical_sha256": "ecf8acf7b0f2fd8290439a2120479e3e7364e2772863b80cb15ecb4ecd76382c",
+      "file_sha256": "f5edd86c28645d16b483f0a6a2284869ea899e3dbd2210b99702406b928d7eea"
+    },
+    "private_after_045.json": {
+      "canonical_sha256": "b290db6095d4aad234e25cceb88fccac8ab4103b15e414489cecf0ad0dc0438f",
+      "file_sha256": "7cf781e21ca8e2b076789e6a9a39612ffbb74b1dfac1735f8381c936f19b59bc"
+    }
+  },
+  "journal_record_canonical_sha256": {
+    "40": "a436df152f4c78037a2ebd1250628c12c9b69cc89b8946b27a55a7c4e3f022a1",
+    "41": "435ac9f64fbb9e5e1ee9421fc5e1a31f8e3af59601879e4cdc844702d2c00e92",
+    "42": "fbd6896b7c9e987e8b71da2cf5430e904bf2aeacbfc117498b4f685c1c69803e",
+    "43": "5bfd4f8242c7900d5bb0dc1466627fcfd7b04824a1e6a0dcc765ebf739d7eb75",
+    "44": "0d662d373d4c328b2b16cdcb124439aa800e180d6b00052431d59ccbd8470ecc",
+    "45": "55f655dae587e376d4f5c961f5d76cdf2533368270333810d6ae42b268ec0412"
+  },
+  "source_hashes_at_review": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "scripts/operator_campaign_choices.py": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/campaign_live.py": "18568cac21375d9a813175f65390fa528364800702576756abd242c1ec632f84",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_live.py": "e20e8eb1b5c96985fddd11eec66703c498135cad8761be9e38630ab455bd8d87",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "ef8f849f850c773eaf32a2a108ab602a03257e086982990227fd9ded1ab2c848",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+  },
+  "record40": {
+    "checks": [
+      {
+        "name": "Immutable039/040 canonical digests equal journal40 before/after",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual turn3 CSA StepB advances only to Union StepC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Accepted payload is the five notified existing-infantry transfers",
+        "status": "confirmed"
+      },
+      {
+        "name": "Receipt endpoints/amounts/modes equal accepted choice",
+        "status": "confirmed"
+      },
+      {
+        "name": "Exactly seven existing CSA infantry use the ordinary seven-SP limit",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile: original infantry sufficient with no general/cavalry/Army departure floor",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile: actual positive8.1/8.2 LOC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile: performed rail witness has correct endpoints/count",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Mobile: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Pollard: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Greenville, AL: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Montgomery: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Opelika: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Newnan: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Atlanta: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Kingston, GA: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Dalton: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Cleveland, TN: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Knoxville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Rodgersville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Saltville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Wytheville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Lynchburg: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Appomattox Court House: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Burkeville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Amelia C.H.: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness Richmond: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0109: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0108: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0107: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0106: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0085: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0084: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0072: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0071: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0059: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0055: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0053: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge center:0054: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge east:0028: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge east:0027: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge east:0030: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge east:0031: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge east:0032: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Mobile witness edge east:0035: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans: original infantry sufficient with no general/cavalry/Army departure floor",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans: actual positive8.1/8.2 LOC",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans: performed rail witness has correct endpoints/count",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness New Orleans: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Springfield, LA: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Holmsville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Jackson, MS: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Canton City: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Winona: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Grenada: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Oxford: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Grand Jct: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Corinth: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Tuscumbia: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Decatur, AL: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Steven: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Chattanooga: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Missionary Ridge: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Cleveland, TN: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Knoxville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Rodgersville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Saltville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Wytheville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Lynchburg: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Appomattox Court House: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Burkeville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Amelia C.H.: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness Richmond: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0072: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0049: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0048: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0047: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0040: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0039: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge west:0038: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0070: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0069: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0062: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0063: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0061: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0060: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0057: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0056: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0055: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0053: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge center:0054: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge east:0028: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge east:0027: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge east:0030: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge east:0031: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge east:0032: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "New Orleans witness edge east:0035: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC: original infantry sufficient with no general/cavalry/Army departure floor",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC: actual positive8.1/8.2 LOC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC: performed rail witness has correct endpoints/count",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Charleston, SC: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Kingston, SC: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Florence: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Marion, SC: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Wilmington, NC: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Strickland Depot: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Goldsboro: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Weldon: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Hickford Jct: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Petersburg: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness Richmond: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0065: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0066: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0067: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0068: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0069: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0070: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0050: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0046: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0042: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Charleston, SC witness edge east:0037: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City: original infantry sufficient with no general/cavalry/Army departure floor",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City: actual positive8.1/8.2 LOC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City: performed rail witness has correct endpoints/count",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness Morehead City: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness New Bern: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness Goldsboro: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness Weldon: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness Hickford Jct: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness Petersburg: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness Richmond: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness edge east:0073: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness edge east:0072: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness edge east:0050: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness edge east:0046: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness edge east:0042: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Morehead City witness edge east:0037: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga: original infantry sufficient with no general/cavalry/Army departure floor",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga: actual positive8.1/8.2 LOC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga: performed rail witness has correct endpoints/count",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Chattanooga: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Missionary Ridge: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Cleveland, TN: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Knoxville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Rodgersville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Saltville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Wytheville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Lynchburg: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Charlottesville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Gordonsville: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Culpepper: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness Manassas: friendly control with no enemy SP/fort",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge center:0057: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge center:0056: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge center:0055: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge center:0053: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge center:0054: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge east:0028: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge east:0027: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge east:0026: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge east:0024: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge east:0023: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Chattanooga witness edge east:0022: reviewed current railroad and legal land crossing",
+        "status": "confirmed"
+      },
+      {
+        "name": "Read-only route/LOC queries did not alter physical board",
+        "status": "confirmed"
+      },
+      {
+        "name": "All spaces equal the exact seven-infantry arithmetic and no other spatial changes",
+        "status": "confirmed"
+      },
+      {
+        "name": "Seven distinct once-only tokens; no repeated StepB or touched USA ledger",
+        "status": "confirmed"
+      },
+      {
+        "name": "CSA infantry conserved at24; no new reinforcement",
+        "status": "confirmed"
+      },
+      {
+        "name": "Richmond reaches7infantry+1cavalry and Manassas2infantry",
+        "status": "confirmed"
+      },
+      {
+        "name": "Bounded public defensive arithmetic: Richmond capital8SP denies ordinary2:1 to Washington15",
+        "status": "confirmed"
+      },
+      {
+        "name": "All other top-level fields equal opaquely, including cards/RNG/SW/generals/resources/control",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only one actual phase-completion log appended with exact receipt",
+        "status": "confirmed"
+      },
+      {
+        "name": "Within chosen donor class: descending surplus then East/Center/West/name ordering",
+        "status": "confirmed"
+      },
+      {
+        "name": "Journal40 recorded source hashes still match files",
+        "status": "confirmed"
+      }
+    ],
+    "checks_confirmed": 173,
+    "transfers": [
+      {
+        "origin": "Mobile",
+        "destination": "Richmond",
+        "infantry": 2,
+        "path": [
+          "Mobile",
+          "Pollard",
+          "Greenville, AL",
+          "Montgomery",
+          "Opelika",
+          "Newnan",
+          "Atlanta",
+          "Kingston, GA",
+          "Dalton",
+          "Cleveland, TN",
+          "Knoxville",
+          "Rodgersville",
+          "Saltville",
+          "Wytheville",
+          "Lynchburg",
+          "Appomattox Court House",
+          "Burkeville",
+          "Amelia C.H.",
+          "Richmond"
+        ],
+        "edge_ids": [
+          "center:0109",
+          "center:0108",
+          "center:0107",
+          "center:0106",
+          "center:0085",
+          "center:0084",
+          "center:0072",
+          "center:0071",
+          "center:0059",
+          "center:0055",
+          "center:0053",
+          "center:0054",
+          "east:0028",
+          "east:0027",
+          "east:0030",
+          "east:0031",
+          "east:0032",
+          "east:0035"
+        ],
+        "rail_and_crossing_permission_confirmed": true
+      },
+      {
+        "origin": "New Orleans",
+        "destination": "Richmond",
+        "infantry": 2,
+        "path": [
+          "New Orleans",
+          "Springfield, LA",
+          "Holmsville",
+          "Jackson, MS",
+          "Canton City",
+          "Winona",
+          "Grenada",
+          "Oxford",
+          "Grand Jct",
+          "Corinth",
+          "Tuscumbia",
+          "Decatur, AL",
+          "Steven",
+          "Chattanooga",
+          "Missionary Ridge",
+          "Cleveland, TN",
+          "Knoxville",
+          "Rodgersville",
+          "Saltville",
+          "Wytheville",
+          "Lynchburg",
+          "Appomattox Court House",
+          "Burkeville",
+          "Amelia C.H.",
+          "Richmond"
+        ],
+        "edge_ids": [
+          "west:0072",
+          "west:0049",
+          "west:0048",
+          "west:0047",
+          "west:0040",
+          "west:0039",
+          "west:0038",
+          "center:0070",
+          "center:0069",
+          "center:0062",
+          "center:0063",
+          "center:0061",
+          "center:0060",
+          "center:0057",
+          "center:0056",
+          "center:0055",
+          "center:0053",
+          "center:0054",
+          "east:0028",
+          "east:0027",
+          "east:0030",
+          "east:0031",
+          "east:0032",
+          "east:0035"
+        ],
+        "rail_and_crossing_permission_confirmed": true
+      },
+      {
+        "origin": "Charleston, SC",
+        "destination": "Richmond",
+        "infantry": 1,
+        "path": [
+          "Charleston, SC",
+          "Kingston, SC",
+          "Florence",
+          "Marion, SC",
+          "Wilmington, NC",
+          "Strickland Depot",
+          "Goldsboro",
+          "Weldon",
+          "Hickford Jct",
+          "Petersburg",
+          "Richmond"
+        ],
+        "edge_ids": [
+          "east:0065",
+          "east:0066",
+          "east:0067",
+          "east:0068",
+          "east:0069",
+          "east:0070",
+          "east:0050",
+          "east:0046",
+          "east:0042",
+          "east:0037"
+        ],
+        "rail_and_crossing_permission_confirmed": true
+      },
+      {
+        "origin": "Morehead City",
+        "destination": "Richmond",
+        "infantry": 1,
+        "path": [
+          "Morehead City",
+          "New Bern",
+          "Goldsboro",
+          "Weldon",
+          "Hickford Jct",
+          "Petersburg",
+          "Richmond"
+        ],
+        "edge_ids": [
+          "east:0073",
+          "east:0072",
+          "east:0050",
+          "east:0046",
+          "east:0042",
+          "east:0037"
+        ],
+        "rail_and_crossing_permission_confirmed": true
+      },
+      {
+        "origin": "Chattanooga",
+        "destination": "Manassas",
+        "infantry": 1,
+        "path": [
+          "Chattanooga",
+          "Missionary Ridge",
+          "Cleveland, TN",
+          "Knoxville",
+          "Rodgersville",
+          "Saltville",
+          "Wytheville",
+          "Lynchburg",
+          "Charlottesville",
+          "Gordonsville",
+          "Culpepper",
+          "Manassas"
+        ],
+        "edge_ids": [
+          "center:0057",
+          "center:0056",
+          "center:0055",
+          "center:0053",
+          "center:0054",
+          "east:0028",
+          "east:0027",
+          "east:0026",
+          "east:0024",
+          "east:0023",
+          "east:0022"
+        ],
+        "rail_and_crossing_permission_confirmed": true
+      }
+    ],
+    "source_LOC": {
+      "Mobile": {
+        "status": "supplied",
+        "path": [
+          "Mobile"
+        ],
+        "source": "Mobile",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.11"
+          ],
+          "source_evidence": {
+            "type": "open_blockade_port",
+            "required_resource_path": [
+              "Mobile",
+              "Winchester, MS",
+              "Holmsville",
+              "Jackson, MS"
+            ],
+            "links": [
+              {
+                "from": "Mobile",
+                "to": "Winchester, MS",
+                "source_record_id": "center:0111",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Winchester, MS",
+                "to": "Holmsville",
+                "source_record_id": "west:0061",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Holmsville",
+                "to": "Jackson, MS",
+                "source_record_id": "west:0048",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ]
+          },
+          "links": [],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "New Orleans": {
+        "status": "supplied",
+        "path": [
+          "New Orleans",
+          "Springfield, LA",
+          "Holmsville",
+          "Jackson, MS"
+        ],
+        "source": "Jackson, MS",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.11"
+          ],
+          "source_evidence": {
+            "type": "paired_confederate_resource",
+            "paired_source_path": [
+              "Jackson, MS",
+              "Vicksburg",
+              "Memphis"
+            ],
+            "links": [
+              {
+                "from": "Jackson, MS",
+                "to": "Vicksburg",
+                "source_record_id": "west:0046",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Vicksburg",
+                "to": "Memphis",
+                "source_record_id": "west:0088",
+                "mode": "river",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ]
+          },
+          "links": [
+            {
+              "from": "New Orleans",
+              "to": "Springfield, LA",
+              "source_record_id": "west:0072",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Springfield, LA",
+              "to": "Holmsville",
+              "source_record_id": "west:0049",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Holmsville",
+              "to": "Jackson, MS",
+              "source_record_id": "west:0048",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "Charleston, SC": {
+        "status": "supplied",
+        "path": [
+          "Charleston, SC"
+        ],
+        "source": "Charleston, SC",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.11"
+          ],
+          "source_evidence": {
+            "type": "open_blockade_port",
+            "required_resource_path": [
+              "Charleston, SC",
+              "Branchville",
+              "Augusta"
+            ],
+            "links": [
+              {
+                "from": "Charleston, SC",
+                "to": "Branchville",
+                "source_record_id": "east:0063",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Branchville",
+                "to": "Augusta",
+                "source_record_id": "center:0078",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ]
+          },
+          "links": [],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "Morehead City": {
+        "status": "supplied",
+        "path": [
+          "Morehead City"
+        ],
+        "source": "Morehead City",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.11"
+          ],
+          "source_evidence": {
+            "type": "open_blockade_port",
+            "required_resource_path": [
+              "Morehead City",
+              "New Bern",
+              "Goldsboro",
+              "Fayetteville, NC"
+            ],
+            "links": [
+              {
+                "from": "Morehead City",
+                "to": "New Bern",
+                "source_record_id": "east:0073",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "New Bern",
+                "to": "Goldsboro",
+                "source_record_id": "east:0072",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Goldsboro",
+                "to": "Fayetteville, NC",
+                "source_record_id": "east:0126",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ]
+          },
+          "links": [],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "Chattanooga": {
+        "status": "supplied",
+        "path": [
+          "Chattanooga",
+          "Tullahoma",
+          "Murfreesboro",
+          "Nashville"
+        ],
+        "source": "Nashville",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.11"
+          ],
+          "source_evidence": {
+            "type": "paired_confederate_resource",
+            "paired_source_path": [
+              "Nashville",
+              "Clarksville, TN",
+              "Dover, TN",
+              "McKenzie",
+              "Humboldt",
+              "Memphis"
+            ],
+            "links": [
+              {
+                "from": "Nashville",
+                "to": "Clarksville, TN",
+                "source_record_id": "center:0121",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Clarksville, TN",
+                "to": "Dover, TN",
+                "source_record_id": "center:0120",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Dover, TN",
+                "to": "McKenzie",
+                "source_record_id": "center:0119",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "McKenzie",
+                "to": "Humboldt",
+                "source_record_id": "center:0064",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Humboldt",
+                "to": "Memphis",
+                "source_record_id": "center:0065",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ]
+          },
+          "links": [
+            {
+              "from": "Chattanooga",
+              "to": "Tullahoma",
+              "source_record_id": "center:0133",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Tullahoma",
+              "to": "Murfreesboro",
+              "source_record_id": "center:0049",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Murfreesboro",
+              "to": "Nashville",
+              "source_record_id": "center:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      }
+    },
+    "CSA_infantry_before_after": [
+      24,
+      24
+    ],
+    "Richmond_final": {
+      "CSA_infantry": 7,
+      "CSA_cavalry_SP": 1
+    },
+    "Manassas_final_CSA_infantry": 2,
+    "opaque_equal_field_names": [
+      "seed",
+      "scenario",
+      "deck",
+      "sw",
+      "generals",
+      "armies",
+      "cavalry",
+      "capitals",
+      "turn",
+      "current_side",
+      "normal_round",
+      "strategy_round",
+      "initiative_campaign",
+      "blockade",
+      "amphibious",
+      "emancipation",
+      "ep_qualified_while_held",
+      "foreign_intervention",
+      "event_flags",
+      "state_control",
+      "border_first_control",
+      "objectives",
+      "general_pools",
+      "blind_arrivals",
+      "general_rng_state",
+      "dice_rng_state",
+      "dispatch_state",
+      "available_forts",
+      "fort_return_track",
+      "army_return_track",
+      "cavalry_sp_return_track",
+      "destroyed_resources",
+      "mississippi_bonus_awarded",
+      "red_river_pending",
+      "game_over",
+      "result",
+      "coverage",
+      "schema"
+    ],
+    "policy_limit": "Donor floor and within-selected-class order checked; no exhaustive optimality or certain-defense claim",
+    "route_note_difference": "Actual Charleston SC witness uses Kingston/Florence/Wilmington; frozen note listed Branchville/Columbia. Payload specifies endpoints, and performed witness is independently legal."
+  },
+  "record41": {
+    "checks": [
+      {
+        "name": "Immutable040/041 canonical digests equal journal41 before/after",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual turn3 Union StepC advances only to Confederate StepC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Printed-core turn3 USA cohort zero; no due USA returning general",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual empty destination list and receipt zero regular/cavalry placements",
+        "status": "confirmed"
+      },
+      {
+        "name": "Every other top-level field unchanged opaquely, including general RNG and physical units",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only two empty-cohort logs and one actual Union StepC completion log appended",
+        "status": "confirmed"
+      },
+      {
+        "name": "Journal41 source binding equals journal40 source binding",
+        "status": "confirmed"
+      }
+    ],
+    "checks_confirmed": 7,
+    "scheduled_USA_regular": 0,
+    "scheduled_USA_cavalry": 0,
+    "due_USA_returning_generals": 0,
+    "actual_placements": 0,
+    "opaque_equal_field_names": [
+      "seed",
+      "scenario",
+      "spaces",
+      "deck",
+      "sw",
+      "generals",
+      "armies",
+      "cavalry",
+      "capitals",
+      "turn",
+      "current_side",
+      "normal_round",
+      "strategy_round",
+      "initiative_campaign",
+      "blockade",
+      "amphibious",
+      "emancipation",
+      "ep_qualified_while_held",
+      "foreign_intervention",
+      "event_flags",
+      "state_control",
+      "border_first_control",
+      "objectives",
+      "general_pools",
+      "blind_arrivals",
+      "general_rng_state",
+      "dice_rng_state",
+      "dispatch_state",
+      "used_strategic_infantry",
+      "available_forts",
+      "fort_return_track",
+      "army_return_track",
+      "cavalry_sp_return_track",
+      "destroyed_resources",
+      "mississippi_bonus_awarded",
+      "red_river_pending",
+      "game_over",
+      "result",
+      "coverage",
+      "schema"
+    ]
+  },
+  "record42": {
+    "checks": [
+      {
+        "name": "Immutable041/042 digests equal actual journal42",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual CSA StepC advances to simultaneous reveal phase",
+        "status": "confirmed"
+      },
+      {
+        "name": "Two regular Richmond destinations were accepted; receipt has no identity field",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual core turn3 CSA cohort is two regulars and no due return or cavalry",
+        "status": "confirmed"
+      },
+      {
+        "name": "No CSA Army or current objective overrides largest infantry-force category",
+        "status": "confirmed"
+      },
+      {
+        "name": "Richmond uniquely largest infantry force7 versus other maximum4",
+        "status": "confirmed"
+      },
+      {
+        "name": "Both blind arrivals meet SP capacity including prior face-down arrival",
+        "status": "confirmed"
+      },
+      {
+        "name": "Richmond has positive actual ordinary LOC",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only publicly revealed43 identities are used for retrospective identity accounting",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only two face-down generals and their public destination tokens added; no unit conversion",
+        "status": "confirmed"
+      },
+      {
+        "name": "All other fields equal opaquely; general random state changed without inspecting its values",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only real regular/cavalry cohort logs plus exact StepC completion log",
+        "status": "confirmed"
+      }
+    ],
+    "checks_confirmed": 12,
+    "actual_regular_destinations": [
+      "Richmond",
+      "Richmond"
+    ],
+    "Richmond_positive_LOC": {
+      "status": "supplied",
+      "path": [
+        "Richmond"
+      ],
+      "source": "Richmond",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Richmond",
+            "Drewys Bluff",
+            "Suffolk",
+            "Weldon",
+            "Goldsboro",
+            "Fayetteville, NC"
+          ],
+          "links": [
+            {
+              "from": "Richmond",
+              "to": "Drewys Bluff",
+              "source_record_id": "east:0117",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Drewys Bluff",
+              "to": "Suffolk",
+              "source_record_id": "east:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Suffolk",
+              "to": "Weldon",
+              "source_record_id": "east:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Weldon",
+              "to": "Goldsboro",
+              "source_record_id": "east:0050",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Goldsboro",
+              "to": "Fayetteville, NC",
+              "source_record_id": "east:0126",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "opaque_equal_field_names": [
+      "seed",
+      "scenario",
+      "deck",
+      "sw",
+      "armies",
+      "cavalry",
+      "capitals",
+      "turn",
+      "current_side",
+      "normal_round",
+      "strategy_round",
+      "initiative_campaign",
+      "blockade",
+      "amphibious",
+      "emancipation",
+      "ep_qualified_while_held",
+      "foreign_intervention",
+      "event_flags",
+      "state_control",
+      "border_first_control",
+      "objectives",
+      "general_pools",
+      "dice_rng_state",
+      "dispatch_state",
+      "used_strategic_infantry",
+      "available_forts",
+      "fort_return_track",
+      "army_return_track",
+      "cavalry_sp_return_track",
+      "destroyed_resources",
+      "mississippi_bonus_awarded",
+      "red_river_pending",
+      "game_over",
+      "result",
+      "coverage",
+      "schema"
+    ]
+  },
+  "record43": {
+    "checks": [
+      {
+        "name": "Immutable042/043 digests equal actual journal43",
+        "status": "confirmed"
+      },
+      {
+        "name": "Both factions placement steps completed before actual simultaneous reveal",
+        "status": "confirmed"
+      },
+      {
+        "name": "Reveal receipt equals the two committed blind arrivals in original slot order",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only committed generals become face-up; no command or identity substitution",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual strategic ledgers reset only after reveal; no marker return due or credited",
+        "status": "confirmed"
+      },
+      {
+        "name": "All other fields unchanged opaquely, including physical SP, deck and random states",
+        "status": "confirmed"
+      },
+      {
+        "name": "Single simultaneous-reveal log and actual phase-completion log",
+        "status": "confirmed"
+      }
+    ],
+    "checks_confirmed": 7,
+    "actual_public_revealed_arrivals": [
+      {
+        "side": "CSA",
+        "pool": "regular",
+        "space": "Richmond",
+        "slot": 1,
+        "first_for_leaderless_army": false,
+        "general": "Van Dorn"
+      },
+      {
+        "side": "CSA",
+        "pool": "regular",
+        "space": "Richmond",
+        "slot": 2,
+        "first_for_leaderless_army": false,
+        "general": "Pemberton"
+      }
+    ],
+    "opaque_equal_field_names": [
+      "seed",
+      "scenario",
+      "spaces",
+      "deck",
+      "sw",
+      "armies",
+      "cavalry",
+      "capitals",
+      "turn",
+      "current_side",
+      "normal_round",
+      "strategy_round",
+      "initiative_campaign",
+      "blockade",
+      "amphibious",
+      "emancipation",
+      "ep_qualified_while_held",
+      "foreign_intervention",
+      "event_flags",
+      "state_control",
+      "border_first_control",
+      "objectives",
+      "general_pools",
+      "general_rng_state",
+      "dice_rng_state",
+      "dispatch_state",
+      "available_forts",
+      "fort_return_track",
+      "army_return_track",
+      "cavalry_sp_return_track",
+      "destroyed_resources",
+      "mississippi_bonus_awarded",
+      "red_river_pending",
+      "game_over",
+      "result",
+      "coverage",
+      "schema"
+    ]
+  },
+  "record44": {
+    "checks": [
+      {
+        "name": "Immutable043/044 digests equal actual journal44",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual turn3 deal advances only to initiative",
+        "status": "confirmed"
+      },
+      {
+        "name": "Exactly six cards each from empty hands and twelve-card draw reduction",
+        "status": "confirmed"
+      },
+      {
+        "name": "Undrawn pile prefix equal opaquely; no reshuffle or discard/removal/RNG change",
+        "status": "confirmed"
+      },
+      {
+        "name": "Both normal-play counters reset with no committed initiative",
+        "status": "confirmed"
+      },
+      {
+        "name": "Every other field unchanged opaquely, including all physical resources and nondeck random states",
+        "status": "confirmed"
+      },
+      {
+        "name": "Exactly one count-only actual deal log; no hidden identity log",
+        "status": "confirmed"
+      }
+    ],
+    "checks_confirmed": 7,
+    "counts_before": {
+      "draw": 112,
+      "discard": 18,
+      "removed": 0,
+      "USA_hand": 0,
+      "CSA_hand": 0,
+      "resolving": 0
+    },
+    "counts_after": {
+      "draw": 100,
+      "discard": 18,
+      "removed": 0,
+      "USA_hand": 6,
+      "CSA_hand": 6,
+      "resolving": 0
+    },
+    "opaque_equal_field_names": [
+      "seed",
+      "scenario",
+      "spaces",
+      "sw",
+      "generals",
+      "armies",
+      "cavalry",
+      "capitals",
+      "turn",
+      "current_side",
+      "initiative_campaign",
+      "blockade",
+      "amphibious",
+      "emancipation",
+      "ep_qualified_while_held",
+      "foreign_intervention",
+      "event_flags",
+      "state_control",
+      "border_first_control",
+      "objectives",
+      "general_pools",
+      "blind_arrivals",
+      "general_rng_state",
+      "dice_rng_state",
+      "dispatch_state",
+      "used_strategic_infantry",
+      "available_forts",
+      "fort_return_track",
+      "army_return_track",
+      "cavalry_sp_return_track",
+      "destroyed_resources",
+      "mississippi_bonus_awarded",
+      "red_river_pending",
+      "game_over",
+      "result",
+      "coverage",
+      "schema"
+    ],
+    "dealt_identity_or_order_review": "Not inspected; bounded count/opaque-zone audit only"
+  },
+  "record45": {
+    "checks": [
+      {
+        "name": "Immutable044/045 digests equal actual journal45",
+        "status": "confirmed"
+      },
+      {
+        "name": "Actual initiative selects CSA and commits publicly named99 without a play",
+        "status": "confirmed"
+      },
+      {
+        "name": "Publicly committed99 is an actual held Campaign and remains held",
+        "status": "confirmed"
+      },
+      {
+        "name": "All other fields unchanged opaquely, including both six-card hands, normal counters and all RNG",
+        "status": "confirmed"
+      },
+      {
+        "name": "Only initiative log appended; no normal play or campaign effect",
+        "status": "confirmed"
+      },
+      {
+        "name": "Retained failed attempt bound to unchanged44 and accepted45 before-state; no result",
+        "status": "confirmed"
+      },
+      {
+        "name": "Accepted retry changes only nested action wrapper into actual top-level initiative fields",
+        "status": "confirmed"
+      },
+      {
+        "name": "Failed attempt is not an additional accepted journal index",
+        "status": "confirmed"
+      }
+    ],
+    "checks_confirmed": 8,
+    "public_initiative": "CSA",
+    "public_committed_campaign": 99,
+    "opaque_equal_field_names": [
+      "seed",
+      "scenario",
+      "spaces",
+      "deck",
+      "sw",
+      "generals",
+      "armies",
+      "cavalry",
+      "capitals",
+      "turn",
+      "normal_round",
+      "strategy_round",
+      "blockade",
+      "amphibious",
+      "emancipation",
+      "ep_qualified_while_held",
+      "foreign_intervention",
+      "event_flags",
+      "state_control",
+      "border_first_control",
+      "objectives",
+      "general_pools",
+      "blind_arrivals",
+      "general_rng_state",
+      "dice_rng_state",
+      "dispatch_state",
+      "used_strategic_infantry",
+      "available_forts",
+      "fort_return_track",
+      "army_return_track",
+      "cavalry_sp_return_track",
+      "destroyed_resources",
+      "mississippi_bonus_awarded",
+      "red_river_pending",
+      "game_over",
+      "result",
+      "coverage",
+      "schema"
+    ],
+    "normal_plays_added": 0,
+    "retained_halt_file_sha256": "2ef5f59b92ec577dfa7290dce5fe9069717086e728bb78a0f534800af7436c90",
+    "failed_attempt_counting": "No additional accepted record, normal play or result",
+    "future_campaign_activations": "Not reviewed or executed"
+  },
+  "game_phase_action_execution": false,
+  "hidden_card_or_random_values_output": false,
+  "private_information_sent_to_actors": false,
+  "production_or_test_edits": false,
+  "later_records": "Not assessed; root notification required before extension",
+  "scenario_ending": "Not reached or adjudicated by this review"
+}

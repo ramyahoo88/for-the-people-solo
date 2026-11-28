@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": 19,
+  "book_pages_visually_reviewed": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "packet_cover_visually_reviewed": true
+}

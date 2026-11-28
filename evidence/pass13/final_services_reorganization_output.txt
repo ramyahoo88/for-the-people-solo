@@ -1,0 +1,10 @@
+test_arms_delay_selector_distinct_and_no_last_sp (__main__.ServicesReview.test_arms_delay_selector_distinct_and_no_last_sp) ... ok
+test_contraband_selector_distinct_actual_spaces (__main__.ServicesReview.test_contraband_selector_distinct_actual_spaces) ... ok
+test_draft_riots_selector_obeys_actual_printed_preferred_geography (__main__.ServicesReview.test_draft_riots_selector_obeys_actual_printed_preferred_geography) ... ok
+test_general_can_leave_enemy_controlled_origin_by_actual_road (__main__.ServicesReview.test_general_can_leave_enemy_controlled_origin_by_actual_road) ... ok
+test_general_still_cannot_enter_enemy_controlled_destination (__main__.ServicesReview.test_general_still_cannot_enter_enemy_controlled_destination) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.300s
+
+OK

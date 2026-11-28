@@ -1,0 +1,102 @@
+{
+  "accepted": true,
+  "index": 49,
+  "turn": 3,
+  "phase": "strategy",
+  "receipt": {
+    "action_id": "normal-oc-political-placement",
+    "rule_sections": [
+      "4.1F",
+      "11.3A-C",
+      "8.1",
+      "6.7",
+      "6.84",
+      "12.2",
+      "12.4",
+      "12.11",
+      "17.21"
+    ],
+    "implemented": true,
+    "details": {
+      "adapter": "explicit_normal_oc_pc_v1",
+      "targets": [
+        "Fort Fisher"
+      ],
+      "ops": 1,
+      "conversions": [
+        {
+          "space": "Fort Fisher",
+          "side": "USA",
+          "eligibility": "own_supplied_infantry_11.3A",
+          "before_control": "CSA",
+          "after_control": "USA"
+        }
+      ],
+      "resources_destroyed": [],
+      "coastal_captures": [
+        "Fort Fisher"
+      ],
+      "weapons_removed": [],
+      "sw_transactions": [
+        {
+          "side": "USA",
+          "base": 1,
+          "cause": "capture Fort Fisher",
+          "before": {
+            "value": 103,
+            "direction": "+"
+          },
+          "after": {
+            "value": 104,
+            "direction": "+"
+          }
+        },
+        {
+          "side": "CSA",
+          "base": -1,
+          "cause": "capture Fort Fisher",
+          "before": {
+            "value": 98,
+            "direction": "-"
+          },
+          "after": {
+            "value": 97,
+            "direction": "-"
+          }
+        }
+      ],
+      "supply_checks": [
+        {
+          "side": "USA",
+          "space": "Fort Fisher",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Fort Fisher"
+            ],
+            "source": "Fort Fisher",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "coastal_sea_source",
+                "rule": "6.11/6.61/8.2",
+                "basis": "Sea-facing coastal fort;6.11/6.61/8.2 and published pp7-8 occupied-Pulaski LOC witness"
+              },
+              "links": [],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        }
+      ],
+      "terminal_result": null,
+      "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+    }
+  }
+}
+{"turn": 3, "phase": "strategy", "current_side": "CSA", "normal_plays": 4, "accepted_operator_choices": 49, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

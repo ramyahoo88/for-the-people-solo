@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "4590ea9ad216c8f0dc800099e4dba2a67f2ab797eeef5137d3b4756836db6328",
+  "local_recorded_version": "8",
+  "source": "docs/DESIGN_SPECIFICATION.md from prior durable ZIP",
+  "source_sha256": "08a48260641dca03b4118ab4bb80539c8e413fa889d01b4135e2946ab1c85483",
+  "priority3_excerpt": "3. **Prevent immediate defeat.** If public enemy forces can force an automatic victory or take the bot's current capital on the next normal activation, defend, intercept, cut the route or take the best legal counterstroke. A capital cannot be voluntarily relocated as an ordinary response. A threat uses public routes and capabilities, not a guess about the human's actual hand. A battle is not a certain result.",
+  "classification_limit": "Broad heading can support expert-caller interpretation; this probe isolates missing explicit end-phase predicate, not autonomous engine illegality."
+}

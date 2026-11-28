@@ -1,0 +1,1062 @@
+{
+  "version": "0.1.0",
+  "cards_per_side": 24,
+  "cards": [
+    {
+      "id": "USA-01",
+      "side": "USA",
+      "title": "The Border Matters",
+      "purposes": [
+        "POLITICS",
+        "MANEUVER",
+        "SUPPORT",
+        "ATTACK",
+        "EVENT"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Secure the next state-control threshold.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-02",
+      "side": "USA",
+      "title": "River Gates",
+      "purposes": [
+        "NAVAL",
+        "SUPPORT",
+        "MANEUVER",
+        "POLITICS",
+        "ATTACK"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Open a legal river or coastal approach that improves supply or denies reinforcement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-03",
+      "side": "USA",
+      "title": "Converging Columns",
+      "purposes": [
+        "CAMPAIGN",
+        "MANEUVER",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Make distinct forces advance the same strategic purpose.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-04",
+      "side": "USA",
+      "title": "Keep the Army Moving",
+      "purposes": [
+        "MANEUVER",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS",
+        "EVENT"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Approach an important objective without abandoning the capital or supply.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-05",
+      "side": "USA",
+      "title": "Men and Materiel",
+      "purposes": [
+        "EVENT",
+        "SUPPORT",
+        "COMMAND",
+        "POLITICS",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Improve the force that can achieve the current objective.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-06",
+      "side": "USA",
+      "title": "The Long War",
+      "purposes": [
+        "EVENT",
+        "POLITICS",
+        "NAVAL",
+        "SUPPORT",
+        "ATTACK"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Prefer permanent pressure over a raid that cannot hold its gains.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-07",
+      "side": "USA",
+      "title": "A Decisive Opening",
+      "purposes": [
+        "ATTACK",
+        "CAMPAIGN",
+        "MANEUVER",
+        "POLITICS",
+        "SUPPORT"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Exploit an exposed objective using the actual battle prospects.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-08",
+      "side": "USA",
+      "title": "Protect the Republic",
+      "purposes": [
+        "SECURE",
+        "COMMAND",
+        "FORT",
+        "SUPPORT",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Remove a public threat to the capital, an Army or a vital supply connection.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-09",
+      "side": "USA",
+      "title": "The Border Matters",
+      "purposes": [
+        "POLITICS",
+        "MANEUVER",
+        "SUPPORT",
+        "ATTACK",
+        "EVENT"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Secure the next state-control threshold.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-10",
+      "side": "USA",
+      "title": "River Gates",
+      "purposes": [
+        "NAVAL",
+        "SUPPORT",
+        "MANEUVER",
+        "POLITICS",
+        "ATTACK"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Open a legal river or coastal approach that improves supply or denies reinforcement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-11",
+      "side": "USA",
+      "title": "Converging Columns",
+      "purposes": [
+        "CAMPAIGN",
+        "MANEUVER",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Make distinct forces advance the same strategic purpose.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-12",
+      "side": "USA",
+      "title": "Keep the Army Moving",
+      "purposes": [
+        "MANEUVER",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS",
+        "EVENT"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Approach an important objective without abandoning the capital or supply.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-13",
+      "side": "USA",
+      "title": "Men and Materiel",
+      "purposes": [
+        "EVENT",
+        "SUPPORT",
+        "COMMAND",
+        "POLITICS",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Improve the force that can achieve the current objective.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-14",
+      "side": "USA",
+      "title": "The Long War",
+      "purposes": [
+        "EVENT",
+        "POLITICS",
+        "NAVAL",
+        "SUPPORT",
+        "ATTACK"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Prefer permanent pressure over a raid that cannot hold its gains.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-15",
+      "side": "USA",
+      "title": "A Decisive Opening",
+      "purposes": [
+        "ATTACK",
+        "CAMPAIGN",
+        "MANEUVER",
+        "POLITICS",
+        "SUPPORT"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Exploit an exposed objective using the actual battle prospects.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-16",
+      "side": "USA",
+      "title": "Protect the Republic",
+      "purposes": [
+        "SECURE",
+        "COMMAND",
+        "FORT",
+        "SUPPORT",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Remove a public threat to the capital, an Army or a vital supply connection.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-17",
+      "side": "USA",
+      "title": "The Border Matters",
+      "purposes": [
+        "POLITICS",
+        "MANEUVER",
+        "SUPPORT",
+        "ATTACK",
+        "EVENT"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Secure the next state-control threshold.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-18",
+      "side": "USA",
+      "title": "River Gates",
+      "purposes": [
+        "NAVAL",
+        "SUPPORT",
+        "MANEUVER",
+        "POLITICS",
+        "ATTACK"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Open a legal river or coastal approach that improves supply or denies reinforcement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-19",
+      "side": "USA",
+      "title": "Converging Columns",
+      "purposes": [
+        "CAMPAIGN",
+        "MANEUVER",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Make distinct forces advance the same strategic purpose.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-20",
+      "side": "USA",
+      "title": "Keep the Army Moving",
+      "purposes": [
+        "MANEUVER",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS",
+        "EVENT"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Approach an important objective without abandoning the capital or supply.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-21",
+      "side": "USA",
+      "title": "Men and Materiel",
+      "purposes": [
+        "EVENT",
+        "SUPPORT",
+        "COMMAND",
+        "POLITICS",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Improve the force that can achieve the current objective.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-22",
+      "side": "USA",
+      "title": "The Long War",
+      "purposes": [
+        "EVENT",
+        "POLITICS",
+        "NAVAL",
+        "SUPPORT",
+        "ATTACK"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Prefer permanent pressure over a raid that cannot hold its gains.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-23",
+      "side": "USA",
+      "title": "A Decisive Opening",
+      "purposes": [
+        "ATTACK",
+        "CAMPAIGN",
+        "MANEUVER",
+        "POLITICS",
+        "SUPPORT"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Exploit an exposed objective using the actual battle prospects.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "USA-24",
+      "side": "USA",
+      "title": "Protect the Republic",
+      "purposes": [
+        "SECURE",
+        "COMMAND",
+        "FORT",
+        "SUPPORT",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Remove a public threat to the capital, an Army or a vital supply connection.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-01",
+      "side": "CSA",
+      "title": "Interior Lines",
+      "purposes": [
+        "COMMAND",
+        "SUPPORT",
+        "MANEUVER",
+        "ATTACK",
+        "POLITICS"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Create a useful field command, then concentrate against an exposed force.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-02",
+      "side": "CSA",
+      "title": "A Costly Advance",
+      "purposes": [
+        "SECURE",
+        "FORT",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Make the Union pay for a meaningful objective; do not defend an expendable space to destruction.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-03",
+      "side": "CSA",
+      "title": "The Northern Road",
+      "purposes": [
+        "RAID",
+        "MANEUVER",
+        "ATTACK",
+        "POLITICS",
+        "SUPPORT"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Threaten Union will with a legal and sustainable operation.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-04",
+      "side": "CSA",
+      "title": "Keep the Confederacy Connected",
+      "purposes": [
+        "SECURE",
+        "SUPPORT",
+        "FORT",
+        "MANEUVER",
+        "EVENT"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Protect a supply junction, an unspent resource or a still-useful port.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-05",
+      "side": "CSA",
+      "title": "Strike a Separated Column",
+      "purposes": [
+        "ATTACK",
+        "CAMPAIGN",
+        "SUPPORT",
+        "MANEUVER",
+        "POLITICS"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Counterattack a separated Union force at acceptable actual prospects.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-06",
+      "side": "CSA",
+      "title": "Political Endurance",
+      "purposes": [
+        "EVENT",
+        "POLITICS",
+        "SECURE",
+        "SUPPORT",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Preserve Strategic Will and complete control before the political phase.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-07",
+      "side": "CSA",
+      "title": "Campaign in Earnest",
+      "purposes": [
+        "CAMPAIGN",
+        "ATTACK",
+        "MANEUVER",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Use distinct forces; reassess after every activation and interruption.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-08",
+      "side": "CSA",
+      "title": "No Empty Gestures",
+      "purposes": [
+        "COMMAND",
+        "POLITICS",
+        "SUPPORT",
+        "RAID",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "EAST",
+        "CENTER",
+        "WEST"
+      ],
+      "goal": "Improve a useful command or turn a card into a measurable political improvement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-09",
+      "side": "CSA",
+      "title": "Interior Lines",
+      "purposes": [
+        "COMMAND",
+        "SUPPORT",
+        "MANEUVER",
+        "ATTACK",
+        "POLITICS"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Create a useful field command, then concentrate against an exposed force.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-10",
+      "side": "CSA",
+      "title": "A Costly Advance",
+      "purposes": [
+        "SECURE",
+        "FORT",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Make the Union pay for a meaningful objective; do not defend an expendable space to destruction.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-11",
+      "side": "CSA",
+      "title": "The Northern Road",
+      "purposes": [
+        "RAID",
+        "MANEUVER",
+        "ATTACK",
+        "POLITICS",
+        "SUPPORT"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Threaten Union will with a legal and sustainable operation.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-12",
+      "side": "CSA",
+      "title": "Keep the Confederacy Connected",
+      "purposes": [
+        "SECURE",
+        "SUPPORT",
+        "FORT",
+        "MANEUVER",
+        "EVENT"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Protect a supply junction, an unspent resource or a still-useful port.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-13",
+      "side": "CSA",
+      "title": "Strike a Separated Column",
+      "purposes": [
+        "ATTACK",
+        "CAMPAIGN",
+        "SUPPORT",
+        "MANEUVER",
+        "POLITICS"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Counterattack a separated Union force at acceptable actual prospects.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-14",
+      "side": "CSA",
+      "title": "Political Endurance",
+      "purposes": [
+        "EVENT",
+        "POLITICS",
+        "SECURE",
+        "SUPPORT",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Preserve Strategic Will and complete control before the political phase.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-15",
+      "side": "CSA",
+      "title": "Campaign in Earnest",
+      "purposes": [
+        "CAMPAIGN",
+        "ATTACK",
+        "MANEUVER",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Use distinct forces; reassess after every activation and interruption.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-16",
+      "side": "CSA",
+      "title": "No Empty Gestures",
+      "purposes": [
+        "COMMAND",
+        "POLITICS",
+        "SUPPORT",
+        "RAID",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "CENTER",
+        "WEST",
+        "EAST"
+      ],
+      "goal": "Improve a useful command or turn a card into a measurable political improvement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "descending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-17",
+      "side": "CSA",
+      "title": "Interior Lines",
+      "purposes": [
+        "COMMAND",
+        "SUPPORT",
+        "MANEUVER",
+        "ATTACK",
+        "POLITICS"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Create a useful field command, then concentrate against an exposed force.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-18",
+      "side": "CSA",
+      "title": "A Costly Advance",
+      "purposes": [
+        "SECURE",
+        "FORT",
+        "ATTACK",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Make the Union pay for a meaningful objective; do not defend an expendable space to destruction.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-19",
+      "side": "CSA",
+      "title": "The Northern Road",
+      "purposes": [
+        "RAID",
+        "MANEUVER",
+        "ATTACK",
+        "POLITICS",
+        "SUPPORT"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Threaten Union will with a legal and sustainable operation.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-20",
+      "side": "CSA",
+      "title": "Keep the Confederacy Connected",
+      "purposes": [
+        "SECURE",
+        "SUPPORT",
+        "FORT",
+        "MANEUVER",
+        "EVENT"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Protect a supply junction, an unspent resource or a still-useful port.",
+      "risk": "cautious",
+      "normal_attack_wins_required": 27,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-21",
+      "side": "CSA",
+      "title": "Strike a Separated Column",
+      "purposes": [
+        "ATTACK",
+        "CAMPAIGN",
+        "SUPPORT",
+        "MANEUVER",
+        "POLITICS"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Counterattack a separated Union force at acceptable actual prospects.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-22",
+      "side": "CSA",
+      "title": "Political Endurance",
+      "purposes": [
+        "EVENT",
+        "POLITICS",
+        "SECURE",
+        "SUPPORT",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Preserve Strategic Will and complete control before the political phase.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-23",
+      "side": "CSA",
+      "title": "Campaign in Earnest",
+      "purposes": [
+        "CAMPAIGN",
+        "ATTACK",
+        "MANEUVER",
+        "SUPPORT",
+        "POLITICS"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Use distinct forces; reassess after every activation and interruption.",
+      "risk": "press",
+      "normal_attack_wins_required": 18,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    {
+      "id": "CSA-24",
+      "side": "CSA",
+      "title": "No Empty Gestures",
+      "purposes": [
+        "COMMAND",
+        "POLITICS",
+        "SUPPORT",
+        "RAID",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Improve a useful command or turn a card into a measurable political improvement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    }
+  ]
+}

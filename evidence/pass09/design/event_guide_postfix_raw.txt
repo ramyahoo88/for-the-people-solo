@@ -1,0 +1,1236 @@
+A HOUSE DIVIDED | For the People | Development 0.1.0 1
+Event guide
+A House Divided - original decision policies for the 130
+Strategy cards
+Requires the physical game and actual Strategy cards. Find
+the real card number, check its faction, printed conditions
+and current official corrections, then use this policy to choose
+among legal options. This guide does not replace event text.
+It grants no event, SP or activation.
+For an unavailable or unhelpful event, return to the main
+legal fallback: check useful OC plays and other eligible held
+events before a permitted discard. Mandatory Special-card
+and Union Red River restrictions take precedence. An
+interrupt spends an actual held card and preserves the next
+normal Strategy round.
+Development 0.1.0. Policies cover all identities; every event has
+not yet been independently played through. Target routines follow
+the numbered card entries.
+001 | Empty Haversacks | 1 OPS | Union
+Normal round or the printed enemy activation window.
+Reserve for an eligible Confederate activation that threatens
+a capital, destroys a resource, cuts an Army LOC, or begins
+an attack the bot would avoid. Otherwise use the attrition
+option only when it removes at least two infantry SPs or
+destroys an enemy Army; rank targets by target routine 4.
+Use target routine 39.
+002 | Copperheads | 2 OPS | Confederate
+Normal bot Strategy round.
+Use the Ohio option only when legal placements generate a
+larger current Political Control Phase Union SW loss than the
+printed direct SW option, or immediately decide the game.
+Otherwise use direct SW.
+Use target routine 9.
+003 | Forward to Richmond | 1 OPS | Both
+Normal round; also follow the special next-Union-round
+instructions.
+Union: use the event only when its required Richmond
+advance already matches the chosen safe operation;
+otherwise OC. Confederate: event is unavailable if the Union
+has no Strategy card to discard (4.65); use only when the
+public Union hand count is nonzero, a
+non-default-commander Union Army is within four spaces of
+Richmond and the forced advance exposes Washington or
+enters an unfavorable battle; otherwise OC. Resolve the
+Union forced next round exactly as rule 4.6, including its
+special card economy.
+Use target routine 35.
+004 | Costly Mistake | 1 OPS | Both
+Normal bot Strategy round.
+Use against an eligible enemy Army with at least two
+subordinate generals, counting cavalry generals. Rank by its
+highest vulnerable subordinate offense+defense, then
+cavalry subordinate present, then more vulnerable
+subordinates, then proximity to the active objective; use
+global Dispatch ties afterward. Randomly determine the
+actual victim as instructed.
+Use target routine 17.
+005 | Dysentery | 1 OPS | Both
+Normal bot Strategy round.
+Use when the legal infantry loss removes a crucial garrison,
+destroys an Army, or creates a favorable attack for the
+current plan. Otherwise retain as low-cost OC.
+Use target routine 4.
+006 | Ambush | 1 OPS | Both
+Normal bot Strategy round.
+Use against the eligible detached enemy cavalry brigade
+nearest a friendly capital or LOC, then one threatening an
+unguarded resource, then the highest defense-rated brigade.
+Do not target cavalry stacked with an Army.
+Use target routine 18.
+007 | Mud March | 1 OPS | Both
+The printed enemy land-movement window, before its limit is
+exceeded.
+Hold for a land move whose continuation beyond the first
+movement expenditure would lose a capital, enable enemy
+victory, sever an Army LOC, or enter a defended active
+objective. Announce before a second expenditure is resolved;
+never apply retroactively or to a special Army naval move.
+Use target routine 24.
+008 | 3 Cigars | 1 OPS | Both
+The printed enemy land-entry window.
+Hold for an eligible intercept protecting a capital, active
+objective or sole Army LOC when the resulting defense
+passes the battle safety test. Respect the printed
+one/two-space path and no-pickup/drop restrictions.
+Use target routine 25.
+009 | Clara Barton | 3 OPS | Union
+Normal bot Strategy round.
+Use when the event can place useful infantry at three legal
+distinct destinations. Choose destinations by target routine 2,
+rechecking each cap; no empty-space bootstrap where the
+card requires an existing SP. Whether fewer destinations may
+suffice without an explicit excess-loss clause remains
+unresolved; conservatively use OC if full placement is
+unavailable.
+Use target routine 2.
+A HOUSE DIVIDED | For the People | Development 0.1.0 2
+010 | Military Hospital Reorganization / Dorothea
+Dix | 3 OPS | Union
+Normal bot Strategy round.
+Use to fill the largest reinforcement shortfall at a legal Army
+or the Union capital, prioritizing capital rescue and the
+current plan. Do not treat every friendly force as an Army.
+Use target routine 2.
+011 | Nathaniel Lyon | 2 OPS | Union
+Normal bot Strategy round.
+Use when Missouri is contested or the event can secure its
+control; choose placements by target routine 6 within the
+card envelope. Avoid three purposeless flips on a state
+already secure when an urgent operation is available.
+Use target routine 6.
+012 | Cabinet Intrigue | 3 OPS | Confederate
+Normal bot Strategy round.
+Use direct SW pressure unless a mandatory play, immediate
+win or capital rescue requires the OC. Prefer early play when
+it changes Union SW direction or reaches a victory threshold.
+Use target routine 1.
+013 | Missouri Guerrilla Raids | 2 OPS |
+Confederate
+Normal bot Strategy round.
+Use when legal Missouri removals break Union state control,
+cut a legal LOC, or protect the current Confederate plan;
+otherwise OC. Recompute state thresholds after each
+removal.
+Use target routine 7.
+014 | Red River Campaign | 3 OPS | Union
+Union must use OC with the printed consequences.
+Union must use OC and may not voluntarily discard. Select a
+legal OC movement ending with the required Grand Ecore
+presence when one exists without surrendering an
+immediate victory; otherwise play a legal OC and apply the
+printed consequence. Do not receive both OC and an
+independent free move. Confederate uses OC.
+Use target routine 36.
+015 | Mosby's Raiders | 1 OPS | Confederate
+Normal bot Strategy round.
+Use for legally eligible Virginia markers that break the Union
+LOC to its leading Army, remove control from a threatened
+resource/capital, or impede the active objective. This card
+may act under Union forces where printed; do not generalize
+that exception to other PC cards.
+Use target routine 7.
+016 | Grierson's Raid | 2 OPS | Union
+Normal bot Strategy round.
+Use when the legal raid wins a state-control threshold,
+restores/cuts a LOC, or secures the active objective. Trace
+the printed range from one actual brigade, honor its
+Northeast Alabama restriction and normal protected-space
+exclusions.
+Use target routine 6.
+017 | CSA Purchasing Agents | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use with useful eligible open ports; place by target routine 2,
+one per printed-eligible port, not one per blockade zone. Do
+not invent substitute inland placement for lost excess SPs.
+Use target routine 3.
+018 | Confederate Inflation | 2 OPS | Union
+Normal bot Strategy round.
+Use SW pressure when legal unless immediate operation
+prevents defeat. Prefer before an expected Union battle if the
+SW direction swing would be lost by waiting.
+Use target routine 1.
+019 | Belmont | 1 OPS | Both
+Normal bot Strategy round.
+Use the event only when its special small Corps move
+achieves the current objective or rescues a garrison more
+effectively than OC. Use the printed infantry limit; all
+applicable Corps restrictions and battles remain.
+Use target routine 19.
+020 | Union Arms Production Delayed | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use to weaken the two legal Union destinations of greatest
+target routine 4 value; respect one loss per space and the
+no-last-SP clause. Never choose an ineligible cavalry SP.
+Use target routine 4.
+021 | Confederate Overseas Agent | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use useful open-port placements by target routine 3.
+Reevaluate after every placement and lose unplaceable
+excess rather than relocate it outside the card envelope.
+Use target routine 3.
+022 | Chief of Ordnance / Josiah Gorgas | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use to support the active plan in distinct legal
+Confederate-controlled states. Apply the per-state limit and
+Pro-Union exclusions before target routine 2 ranking.
+Use target routine 2.
+A HOUSE DIVIDED | For the People | Development 0.1.0 3
+023 | Bermuda Blockade Surge | 2 OPS |
+Confederate
+Normal bot Strategy round.
+Use useful open-port placements by target routine 3, with
+the actual printed quantity and one-per-port rule. Check port
+openness now, not at the start of the turn.
+Use target routine 3.
+024 | Pre-War Treachery | 3 OPS | Confederate
+Normal bot Strategy round.
+Use when at least one legal fort protects a capital, a
+threatened resource/river gateway, or the current defensive
+objective; choose by target routine 10. Do not withhold a
+needed fort merely because the second fort cannot be
+placed.
+Use target routine 10.
+025 | Confederate Railroad Degradation | 1 OPS |
+Union
+Normal bot Strategy round.
+Use while the opponent still holds cards unless an immediate
+rescue/win needs OC. Randomly remove from the real
+opponent hand without examining or favoring identities, then
+resolve any Special Event discard trigger.
+Use target routine 40.
+026 | Cotton is King | 3 OPS | Both
+Normal bot Strategy round.
+Union: prefer the printed Confederate SW pressure when no
+urgent OC is needed. Confederate: prefer useful
+reinforcements in the card's printed-eligible blockade-runner
+ports for the current plan; otherwise OC. Do not add an
+open-port requirement absent from the actual card. The two
+factions do not receive both alternatives.
+Use target routine 42.
+027 | Choctaw Indians / Declare for the
+Confederacy | 3 OPS | Confederate
+Normal bot Strategy round.
+Use while the Union still holds cards unless an immediate
+rescue/win needs OC. Random selection must not inspect the
+Union hand; resolve mandatory Special Event discard
+triggers and the next normal Union round.
+Use target routine 40.
+028 | Franz Sigel | 1 OPS | Both
+Union normal round; Confederate printed battle-start window.
+Union: take the legal St. Louis reinforcement when it creates
+useful defense or an operational force. Confederate: hold for
+a battle where the modifier changes a possible CRT result or
+winner, prioritizing capital/Army preservation; otherwise use
+OC late.
+Use target routine 28.
+029 | Crittenden Compromise | 2 OPS | Union
+Normal bot Strategy round.
+Use before it becomes void when a legal placement wins a
+state threshold, restores/cuts a LOC or advances the plan. Do
+not place in protected resource, blockade-port or coastal-fort
+spaces; do not play the event after EP.
+Use target routine 6.
+030 | Glory Hallelujah | 3 OPS | Union
+Normal bot Strategy round.
+Use legal placements to rescue capital/Army or fill the active
+plan; exploit its printed no-LOC exception when that rescues
+a genuinely isolated position. Enemy-occupied spaces remain
+prohibited.
+Use target routine 2.
+031 | Contraband of War | 2 OPS | Union
+Normal bot Strategy round.
+Use before it becomes void to remove infantry by target
+routine 4. No more than the printed allowance per space; the
+Union chooses these casualties. Never continue using this
+event after EP.
+Use target routine 4.
+032 | Dixie Land | 3 OPS | Confederate
+Normal bot Strategy round.
+Use SW recovery unless an immediate legal operation
+prevents defeat. Prefer whenever it changes the Confederate
+SW direction or protects the Foreign Intervention threshold.
+Use target routine 1.
+033 | Orphan Brigade | 1 OPS | Confederate
+Normal bot Strategy round.
+Use the legal Kentucky placement to preserve/complete state
+control or create the next infantry PC presence; choose target
+routine 2. Do not reinterpret neutral eligibility as permission
+for enemy-occupied placement.
+Use target routine 2.
+034 | Elite Units | 1 OPS | Both
+Normal bot Strategy round.
+Use an available elite marker for the Army with the current
+attack plan, then the Army guarding a threatened capital,
+then the largest Army lacking one. Do not exceed the
+physical marker supply or grant a permanent extra modifier.
+Use target routine 16.
+035 | Elite Units | 1 OPS | Both
+Normal bot Strategy round.
+Use an available elite marker for the Army with the current
+attack plan, then the Army guarding a threatened capital,
+then the largest Army lacking one. Do not exceed the
+physical marker supply or grant a permanent extra modifier.
+Use target routine 16.
+A HOUSE DIVIDED | For the People | Development 0.1.0 4
+036 | Elite Units | 1 OPS | Both
+Normal bot Strategy round.
+Use an available elite marker for the Army with the current
+attack plan, then the Army guarding a threatened capital,
+then the largest Army lacking one. Do not exceed the
+physical marker supply or grant a permanent extra modifier.
+Use target routine 16.
+037 | Confederate Scientist | 2 OPS | Confederate
+Normal bot Strategy round.
+Use useful placements by target routine 2 in distinct legal
+Confederate-controlled states; enforce the printed LOC and
+Pro-Union-space restrictions.
+Use target routine 2.
+038 | Increased Gunpowder Production / George
+W. Rains | 2 OPS | Confederate
+Normal bot Strategy round.
+Use for an eligible Tennessee concentration that fills a plan
+shortfall or restores a defense. Keep all event SPs at the one
+printed-eligible destination; do not spread them.
+Use target routine 2.
+039 | Draft Riots in New York | 2 OPS |
+Confederate
+Normal bot Strategy round.
+Use attrition pressure unless immediate OC rescue is
+needed. The Union chooses the losses with the printed
+geographic preference; a Confederate bot must not choose
+the Union casualties. A Union bot receiving losses uses target
+routine 5.
+Use target routine 5.
+040 | Emergency Call for Volunteers | 3 OPS |
+Union
+Normal bot Strategy round.
+Prefer the useful legal reinforcement placements unless
+immediate action is essential. Allocate by target routine 2,
+but cap at two newly placed SPs per space; XML text omits
+the word no, so actual face and official manifest take
+precedence.
+Use target routine 2.
+041 | Tennessee Confederate / Gov. Isham Harris
+| 2 OPS | Confederate
+Normal bot Strategy round.
+Use for an eligible Tennessee concentration supporting the
+current plan or threatened Army. Respect one destination,
+LOC, friendly control and Pro-Union exclusions.
+Use target routine 2.
+042 | Kentucky Anarchy | 2 OPS | Both
+Normal bot Strategy round.
+Compute the state-control and LOC result after both enemy
+removals and the mandatory friendly removal when
+applicable. Use only when this produces a net strategic gain
+by target routine 7; choose own removal by target routine 8.
+Use target routine 7.
+043 | KANSAS Admitted to Union | 1 OPS | Union
+Normal bot Strategy round.
+Use to create/preserve a useful Missouri infantry presence by
+target routine 2; friendly or neutral does not include an
+enemy-occupied destination.
+Use target routine 2.
+044 | Western Virginia | 2 OPS | Union
+Normal bot Strategy round.
+Use to secure or contest West Virginia with target routine 6.
+Apply the card-specific occupancy restrictions and printed
+number of placements, and do not count an already-friendly
+marker as new progress.
+Use target routine 6.
+045 | Food Shortage | 3 OPS | Union
+Normal bot Strategy round.
+Use when current blockade makes the printed SW effect at
+least as valuable as the urgent operation opportunity; always
+take a legal immediate win. Do not evaluate from a future
+hoped-for blockade value.
+Use target routine 1.
+046 | Pro Union Secessionist in Tennessee | 1 OPS
+| Union
+Normal bot Strategy round.
+Use legal Pro-Union Tennessee placements to restore/cut a
+LOC or reach a Tennessee-control threshold; otherwise OC.
+Preserve the printed geographic restriction.
+Use target routine 6.
+047 | CSA Recognizes KY | 3 OPS | Confederate
+Normal bot Strategy round.
+Use to strengthen the eligible existing Confederate
+general/Army in the printed border/Union-state envelope.
+Rank by target routine 2; no phantom destination general and
+no free LOC extension beyond the printed exception.
+Use target routine 2.
+048 | Brazil Recognizes the Confederacy | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use SW recovery unless an immediate legal operation
+prevents defeat; prefer a direction change or
+preserving/reaching the Foreign Intervention threshold.
+Use target routine 1.
+A HOUSE DIVIDED | For the People | Development 0.1.0 5
+049 | Commerce Raider / CSS Alabama | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use direct Union SW pressure unless immediate rescue/win
+needs OC. This is an abstract event, not a naval unit placed
+on the map.
+Use target routine 1.
+050 | Commerce Raider / CSS Sumter | 1 OPS |
+Confederate
+Normal bot Strategy round.
+Use the event for an immediate victory/direction benefit;
+otherwise compare it to the useful low-cost OC and prefer
+the current operational plan.
+Use target routine 1.
+051 | Confederate Torpedoes | 1 OPS |
+Confederate
+Normal bot Strategy round.
+Place available counters by target routine 11 to protect river
+gateways, open blockade ports and threatened coastal
+approaches. Respect one per space and current friendly-port
+eligibility; no movement or SPs are gained.
+Use target routine 11.
+052 | Trent Affair | 3 OPS | Confederate
+Normal bot Strategy round.
+Prefer this strong SW recovery unless immediate action
+prevents defeat; use to cross the Foreign Intervention
+threshold when that card is actually held or may be drawn
+later. Never inspect the Union hand to decide.
+Use target routine 1.
+053 | CSS Arkansas | 1 OPS | Confederate
+Normal bot Strategy round.
+Place by target routine 12: legally deny a capital/Army
+supply route first, then Union riverine passage on a key river,
+then protect a threatened blockade port. Apply actual
+naval-control rules after placement. Ironclads do not prohibit
+Union land crossing of a river; distinguish riverine passage
+from a land crossing (6.24).
+Use target routine 12.
+054 | CSS Virginia | 1 OPS | Confederate
+Normal bot Strategy round.
+Place by target routine 12: legally deny a capital/Army
+supply route first, then Union riverine passage on a key river,
+then protect a threatened blockade port. Apply actual
+naval-control rules after placement. Ironclads do not prohibit
+Union land crossing of a river; distinguish riverine passage
+from a land crossing (6.24).
+Use target routine 12.
+055 | CSS Tennessee | 1 OPS | Confederate
+Normal bot Strategy round.
+Place by target routine 12: legally deny a capital/Army supply
+route first, then Union riverine passage on a key river, then
+protect a threatened blockade port. Apply actual
+naval-control rules after placement. Ironclads do not prohibit
+Union land crossing of a river; distinguish riverine passage
+from a land crossing (6.24).
+Use target routine 12.
+056 | CSS Hunley | 1 OPS | Confederate
+Normal bot Strategy round.
+Use at the legal friendly port most likely to receive a
+threatening amphibious assault, by target routine 11.
+Respect the one-Hunley limit and its printed single-use
+removal.
+Use target routine 11.
+057 | Admiral Foote | 2 OPS | Union
+Normal bot Strategy round.
+Use for the highest-value legal naval objective that passes
+the battle safety test, including its printed Running the Guns
+and assault benefits. Check origin, path, fort/ironclad
+restrictions and surviving landing force first.
+Use target routine 14.
+058 | Admiral Porter | 2 OPS | Union
+Normal bot Strategy round.
+Use for the highest-value legal naval objective that passes
+the battle safety test, including its printed Running the Guns
+and assault benefits. Check origin, path, fort/ironclad
+restrictions and surviving landing force first.
+Use target routine 14.
+059 | Farragut | 2 OPS | Union
+Normal bot Strategy round.
+Use the best legal naval objective by target routine 14,
+considering only this card's explicit gun/torpedo/fort
+exceptions. The card does not allow passing an ironclad. Its
+immediate PC is card-specific.
+Use target routine 14.
+060 | USS Monitor | 2 OPS | Union
+Normal bot Strategy round.
+Remove the ironclad that restores capital/Army supply, then
+one reopening the Mississippi, then one blocking the current
+naval plan, then one denying the largest legal river reach.
+Use target routine 13.
+061 | Ship Island / Key West | 3 OPS | Union
+Normal bot Strategy round.
+Prefer the durable blockade improvement before a useful
+blockade-runner roll. Resolve its additional fort PC condition
+only if actually satisfied; do not treat it as a general free
+coastal capture.
+Use target routine 1.
+A HOUSE DIVIDED | For the People | Development 0.1.0 6
+062 | Financial Crisis / Salmon Chase / Secretary
+of the Treasury | 2 OPS | Confederate
+Normal bot Strategy round.
+Use direct SW pressure unless immediate rescue/win needs
+OC; prefer a useful direction change.
+Use target routine 1.
+063 | Beaufort / Port Royal Captured | 2 OPS |
+Union
+Normal bot Strategy round.
+Prefer the durable blockade improvement while below the
+current legal cap and with future reinforcement phases
+remaining; otherwise use OC unless it immediately affects a
+legal objective.
+Use target routine 1.
+064 | USS Kearsage Sinks CSS Alabama | 1 OPS |
+Union
+Normal bot Strategy round.
+Use for an immediate victory/direction benefit or emergency
+SW recovery; otherwise prefer a useful low-cost OC. Do not
+require an actual CSS Alabama counter.
+Use target routine 1.
+065 | Union 90-Day Enlistments Expire | 1 OPS |
+Confederate
+Normal bot Strategy round.
+Use the event to pressure Union material unless immediate
+OC action is essential; the Union chooses the losses. A Union
+bot losing SPs uses target routine 5 and still applies the full
+legal loss.
+Use target routine 5.
+066 | Wilson's Creek | 1 OPS | Both
+Normal bot Strategy round.
+Use the printed small Corps event to fulfill the active
+objective or rescue a garrison when OC could not do so. This
+is not a cavalry or free general-placement event.
+Use target routine 19.
+067 | J.B. EADS / Riverine Ironclads | 2 OPS |
+Union
+Normal bot Strategy round.
+Prefer the durable assault improvement when below the
+legal cap and a legal coastal/river offensive remains
+relevant; otherwise OC. Do not grant an extra naval move
+with the event.
+Use target routine 1.
+068 | Lincoln Declares Southern Blockade | 2 OPS
+| Union
+Normal bot Strategy round.
+Prefer the durable blockade improvement while below the
+current cap and future reinforcement rolls remain. Remove
+only on an event play, not when spent as OC.
+Use target routine 1.
+069 | The Naval Program / Gideon Welles /
+Secretary of the Navy | 3 OPS | Union
+Normal bot Strategy round.
+Choose blockade if below its legal cap and at least one future
+Confederate blockade-runner phase remains; otherwise
+choose a legal assault improvement when the current naval
+plan benefits; otherwise OC.
+Use target routine 15.
+070 | Ironclad Building Program / Gustavus Fox /
+Assistant Secretary of the Navy | 2 OPS | Union
+Normal bot Strategy round.
+Use the legal durable assault improvement when the current
+naval plan or multiple remaining coastal objectives benefit;
+otherwise OC. No naval movement is included.
+Use target routine 1.
+071 | The Anaconda Plan / General Scott /
+General-in-Chief of the Army | 3 OPS | Union
+Normal bot Strategy round.
+Choose blockade if below its legal cap and a future
+blockade-runner phase remains; otherwise choose a legal
+assault improvement when the current naval plan benefits;
+otherwise OC.
+Use target routine 15.
+072 | John Ericsson's Monitor Fleet | 2 OPS | Union
+Normal bot Strategy round.
+Use the legal durable assault improvement when the current
+naval plan or multiple remaining coastal objectives benefit;
+otherwise OC. Do not place an ironclad unit from this title.
+Use target routine 1.
+073 | Ball's Bluff | 1 OPS | Confederate
+Normal bot Strategy round.
+Choose a legally reachable Union infantry loss by target
+routine 4, prioritizing a critical lone garrison or Army
+elimination. Count the card's explicit river-distance
+permission; do not extend it to unrelated event ranges.
+Use target routine 4.
+074 | Political Crisis | 2 OPS | Union
+Normal bot Strategy round.
+Use target routine 20 to replace/demote a poor Army
+commander with an actually available superior legal
+commander when the net SW and activation gain is
+favorable, or remove an obstructing subordinate as printed.
+The promotion-related SW cost still applies.
+Use target routine 20.
+A HOUSE DIVIDED | For the People | Development 0.1.0 7
+075 | Western Concentration Block | 2 OPS |
+Confederate
+Normal bot Strategy round.
+Prefer a legal concentration attack that rescues a capital or
+achieves the active objective and passes battle safety;
+otherwise use a beneficial target routine 20 within the
+printed geographic limits. Do not waive promotion costs
+merely because commander relief is free. Apply the actual
+card's commanding-general casualty exposure; a conditional
+battle tally does not model that loss.
+Use target routine 22.
+076 | Great Sioux Uprising | 2 OPS | Union
+Normal bot Strategy round.
+Use a beneficial legal target routine 20, applying remaining
+promotion costs; otherwise retain as OC. Do not remove an
+enemy general or gain a free replacement from outside the
+board.
+Use target routine 20.
+077 | STOP THE WAR! | 2 OPS | Confederate
+Normal bot Strategy round.
+Prefer this strong direct Union SW pressure unless an
+immediate legal action is required to avert defeat.
+Use target routine 1.
+078 | Personal Advisor | 3 OPS | Both
+Normal bot Strategy round.
+Use a beneficial legal target routine 20, applying any
+remaining promotion costs; otherwise OC. Both factions
+select only their own printed-eligible general.
+Use target routine 20.
+079 | Indian Allies | 1 OPS | Confederate
+Normal bot Strategy round.
+Use a useful legal Arkansas placement by target routine 2;
+its no-LOC exception does not waive friendly control or
+enemy-occupation prohibitions.
+Use target routine 2.
+080 | Southern Religious Revival | 1 OPS |
+Confederate
+Normal bot Strategy round.
+Use only when the immediate three-SP concentration fills a
+capital-defense or active-plan shortfall and the printed SW
+loss does not cause or enable a readily visible defeat.
+Otherwise OC; do not call the SPs free.
+Use target routine 2.
+081 | Emancipation Proclamation | 3 OPS | Both
+First eligible own round; otherwise the official final-card OC
+exception.
+Check after each qualifying Union victory that occurred while
+this card was actually held. Play the event at the first
+required own Strategy round regardless of faction preference.
+If no qualifying trigger occurs, hold to last-card OC. Apply
+forced-discard and reshuffle rules exactly.
+Use target routine 37.
+082 | Foreign Intervention | 3 OPS | Both
+Use the official Special-event and late-hand sequence.
+Confederate: when the EVENT purpose is reached, prefer
+Foreign Intervention while eligible; higher global priorities
+and mandatory EP still take precedence. Union: delay while a
+legal operation can lower Confederate SW below the trigger,
+but at the required final slot play the event if still eligible;
+otherwise legal OC. Preserve EP as the last card if both are
+held.
+Use target routine 38.
+083 | MAJOR CAMPAIGN | 3 OPS | Both
+Normal bot Strategy round.
+Use when two or more distinct legal useful force moves exist,
+or when a single decisive move/special Army naval move
+requires it. Replan after each resolved move; track moved
+pieces, spent activation and at most one ordinary naval
+move.
+Use target routine 41.
+084 | MAJOR CAMPAIGN | 3 OPS | Both
+Normal bot Strategy round.
+Use when two or more distinct legal useful force moves exist,
+or when a single decisive move/special Army naval move
+requires it. Replan after each resolved move; track moved
+pieces, spent activation and at most one ordinary naval
+move.
+Use target routine 41.
+085 | Minor Campaign | 3 OPS | Both
+Normal bot Strategy round.
+Use for two distinct useful legal moves or a justified special
+Army naval move; resolve one move completely before
+choosing the next. An interrupted force is spent and cannot
+be reactivated by this Campaign.
+Use target routine 41.
+086 | Minor Campaign | 3 OPS | Both
+Normal bot Strategy round.
+Use for two distinct useful legal moves or a justified special
+Army naval move; resolve one move completely before
+choosing the next. An interrupted force is spent and cannot
+be reactivated by this Campaign.
+Use target routine 41.
+A HOUSE DIVIDED | For the People | Development 0.1.0 8
+087 | Minor Campaign | 3 OPS | Both
+Normal bot Strategy round.
+Use for two distinct useful legal moves or a justified special
+Army naval move; resolve one move completely before
+choosing the next. An interrupted force is spent and cannot
+be reactivated by this Campaign.
+Use target routine 41.
+088 | Minor Campaign | 3 OPS | Both
+Normal bot Strategy round.
+Use for two distinct useful legal moves or a justified special
+Army naval move; resolve one move completely before
+choosing the next. An interrupted force is spent and cannot
+be reactivated by this Campaign.
+Use target routine 41.
+089 | Quaker Guns | 1 OPS | Confederate
+The printed eligible-enemy-general activation window.
+Hold for an eligible Union general activation threatening a
+capital, active objective, Army LOC or unfavorable battle.
+Check the actual general's strategy rating and permitted
+movement mode; do not cancel an ineligible one-rated
+general or ordinary naval event.
+Use target routine 24.
+090 | Lincoln Suspends the writ of Habeas Corpus
+| 3 OPS | Confederate
+Normal bot Strategy round.
+Use direct Union SW pressure unless immediate rescue/win
+needs OC. Removal is event-only.
+Use target routine 1.
+091 | Jefferson Davis Issues Letters of Marque | 2
+OPS | Confederate
+Normal bot Strategy round.
+Use for an immediate victory/direction benefit or emergency
+recovery; otherwise prefer a useful OC. Do not place a
+commerce-raider unit.
+Use target routine 1.
+092 | Baltimore Revolts | 2 OPS | Confederate
+Normal bot Strategy round.
+Use when the card's vacancy condition is satisfied and the
+placement cuts Washington supply, produces a Political
+Control Phase SW loss or supports the active capital threat.
+Do not invent an exception for an occupied Baltimore.
+Use target routine 6.
+093 | Strategy Board | 2 OPS | Union
+Normal bot Strategy round.
+Use the legal event naval move by target routine 14 when it
+attains a protected-port, river-gateway or reinforcement
+objective; otherwise OC. The event allows the printed small
+force, not an Army.
+Use target routine 14.
+094 | Strategy Board | 2 OPS | Union
+Normal bot Strategy round.
+Use the legal event naval move by target routine 14 when it
+attains a protected-port, river-gateway or reinforcement
+objective; otherwise OC. The event allows the printed small
+force, not an Army.
+Use target routine 14.
+095 | Strategy Board | 2 OPS | Union
+Normal bot Strategy round.
+Use the legal event naval move by target routine 14 when it
+attains a protected-port, river-gateway or reinforcement
+objective; otherwise OC. The event allows the printed small
+force, not an Army.
+Use target routine 14.
+096 | Strategy Board | 2 OPS | Union
+Normal bot Strategy round.
+Use the legal event naval move by target routine 14 when it
+attains a protected-port, river-gateway or reinforcement
+objective; otherwise OC. The event allows the printed small
+force, not an Army.
+Use target routine 14.
+097 | Davis Tours the South | 1 OPS | Confederate
+Normal bot Strategy round.
+Prefer useful SW recovery/direction change unless an
+immediate legal operation prevents defeat.
+Use target routine 1.
+098 | Cape Hatteras Operations | 2 OPS | Union
+Normal bot Strategy round.
+Prefer the durable blockade improvement while below the
+legal cap and a future blockade-runner phase remains;
+otherwise OC.
+Use target routine 1.
+099 | Minor Campaign | 3 OPS | Both
+Normal bot Strategy round.
+Use for two distinct useful legal moves or a justified special
+Army naval move; apply target routine 41 and all actual
+move limits.
+Use target routine 41.
+100 | Shiloh / Strategic Concentration | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use target routine 21 for a legal attack passing safety after
+the rail transfers. Even with no transfers, the activated force
+must attempt an enemy-force entry; do not turn this into a
+free defensive redeployment. Apply the actual card's
+commanding-general casualty exposure; a conditional battle
+tally does not model that loss.
+Use target routine 21.
+A HOUSE DIVIDED | For the People | Development 0.1.0 9
+101 | Chickamauga / Strategic Concentration | 3
+OPS | Confederate
+Normal bot Strategy round.
+Use target routine 21 for a legal attack passing safety after
+the rail transfers. Honor its special commanding-general
+casualty exposure; do not conceal that risk in the strength
+evaluation.
+Use target routine 21.
+102 | First Manassas / Operational Concentration
+| 3 OPS | Confederate
+Normal round or the printed enemy land-entry window.
+Hold for an important safe automatic intercept if such a
+threat exists; otherwise use a legal target routine 21 attack.
+Apply this card's printed transfer range and source
+restriction, not the longer Seven Days range.
+Use target routine 23.
+103 | Seven Days / Chattanooga / Operational
+Concentration | 3 OPS | Both
+Normal round or the printed enemy land-entry window.
+Hold for an important safe automatic intercept if such a
+threat exists; otherwise use a legal target routine 21 attack.
+Union transfers still require the destination/rail restrictions of
+rule4.51; no-transfer activation follows that rule's exception.
+Use target routine 23.
+104 | Big Bethel | 1 OPS | Both
+Normal bot Strategy round.
+Use the small infantry Corps event when it achieves the
+active objective/rescue more efficiently than OC; resolve all
+relevant Corps movement, command and combat limits.
+Use target routine 19.
+105 | Detached Cavalry | 1 OPS | Both
+Normal round or the printed battle-start window.
+Hold for an important battle against an actually
+cavalry-equipped enemy Army when the printed modifier
+matters; otherwise use a legal useful cavalry-range PC
+placement by target routine 6. The two alternatives are
+exclusive.
+Use target routine 29.
+106 | British Clydeside Shipyards / New Blockade
+Runners Built | 3 OPS | Confederate
+Normal bot Strategy round.
+Use useful eligible open-port reinforcements by target
+routine 3, respecting per-port caps and loss of unplaceable
+excess.
+Use target routine 3.
+107 | Guerrilla Raids Delay Supply | 1 OPS |
+Confederate
+The printed eligible-enemy-general activation window.
+Use the same eligible-activation crisis priorities as Quaker
+Guns. Pay this actual held card and do not skip the
+Confederate normal next Strategy round.
+Use target routine 24.
+108 | Richmond Bread Riots | 2 OPS | Union
+Normal bot Strategy round.
+Use direct Confederate SW pressure unless immediate
+rescue/win needs OC; prefer before a threshold/direction
+opportunity expires.
+Use target routine 1.
+109 | Fortified Lines | 2 OPS | Confederate
+Normal bot Strategy round.
+Use when a legal fort protects a capital, threatened
+resource/river gateway or defensive objective. Place by
+target routine 10 within the printed LOC/occupancy limits; no
+free SP garrison.
+Use target routine 10.
+110 | The Gettysburg Address | 3 OPS | Union
+Normal bot Strategy round.
+Use useful Union SW recovery/direction change unless an
+immediate legal operation prevents defeat.
+Use target routine 1.
+111 | Wilson's Raid | 2 OPS | Union
+Normal bot Strategy round.
+Prioritize legal undefended resource or blockade-port
+destruction, then an immediate state-control/LOC gain by
+target routine 6. Apply this card's explicit Northeast Alabama
+and protected-space exceptions only to this event, and
+resolve destruction/SW immediately as required.
+Use target routine 30.
+112 | Severe Storms at Sea | 2 OPS | Confederate
+The printed enemy 3-OC naval-movement window.
+Reserve for a consequential naval move that was actually
+initiated by a 3 OC; never cancel a Campaign-event, Strategy
+Board or admiral-event naval move with it. Use target routine
+24 priority among eligible opportunities.
+Use target routine 26.
+113 | Washington Defenses | 2 OPS | Union
+Normal bot Strategy round.
+Choose the within-two-of-capital mode if it protects more
+urgent legal defensive sites by target routine 10; otherwise
+use the unrestricted printed smaller allocation. Do not
+combine both modes or place on existing forts.
+Use target routine 10.
+A HOUSE DIVIDED | For the People | Development 0.1.0 10
+114 | Frederick Douglas | 3 OPS | Union
+Normal bot Strategy round.
+Use to fill the most important legal five-SP concentration by
+target routine 2. Obey the actual physical card's geography:
+the module face says Washington DC, while the official
+card-list wording says capital at any location; this difference
+needs edition-specific resolution.
+Use target routine 2.
+115 | Galveston | 2 OPS | Confederate
+Normal bot Strategy round.
+Use when a legal coastal fort recapture reopens an important
+blockade port or supply/naval gateway. Rank by future
+runner opportunities, then active-plan defense. Check the
+associated port and ungarrisoned enemy-fort conditions; no
+inland teleport.
+Use target routine 31.
+116 | Confederate River Flotilla | 2 OPS |
+Confederate
+Normal bot Strategy round.
+Use only when the die test can succeed and reducing the
+assault track would protect an exposed coastal/river
+objective; otherwise OC. Apply the random test; never grant
+an automatic reduction.
+Use target routine 1.
+117 | Clandestine Blockade Runner Port | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use when both printed Florida/St. Marks control gates hold
+and no urgent OC is needed. Preserve normal physical
+counter availability for the optional fort and mark the
+enduring port status.
+Use target routine 32.
+118 | Mexican Supply Pipeline | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use an eligible Texas concentration that supports a
+reachable plan or preserves a key port/resource by target
+routine 2. If no useful future route exists and an urgent OC
+does, use OC.
+Use target routine 2.
+119 | War in the West / Valverde / Glorieta Pass |
+2 OPS | Both
+Normal bot Strategy round.
+Use while the opponent still holds cards unless immediate OC
+rescue/win is required. Choose uniformly from the real
+opponent hand without peeking; resolve any Special Event
+discarded.
+Use target routine 40.
+120 | Horace Greely Editorial | 1 OPS | Both
+Normal bot Strategy round.
+Use the faction-specific printed SW option for an immediate
+threshold/direction gain or emergency pressure; otherwise
+prefer a useful low-cost OC. Never apply both directions.
+Use target routine 1.
+121 | Minor Campaign | 3 OPS | Both
+Normal bot Strategy round.
+Use for two distinct useful legal moves or a justified special
+Army naval move; apply target routine 41, including no
+repeated piece and at most one ordinary naval move.
+Use target routine 41.
+122 | Crisis in the West | 3 OPS | Union
+Normal bot Strategy round.
+Use only with the printed two-Army Virginia prerequisite and
+a material reduction in the Richmond/Washington front
+threat. The Confederate chooses its affected Army and legal
+destination; a Confederate bot uses target routine 34 to
+preserve capital defense and reinforce its western objective.
+Use target routine 34.
+123 | Quantrill's Raiders | 1 OPS | Both
+Normal bot Strategy round.
+Confederate: use legal Missouri PC by target routine 6 when it
+changes state control or a LOC; otherwise OC. Union: use the
+printed SW alternative only for a meaningful
+direction/threshold benefit or when no useful OC exists.
+Use target routine 6.
+124 | Confederate Desertions | 2 OPS | Union
+Union normal round only.
+Use the legal attrition/forage event against a Confederate
+force losing at least two infantry SPs, an Army that will be
+destroyed, or one at the active attack objective whose
+weakening passes the battle test. Rank by target routine 4.
+This is not Empty Haversacks' interrupt option.
+Use target routine 4.
+125 | Confederate Locomotive Shortage | 1 OPS |
+Union
+Normal bot Strategy round.
+Use while the Confederate hand is nonempty unless
+immediate OC rescue/win is needed; random removal and
+Special Event triggers apply.
+Use target routine 40.
+126 | Valley Devastation | 1 OPS | Union
+Normal bot Strategy round.
+Use when the actual three-valley infantry occupation
+prerequisite is met and Confederate supply denial is still
+useful. Do not conjure the occupying infantry or award
+generic resource SW for these special markers unless the
+official rules/card require it.
+Use target routine 33.
+A HOUSE DIVIDED | For the People | Development 0.1.0 11
+127 | Brooklyn Navy Yard Conversions | 2 OPS |
+Union
+Normal bot Strategy round.
+Prefer the durable blockade improvement while below the
+legal cap and future runner phases remain; otherwise OC.
+Use target routine 1.
+128 | Union Naval Supply Shortage | 3 OPS |
+Confederate
+Normal bot Strategy round.
+Use when the blockade can legally be reduced and at least
+one future runner phase remains; otherwise OC. No negative
+blockade value.
+Use target routine 1.
+129 | USS Cairo Hits Mine and Sinks | 2 OPS |
+Confederate
+Normal bot Strategy round.
+Use when the assault track can legally be reduced and an
+exposed coastal/river position benefits; otherwise OC. No
+negative assault value.
+Use target routine 1.
+130 | Union Siege Guns (BATTLE CARD) | 3 OPS |
+Union
+The printed Confederate-fort battle-start window.
+Reserve for an actual battle/amphibious assault with a
+Confederate fort where removing its DRM changes a possible
+CRT result or winner, prioritizing capital/Army/active
+objective. Spend the held card, apply its printed replacement
+draw exactly once, and do not add a free activation.
+Use target routine 27.
+A HOUSE DIVIDED | For the People | Development 0.1.0 12
+Target routines
+Apply printed eligibility first. These routines rank legal
+choices only. When a routine still ties, use the current
+Dispatch theatre and printed name order.
+1. None
+No target choice, or only the printed track option. Use actual
+track cap; do not waste an event with no legal effect.
+2. Reinforce
+Among printed-eligible destinations: prevent an immediately
+visible capital/Army loss; fill current plan force shortfall;
+strengthen the Army with greatest enemy pressure; preserve
+a threatened port/resource; then nearest to current
+objective. Recompute after each SP, respecting
+per-space/state/port event caps.
+3. Reinforce Port
+Apply target routine 2 only to currently open, printed-eligible
+ports; break ties by more future blockade-runner
+opportunities, then shortest friendly connection to current
+plan. Do not spread by zone if card permits several in a zone.
+4. Enemy Loss
+Among legal infantry victims: force immediate opponent
+defeat; destroy an Army with resulting SW consequences;
+remove last garrison on active objective/LOC; change the
+current plan battle from rejected to accepted; then largest
+legal immediate infantry loss; then nearest threat.
+5. Own Loss
+Apply all mandatory legal casualties. Preserve the last capital
+garrison, Army survival and sole supply bridge whenever
+legal alternatives exist; then remove from the force farthest
+from an enemy and current plan, preferring excess
+concentration that will attrit. Never evade required
+geographic preference or deliberately remove ineligible
+cavalry.
+6. Pc Gain
+Within exact printed event envelope: immediate victory;
+change state-control threshold; restore friendly/cut enemy
+Army LOC; protect a capital; advance current plan route;
+then nearest unconverted relevant space. Protected
+resource/port/coastal-fort exclusions remain unless that
+exact event expressly overrides them.
+7. Pc Denial
+Within exact printed event envelope: immediate victory;
+break enemy state control; cut enemy Army LOC; relieve
+capital/resource pressure; impede active objective; then
+nearest relevant enemy PC. Never remove a nonenemy
+marker without a printed instruction.
+8. Own Pc Loss
+Required friendly PC loss: choose a marker that changes
+neither state-control threshold nor a needed LOC; then
+farthest from current plan; if all harmful, preserve
+capital/Army supply before state control, then alphabetical.
+9. Pc Enemy Sw
+Evaluate printed SW alternative against legal current
+end-phase SW consequences of each available PC
+combination; choose the greater guaranteed gain, ties direct
+SW. Do not count hypothetical future moves as guaranteed.
+10. Fort
+Among legal sites: endangered capital; sole supply/river
+gateway whose loss exposes an Army/capital; threatened
+resource/open port; current defensive objective; then
+front-line space with largest adjacent enemy force. Do not
+place a fort where the card/OC requires LOC or no enemy
+occupation unless those gates pass.
+11. Naval Defense
+Legal port guarding capital/Army supply first, then Mississippi
+gateway, threatened open blockade port, current defensive
+objective. Rank equal sites by current legal Union assault
+access, then nearby Union infantry, then place name.
+12. Ironclad
+Apply target routine 11 but prefer a placement that actually
+denies Union naval control along a critical supply/crossing
+route. Trace forts/river rules before claiming an effect,
+including Aquia/Washington effects where applicable.
+13. Enemy Ironclad
+Legal enemy ironclad blocking capital/Army supply; then
+Mississippi control; then current naval objective; then
+greatest currently denied river reach; alphabetical tie.
+14. Naval Move
+Filter actual legal origins/routes/destinations and printed
+force limits. Immediate victory or capital rescue, then open a
+strategic river/coastal gateway, capture an undefended
+resource/port when legal, reinforce current plan, then
+protected landing for future objectives. Require the same
+battle safety test as land attacks and do not assume survival
+through gun-running.
+15. Naval Program
+Choose a legal enduring track option as stated on the
+card-specific guidance. Never increase past the current cap,
+including Foreign Intervention cap, and never take both
+options.
+16. Elite Army
+Legal current attack-plan Army, then threatened capital
+defender, then largest Army lacking an elite; higher
+commander offense for attack or defense for defense; respect
+actual marker availability and replacement/loss rules.
+17. Enemy Army Roster
+Eligible Army with the highest-rated vulnerable subordinate
+(offense+defense), then cavalry subordinate present, then
+more vulnerable subordinates, then nearest current plan.
+Randomly choose the actual victim as instructed.
+A HOUSE DIVIDED | For the People | Development 0.1.0 13
+18. Detached Enemy Cavalry
+Eligible cavalry brigade threatening capital/sole Army LOC,
+then undefended resource/current objective, then highest
+defense, then closest to objective. A title alone is not a legal
+target.
+19. Small Corps
+Use a legal printed-size infantry group with required
+command treatment, choose objective through the main bot
+operation ranking, and trace each actual Corps expenditure
+and response window. Do not automatically convert PC
+merely on entry.
+20. Command Change
+Evaluate only legally available replacements. Prefer relief
+producing at least one lower strategy rating or at least two
+greater relevant battle rating on current-plan Army; reject a
+change causing an immediate loss or leaving a capital
+without feasible defense. Pay every remaining
+political/promotion penalty. Ties lower strategy, greater
+relevant battle, higher political rating, alphabetical.
+21. Concentration
+Choose legal receiving general/Army and legal friendly rail
+sources whose transferred infantry leave donor
+capital/Army/gateway viable; use minimum transfers needed
+for the accepted attack, within printed source/range limits.
+Receiving space/geography and compulsory attempted
+attack obey4.51-4.52. Then use main movement policy; no
+second activation.
+22. Concentration Or Command
+Try a legal capital-saving/winning accepted concentration
+attack, then a beneficial legal target routine 20, then another
+accepted current-plan concentration, otherwise OC.
+23. Concentration Or Intercept
+Reserve for a safe important intercept when a visible enemy
+move can threaten capital/Army/active objective; otherwise
+accepted target routine 21. Each alternative uses its own
+actual timing and restrictions.
+24. Reaction Stop
+At a legal printed window: prevent immediate defeat/capital
+loss; prevent destruction of Army/resource; prevent sole
+Army LOC cut; stop an unfavorable battle at active objective;
+otherwise hold unless spending the card is more valuable
+than its next useful OC. Do not preview future dice or unseen
+cards.
+25. Reaction Intercept
+At a legal window: capital/Army/sole LOC rescue, then active
+objective. Intercept only if resulting public-information battle
+passes safety; track the single interception attempt allowed
+per enemy move even if a prior attempt failed. No
+pickup/drop during automatic two-space path.
+26. Reaction Naval Stop
+Apply target routine 24 to a move actually initiated by 3 OC
+only. Explicitly reject all event-initiated naval moves including
+Campaigns.
+27. Reaction Siege
+Actual battle with Confederate fort and a material possible
+CRT/winner change. Priority capital, Army, current objective,
+then largest immediate SW impact. Draw the printed
+replacement once after legal play.
+28. Reinforce Or Battle
+Faction-specific branch on #28; choose target routine 2 for
+Union or a relevant legal prebattle DRM for Confederate,
+never both.
+29. Battle Or Pc
+Use #105 before a consequential eligible
+enemy-Army-with-cavalry battle; otherwise legal cavalry PC
+through target routine 6. Neither alternative alters unrelated
+cavalry rules.
+30. Special Raid
+Within #111 exact reach and occupancy gates, prefer
+immediate legal resource/port destruction SW, then state
+threshold/LOC by target routine 6. Its Northeast Alabama
+exception belongs only to this card.
+31. Coastal Retake
+Select printed-associated ungarrisoned enemy coastal fort
+that reopens the most future blockade-runner chances, then
+protects current plan; transfer only the printed SP from its
+actual eligible port.
+32. St Marks
+Test current Florida state control and St. Marks control
+independently; apply the printed enduring port/placement
+event once and optional available fort, with no improvised
+substitutes.
+33. Shenandoah
+Test actual Union infantry occupation of all printed Valley
+spaces. Special destroyed markers deny the specified supply
+role; do not assume ordinary resource-destruction SW.
+34. Forced Relocation
+Confederate chooses among legally affected Armies and
+printed-eligible western destinations. Preserve Richmond
+defense with the retained Army; move the lower
+eastern-defensive-value Army to rescue a threatened
+western capital/Army/gateway, then current western plan.
+General/SP constituents remain governed by actual
+event/rules.
+A HOUSE DIVIDED | For the People | Development 0.1.0 14
+35. Forced Richmond
+For Confederate EC, first require a nonempty public Union
+hand count under 4.65 and an eligible non-default Union
+Army within four spaces of Richmond. Union chooses its
+eligible Army with greatest chance of reaching/capturing
+Richmond, then least exposure to its capital under the
+mandatory no-drop and approach restrictions. This is a
+compelled legal order, so ordinary safety veto cannot cancel
+it. Confederate must not select the Union Army unless actual
+rule grants that choice.
+36. Red River
+Select a legal OC action/movement using the real hand card
+and actual Grand Ecore condition. Achieve the objective if
+legal and strategically viable; otherwise incur printed
+penalty. No voluntary discard by Union and no extra OC plus
+event action.
+37. Special Ep
+Track qualifying Union victory while card held; first required
+own round overrides optional plans. On forced discard check
+condition. Last-card OC absent trigger; end-phase reshuffle
+on OC/discard.
+38. Special Fi
+Threshold and last/penultimate slot rule; When the EVENT
+purpose is reached, CSA prefers the eligible event, Union
+legally delays to try lowering threshold. Forced discard can
+trigger. Normal OC/discard reshuffle cleanup remains.
+39. Enemy Loss Or Cancel
+At a legal enemy-activation window apply target routine 24;
+on own Strategy round apply the card-specific attrition
+alternative to target routine 4. The alternatives are mutually
+exclusive and cannot be converted into a free reaction later.
+40. Random Hand
+Select uniformly from the actual nonempty opponent hand
+without viewing identities; discard selected card, then
+independently test any Special Event forced-discard
+condition. Ordinary next Strategy round remains, except the
+express Forward to Richmond sequence.
+41. Campaign
+Select the first useful legal force move through current
+objective/crisis policy. Fully resolve it, update public position,
+mark every moved SP/general/Army, then select a distinct
+useful eligible move. At most one ordinary naval move; a
+special Army naval move consumes the entire event. An
+interrupted force remains spent. Do not move pieces twice
+through transfer/pickup tricks.
+42. Cotton Branch
+Use the faction-specific branch on #26. Confederate
+destinations obey this actual card's printed port eligibility
+before target routine 2, rather than inheriting another card's
+open-port restriction; Union has the printed SW branch only.
+

@@ -1,0 +1,275 @@
+{
+  "scope": "Exact text, page geometry and72dpiRGBpixel parity of every copied page, plus bookmarks/count; cover visually reviewed separately",
+  "packet_sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498",
+  "packet_pages": 44,
+  "copied_pages_compared": 43,
+  "bookmarks_match": true,
+  "rows": [
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 1,
+      "packet_page": 2,
+      "render_sha256": "bb4a1b3d18ddfaa013b2cf9bd6b72b1277ecb66999be90e38f552192173af0df"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 2,
+      "packet_page": 3,
+      "render_sha256": "75b95718e88d654c8e99fbe9db522ecd4a49abbb328062c12b841bb1ffe605c0"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 3,
+      "packet_page": 4,
+      "render_sha256": "27b996328d600a60dea91838671b2e55893d79e624c1dd030ce8cc46817c5f2d"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 4,
+      "packet_page": 5,
+      "render_sha256": "d802a35727cd7c644b409f1d28a7ec20a8eecc7abba75b7b772fe1a087789077"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 5,
+      "packet_page": 6,
+      "render_sha256": "5af6bfb9dab495d9d74429af00d26578d0bc89d56afaa83415b10a7164c3dd3e"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 6,
+      "packet_page": 7,
+      "render_sha256": "66c172f663b1826f6eb68d57b18c287282144521dd669822d3bab65ef4aa9b39"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 7,
+      "packet_page": 8,
+      "render_sha256": "3b02cbd23996838c343d8ee410c954d3880a67767f3efe2f6d531cc8024aff5f"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 8,
+      "packet_page": 9,
+      "render_sha256": "1c1cf0a03b7f91c822ba8f85644ae8703dc818a256e70fd4ac0b60a21a0845a8"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 9,
+      "packet_page": 10,
+      "render_sha256": "c132b255b0d114681bb100fc912422fd100d8464737a211ae7be86f5c6268f78"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 10,
+      "packet_page": 11,
+      "render_sha256": "a7df6f21965e3aa50f6fc55a53873987200d65f1df854a396ed775e927078128"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 11,
+      "packet_page": 12,
+      "render_sha256": "223b2fff8afeff2d825baa2c3dc23d1ac34ea0756049183c85f54f6695db6174"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 12,
+      "packet_page": 13,
+      "render_sha256": "7b2f7af381071674269ef64214a0a15be73348e7ad4b99b4a754010a702a53fc"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 13,
+      "packet_page": 14,
+      "render_sha256": "fe8e2548a2e58cdf92c69d92b74b62bf853a0bd425decc70b41546f8240a7193"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 14,
+      "packet_page": 15,
+      "render_sha256": "f6a8d014a3cf443b4eb14a93e9cdf42d61f468bf30bb10c5f471ebe7938dbe02"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 15,
+      "packet_page": 16,
+      "render_sha256": "f9aa3658200dd1939be544f1f43d1beeb2ff4b6cb3d1bba225a7065348b128f0"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 16,
+      "packet_page": 17,
+      "render_sha256": "90b8f8c2f325eed2add9a5df20cdb7e0cebbdac739f209da3d692c4ab1a9a9bc"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 17,
+      "packet_page": 18,
+      "render_sha256": "415c972506272c94ba247034a435cbe549243ab9186a09478f14d69902358233"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 18,
+      "packet_page": 19,
+      "render_sha256": "fd267cdc68aafb12b446e9e767a03ad679423587ca87534caa28bfe3f1d0a8bc"
+    },
+    {
+      "component": "For_the_People_Bot_Rules.pdf",
+      "original_page": 19,
+      "packet_page": 20,
+      "render_sha256": "5873f273149b2f1709c8e3653a83c84a3b31a8bf1a16e36f91a33dc54fceb693"
+    },
+    {
+      "component": "For_the_People_Union_Dispatches.pdf",
+      "original_page": 1,
+      "packet_page": 21,
+      "render_sha256": "6626787deb6b4a0044c26ce4d4ac8b28c460e396169ceec29ac5bb4134c8ed62"
+    },
+    {
+      "component": "For_the_People_Union_Dispatches.pdf",
+      "original_page": 2,
+      "packet_page": 22,
+      "render_sha256": "3cd696bd940f8c933a14d7a9bfc42c5d821b0e34afa3b7d063bee69ee61827b9"
+    },
+    {
+      "component": "For_the_People_Union_Dispatches.pdf",
+      "original_page": 3,
+      "packet_page": 23,
+      "render_sha256": "7c6a5a56ce6ca99f18a5ae422f38662961f333255972248be48e749187a01c24"
+    },
+    {
+      "component": "For_the_People_Confederate_Dispatches.pdf",
+      "original_page": 1,
+      "packet_page": 24,
+      "render_sha256": "57405931c458aea67c5ed0c5175735afbd655458f8499ec865eff0229da9ae4d"
+    },
+    {
+      "component": "For_the_People_Confederate_Dispatches.pdf",
+      "original_page": 2,
+      "packet_page": 25,
+      "render_sha256": "d84ad42baf50caf3522a1d664ee53b746f5adf221eb6650b58060d2ac596913c"
+    },
+    {
+      "component": "For_the_People_Confederate_Dispatches.pdf",
+      "original_page": 3,
+      "packet_page": 26,
+      "render_sha256": "5cfab3043242bfced0b4ddbafa2f715b2504bc346f0a7d9aa1d1ac0d5b1f6fe7"
+    },
+    {
+      "component": "For_the_People_Quick_Reference.pdf",
+      "original_page": 1,
+      "packet_page": 27,
+      "render_sha256": "01a010ed231891426e654206c5ddba8e31861aef8bf06d02e3c26a8194f3a298"
+    },
+    {
+      "component": "For_the_People_Battle_Aid.pdf",
+      "original_page": 1,
+      "packet_page": 28,
+      "render_sha256": "3e5f326a7d784b618de2917a3de7457dfa26d3d9713ce30923b0c03b0a37446f"
+    },
+    {
+      "component": "For_the_People_Battle_Aid.pdf",
+      "original_page": 2,
+      "packet_page": 29,
+      "render_sha256": "a605f765591c6f03005202abbeecb4895c85f8baebe83cd58db8c8d3c8617d24"
+    },
+    {
+      "component": "For_the_People_Battle_Aid.pdf",
+      "original_page": 3,
+      "packet_page": 30,
+      "render_sha256": "b381cee826e23c4ece1feec6afc816bc155764a092639dccccd068a484c9df4d"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 1,
+      "packet_page": 31,
+      "render_sha256": "131489801d0bc84f907435ed59e306cb36d90204a07f6c70bac961c2b4a63d09"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 2,
+      "packet_page": 32,
+      "render_sha256": "af7749dc782e5fcf70f36744297914d83ce3cf9a1d367c7f81d5e38f4c9d98e5"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 3,
+      "packet_page": 33,
+      "render_sha256": "21e96e7a743b4bd552d3a39772f93281721308c2d99aec35e3cee49b43bfc66b"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 4,
+      "packet_page": 34,
+      "render_sha256": "81109f561baeb216b44c786488d126880f775a4d753acfe07d18e2e6600a3b90"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 5,
+      "packet_page": 35,
+      "render_sha256": "2cedcc1e3e7616453522e245b7433bd42a23141b9766aace987b17c35d2a3635"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 6,
+      "packet_page": 36,
+      "render_sha256": "040020f9e6cf82a1f81e2a2760c25ba821791906bbccae7b94a767c6254c93b8"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 7,
+      "packet_page": 37,
+      "render_sha256": "5bbeb92c257f8c21210cfa229f9b60a9fbd4f405e1a560dcde1db1c8aded7315"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 8,
+      "packet_page": 38,
+      "render_sha256": "8751c1eb81e5a97acd2c28384f237e38f20bc7af7da7b64d20139dd8fae11fba"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 9,
+      "packet_page": 39,
+      "render_sha256": "6ae791aae61608a34556ca110f8e4e655ab066b05bdaa2520ecef22d50065d90"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 10,
+      "packet_page": 40,
+      "render_sha256": "f71e461731f6b04ed3167a248dfe52ee435289b67b180dcbc3b80d574b53592d"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 11,
+      "packet_page": 41,
+      "render_sha256": "950a0545ee41137910ef3340e488cc5ea7ff609fdfe04adba03faf92bf11e0ab"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 12,
+      "packet_page": 42,
+      "render_sha256": "b47b731267ad29aae38c3873e2723d0b0b030d366742efdd1cec9adc074fc47f"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 13,
+      "packet_page": 43,
+      "render_sha256": "8928363006621f56a0a4d406d3c994fbabc27c07e90eba07349a0f49c5f5b88d"
+    },
+    {
+      "component": "For_the_People_Event_Guide.pdf",
+      "original_page": 14,
+      "packet_page": 44,
+      "render_sha256": "2a0832e5ee7cb2ccf4e8e45425f1fedbbc5a7fd5450e2fa6d6f4e3d2d265dbe1"
+    }
+  ],
+  "source_hashes": {
+    "For_the_People_Bot_Rules.pdf": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+    "For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+    "For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "For_the_People_Quick_Reference.pdf": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+    "For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "For_the_People_Event_Guide.pdf": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f"
+  }
+}

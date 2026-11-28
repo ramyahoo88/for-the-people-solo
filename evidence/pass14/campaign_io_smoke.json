@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "Real PTY stdin pause, public-file selection and recorded-prefix restart; no game/physical/browser test",
+  "fresh_operator_handshakes": 1,
+  "same_choice_restart_replays": 1,
+  "complete_games": 0,
+  "source_sha256": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee"
+}

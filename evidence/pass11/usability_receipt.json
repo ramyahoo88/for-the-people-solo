@@ -1,0 +1,59 @@
+{
+  "scope": "Independent documentary cold-start and interruption audit; no game, physical playtest, native browser or timing study",
+  "walkthroughs": 5,
+  "confirmed_findings": [
+    {
+      "id": "U11-01",
+      "severity": "Medium documentary rules ambiguity",
+      "file": "docs/FORCE_PROCEDURE.md",
+      "line": 116,
+      "pdf_page": 11,
+      "expected_source": "GMT2024 6.81 p29 and official example p7",
+      "observed": "Shared screen has unqualified ungarrisoned-fort no-roll sentence, despite explicit NAVAL/CAMPAIGN application",
+      "witness": {
+        "union_sp_before": 2,
+        "fort_defense_sp": 0,
+        "union_final_drm": 4,
+        "confederate_final_drm": 2,
+        "union_die": 1,
+        "confederate_die": 2,
+        "union_sp_after_actual_crt": 1,
+        "union_sp_after_literal_omitted_crt": 2
+      },
+      "independence": "6.81 rendered original inspected; official example checked; other battle-aid wording compared",
+      "production_modified": false
+    }
+  ],
+  "optional_metadata_ambiguities": 1,
+  "full_campaigns": 0,
+  "physical_playtests": 0,
+  "browser_runs": 0,
+  "rng_seed": null,
+  "new_rolls": 0,
+  "hashes": {
+    "output/For_the_People_Bot_Rules.pdf": "7c972c959adc4ad772ce49e2631c23bf0456ca11892dbffb3b5a846cff561480",
+    "output/For_the_People_Quick_Reference.pdf": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+    "output/For_the_People_Event_Guide.pdf": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+    "output/For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "output/For_the_People_Dispatch_Helper.html": "0a64fad2aeb5d32b7d4e6602956b59925f106e7fac359247467bb9ddeec95728",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "5c9210546428e744ddeae01b87673ab358775bc2d416648663e5e52cdbcbbbb7",
+    "docs/REACTIONS.md": "344c28a66c445f16bb974bc6cd42949bf6457d0b65dccbe10b441b497c1039df",
+    "docs/BATTLE_AID.md": "33573d1c0b270b8804331898a3edd7fd87876c881c0cbf4ccf5a5e22d3e0ebcc",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "walkthrough_observations": [
+    "normal hand and separate setup/normal Dispatch",
+    "selection-inclusive objective expiry and explicit manual clock",
+    "Campaign canceled components used and no submove Dispatch",
+    "real response payment/printed130replacement/no extra activation",
+    "useful eligible event before permitted discard"
+  ],
+  "limits": [
+    "Documentary instruction trace, not independent move generator or legality proof",
+    "Pass07/pass09 fixtures referenced, not rerun or counted as new tests",
+    "Commercial source crop retained locally but excluded from project ZIP"
+  ],
+  "hash_provenance": "Baseline production bytes read during initial audit; baseline hashes recovered from retained pass10/v11 archive because root applied the confirmed fix before the receipt was serialized."
+}

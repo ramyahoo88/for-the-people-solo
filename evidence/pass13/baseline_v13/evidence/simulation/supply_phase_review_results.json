@@ -1,0 +1,19 @@
+{
+  "scope": "Independent supply/endphase source fixtures and atomic integration; no played game or fullphaseengine",
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "source_stable_during_run": true,
+  "source_sha256": {
+    "src/simulation/state.py": "425ca7d89ea945438ea726660fc80b5863c0d062d08ed39617a4304bb3623a88",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "6f8924b7880daf9708aba96db065f4f2c00d15541e59c9ad46b4a91d3c2d56af",
+    "src/simulation/phases.py": "2a7db1c6e4a266f6dc9d676380a5f940083b5db9c7b0308182d95047716d3e73",
+    "evidence/simulation/supply_phase_review_assertions.py": "771b5ad50c44a2438b6e2d811731bb858246c8f62a008cff36cf812e25a0d95e"
+  },
+  "results": "test_actual_infantry_chain_reaches_fixed_point (__main__.IndependentSupplyPhaseContracts.test_actual_infantry_chain_reaches_fixed_point) ... ok\ntest_actual_supply_witness_and_private_identity_independence (__main__.IndependentSupplyPhaseContracts.test_actual_supply_witness_and_private_identity_independence) ... ok\ntest_cavalry_loss_consequence_blocks_instead_of_assuming_a_choice (__main__.IndependentSupplyPhaseContracts.test_cavalry_loss_consequence_blocks_instead_of_assuming_a_choice) ... ok\ntest_cavalry_removal_opens_dependent_infantry_conversion (__main__.IndependentSupplyPhaseContracts.test_cavalry_removal_opens_dependent_infantry_conversion) ... ok\ntest_controlled_dual_river_coastal_new_orleans_has_actual_sea_source (__main__.IndependentSupplyPhaseContracts.test_controlled_dual_river_coastal_new_orleans_has_actual_sea_source) ... ok\ntest_declared_resource_cannot_be_overridden_to_zero (__main__.IndependentSupplyPhaseContracts.test_declared_resource_cannot_be_overridden_to_zero) ... ok\ntest_fall_guilt_and_weariness_use_real_direction_and_checkpoint (__main__.IndependentSupplyPhaseContracts.test_fall_guilt_and_weariness_use_real_direction_and_checkpoint) ... ok\ntest_material_confederate_monroe_forage_ruling_is_explicit (__main__.IndependentSupplyPhaseContracts.test_material_confederate_monroe_forage_ruling_is_explicit) ... ok\ntest_material_unknown_attrition_rolls_back_previous_losses (__main__.IndependentSupplyPhaseContracts.test_material_unknown_attrition_rolls_back_previous_losses) ... ok\ntest_missing_guard_edge_does_not_make_mobile_unguarded (__main__.IndependentSupplyPhaseContracts.test_missing_guard_edge_does_not_make_mobile_unguarded) ... ok\ntest_missing_port_classification_cannot_create_free_sea_source (__main__.IndependentSupplyPhaseContracts.test_missing_port_classification_cannot_create_free_sea_source) ... ok\ntest_official_isolated_washington_seven_loses_two_then_one (__main__.IndependentSupplyPhaseContracts.test_official_isolated_washington_seven_loses_two_then_one) ... ok\ntest_pc_checkpoint_stops_before_later_steps (__main__.IndependentSupplyPhaseContracts.test_pc_checkpoint_stops_before_later_steps) ... ok\ntest_real_nashville_and_fisher_sw_apply_once (__main__.IndependentSupplyPhaseContracts.test_real_nashville_and_fisher_sw_apply_once) ... ok\ntest_three_sp_unknown_loc_is_immaterial_not_false_supply (__main__.IndependentSupplyPhaseContracts.test_three_sp_unknown_loc_is_immaterial_not_false_supply) ... ok\ntest_unknown_pc_dependency_rolls_back_certain_fort_sw (__main__.IndependentSupplyPhaseContracts.test_unknown_pc_dependency_rolls_back_certain_fort_sw) ... ok\ntest_unregistered_step_two_cannot_be_skipped (__main__.IndependentSupplyPhaseContracts.test_unregistered_step_two_cannot_be_skipped) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.519s\n\nOK\n",
+  "completed_games": 0,
+  "full_campaigns": 0,
+  "physical_trials": 0
+}

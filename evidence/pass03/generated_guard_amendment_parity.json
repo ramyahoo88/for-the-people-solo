@@ -1,0 +1,8 @@
+{
+  "scope": "Freshprocessrerunafterguard-onlychanges; inspecteddevelopmentseeds, notfreshholdout",
+  "identical_turn_records": {
+    "generated_turn_32001.json": true,
+    "generated_turn_32002.json": true
+  },
+  "current_policy_sha256": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566"
+}

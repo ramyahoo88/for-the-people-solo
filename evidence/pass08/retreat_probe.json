@@ -1,0 +1,63 @@
+{
+  "scope": "One source-stipulated postbattle retreat priority5 decision plus three categorical controls; not map/retreat engine or games",
+  "source_position": "Nashville CSA Army1; Union attacked from BowlingGreen; Murfreesboro Unionoccupied. Clarksville and Franklin UnionPC/CSA2SP supplied; Clarksville has a second CSA Army. Dover CSAfort denies Unionnavcontrol. Both exits trace to a declared valid CSA ultimate-network via Dover-McKenzie-Humboldt-Memphis; Memphis also has a legally open friendly connection to another unspent resource, Atlanta, satisfying8.2. Human ownership and all outer facts externally checked.",
+  "date": "Summer1863 Strategy-phase postbattle retreat",
+  "Union_SW": {
+    "value": 100,
+    "direction": "+"
+  },
+  "CSA_initial_SW": {
+    "value": 13,
+    "direction": "-"
+  },
+  "both_CSA_commanders_political": 8,
+  "actual_merge_SW_states": [
+    {
+      "value": 13,
+      "direction": "-"
+    },
+    {
+      "value": 8,
+      "direction": "-"
+    },
+    {
+      "value": 0,
+      "direction": "-"
+    }
+  ],
+  "options": [
+    {
+      "space": "Clarksville TN",
+      "priority": 5,
+      "supply_harm": 0,
+      "objective_distance": 1,
+      "certified_immediate_win": true
+    },
+    {
+      "space": "Franklin TN",
+      "priority": 5,
+      "supply_harm": 0,
+      "objective_distance": 1,
+      "certified_immediate_win": false
+    }
+  ],
+  "old_supply_objective_name_choice": "Franklin TN",
+  "proposed_actual_win_first_choice": "Clarksville TN",
+  "controls": [
+    "Lowerprioritywinningdestination cannot override highestlegalpriority",
+    "Humanvictor ownership preserved",
+    "No-win ordinary case retainsoldtie"
+  ],
+  "limits": [
+    "Baseline supplied equal supply/objective assessments, not proof every operator will read them identically",
+    "Army merger includes normal5SW plus removedcommander8 under5.24; choice of Armyremoved doesnotchangecharge",
+    "Victory atCSA0 stops game atactual17.21 timing; no postvictorySPsequence execution claimed",
+    "No complete battlebranch/history/fullmap generated"
+  ],
+  "source_hashes": {
+    "scripts/pass08_retreat_probe.py": "e791594a5169c58de0bbfd41e5b96d7985780fffcc10dae18279e9ad8cf52bb2",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e"
+  }
+}

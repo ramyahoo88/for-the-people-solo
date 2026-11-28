@@ -1,0 +1,151 @@
+{
+  "scope": "Targeted postfix only; preserves the earlier frozen 33-page review receipt.",
+  "visually_reviewed_current_pages": {
+    "For_the_People_Bot_Rules.pdf": [
+      2,
+      3,
+      4
+    ],
+    "For_the_People_Event_Guide.pdf": [
+      1
+    ],
+    "For_the_People_Quick_Reference.pdf": [
+      1
+    ]
+  },
+  "current_book_guide_pages_pixel_identical_to_frozen": 29,
+  "pixel_comparison_receipt": "evidence/pass09/layout_postfix_comparison.json",
+  "source_sha256": {
+    "output/For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "output/For_the_People_Bot_Rules.pdf": "286e32e079028bcb18244552bcf11140e8cea99073de547cf47dc0661b17f75b",
+    "output/For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "output/For_the_People_Event_Guide.pdf": "911aa8675ffe5f1fcb10049a4cf2de4a82637dd7a5c994aad15ab8f858e9c58b",
+    "output/For_the_People_Print_and_Play.pdf": "b1730ff4ce033aee5acbb0799dde2a76c5d597095c6199e0005c52ea6a0149ff",
+    "output/For_the_People_Quick_Reference.pdf": "429785670e04106ec6739612ff96d8e9100da399cfe432334b3541e447d88778",
+    "output/For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+    "output/For_the_People_Dispatch_Helper.html": "358dd11bdc95338724d2e7a7226bb7287b381932e02f1c579e299241f692ca00",
+    "docs/DESIGN_SPECIFICATION.md": "ca4c77641721425991e33af000e5da10d1b1e0e12cf71da9d1297900e3d89283",
+    "docs/QUICK_REFERENCE.md": "741edf2064cffb4533071bbc20e4cbda5f5cb69620c8090d7ba6590c17da2b51",
+    "data/event_policy.json": "1a4b2c20b159322494731d39c6f0603171fa9e0cb114cca27fe3f8ef66ba95a2",
+    "scripts/build_helper.py": "0842189da358f23fca04a03587e0114e69bf5651e0a13ab70cbc28d8c43de2f3"
+  },
+  "checks": [
+    {
+      "name": "page_counts_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "main_fallback_ordinary_event_before_discard",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quick_fallback_ordinary_event_before_discard",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "row4_canonical_ranking_order",
+      "pass": true,
+      "detail": " | 1 OPS | Both Normal bot Strategy round. Use against an eligible enemy Army with at least two subordinate generals, counting cavalry generals. Rank by its highest vulnerable subordinate offense+defense, then cavalry subordinate present, then more vulnerable subordinates, then proximity to the active objective; use global Dispatch ties afterward. Randomly determine the actual victim as instructed. Use target routine 17. "
+    },
+    {
+      "name": "routine17_unchanged_ranking",
+      "pass": true,
+      "detail": " Eligible Army with the highest-rated vulnerable subordinate (offense+defense), then cavalry subordinate present, then more vulnerable subordinates, then nearest current plan. Randomly choose the actual victim as instructed."
+    },
+    {
+      "name": "helper_reference_explicit_fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "helper_card4_matches_canonical_guidance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "book_2: body/page geometry",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_3: body/page geometry",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "book_4: body/page geometry",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "guide_1: body/page geometry",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "quick_1: body/page geometry",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "packet_3: changed component text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_3: changed component pixels",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_4: changed component text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_4: changed component pixels",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_5: changed component text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_5: changed component pixels",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_31: changed component text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_31: changed component pixels",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_27: changed component text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_27: changed component pixels",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "packet_bookmarks_unchanged",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "passed": true,
+  "new_confirmed_defects": []
+}

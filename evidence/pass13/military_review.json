@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-25T22:07:08.737131+00:00",
+  "passed": true,
+  "methods_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "research/pass13_military_review.py": "294075bf161a7fa3ec64674dbda1d52a9641a7f4da229ce358e0b012a0d05fea"
+  },
+  "scope": "Independent constructed-position military/Campaign contracts; no completed game or strength claim",
+  "completed_games": 0
+}

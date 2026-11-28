@@ -1,0 +1,267 @@
+{
+  "review": "pass22 static 1861 ending source audit",
+  "review_status": "frozen_read_only_source_review",
+  "scope": "Static sources and existing test definitions only; no actual state or ending adjudication",
+  "official_source": {
+    "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+    "pdf_profile_digest_matches": true,
+    "pdf_pages_read": {
+      "11": {
+        "layout_text_sha256": "0e07e66030560770b92f2e2c65d2ce2168f6b485a23f150787b7d0bb4b1fc327",
+        "characters": 8955
+      },
+      "12": {
+        "layout_text_sha256": "95d1ad7501574a7b6df991a2a6ae459d3885ef8a78bc99db75d8425dc1ffaebd",
+        "characters": 7627
+      },
+      "39": {
+        "layout_text_sha256": "02591a7a983b59b6b776376e6b1fe7de7198aadde2627f30d4e4caaee652aa7e",
+        "characters": 8348
+      },
+      "40": {
+        "layout_text_sha256": "df4757117eb7b871a6df408fa2abc2bd983f60a9508b09181383d55247f326d6",
+        "characters": 6599
+      },
+      "41": {
+        "layout_text_sha256": "8777115c459c9c9a7b0e931c35761e0d144eccd6524c91c8516315f7a46b998c",
+        "characters": 8521
+      },
+      "44": {
+        "layout_text_sha256": "2e6e4b7e4e9da72d295479f847ee78dbaa83a84f04bbc0271d4b4e9ebeb8bf51",
+        "characters": 7665
+      },
+      "45": {
+        "layout_text_sha256": "b26b67e294312bec8990ffcdedddbca04564827cbba9bd2e287d2d641f27e1b4",
+        "characters": 9152
+      }
+    },
+    "layout_line_anchors": {
+      "3.42 POLITICAL CONTROL DETERMINATION": 746,
+      "3.6 End of Turn": 775,
+      "12.1.3 BORDER STATES": 2658,
+      "12.1.4 STATE CONTROL VALUES": 2677,
+      "12.4 Impact of Changing Fortunes of War": 2733,
+      "12.9 Union War Weariness": 2744,
+      "13.1 Setup": 2824,
+      "13.2 1861 Victory Conditions": 2827,
+      "17.2 Automatic Campaign Game Victory": 3066,
+      "17.21 STRATEGIC WILL": 3067,
+      "17.22 CONFEDERATE RESOURCES": 3087,
+      "17.3 Winning the Campaign Game": 3091
+    }
+  },
+  "source_manifest": {
+    "research/official_rules_2024.pdf": {
+      "sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+      "bytes": 5598100
+    },
+    "research/rules_2024_layout.txt": {
+      "sha256": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+      "bytes": 375504
+    },
+    "data/rules_profile.json": {
+      "sha256": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+      "bytes": 3804
+    },
+    "src/phase_math.py": {
+      "sha256": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+      "bytes": 4924
+    },
+    "src/simulation/victory.py": {
+      "sha256": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+      "bytes": 4704
+    },
+    "src/simulation/turns.py": {
+      "sha256": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+      "bytes": 15472
+    },
+    "src/simulation/phases.py": {
+      "sha256": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+      "bytes": 17605
+    },
+    "src/simulation/state_control.py": {
+      "sha256": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+      "bytes": 9748
+    },
+    "src/simulation/administration.py": {
+      "sha256": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+      "bytes": 11983
+    },
+    "src/simulation/state.py": {
+      "sha256": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+      "bytes": 37799
+    },
+    "src/simulation/services.py": {
+      "sha256": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+      "bytes": 22031
+    },
+    "tests/simulation/test_victory.py": {
+      "sha256": "3d45d9300488328b500a8bdf3128bb045d02e5a0d4f67e4104f6007918735d2d",
+      "bytes": 3608
+    },
+    "tests/simulation/test_administration.py": {
+      "sha256": "ae5489b4defdc545579501dce5904893cfa41bd9c81aa8582b7a4a315140edbb",
+      "bytes": 11950
+    },
+    "tests/simulation/test_state_turns.py": {
+      "sha256": "7b0f62d4566f41a233d2131e78e09f9f60adbad6e673b04a0d5407cc9cb29f0b",
+      "bytes": 26014
+    },
+    "tests/simulation/test_state_control.py": {
+      "sha256": "13cef5677770b10e00d0e3f137e3fe23fa2ca531f23ea0b2fdedd717c9c904b4",
+      "bytes": 12010
+    },
+    "tests/simulation/test_phases.py": {
+      "sha256": "c81db7686baa2da7a9491364293373c2f8e44db0c16b6b4d2df51a8ad43655df",
+      "bytes": 14898
+    },
+    "tests/simulation/test_events.py": {
+      "sha256": "278284d8acd9f91e6d427741871bcff4070cf9f990a2cc9e86777f10e2344c05",
+      "bytes": 9269
+    }
+  },
+  "receipt_script_sha256": "4c7c05f2dc99d764bc240937e489f4c97d2b5a4aa26fbbd5741257874383378a",
+  "static_checks": [
+    {
+      "name": "Official PDF matches declared rules-profile digest",
+      "source": "data/rules_profile.json",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Union predicate: all three Border States OR Confederate SW strictly below80",
+      "source": "src/simulation/victory.py:43",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Confederate predicate: Missouri and Kentucky OR Union SW strictly below85",
+      "source": "src/simulation/victory.py:44",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Simultaneous scenario predicates raise ScoringAmbiguity before either winner return",
+      "source": "src/simulation/victory.py:45-50",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Neither scenario predicate returns a draw",
+      "source": "src/simulation/victory.py:51",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Political sequence finishes occupation, state, weariness and attrition before turn_end",
+      "source": "src/simulation/turns.py:47",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Short-scenario turn_end uses turn3 gate and scenario scorer",
+      "source": "src/simulation/administration.py:196-206",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Driver cannot advance unended short scenario beyond Fall1861",
+      "source": "src/simulation/turns.py:268-269",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "World terminal validator independently limits13.2 to turn3/turn_end and rejects simultaneous predicates",
+      "source": "src/simulation/state.py:374-383",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Political automatic checkpoint is explicitly scoped to campaign",
+      "source": "src/simulation/phases.py:70-72",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Fall weariness and conditional EP guilt use actual SW transaction handler",
+      "source": "src/simulation/phases.py:220-224",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "State-control resolution consults first-control history and records newly gained control",
+      "source": "src/simulation/state_control.py:112-127",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Public view exposes ending arithmetic and permanent-control/destruction histories",
+      "source": "src/simulation/state.py:327-355",
+      "status": "present_in_static_source"
+    },
+    {
+      "name": "Services registers state-control and actual turn_end handler",
+      "source": "src/simulation/services.py:319-333",
+      "status": "present_in_static_source"
+    }
+  ],
+  "existing_test_definitions_inspected_not_executed": {
+    "tests/simulation/test_victory.py": [
+      "test_1861_exact_sw_thresholds_are_strict",
+      "test_1861_union_needs_all_three_states_csa_needs_two",
+      "test_simultaneous_scenario_conditions_block_instead_of_fake_draw",
+      "test_simultaneous_campaign_zero_goes_union",
+      "test_two_to_one_requires_strictly_greater_at_actual_turn_end"
+    ],
+    "tests/simulation/test_administration.py": [
+      "test_1861_scoring_actual_fall_only_and_true_draw",
+      "test_1861_simultaneous_conditions_block_atomic"
+    ],
+    "tests/simulation/test_state_turns.py": [
+      "test_source_1861_terminal_predicate_and_simultaneous_ambiguity",
+      "test_bare_terminal_flag_or_false_result_is_atomic_rejection",
+      "test_unadjudicated_campaign_zero_blocks_next_normal_card_centrally"
+    ],
+    "tests/simulation/test_state_control.py": [
+      "test_first_union_border_control_gains_only_own_value_and_records_history",
+      "test_union_first_border_never_reverts_when_opponent_gets_markers",
+      "test_csa_first_later_union_conversion_gains_and_loses_value_without_refill",
+      "test_step_two_order_projects_known_fall_tail"
+    ],
+    "tests/simulation/test_phases.py": [
+      "test_fall_weariness_and_ep_guilt_use_real_direction",
+      "test_campaign_weariness_zero_does_not_continue_into_attrition"
+    ]
+  },
+  "runtime_game_execution": false,
+  "test_execution": false,
+  "actual_play_state_or_journal_read": false,
+  "hidden_hand_actor_plan_or_random_state_read": false,
+  "production_or_test_modifications": false,
+  "adjudication": {
+    "scenario_section": "13.2;13.1 is setup",
+    "endpoint": "Actual conclusion of Fall1861 after completed mandatory phases including attrition",
+    "union": "MO+KY+WV state control OR Confederate SW<80",
+    "confederate": "MO+KY state control OR Union SW<85",
+    "neither": "draw",
+    "both": "unresolved official precedence; existing code blocks",
+    "current_outcome": "not assessed",
+    "short_scenario_17_2_applicability": "Source-profile question: general3.6 reference versus Campaign-specific17.2 heading; current implementation excludes Campaign automatic results from named1861 profile"
+  },
+  "findings": [
+    {
+      "severity": "documentation",
+      "finding": "Use13.2 for1861 ending;13.1 is setup",
+      "implementation_fix_required": false
+    },
+    {
+      "severity": "conditional_source_question",
+      "finding": "Do not silently transfer17.21 simultaneous-zero Union precedence into13.2 simultaneous scenario conditions",
+      "implementation_fix_required": false
+    },
+    {
+      "severity": "conditional_profile_question",
+      "finding": "Record explicit17.2 applicability scope before a material short-scenario automatic-condition case; no unsupported profile change in this review",
+      "implementation_fix_required": false
+    },
+    {
+      "severity": "known_out_of_scope_integration_limit",
+      "finding": "WorldState17.22 terminal and full17.3 terminal adapters remain blocked; these are not13.2 predicate requirements",
+      "implementation_fix_required": false
+    }
+  ],
+  "confirmed_implementation_blocker_for_narrow_13_2_endpoint": null,
+  "limitations": [
+    "Static inspection and AST checks do not execute or establish legal play, preceding phases, supply, resource or port status",
+    "Source/test definitions may change after this manifest; rebind review if relevant hashes change",
+    "No new balance, game-completion or test-pass claim is made"
+  ]
+}

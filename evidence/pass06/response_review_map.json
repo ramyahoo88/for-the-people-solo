@@ -1,0 +1,26 @@
+{
+  "source_member": "images/FTP map-2014C BR.png",
+  "source_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "full_size": [
+    6800,
+    5296
+  ],
+  "inspected_crop": [
+    2560,
+    1420,
+    3440,
+    2050
+  ],
+  "detail_crop_relative_to_first_crop": [
+    300,
+    225,
+    450,
+    325
+  ],
+  "observed_connections": [
+    "Clarksville TN-Nashville TN: direct black railroad with perpendicular ticks, separate from blue Cumberland River",
+    "Nashville TN-Murfreesboro TN: direct black railroad with perpendicular ticks"
+  ],
+  "independent_rule_crosscheck": "2024 rules5.26 example explicitly moves Army BowlingGreen\u2192Clarksville\u2192Nashville",
+  "limit": "Two manually inspected connections, not a general graph or all-route proof"
+}

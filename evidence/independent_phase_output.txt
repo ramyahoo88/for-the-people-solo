@@ -1,0 +1,11 @@
+test_arithmetic_never_clamps_or_invents_victory (__main__.IndependentPhaseReview.test_arithmetic_never_clamps_or_invents_victory) ... ok
+test_forage_at_seven_after_normal_uses_two (__main__.IndependentPhaseReview.test_forage_at_seven_after_normal_uses_two) ... ok
+test_forage_at_six_after_normal_uses_one_not_two (__main__.IndependentPhaseReview.test_forage_at_six_after_normal_uses_one_not_two) ... ok
+test_force_identity_is_not_inferred_from_numeric_strength (__main__.IndependentPhaseReview.test_force_identity_is_not_inferred_from_numeric_strength) ... ok
+test_fort_bonus_after_new_resource_has_no_second_direction_flip (__main__.IndependentPhaseReview.test_fort_bonus_after_new_resource_has_no_second_direction_flip) ... ok
+test_same_step_order_is_preserved_not_sorted (__main__.IndependentPhaseReview.test_same_step_order_is_preserved_not_sorted) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

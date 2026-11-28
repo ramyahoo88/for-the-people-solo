@@ -1,0 +1,7 @@
+{
+  "side": "CSA",
+  "public_view_hash": "d16609e3fefd030b09159fd0814d665403bf2cb3229d1a56c82be05053d7a3ca",
+  "phase": "general_reveal",
+  "phase_choices": {},
+  "reason": "Mandatory simultaneous reveal after both factions committed all blind destinations. No new choice, movement, Army creation or Strategy deal."
+}

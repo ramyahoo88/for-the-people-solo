@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-11-25T18:37:15.314509+00:00",
+  "passed": true,
+  "checks": {
+    "27acceptedrecords": true,
+    "27exactreplay": true,
+    "139testedmaterialfilesunchanged": true,
+    "evidence/pass16/operator_review_actual25_verification.json": true,
+    "evidence/pass16/operator_review_actual27_verification.json": true,
+    "evidence/pass16/union_followthrough_summary.json": true,
+    "evidence/pass18/USA007_preplan_seal.json": true
+  },
+  "unit_methods_reused_at_unchanged_source": 711,
+  "new_unit_run": false,
+  "accepted_records": 27,
+  "normal_plays": 12,
+  "complete_games": 0,
+  "actual_new_contracts": [
+    36,
+    56,
+    36
+  ],
+  "USA007": "preplan46contractsonly,notexecuted",
+  "scope": "Currentcheckpoint/sourceparity/receiptchecks; no newgamesorbroadsuitererun; exact711cleanverificationremainsPass15atitscandidatehash"
+}

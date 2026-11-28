@@ -1,0 +1,20 @@
+{
+  "side": "CSA",
+  "public_view_hash": "1c139a7de3c7455fa1d1e6caac24e244ca568c9d092e8207713216c21edb30e7",
+  "kind": "initiative",
+  "first_side": "USA",
+  "policy_reason": "The actual Confederate Summer hand is [49,27,63,115,50]. None is a Major or Minor Campaign card. Rule 3.31 therefore requires the Union to proceed first; there is no legal Campaign EC to commit for a Confederate first play. This is not a convenience choice or a normal action. No Strategy card is spent and no Dispatch is revealed for initiative.",
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash 1c139a7de3c7455fa1d1e6caac24e244ca568c9d092e8207713216c21edb30e7: turn 2, initiative, current_side null, own_hand [49,27,63,115,50], opposing card count 5. The explicit initiative request authorizes this phase choice.",
+    "own_card_identities": {
+      "49": "Commerce Raider / CSS Alabama",
+      "27": "Choctaw Indians / Declare for the Confederacy",
+      "63": "Beaufort / Port Royal Captured",
+      "115": "Galveston",
+      "50": "Commerce Raider / CSS Sumter"
+    },
+    "identity_sources": "data/module_cards.json and data/event_policy.json, inspected only for the actual five held identities. None is a Campaign.",
+    "rules": "Official 2024 rule 3.31; docs/DESIGN_SPECIFICATION.md section 1. A held actual Campaign event is a prerequisite for choosing CSA first even if a public urgent objective exists.",
+    "information_boundary": "The newly revealed public generals may be read, but no opposing hand, private arrival record, future deck order or RNG is inspected or used. The existing face-up Dispatch remains CSA-19."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "scope": "One original late-game named component, two concentration alternatives and one legal-source-floor control; not complete phase/game or frequency/strength estimate",
+  "normal_arrival_boundary_cases": [
+    {
+      "union_controlled_original_csa_states": 9,
+      "mississippi_reduction": 0,
+      "state_infantry_arrivals": 0
+    },
+    {
+      "union_controlled_original_csa_states": 9,
+      "mississippi_reduction": 1,
+      "state_infantry_arrivals": 0
+    }
+  ],
+  "blockade_closed_zones": 4,
+  "blockade_sw_loss": 8,
+  "csa_sw_after_blockade": {
+    "value": 92,
+    "direction": "-"
+  },
+  "records": [
+    {
+      "case": "retain_distributed",
+      "before": {
+        "army": 2,
+        "donor": 6
+      },
+      "moved_infantry": 0,
+      "general_identities": [],
+      "after": {
+        "army": 2,
+        "donor": 6
+      },
+      "strategic_capacity_used": 0,
+      "strategic_capacity_left": 7,
+      "normal_attrition_if_unchanged": {
+        "Nashville TN Army": 0,
+        "Clarksville TN": 1
+      },
+      "total_conditional_attrition": 1,
+      "total_sp_after_conditional_attrition": 7
+    },
+    {
+      "case": "ordinary_concentration",
+      "before": {
+        "army": 2,
+        "donor": 6
+      },
+      "moved_infantry": 6,
+      "general_identities": [],
+      "after": {
+        "army": 8,
+        "donor": 0
+      },
+      "strategic_capacity_used": 6,
+      "strategic_capacity_left": 1,
+      "normal_attrition_if_unchanged": {
+        "Nashville TN Army": 2,
+        "Clarksville TN": 0
+      },
+      "total_conditional_attrition": 2,
+      "total_sp_after_conditional_attrition": 6
+    },
+    {
+      "case": "known_three_general_source_floor",
+      "before": {
+        "army": 2,
+        "donor": 6
+      },
+      "moved_infantry": 4,
+      "general_identities": [
+        "Bragg",
+        "Hardee",
+        "Pemberton"
+      ],
+      "after": {
+        "army": 6,
+        "donor": 2
+      },
+      "strategic_capacity_used": 4,
+      "strategic_capacity_left": 3,
+      "normal_attrition_if_unchanged": {
+        "Nashville TN Army": 1,
+        "Clarksville TN": 0
+      },
+      "total_conditional_attrition": 1,
+      "total_sp_after_conditional_attrition": 7
+    }
+  ],
+  "conclusion": "No confirmed policy defect. Concentration can increase future supplied attrition if the compared stacks remain unchanged; additional field strength may compensate before that checkpoint. Existing stationary-general support prevents the full6SP donation in the control.",
+  "source_hashes": {
+    "scripts/pass06_concentration_probe.py": "52cd47bc55a94ea1dc47f3e1ca69add8e99071b24a58be21fe2f0cbf9263d43e",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76"
+  },
+  "full_campaigns": 0,
+  "physical_playtests": 0
+}

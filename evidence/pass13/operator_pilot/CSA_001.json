@@ -1,0 +1,62 @@
+{
+  "choice_number": 1,
+  "public_view_hash": "3d5c902f8cef6aa3465bc2412cedb7187646321ceb66a42ce635615fe1ef56b9",
+  "kind": "event",
+  "side": "CSA",
+  "card_number": 17,
+  "use": "EC",
+  "purpose": "SUPPORT",
+  "target": "New Orleans",
+  "payload": {
+    "choices": {
+      "placements": [
+        { "space": "New Orleans", "infantry": 1 },
+        { "space": "Mobile", "infantry": 1 },
+        { "space": "Savannah", "infantry": 1 }
+      ]
+    }
+  },
+  "objective_commit": {
+    "target": "New Orleans",
+    "selected_on_normal_play": 1,
+    "maximum_normal_plays": 2,
+    "completion": "Place the event's infantry in the threatened open port. The support objective is achieved by this play; clear it after resolution rather than invent a second activation."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "No held mandatory card or currently certain automatic victory/defeat requires an earlier normal play.",
+      "No Confederate Army exists to save. Richmond remains garrisoned and fortified; no public Union force can certainly capture it before the next Confederate decision.",
+      "The opponent has three cards, so this is not the expiring-gain priority.",
+      "There is no active objective. Current Dispatch CSA-09 orders COMMAND before SUPPORT.",
+      "COMMAND has no useful legal play: no friendly stack has the five supplied SPs needed to create an Army, and there is no Army to relieve or known required command transfer.",
+      "SUPPORT can use a real eligible reinforcement event. New Orleans is an open useful port under an immediate public threat from Fremont's force in its associated coastal fort. Its additional infantry requires a subsequent enemy battle rather than allowing an unopposed landing."
+    ],
+    "targets_considered": [
+      { "space": "New Orleans", "reason": "Threatened open blockade-runner port; reinforce first under the event's REINFORCE_PORT selector." },
+      { "space": "Mobile", "reason": "Useful existing Center infantry force and open port; the event raises it from one to two infantry." },
+      { "space": "Savannah", "reason": "Useful open Center port. For the remaining otherwise equivalent open-port placement, Center precedes West/East and descending printed name order favors Savannah." }
+    ],
+    "payment": "Spend held #17 as its own Confederate event. It is the only eligible reinforcement event in this actual hand. #16, #98 and #61 remain in hand; none is a Confederate response event.",
+    "bounded_workload": "Exactly three placement targets. No speculative future card, future general, hidden opposing hand or RNG is used.",
+    "movement_package": "Not applicable: the printed event places three actual infantry, one per eligible port. No existing SP or general moves and no free activation or PC conversion is included."
+  },
+  "source_checks": {
+    "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json; phase strategy, current_side CSA, own_hand [17,16,98,61], opponent_card_count 3.",
+    "card_face": "Supplied module image images/017.png, inspected at tmp/pass13_board_faces/017.png. Confederate receives three SPs in open Blockade Runner Ports, no more than one SP per port; several ports in one blockade zone are permitted.",
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3, 4, 5 SUPPORT, 6; data/event_policy.json #17 and REINFORCE_PORT/REINFORCE selectors.",
+    "army_creation": "2024 rule 5.21: at least one general and five or more in-supply SPs. Largest public CSA stack is Manassas with three infantry.",
+    "open_port_rule": "2024 rule 10.52: Confederate-controlled port, Confederate-controlled associated coastal fort if any, and LOC to another resource space. The public view still has CSA political control at Forts St. Philip/Jackson (home CSA, pc null), despite the Union occupying force; no premature PC conversion is assumed.",
+    "port_control": {
+      "New Orleans": "CSA home space, no Union SP or Union PC in the port. Associated Forts St. Philip/Jackson has no Union PC yet.",
+      "Mobile": "CSA home space, one CSA infantry, no Union PC/SP; associated Fort Morgan is CSA controlled.",
+      "Savannah": "CSA home space, no Union PC/SP; associated Fort Pulaski is CSA controlled."
+    },
+    "friendly_land_LOCs": [
+      ["New Orleans", "Springfield, LA", "Holmsville", "Jackson, MS"],
+      ["Mobile", "Winchester, MS", "Holmsville", "Jackson, MS"],
+      ["Savannah", "Charleston, SC"]
+    ],
+    "LOC_evidence": "Named road/rail connections from data/simulation/map_west.json, map_center.json and map_east.json. Every listed space is presently CSA controlled and free of Union SPs; Jackson, MS and Charleston, SC are unspent resource spaces in the current public view.",
+    "safety": "No voluntary movement, enemy interception, Corps/Army capacity, departure guard, battle gate or gun-running roll applies to placement. All three ports remain politically legal at this actual card window. The placement does not promise survival or prevent a later Union conversion of the coastal fort."
+  }
+}

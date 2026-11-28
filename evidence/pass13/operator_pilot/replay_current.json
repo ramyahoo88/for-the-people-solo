@@ -1,0 +1,378 @@
+{
+  "passed": true,
+  "scope": "Current-engine exact replay of recorded operator choices; not a new sample or independent rules engine",
+  "accepted_records_replayed": 62,
+  "checks": [
+    {
+      "index": 1,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 2,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 3,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 4,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 5,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 6,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 7,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 8,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 9,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 10,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 11,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 12,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 13,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 14,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 15,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 16,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 17,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 18,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 19,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 20,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 21,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 22,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 23,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 24,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 25,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 26,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 27,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 28,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 29,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 30,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 31,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 32,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 33,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 34,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 35,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 36,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 37,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 38,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 39,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 40,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 41,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 42,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 43,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 44,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 45,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 46,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 47,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 48,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 49,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 50,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 51,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 52,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 53,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 54,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 55,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 56,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 57,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 58,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 59,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 60,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 61,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 62,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    }
+  ],
+  "source_hashes": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "scripts/run_operator_pilot.py": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+    "scripts/operator_campaign_choices.py": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/campaign_live.py": "18568cac21375d9a813175f65390fa528364800702576756abd242c1ec632f84",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_live.py": "e20e8eb1b5c96985fddd11eec66703c498135cad8761be9e38630ab455bd8d87",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "ef8f849f850c773eaf32a2a108ab602a03257e086982990227fd9ded1ab2c848",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+  },
+  "complete_games": 1,
+  "completed_operator_scenarios": 1,
+  "automated_games": 0,
+  "full_campaigns": 0,
+  "new_games_from_replay": 0,
+  "normal_plays_current_turn": 11,
+  "normal_plays_total": 28,
+  "final_state_hash": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19"
+}

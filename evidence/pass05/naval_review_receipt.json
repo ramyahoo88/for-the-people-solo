@@ -1,0 +1,17 @@
+{
+  "reviewed_utc": "2026-11-25T09:58:20.722426+00:00",
+  "passed_independent_methods": 5,
+  "confirmed_fixture_error_corrected": "General-free Division threat cannot justify fieldpackage; finalfixtureuses1SP lightpackages",
+  "source_hashes": {
+    "src/naval_choice.py": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567",
+    "research/pass05_naval_position.md": "c9243a9cb73670a16304881526f8898e0b31b9ff1be468426d12bf01bfd056c3",
+    "evidence/pass05/naval_position.json": "01fa8f6dc4adb7a1f9fb4262c8b4c7ccfe0ef00f2ad75577b80a0550fe80a744",
+    "research/pass05_naval_review_assertions.py": "aba9555afae6803773cdc7c862c91aac642aed743854ac7217f7051df5470411",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "limits": [
+    "Manual named-route review",
+    "External supplychain and public-threat stipulations",
+    "No full game engine or campaign strength"
+  ]
+}

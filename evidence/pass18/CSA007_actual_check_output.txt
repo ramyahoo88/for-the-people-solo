@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks_run": 77,
+  "checks_passed": 77,
+  "checks_failed": 0,
+  "error": null,
+  "isolated_same_choice_replays": 1,
+  "new_historical_actions": 0,
+  "complete_games": 0
+}

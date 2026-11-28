@@ -1,0 +1,7 @@
+{
+  "case": "Army15plus1excessinthesamespace",
+  "source": "2024 5.24 permits15inremainingArmy plus excess placedinspace;5.11noSPspacecap",
+  "state_sha256": "5e1dbe1abc93b8ab8e6fde922649034488f9dfba0a1b39492f6592d26d8a9cf4",
+  "expected": "Stable location accepted; actualArmy/activation mustremaincapped15",
+  "observed": "ValueError: A stable Army must have1-15 actualSP; zero-SP Army elimination cannot be skipped"
+}

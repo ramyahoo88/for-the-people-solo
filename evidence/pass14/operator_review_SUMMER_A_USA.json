@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:13.314664+00:00",
+  "accepted_actual_index": 15,
+  "choice": "SUMMER_A_USA",
+  "checks_passed": 41,
+  "checks": [
+    "actual pre and post journal hashes",
+    "exact own public input hash",
+    "no opposing hand or future RNG exposed",
+    "real Summer StepA only",
+    "both hands empty before Strategy deal",
+    "no card draw payment removal reshuffle",
+    "no dice or blindgeneral RNG consumed",
+    "no normal action or extra Strategy round",
+    "no blind general drawn placed or revealed",
+    "Army cavalry identity unmoved",
+    "no SW change",
+    "PC state forts capitals resources unchanged",
+    "no foreign intervention or hostile northern state capitals",
+    "actual zero regional reductions",
+    "exact entitled regional placements18",
+    "only actual named new infantry appear",
+    "actual Union17to35 Confederate15unchanged",
+    "destination strengths12 six four",
+    "regional placement geography",
+    "all arrival spaces controlled and free of enemySPfort",
+    "mandatoryWashington8railcondition actual allfriendly spaces",
+    "mandatoryWashington8railcondition exact sourcequalified rail links",
+    "mandatoryWashington8railcondition real reviewed northern exit",
+    "ZanesvilleCentralnorth actual allfriendly spaces",
+    "ZanesvilleCentralnorth exact sourcequalified rail links",
+    "ZanesvilleCentralnorth real reviewed northern exit",
+    "UrbanaWestnorth actual allfriendly spaces",
+    "UrbanaWestnorth exact sourcequalified rail links",
+    "UrbanaWestnorth real reviewed northern exit",
+    "ZanesvillefutureArmyfeeder actual allfriendly spaces",
+    "ZanesvillefutureArmyfeeder exact sourcequalified rail links",
+    "UrbanafutureArmyfeeder actual allfriendly spaces",
+    "UrbanafutureArmyfeeder exact sourcequalified rail links",
+    "no witness relies on enemyWestVirginia or B&O",
+    "allactualdestinationLOCpositive",
+    "actual usefulArmy goal15leaves3deficit not extra18bonus",
+    "discretionary regional theatre/name ties stated from actualfaceup",
+    "selectedCentralandWest highestprintedeligible regionalnames",
+    "mandatorysurplusislegalstaging not automatictransfer",
+    "actual deck and board invariants validate",
+    "no completedgame or additionalturn"
+  ],
+  "public_view_hash": "67534e792c359277389da149a7a3a026778562d4ab11573a32b7d62451d83c31",
+  "actual_before_state_hash": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01",
+  "actual_after_state_hash": "0918ec997b35323ca61b32bab49352e2a2ac14781a4476652508e57b0c135578",
+  "route_witnesses": [
+    {
+      "label": "mandatoryWashington8railcondition",
+      "path": [
+        "Washington, DC",
+        "Baltimore",
+        "Wilmington, DE",
+        "Philadelphia"
+      ],
+      "source_edge_ids": [
+        "east:0018",
+        "east:0014",
+        "east:0011"
+      ],
+      "mode": "rail"
+    },
+    {
+      "label": "ZanesvilleCentralnorth",
+      "path": [
+        "Zanesville",
+        "Columbus, OH",
+        "Sidney"
+      ],
+      "source_edge_ids": [
+        "center:0031",
+        "center:0026"
+      ],
+      "mode": "rail"
+    },
+    {
+      "label": "UrbanaWestnorth",
+      "path": [
+        "Urbana",
+        "La Fayette"
+      ],
+      "source_edge_ids": [
+        "center:0007"
+      ],
+      "mode": "rail"
+    },
+    {
+      "label": "ZanesvillefutureArmyfeeder",
+      "path": [
+        "Zanesville",
+        "Coshocton",
+        "Pittsburgh",
+        "Johnstown",
+        "Lewistown",
+        "Harrisburg",
+        "York",
+        "Baltimore",
+        "Washington, DC"
+      ],
+      "source_edge_ids": [
+        "center:0032",
+        "center:0036",
+        "east:0001",
+        "east:0002",
+        "east:0003",
+        "east:0005",
+        "east:0008",
+        "east:0018"
+      ],
+      "mode": "rail"
+    },
+    {
+      "label": "UrbanafutureArmyfeeder",
+      "path": [
+        "Urbana",
+        "La Fayette",
+        "Greencastle",
+        "Indianapolis",
+        "Dayton",
+        "Columbus, OH",
+        "Coshocton",
+        "Pittsburgh",
+        "Johnstown",
+        "Lewistown",
+        "Harrisburg",
+        "York",
+        "Baltimore",
+        "Washington, DC"
+      ],
+      "source_edge_ids": [
+        "center:0007",
+        "center:0014",
+        "center:0016",
+        "center:0019",
+        "center:0027",
+        "center:0030",
+        "center:0036",
+        "east:0001",
+        "east:0002",
+        "east:0003",
+        "east:0005",
+        "east:0008",
+        "east:0018"
+      ],
+      "mode": "rail"
+    }
+  ],
+  "positive_supply": {
+    "Washington, DC": {
+      "status": "supplied",
+      "path": [
+        "Washington, DC"
+      ],
+      "source": "Washington, DC",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Zanesville": {
+      "status": "supplied",
+      "path": [
+        "Zanesville",
+        "Columbus, OH",
+        "Cincinnati"
+      ],
+      "source": "Cincinnati",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [
+          {
+            "from": "Zanesville",
+            "to": "Columbus, OH",
+            "source_record_id": "center:0031",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Columbus, OH",
+            "to": "Cincinnati",
+            "source_record_id": "center:0029",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Urbana": {
+      "status": "supplied",
+      "path": [
+        "Urbana",
+        "La Fayette"
+      ],
+      "source": "La Fayette",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "north_edge_union_rail",
+          "rule": "8.2"
+        },
+        "links": [
+          {
+            "from": "Urbana",
+            "to": "La Fayette",
+            "source_record_id": "center:0007",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "physical_result": {
+    "USA_infantry": 35,
+    "CSA_infantry": 15,
+    "WashingtonDC": 12,
+    "Zanesville": 6,
+    "Urbana": 4,
+    "Armygoal": 15,
+    "remaining_Army_deficit": 3,
+    "unassigned_mandatoryregional_surplus_after_future3transfer": 7
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "evidence/pass13/operator_pilot/private_after_014.json": "b359bdc3cba7460aa5dae979fd65863d384cd46ce2b3b2cc21d85b9056cac5e7",
+    "evidence/pass13/operator_pilot/private_after_015.json": "0a6983aef2903c804d5b29c543b84fea247564ab3366f58b687bddb90b96ad50"
+  },
+  "limits": [
+    "One actual mandatory arrival segment, not an extra bot move",
+    "Army15isoriginalpolicygoal; no claimthatlargestArmyisuniversallybest",
+    "FutureStrategicMovement/generalarrivals/Strategydealnotperformedorassumed",
+    "Sourcequalifiedroutesnotcomplete2024physicalparityproof",
+    "Privatepostdecisionaccountingonly; nohiddenfactsfedtoactor"
+  ]
+}

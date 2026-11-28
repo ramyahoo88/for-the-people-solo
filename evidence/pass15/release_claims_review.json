@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-25T18:11:14.098860+00:00",
+  "scope": "Bounded read-only final Pass15 documentary claims/provenance audit. No tests/builds/replays/game execution or shared-file mutations.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "711_current_raw_and_clean_summary",
+      "passed": true,
+      "scope": "Current raw711 and clean-summary711 are both actual recorded results."
+    },
+    {
+      "name": "605_simulation_106_legacy_split",
+      "passed": true,
+      "scope": "Split agrees with actual raw module-labelled lines and checkpoint."
+    },
+    {
+      "name": "snapshot_is_actual_clean_output",
+      "passed": true,
+      "scope": "SNAPSHOT JSON equals retained actual clean_rebuild_output summary."
+    },
+    {
+      "name": "raw_log_scope_not_falsely_fresh",
+      "passed": true,
+      "scope": "Earlier raw log retained; fresh isolated JSON retained, temporary fresh raw log not copied."
+    },
+    {
+      "name": "actual_clean_candidate_and_manifest",
+      "passed": true,
+      "scope": "Actual fad58b01 candidate and974manifest entries;975archive entries include manifest."
+    },
+    {
+      "name": "139_material_files_unchanged",
+      "passed": true,
+      "scope": "Read-only comparison of recorded139material hashes finds zero differences."
+    },
+    {
+      "name": "seven_printable_build_hashes_match",
+      "passed": true,
+      "scope": "Seven actual output hashes match twice-identical fresh-build receipt."
+    },
+    {
+      "name": "packet_and_helper_checks_bounded",
+      "passed": true,
+      "scope": "Packet/helper artifact parity does not claim physical or browser testing."
+    },
+    {
+      "name": "24_records_nine_normal_plays",
+      "passed": true,
+      "scope": "One Campaign card contributes one normal play, not three."
+    },
+    {
+      "name": "exact_replay_same_original_sample",
+      "passed": true,
+      "scope": "Replay repeats same choices and engine; no extra sample or game."
+    },
+    {
+      "name": "current_position_matches_claims",
+      "passed": true,
+      "scope": "Current infantry/cavalry/SW/turn/side match current saved position."
+    },
+    {
+      "name": "selected84_actual_scope",
+      "passed": true,
+      "scope": "Actual3move branch is unopposed, with one paid normal EC and no actual casualty test."
+    },
+    {
+      "name": "308_40_61_scopes_separate",
+      "passed": true,
+      "scope": "Contracts and repeated same-card reviews are not additional games or seeds."
+    },
+    {
+      "name": "historical650_exactly_preserved",
+      "passed": true,
+      "scope": "Exact saved baseline_v14 validation preserved separately from current711."
+    },
+    {
+      "name": "coverage_not_game_ready",
+      "passed": true,
+      "scope": "No system-count percentage or complete-card promotion; critical readiness flags remain false."
+    },
+    {
+      "name": "zero_games_winrates_and_unadopted_guard",
+      "passed": true,
+      "scope": "No full-game result, strength sample or adopted guard is invented."
+    },
+    {
+      "name": "human_resources_and_options_preserved",
+      "passed": true,
+      "scope": "Four optional systems off; no faction SP/action/SW/movement bonus."
+    },
+    {
+      "name": "planned_CSA005_not_counted",
+      "passed": true,
+      "scope": "CSA005/Pass16 pre-review is planned only, outside completed evidence."
+    },
+    {
+      "name": "physical_browser_publication_duration_limits_explicit",
+      "passed": true,
+      "scope": "Manual read confirms no positive physical/native-browser/public-release/ten-uninterrupted-hours/independent-new-seed claim."
+    },
+    {
+      "name": "own_source_overlap_declared",
+      "passed": true,
+      "scope": "Reviewer authored response/Campaign and coverage source; no independent full-algorithm acceptance claimed."
+    },
+    {
+      "name": "pre_writeback_scope_explicit",
+      "passed": true,
+      "scope": "Current documents mark next guarded save separately; no new successful writeback is certified by this audit."
+    }
+  ],
+  "check_counts": {
+    "checked": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "material_discrepancies": [],
+  "shared_corrections_requested": [],
+  "source_hashes": {
+    "CHECKPOINT.json": "c30004ccc87006f9c2589ea9ee8264ea157614b1cf610c00f96981d1be3b110a",
+    "CONTINUATION.md": "b21f98dab85eee9abb60d646b69b286829f686e6a156d5ad07cd26f5f880da35",
+    "SIMULATION_STATUS.md": "66802129bf091680cac45604c39d5b17659985fd5d5c0e77876807d45f69d9ee",
+    "README.md": "8c56d4705b40ef3bf9c0bf0c50678d413268cf05133c466cd7ade4a391183610",
+    "evidence/pass15/REPORT.md": "916b2e21cbb83b1dd68d591bb6a74307beb8621a81104ae0840426aeb167602a",
+    "evidence/SNAPSHOT_VERIFICATION.json": "f1cb208611000e2f7600948b349df98c9c48936f08d69eaaf6395fc1bbaa66a4",
+    "evidence/pass15/clean_rebuild_output.txt": "d774fc60cc322db57162d0641d11e10ff1a463a19c677751d50411a3a040043b",
+    "evidence/pass15/clean_rebuild.json": "8fac80f54102c66703b3425bde1df999d73ce41c49e655ee3cd4c1ba9cceaf9a",
+    "evidence/pass15/clean_source_parity.json": "5f230780fdad6c0ebf8f5f0b18f4caf4dcbd0a914a25fca442422f362e76beff",
+    "evidence/pass15/unit_output_provenance.json": "4967a6d9e8791caa25c4c9250143a379d8a1a7d6ba0afd86fe2cdb3978c9f8c3",
+    "evidence/unit_test_output.txt": "1874d66011f521afabfa3ec4e4a1202644564c1a2fd38dc9a8fe9e16ceb28741",
+    "evidence/pass14/all_project_unit_output.txt": "1874d66011f521afabfa3ec4e4a1202644564c1a2fd38dc9a8fe9e16ceb28741",
+    "evidence/pass14/operator_review_verification.json": "b07da200fd63f6960b8ef2982af6181786666a3502500150a5ab8d78cfa94ba9",
+    "evidence/pass15/operator_review_verification.json": "8ad362e8845470b3d1881eeaf929604ce195ebe76028195d7ec0ec11135be30d",
+    "evidence/pass15/operator_review_USA005_actual.json": "8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac",
+    "evidence/pass15/operator_review_USA005_preplan.json": "086754bb21cd1e53f6604d6a9413eafb35750c0bde3450a9a8c9127d07c82a80",
+    "evidence/pass14/campaign_io_smoke.json": "618ed9679f9c8f4338acd1faec7561413be531e72f096490e2cf89bc1f0c01dd",
+    "evidence/pass13/operator_pilot/replay_current.json": "7f6ac01f613d8c3f554e4b4380124e4e114dae16cb989780b1fdbe6cc41c97c3",
+    "evidence/pass13/operator_pilot/journal.json": "e5760f1038026a33733564051bf96a33c8a03c7dfda42589669e8d3cd723c8e4",
+    "evidence/pass13/operator_pilot/private_state.json": "c3a98b6d008d98099ea030926f37dd9cd07465c25be18a9c7087800610e639a8",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/rules_coverage.json": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "evidence/pass14/baseline_v14/CHECKPOINT.json": "9d9e13156d21aa9286d944901c19519ecd8e13937463eac45ab6b669f5110965",
+    "evidence/pass14/baseline_v14/evidence/SNAPSHOT_VERIFICATION.json": "5dd201ee72dde4e4fa816c57f1635b3b19f8346cf348246bf750afda74371664"
+  },
+  "verified_facts": {
+    "unit_methods": 711,
+    "simulation_methods": 605,
+    "legacy_methods": 106,
+    "material_files": 139,
+    "material_differences": 0,
+    "candidate_archive_sha256": "fad58b0108f6ff3476ff404f79a087de55f7ad52fbd56450b27a154fae84bee3",
+    "manifest_entries": 974,
+    "archive_entries": 975,
+    "accepted_records": 24,
+    "historical_normal_plays": 9,
+    "review_contracts": {
+      "summer_setup": 308,
+      "selected_plan": 40,
+      "actual84": 61
+    },
+    "same_card_child_review_replays": 2,
+    "completed_games": 0,
+    "automated_games": 0,
+    "win_rates": false,
+    "CSA005_accepted": false,
+    "position": {
+      "turn": 2,
+      "phase": "strategy",
+      "side": "CSA",
+      "normal_round": {
+        "USA": 1,
+        "CSA": 0
+      },
+      "infantry": {
+        "USA": 35,
+        "CSA": 27
+      },
+      "cavalry_SP": {
+        "USA": 0,
+        "CSA": 1
+      },
+      "sw": {
+        "USA": {
+          "value": 103,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 103,
+          "direction": "+"
+        }
+      },
+      "game_over": false
+    }
+  },
+  "unit_output_provenance": {
+    "recorded_utc": "2026-11-25T18:08:21.984419+00:00",
+    "raw_unit_log": "evidence/unit_test_output.txt",
+    "raw_log_copied_from": "evidence/pass14/all_project_unit_output.txt",
+    "raw_log_sha256": "1874d66011f521afabfa3ec4e4a1202644564c1a2fd38dc9a8fe9e16ceb28741",
+    "raw_run_methods": 711,
+    "raw_run_seconds": 80.293,
+    "fresh_isolated_run_summary": "evidence/pass15/clean_rebuild_output.txt",
+    "fresh_isolated_methods": 711,
+    "fresh_isolated_raw_log_retained": false,
+    "scope": "The root raw log is the actual earlier frozen-source711run, not the separate clean-run raw output. Fresh isolated JSON summary and material/source parity are retained; the clean temporary raw log was not copied by the existing verifier. Prior650raw log remains in baseline_v14."
+  },
+  "provenance": {
+    "reviewer": "responses_engine",
+    "authored_campaign_response_source": true,
+    "authored_coverage_metadata": true,
+    "independent_full_algorithm_acceptance": false,
+    "same_implementation_runtime": true,
+    "external_schedule_or_publication_services_queried": false
+  },
+  "audit_actions": {
+    "test_suites_run": 0,
+    "builds_run": 0,
+    "replays_run": 0,
+    "games_run": 0,
+    "shared_files_mutated": 0,
+    "read_only_hash_and_receipt_checks": true
+  },
+  "limits": [
+    "Claim/receipt consistency and bounded passive hash inspection only; not a new rules oracle.",
+    "Fresh isolated raw log was not retained; actual fresh JSON summary and parity evidence are retained, and earlier711raw log is clearly identified.",
+    "Actual84wasunopposed; actual battle/interrupt/failed-guns/loss branches remain unexercised by that trace.",
+    "No complete Summer/scenario/campaign, autonomous full paper policy, strength, physical/browser or publication acceptance.",
+    "Later guarded save and plannedPass16CSA005 work have their own subsequent evidence."
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "audit": "USA009 observed actual47 naval audit",
+  "recorded_utc": "2026-11-25T20:44:13.488738+00:00",
+  "verdict": "Accepted within observed own-public/receipt and static source scope.",
+  "scope": "Frozen own-USA before/after, own frozen plan and played-action public receipt, original primary face/rules/static sources only. No private_state, journal, actual/future RNG or opposing unplayed plan inspected.",
+  "file_sha256": {
+    "evidence/pass22/public_USA_before047.json": "5bc38dfe41bc30b0de91b5d585e3bf5e1ec8e9ac30278caac9f711a11d0aae09",
+    "evidence/pass23/public_USA_after047.json": "1ee8e5154acfd4b375035f7fb7b8ce1bbfdcf17daa0389c1b6bf34b024fffdb1",
+    "evidence/pass23/USA009_actual_receipt.json": "6afc0e7d2afa341bd338e4ad1551aa5e91961c1583ffae234e715e2d0d91908b",
+    "evidence/pass13/operator_pilot/USA_009.json": "5f1fcd13a1903216754fdf1110346f593f9b231f9ed2eade16adeaf757c1f4c9",
+    "evidence/pass22/USA009_naval_precheck.json": "20ed79d38045596fef5e4ac9b40fce6e5dd15cf08afd8e85b8db689cf6ad9e86",
+    "evidence/pass23/USA009_naval_postfix_review.json": "2a9c6bb485122de8ae028a9d5eef7ced5a2d4bea08e990d78c6f4c9e234dbfa5",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179"
+  },
+  "before_public_view_hash": "efa5a6f4ac3c38a6330ee57f00b41207a5cd016be77c695bddeba27a9cc93531",
+  "after_public_view_hash": "762685790847a2df328c84f1a8f0d9acfa5f657505ce0edfa0b2d5743188e31a",
+  "public_hashes_independently_recomputed": true,
+  "actual_card": {
+    "number": 93,
+    "use": "EC",
+    "paid_once": true,
+    "discarded": true,
+    "removed": false,
+    "replacement_draw": false,
+    "admiral_guns_bonus": 0,
+    "admiral_assault_bonus": 0
+  },
+  "actual_route": {
+    "status": "allowed",
+    "path": [
+      "Washington, DC",
+      "Acquia Creek",
+      "Fort Fisher"
+    ],
+    "stations": [
+      "Washington, DC",
+      "Acquia Creek",
+      "@sea",
+      "Fort Fisher"
+    ],
+    "running_guns": [],
+    "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+    "rule_sections": [
+      "6.11",
+      "6.22",
+      "6.23",
+      "6.3",
+      "6.5",
+      "8.11",
+      "8.12",
+      "10.23"
+    ]
+  },
+  "actual_battle": {
+    "inputs": {
+      "attacker_sp": 3,
+      "defender_sp": 0,
+      "attacker_drm": 4,
+      "defender_drm": 2,
+      "resource_or_capital": false,
+      "defender_fort": true,
+      "defender_general": false,
+      "naval": true,
+      "attacker_force": "division",
+      "land_fort_mutual_elimination_profile": "fort_survives"
+    },
+    "drm": {
+      "USA": {
+        "parts": {
+          "commander": 0,
+          "subordinates": 0,
+          "elite": 0,
+          "ratio": 4,
+          "fort": 0,
+          "interception": 0,
+          "opponent_out_of_supply": 0,
+          "event": 0,
+          "amphibious": 0
+        },
+        "total": 4,
+        "subordinates": [],
+        "commander": null
+      },
+      "CSA": {
+        "parts": {
+          "commander": 0,
+          "subordinates": 0,
+          "elite": 0,
+          "ratio": 0,
+          "fort": 0,
+          "interception": 0,
+          "opponent_out_of_supply": 0,
+          "event": 0,
+          "amphibious": 2
+        },
+        "total": 2,
+        "subordinates": [],
+        "commander": null
+      },
+      "amphibious_category": {
+        "attacker": 0,
+        "defender": 2,
+        "net_capped": -2
+      }
+    },
+    "recorded_rolls": [
+      {
+        "purpose": "battle",
+        "attacker_die": 6,
+        "defender_die": 5
+      }
+    ],
+    "outcome": {
+      "attacker_die": 6,
+      "defender_die": 5,
+      "attacker_modified": 10,
+      "defender_modified": 7,
+      "raw_crt_against_attacker": 1,
+      "raw_crt_against_defender": 1,
+      "asterisk_printed": true,
+      "asterisk_effective": true,
+      "battle_winner": "attacker",
+      "attacker_sp_before_retreat": 2,
+      "defender_sp_before_retreat": 0,
+      "occupation": "attacker",
+      "may_continue_before_other_checks": false,
+      "mutual_elimination_rescue": false,
+      "possible_general_casualty_window": true
+    },
+    "casualties": {
+      "USA": {
+        "infantry_losses": 1,
+        "cavalry_losses": [],
+        "general_casualty": null
+      },
+      "CSA": {
+        "infantry_losses": 0,
+        "cavalry_losses": [],
+        "general_casualty": null
+      }
+    },
+    "matched_exact_prefrozen_primary_pair": [
+      6,
+      5
+    ],
+    "retreats": {},
+    "continue_allowed": false
+  },
+  "receipt_dice_scope": "Receipt records the two actual battle dice6/5 and no guns/general-casualty roll; source skips casualty RNG with no eligible generals. Actual RNG stream was not read or reconstructed by reviewer.",
+  "responses": "Three implemented public windows with no played response decisions; opponent public count remains5. No inference about held identities.",
+  "origin_supply": {
+    "status": "supplied",
+    "path": [
+      "Washington, DC"
+    ],
+    "source": "Washington, DC",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.12"
+      ],
+      "source_evidence": {
+        "type": "naval_controlled_port",
+        "rule": "8.2"
+      },
+      "links": [],
+      "excluded_spaces": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "post_landing_loc": "Observed2USA infantry in sea-facing coastal Fisher, no naval weapon; positive external-sea LOC follows6.11/6.61/8.1/8.2 and the official pp7\u20138 occupied-Pulaski example. This is a source/public-state inference; no live/future game query was issued.",
+  "public_changes": [
+    {
+      "path": "/current_side",
+      "before": "USA",
+      "after": "CSA"
+    },
+    {
+      "path": "/normal_round/USA",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "path": "/objectives/USA/plays_remaining",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "path": "/objectives/USA/target",
+      "before": null,
+      "after": "Fort Fisher"
+    },
+    {
+      "path": "/own_hand",
+      "before": [
+        56,
+        125,
+        124,
+        93,
+        30
+      ],
+      "after": [
+        56,
+        125,
+        124,
+        30
+      ]
+    },
+    {
+      "path": "/spaces/Fort Fisher/infantry/USA",
+      "before": 0,
+      "after": 2
+    },
+    {
+      "path": "/spaces/Washington, DC/infantry/USA",
+      "before": 15,
+      "after": 12
+    },
+    {
+      "path": "/strategy_discard",
+      "before": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99
+      ],
+      "after": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93
+      ]
+    },
+    {
+      "path": "/strategy_round",
+      "before": 1,
+      "after": 2
+    }
+  ],
+  "infantry_totals": {
+    "USA": [
+      28,
+      27
+    ],
+    "CSA": [
+      24,
+      24
+    ]
+  },
+  "retained": {
+    "Washington": "12USA infantry, Army/all5generals/fort/capital retained",
+    "Fisher": "2USA infantry; PCnull/homeCSA so stillCSA-controlled",
+    "Wilmington": "unchangedCSA-controlled and still guarded byFisher",
+    "SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "objective": {
+      "target": "Fort Fisher",
+      "plays_remaining": 1
+    },
+    "normal_round": {
+      "USA": 1,
+      "CSA": 1
+    },
+    "strategy_round": 2,
+    "current_side": "CSA",
+    "phase": "strategy"
+  },
+  "sw_transactions": [],
+  "no_future_conversion_or_reinforcement_credit": true,
+  "limitations": "Played-action receipt/public state do not expose the private dice-stream state. This audit does not claim independently replaying it or a completed scenario."
+}

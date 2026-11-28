@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tmp/ftp-clean-3xdtdp5_/for-the-people/scripts/verify.py", line 147, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tmp/ftp-clean-3xdtdp5_/for-the-people/scripts/verify.py", line 35, in main
+    run([sys.executable,'scripts/pass02_trace_check.py'],'official_turn_trace_output.txt')
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tmp/ftp-clean-3xdtdp5_/for-the-people/scripts/verify.py", line 20, in run
+    if r.returncode:raise RuntimeError(f'{args} failed; see evidence/{logname}')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', 'scripts/pass02_trace_check.py'] failed; see evidence/official_turn_trace_output.txt

@@ -1,0 +1,23 @@
+{
+  "status": "frozen_actual52_Memphis_fort_with_retired_unexecuted_concepts",
+  "actual_index": 52,
+  "own_public_hash_before": "587cfd00225b0abc2c53a67e974fd97d6d47ac789159341c832eaca0805445d8",
+  "own_public_hash_after": "098d8c98d16b8fb122fd3a8eab73b3f5f164f6b673c78a17a21b8bc2d03ec138",
+  "bounded_actual_checks_confirmed": 13,
+  "precheck_source_inputs_and_retired_concepts_unchanged": true,
+  "artifacts": {
+    "research/pass24_CSA013_fort_review.md": "970c684ed91965e9aaf870b4e6812fffc540d4065ec3981a39776a2014f91551",
+    "research/pass24_CSA013_Monroe_review.md": "412b5ec10e3e28d539dfc4e6d1eab3598ad7392e02e6c798d463a4faac2e9c0c",
+    "evidence/pass24/CSA013_actual_review.py": "0c0e9fb9a5132887912de539a13cf9e741d7378c46be84073e711188467a1633",
+    "evidence/pass24/CSA013_actual_review.json": "c4f0b6ddc688d32fe53f07309b89f8bca153de578e015578c02ab9cc582e1fda",
+    "evidence/pass24/CSA013_precheck_freeze.json": "2e32324b54b62cc1ec06e4b3a475a33a94e9c66a56686aee8b7c6752ef7fdb75",
+    "evidence/pass24/CSA013_Monroe_unexecuted_concept.json": "f673beb6a7f8f0cb95c625e27048ffa3653ccf7bfe338b284a4cd9815dbed1b8",
+    "evidence/pass24/CSA013_Nashville_unexecuted_concept.json": "9b939d499c5c1e71a5ac071d7a33231c249c94ac75671915bb93dcf8f23f7e04"
+  },
+  "Monroe_or_Nashville_executed": false,
+  "D_omission_adopted_or_policy_changed": false,
+  "private_journal_other_hand_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false,
+  "source_test_package_edits": false,
+  "scenario_ending_adjudicated": false
+}

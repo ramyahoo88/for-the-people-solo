@@ -1,0 +1,29 @@
+{
+  "scope": "Actual test-development failures; not game failures or simulated games",
+  "runs": [
+    {
+      "command": "python3 -m unittest tests.simulation.test_services -v",
+      "methods": 12,
+      "errors": 1,
+      "failure": "military_responses: Actual interrupt/interception/retreat resolver is required",
+      "diagnosis": "The new generated-payload test omitted enable_responses. The executor correctly refused to assume an unopposed move.",
+      "correction": "Enable the actual ResponsePolicy in the fixture."
+    },
+    {
+      "command": "python3 -m unittest tests.simulation.test_services -v",
+      "methods": 12,
+      "errors": 1,
+      "failure": "response_graph: Interception requires certified local response connectivity",
+      "diagnosis": "The new StLouis-Ironton fixture did not explicitly declare its reviewed local-connectivity scope. The production default correctly remained unknown.",
+      "correction": "Set local_connectivity_complete only for this deliberately sourced constructed test."
+    },
+    {
+      "command": "python3 -m unittest tests.simulation.test_services -q",
+      "methods": 12,
+      "failures": 0,
+      "errors": 0,
+      "passed": true
+    }
+  ],
+  "completed_games": 0
+}

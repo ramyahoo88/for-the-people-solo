@@ -1,0 +1,20 @@
+{
+  "kind": "politics",
+  "side": "CSA",
+  "card_number": 103,
+  "use": "OC",
+  "purpose": "BORDER",
+  "target": "Missouri",
+  "payload": {
+    "targets": ["Kansas City", "Lexington, MO", "Rolla"]
+  },
+  "public_view_hash": "354011ee6a6995a0c6e1dd5f4b509311b8e3a2c31e0e72a38ff651cf895e3a0d",
+  "notes": [
+    "Fresh actual last CSA view has only103, zero opposing cards, Missouri four CSA PCs, and fresh CSA-05. Main priority5's obtainable expiring control gain precedes the Dispatch's ATTACK purpose. Complete the written finite Missouri objective on its second normal play.",
+    "Kansas City, Lexington MO and Rolla are the first three remaining eligible neutral Missouri spaces in ascending order. They contain no enemy SP, PC or fort and satisfy11.3. Place sequentially with exactly the held card's three OC. Missouri reaches seven CSA PCs, but state control, cleanup and SW wait for the official political check.",
+    "Reassess the real West Virginia change: Union infantry at Weston and Charleston WV have valid LOCs and will convert their current CSA PCs at the political step. That creates five Union PCs against two remaining CSA PCs, permitting Union control of the former CSA border state. The supplied Richmond Army cannot reach either occupied target by its six-space ordinary move; an eligible Corps approach to Weston is screened by the legal Charleston interceptor, whose successful interception fails the current attack gate. No unsupported free redeployment or assumed enemy retreat is used to promise a rescue.",
+    "Project all known mandatory effects at their real steps. Missouri's first control gives CSA ten SW; West Virginia's transfer costs CSA five and gains USA five. For CSA's affected-side12.4 order in that state/SW segment, prefer West Virginia loss first, then Missouri gain:96(-)→91(-)→103(+), including the actual+2 fortunes effect. Union102(+)→107(+) for WV, then the separate Fall weariness step reduces it by five plus the three-SW reversal to99(-). No Emancipation means no Confederate War Guilt. Existing Confederate river forts prevent the Mississippi bonus.",
+    "The political and attrition projection preserves both capitals and both Armies. Kentucky remains uncontrolled, so after the actual13.2 Fall1861 checkpoint neither side has its required state combination; projected Union99 and CSA103 meet neither SW victory threshold. This is a projected draw pending faithful mandatory resolution and actual legal state-effect ordering, not an early result award. Do not advance into1862 after the scenario endpoint.",
+    "Spend103 only as ordinary OC: no concentration transfer, forced attack, automatic interception, extra SP, draw or additional play occurs. Both hands are then empty. Clear the Missouri objective when completed at its actual check; no future card or RNG identity was inspected."
+  ]
+}

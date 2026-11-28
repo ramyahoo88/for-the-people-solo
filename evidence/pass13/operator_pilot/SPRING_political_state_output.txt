@@ -1,0 +1,68 @@
+{
+  "accepted": true,
+  "index": 11,
+  "turn": 1,
+  "phase": "political_weariness",
+  "receipt": {
+    "action_id": "state-control-and-Mississippi",
+    "rule_sections": [
+      "3.42.2",
+      "8.43",
+      "12.1.1-12.1.4",
+      "12.4",
+      "12.8"
+    ],
+    "implemented": true,
+    "details": {
+      "state_changes": [
+        {
+          "state": "West Virginia",
+          "before": null,
+          "after": "CSA",
+          "first": "CSA"
+        }
+      ],
+      "border_pc_changes": [
+        {
+          "space": "Weston",
+          "before": null,
+          "after": "CSA"
+        },
+        {
+          "space": "Wheeling",
+          "before": null,
+          "after": "CSA"
+        }
+      ],
+      "conditions": [],
+      "mississippi": {
+        "status": "denied",
+        "witness": "Columbus, KY",
+        "source": "12.8 actualfort/ironclad"
+      },
+      "sw_transactions": {
+        "USA": [],
+        "CSA": [
+          {
+            "cause": "first control West Virginia",
+            "base": 5,
+            "before": {
+              "value": 96,
+              "direction": "-"
+            },
+            "after": {
+              "value": 103,
+              "direction": "+"
+            }
+          }
+        ]
+      },
+      "known_later_weariness_tail": {
+        "USA": [],
+        "CSA": []
+      },
+      "ordering_policy": "legal same-step groupedorders throughactualknownFalltail; notextraSW"
+    }
+  }
+}
+{"turn": 1, "phase": "political_weariness", "current_side": null, "normal_plays": 8, "accepted_operator_choices": 11, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

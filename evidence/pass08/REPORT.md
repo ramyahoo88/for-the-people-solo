@@ -1,0 +1,25 @@
+# Pass08: terminal-checkpoint rescue, retreat consequences and Special timing parity
+
+## Adopted clarifications
+
+**Known compulsory checkpoint defeat.** The detailed turn priority previously emphasized an incoming enemy activation and could miss a certain loss after the bot's last card when the opponent is empty. Main/quick/helper now explicitly check known mandatory effects and actual victory checkpoints before following ordinary Dispatch purposes. Compulsory plays and actual certain wins retain higher priority; unknown intervening choices remain uncertain. Existing policy urgency/safety fields express this classification; no autonomous phase oracle or new resource is introduced.
+
+Two source-grounded Fall1864 witnesses use actual cards120 and32. Union57(+) with one card120 and opponentempty reaches49(-) after weariness using ordinaryOC, but its actual+1EC reaches50(-) and survives the strictless-than50 rule. Confederate5(-) with32/opponentempty andEPactive reaches0after mandatoryguilt withOC; its printed+3EC plus real fortunes change and subsequent guilt leaves2(-). Both faction penalties and other declared phase conditions are applied. Across192paired classifications (48Dispatches x4contexts), certified terminal-rescue choices improve15/48→48/48. Controls cover nonterminal/early/uncertified cases. These are two supplied positions and an explicit caller-contract interpretation, not192games, a measured strength gain or a complete phase generator. The broader old heading might already lead a rules-aware operator to make the rescue; the added checklist removes the narrow-predicate ambiguity.
+
+**Actual retreat consequences before bot ties.** Within the highest available official tier and only when the bot is the legal chooser, destinations now check an actual automatic win or avoidance of otherwise certain automatic defeat before supply/objective/name ties. Main, responses and quickreference agree. Official priorities and human ownership cannot be skipped.
+
+A rendered7.61Priority5 witness has defeatedCSAArmy1underJ.Johnston retreating fromNashville. EnemyentryBowlingGreen and enemyoccupiedMurfreesboro are excluded. Both Clarksville/Franklin haveUnionPC, friendlyCSA2SP and actual stipulatedLOC, hence both are highestavailableP5and the Unionvictor chooses. Clarksville contains Bragg's secondArmy; forcedArmyconsolidation costs the actual5ArmySW plus removedcommanderP8, takingCSA13(-)→8(-)→0. Either commander hasP8. Franklin's ordinarySP consolidation does not remove anArmy. The old USA09descendingname tie choseFranklin; the actual-win check choosesClarksville. Controls preserve higher-tier priority, human ownership and the old tie when no win exists. No post-victory SP sequence is claimed. This is a manually grounded destination-choice fixture, not a retreat/LOC engine or battle sample.
+
+**Foreign Intervention scheduling scope.** Official4.42 permits delaying an eligibleFI to the required finalslot. No new human-rule violation was found. Card82/targetroutine now scope the ordinaryCSA preference to the EVENT purpose, preserving higherglobalpriorities, compulsoryEP, late/penultimate slots and forced-discard effects. This matches the existing first-purpose hierarchy without manufacturing early mandatory authority.34timing/RedRivercontracts,4EP→FIeligibility controls and2Dispatchcomparisons pass. Actual14/81/82faces were independently inspected; only targetedguidance changed, not all130effects executed.
+
+## Review and verification
+
+Three independent reviewers froze pre-change evidence and accepted the targeted final corrections. The first main-retreat text replacement missed its exact source phrase; independent postfixreview caught it, and root corrected the actual paragraph before packaging. Root visually read officialp32's full six-priority list, confirming P5/P6victor ownership and actual enemyPCclassification. Commercialsourceimages remain temporary/excluded.
+
+The current106unitcases and all prior scoped policy/arithmetic/traces pass. Newprobe source hashes match actual files; corepolicy.py is unchanged. JavaScript151bookkeeping/37clock/10independenttransitionchecks pass after rebuilding updatedguide/checklist. All sevenPDFs match two fresh builds, bounds/inventories pass; packetcopiedpage text/geometry/pixel parity and independentcoverchecks pass. Currentpacket44pages includes43copiedcomponentpages. Targeted visualreview: book2/5/18, guide7/14, quick1; no clipping/overlap. The amendedsnapshot receives an isolated packaged-source rebuild in clean_rebuild.json using the same runtime/implementation, not a second engine/machine.
+
+Fullcampaigns0; physicalplaytests0; empiricaltiming0; realbrowserunverified. All source/effect/eligibility stipulations and unsupported options remain explicit. Receipts/scripts/reports are retained alongside these findings. No extra cards,SP,actions,movement or SW are granted.
+
+## Remaining window
+
+Prioritize final independent adversarial review and practical paper/source/output parity. Stop new scope at the deadline and deliver the supported development result without balance or full-campaign claims.

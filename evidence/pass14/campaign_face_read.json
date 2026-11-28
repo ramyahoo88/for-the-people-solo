@@ -1,0 +1,91 @@
+{
+  "checked_utc": "2026-11-25T17:31:33.455Z",
+  "scope": "Direct visual read of all eight supplied original Campaign-card faces; card-face source profile, not a fresh2024physical printing audit.",
+  "source_module_sha256": "a0ce1251e7858f48f68e2274ddb1a508a2557f77540681946d64e21fc3455224",
+  "cards": [
+    {
+      "card_number": 83,
+      "member": "images/083.png",
+      "sha256": "70a19167625c7e0f1cf9a3f63858a9e2d46d85d5b023d69b458b7944e01631b6",
+      "visually_read": true,
+      "maximum_moves": 3,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 84,
+      "member": "images/084.png",
+      "sha256": "b4f514ae223c69641d0eb784f02ed99d72d9f675ba709741db5a45e5d61e052d",
+      "visually_read": true,
+      "maximum_moves": 3,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 85,
+      "member": "images/085.png",
+      "sha256": "e06de3703f8cdab76193a071339517644620dd8afcc6ad364bfcd31ee18f3a2a",
+      "visually_read": true,
+      "maximum_moves": 2,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 86,
+      "member": "images/086.png",
+      "sha256": "56dc7b4898d4c2895534bce4f59b2a40d160a0886a48fbc1a9390adc6e84a798",
+      "visually_read": true,
+      "maximum_moves": 2,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 87,
+      "member": "images/087.png",
+      "sha256": "064d5d3e81b6a58db41e4704fc0cc8e0b90fb687ed4c5fdd61e11ff0c61de30e",
+      "visually_read": true,
+      "maximum_moves": 2,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 88,
+      "member": "images/088.png",
+      "sha256": "caaf5b0c1e97afcc58a9c7f532f5c9ade380fc0ba8908dfb9606820acca033d4",
+      "visually_read": true,
+      "maximum_moves": 2,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 99,
+      "member": "images/099.png",
+      "sha256": "0d0b504e872241be7b608a6e479905918c7175e56a1d723ab859a4ebf6e017f2",
+      "visually_read": true,
+      "maximum_moves": 2,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    },
+    {
+      "card_number": 121,
+      "member": "images/121.png",
+      "sha256": "205999a96d93361bc979062f29ccbb8bb5d5707980ba0d53483c8e21a1ea8cfa",
+      "visually_read": true,
+      "maximum_moves": 2,
+      "optional_wording": "Conduct up to",
+      "special_army_alternative_printed": true
+    }
+  ],
+  "rules_consulted": {
+    "official": "GMT2024",
+    "sections": [
+      "4.25",
+      "4.31",
+      "4.32"
+    ],
+    "local_pdf_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "conclusion": "Each inspected supported Campaign face makes its2/3ordinary moves a maximum. An explicit selected stop is legal and consumes no additional slot/components. None/missing instructions do not imply such a choice.",
+  "artwork_packaged": false,
+  "temporary_face_location": "tmp/pass14_campaign_faces (excluded from package)"
+}

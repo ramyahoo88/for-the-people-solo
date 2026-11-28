@@ -1,0 +1,113 @@
+{
+  "action_id": "create-Army of Northern Virginia",
+  "rule_sections": [
+    "4.1B",
+    "5.21",
+    "5.22"
+  ],
+  "implemented": true,
+  "details": {
+    "army": "Army of Northern Virginia",
+    "space": "Richmond",
+    "commander": "Smith",
+    "sp": 12,
+    "space_excess_sp": 0,
+    "higher_map_generals": [
+      "A. Johnston",
+      "Bragg",
+      "J. Johnston"
+    ],
+    "sw_transactions": [
+      {
+        "side": "CSA",
+        "base": -2,
+        "cause": "Army creation political precedence",
+        "before": {
+          "value": 103,
+          "direction": "+"
+        },
+        "after": {
+          "value": 98,
+          "direction": "-"
+        }
+      }
+    ],
+    "supply_checks": [
+      {
+        "side": "CSA",
+        "space": "Richmond",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Richmond"
+          ],
+          "source": "Richmond",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.11"
+            ],
+            "source_evidence": {
+              "type": "paired_confederate_resource",
+              "paired_source_path": [
+                "Richmond",
+                "Drewys Bluff",
+                "Suffolk",
+                "Weldon",
+                "Goldsboro",
+                "Fayetteville, NC"
+              ],
+              "links": [
+                {
+                  "from": "Richmond",
+                  "to": "Drewys Bluff",
+                  "source_record_id": "east:0117",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Drewys Bluff",
+                  "to": "Suffolk",
+                  "source_record_id": "east:0119",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Suffolk",
+                  "to": "Weldon",
+                  "source_record_id": "east:0045",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Weldon",
+                  "to": "Goldsboro",
+                  "source_record_id": "east:0050",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Goldsboro",
+                  "to": "Fayetteville, NC",
+                  "source_record_id": "east:0126",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ]
+            },
+            "links": [],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      }
+    ]
+  }
+}

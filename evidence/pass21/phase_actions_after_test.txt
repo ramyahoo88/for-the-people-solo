@@ -1,0 +1,18 @@
+test_defender_loc_excludes_approach_and_still_finds_other_path (test_phase_actions.PhaseActionTests.test_defender_loc_excludes_approach_and_still_finds_other_path) ... ok
+test_devastated_valley_no_longer_suppresses_forage (test_phase_actions.PhaseActionTests.test_devastated_valley_no_longer_suppresses_forage) ... ok
+test_dover_supply_crossing_uses_exact_bar (test_phase_actions.PhaseActionTests.test_dover_supply_crossing_uses_exact_bar) ... ok
+test_dover_whole_port_oracle_is_insufficient (test_phase_actions.PhaseActionTests.test_dover_whole_port_oracle_is_insufficient) ... ok
+test_due_fort_counter_requires_actual_reinforcement_release (test_phase_actions.PhaseActionTests.test_due_fort_counter_requires_actual_reinforcement_release) ... ok
+test_fort_capture_does_not_qualify_ep_drawn_later (test_phase_actions.PhaseActionTests.test_fort_capture_does_not_qualify_ep_drawn_later) ... ok
+test_mixed_force_pays_infantry_and_keeps_actual_cavalry (test_phase_actions.PhaseActionTests.test_mixed_force_pays_infantry_and_keeps_actual_cavalry) ... ok
+test_pending_next_turn_fort_does_not_block_current_weariness (test_phase_actions.PhaseActionTests.test_pending_next_turn_fort_does_not_block_current_weariness) ... ok
+test_player_can_choose_present_cavalry_sp_with_real_return_delay (test_phase_actions.PhaseActionTests.test_player_can_choose_present_cavalry_sp_with_real_return_delay) ... ok
+test_real_oc_coastal_capture_qualifies_held_ep (test_phase_actions.PhaseActionTests.test_real_oc_coastal_capture_qualifies_held_ep) ... ok
+test_real_valley_path_and_one_selected_force (test_phase_actions.PhaseActionTests.test_real_valley_path_and_one_selected_force) ... ok
+test_unselected_material_valley_branch_stops_atomic (test_phase_actions.PhaseActionTests.test_unselected_material_valley_branch_stops_atomic) ... ok
+test_valley_destination_loc_is_not_an_ultimate_supply_claim (test_phase_actions.PhaseActionTests.test_valley_destination_loc_is_not_an_ultimate_supply_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.443s
+
+OK

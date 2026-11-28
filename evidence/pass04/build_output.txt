@@ -1,0 +1,10 @@
+{
+  "outputs": {
+    "For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "For_the_People_Bot_Rules.pdf": "64e1c05258dd58521526ebb8f1f4cf2d9d6839fadb19d44a27b7edf8808fadf4",
+    "For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "For_the_People_Event_Guide.pdf": "f75628dfa6fda28613997ab69bcc4f19d7aec556328f3c799af40ce3037f9a23",
+    "For_the_People_Quick_Reference.pdf": "7d7f72cc91b17a491fa825e21c29119461aaf0d904988c3e2dca12091cc1bdc7",
+    "For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "Simulation-engine milestone verification; no complete-game or win-rate evidence",
+  "passed": true,
+  "complete_games": 0,
+  "full_campaigns": 0,
+  "checks": [
+    {
+      "name": "unit_suite",
+      "scope": "Executed by the parent all-project verifier"
+    },
+    {
+      "name": "normal_human_resources_and_declared_profile",
+      "passed": true
+    },
+    {
+      "name": "structural_map_inventory",
+      "nodes": 244,
+      "raw_edge_records": 432,
+      "distinct_endpoint_pairs": 391,
+      "full_legal_map_certified": false
+    },
+    {
+      "name": "retained_east_map_review",
+      "checks": 18,
+      "scope": "Fresh version-pinned checks; retained independent2014-map visual audit"
+    },
+    {
+      "name": "retained_center_map_review",
+      "checks": 24,
+      "scope": "Fresh version-pinned checks; retained independent2014-map visual audit"
+    },
+    {
+      "name": "retained_west_map_review",
+      "checks": 21,
+      "scope": "Fresh version-pinned checks; retained independent2014-map visual audit"
+    },
+    {
+      "name": "real_event_effect_coverage",
+      "effect_builder_complete": 27,
+      "partial_effect_builder": 5,
+      "blocked": 98,
+      "scope": "Effect-builder coverage, not full event/game execution"
+    },
+    {
+      "name": "independent_kernel_contracts",
+      "passed": 17
+    },
+    {
+      "name": "independent_event_components",
+      "passed": 13,
+      "scope": "No commercial original reopened; full32-face review retained separately"
+    },
+    {
+      "name": "independent_supply_phase_contracts",
+      "passed": 17,
+      "scope": "Independent bounded contracts; no full-game claim"
+    },
+    {
+      "name": "independent_state_control_contracts",
+      "passed": 13,
+      "scope": "Independent bounded contracts; no full-game claim"
+    },
+    {
+      "name": "independent_controller_contracts",
+      "passed": 5,
+      "scope": "Independent bounded contracts; no full-game claim"
+    },
+    {
+      "name": "independent_normal_pc_contracts",
+      "passed": 17,
+      "scope": "Independent bounded contracts; no full-game claim"
+    },
+    {
+      "name": "independent_unopposed_division_contracts",
+      "passed": 8,
+      "scope": "Independent bounded contracts; no full-game claim"
+    },
+    {
+      "name": "seeded_attempt_replay_and_stop_contract",
+      "attempts": 2,
+      "completed_games": 0,
+      "stops": [
+        "legal_candidate_generation",
+        "legal_candidate_generation"
+      ],
+      "scope": "No restricted-menu substitution or unsupported-card OC fallback"
+    }
+  ],
+  "source_hashes": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/phases.py": "2a7db1c6e4a266f6dc9d676380a5f940083b5db9c7b0308182d95047716d3e73",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/runner.py": "8f06997b567c43b27b1546840f9a861250d51f28caf51ecee49e1e8280f394f9",
+    "src/simulation/state.py": "425ca7d89ea945438ea726660fc80b5863c0d062d08ed39617a4304bb3623a88",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "6f8924b7880daf9708aba96db065f4f2c00d15541e59c9ad46b4a91d3c2d56af",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392"
+  },
+  "limits": [
+    "Missing full paper-bot candidate generation, movement/battle/response/arrival integration",
+    "Positive-only supply and partial phase/action handlers cannot certify full games",
+    "All source graph and event review scopes remain bounded and version-specific",
+    "No physical playtest or real-browser claim"
+  ]
+}

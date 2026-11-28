@@ -1,0 +1,6 @@
+{
+  "source": "Durable version8 package before pass08 amendments",
+  "member": "docs/DESIGN_SPECIFICATION.md",
+  "sha256": "08a48260641dca03b4118ab4bb80539c8e413fa889d01b4135e2946ab1c85483",
+  "retreat_paragraph": "For forced retreat after battle, use 7.61 priorities. When the game assigns destination choice to the victorious enemy, the human chooses for their faction; when the bot is the victorious chooser, select the destination most harmful to the defeated opponent's supply, then toward the bot's objective, then name order. Never let the bot select a retreat which the rules assign to the human."
+}

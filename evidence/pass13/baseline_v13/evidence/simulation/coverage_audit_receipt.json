@@ -1,0 +1,50 @@
+{
+  "audit_id": "simulation_coverage_audit_v1",
+  "created_utc": "2026-11-25T13:17:07.244982+00:00",
+  "scope": "Independent source/code inventory and acceptance contracts only; no executed games or new performance sample",
+  "systems": 33,
+  "status_counts": {
+    "implemented": 4,
+    "partial": 9,
+    "blocked": 20
+  },
+  "required_ids_unique": true,
+  "source_and_inventory_sha256": {
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/formation_search.py": "bee613621dceab8acf0c668a715c58e3d6750e7ff66595d7705ec7f1a1a9a3e9",
+    "src/naval_choice.py": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "scripts/pass03_generated_turns.py": "69b5a72a559c16470d97bbc1f1393088c1ffc35da757128b8fd2d382d413e6c8",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "data/simulation/rules_coverage.json": "2d8d5064c4eb88d3e6271519d3b5dd78d2d99eef4c78c68bc1d4d724520b7f77",
+    "research/simulation_coverage_audit.md": "856846d275ae5d7eedb67638f7fed3e2852a74af5ab310dd299f9b9cfeeaae9a"
+  },
+  "not_yet_accepted_modules": [
+    "src/simulation/state.py",
+    "src/simulation/turns.py",
+    "src/simulation/graph.py",
+    "src/simulation/events.py",
+    "data/simulation/map_east.json",
+    "data/simulation/map_center.json",
+    "data/simulation/map_west.json"
+  ],
+  "completed_games": 0,
+  "full_campaigns": 0,
+  "new_executed_fixtures": 0,
+  "physical_trials": 0,
+  "claims_gate": "Every actual required transition/choice and terminal result must pass its contract; component counts do not become games.",
+  "subsequent_work_in_progress_inspection": {
+    "inspected_utc": "2026-11-25T13:19:15.576095+00:00",
+    "accepted_status_changed": false,
+    "observations": [
+      "new_1861_state(1) returned244 spaces,19Union/13Confederate infantry, correct two capitals and four starting landforts; this is a smoke observation, not exhaustive setup certification.",
+      "Current public_view(USA) omitted direct deck/hands/RNG/log/general-pool identity keys. This does not prove all nested identity references are redacted.",
+      "New victory.py predicates/source tests and state/turn/graph/event modules were observed while authors were still integrating; not promoted by filename alone."
+    ],
+    "checker_correction": "An ad hoc inspection called a nonexistent assumed state_hash() method. Source inspection showed the actual API is canonical_hash(); no production defect or completed-game failure is inferred."
+  }
+}

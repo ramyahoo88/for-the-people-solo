@@ -1,0 +1,1 @@
+{"scope": "Exact text, page geometry and72dpiRGBpixel parity of every copied page, plus bookmarks/count; cover visually reviewed separately", "packet_sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498", "packet_pages": 44, "copied_pages_compared": 43, "bookmarks_match": true}

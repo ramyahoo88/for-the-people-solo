@@ -1,0 +1,66 @@
+{
+  "reviewed_at_utc": "2026-11-25T12:36:29.408105+00:00",
+  "review": "Pass 10 edition postfix review of actual current docs/profile",
+  "verdict": "No edition overclaim or optional/core misclassification found in reviewed changes",
+  "source_factual_postfix_hashes": {
+    "docs/DESIGN_SPECIFICATION.md": {
+      "sha256": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+      "bytes": 22948
+    },
+    "docs/FORCE_PROCEDURE.md": {
+      "sha256": "5c9210546428e744ddeae01b87673ab358775bc2d416648663e5e52cdbcbbbb7",
+      "bytes": 37327
+    },
+    "data/rules_profile.json": {
+      "sha256": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+      "bytes": 3804
+    },
+    "data/module_generals.json": {
+      "sha256": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+      "bytes": 26046
+    },
+    "data/module_extraction_verification.json": {
+      "sha256": "717fea824d29d99b1221638b7c6ebd16674f896d227c28c5fcfd14bb60834282",
+      "bytes": 1309
+    },
+    "research/rules_2024.pdf": {
+      "sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+      "bytes": 5598100
+    },
+    "research/pass10_advisor.md": {
+      "sha256": "ef6b9470bd2b1605c708a1f0ba5779701466e66eaf08649c531d876eb16473b7",
+      "bytes": 5260
+    },
+    "research/pass10_fort_ruling.md": {
+      "sha256": "d9a9ccbd4c6409fdf75613537496d01e25e278c5d8fff047499a034d02802d65",
+      "bytes": 6884
+    }
+  },
+  "checks": {
+    "explicit_all_130_profile": true,
+    "all_four_options_false": true,
+    "raw_module_generals_hash_matches_original_extraction_receipt": true,
+    "raw_general_Scofield_preserved": true,
+    "no_full_campaign_engine_claim": true,
+    "no_complete_map_graph_claim": true,
+    "schofield_scope_spelling_only_reviewed": true,
+    "core_6_15_and_5_93_classification_reviewed_against_source": true,
+    "unresolved_78_coastal_forage_land_fort_retained": true
+  },
+  "primary_source_refs": {
+    "rules_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+    "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "counter_manifest_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/GMT_2024_ErrataCounters_manifest.pdf",
+    "counter_manifest_sha256": "83ecc1b6c01eea34680d4b20cdd2c1863371ffd913e26ab47f458aab9336d1d8"
+  },
+  "limits": [
+    "Manual source/document comparison with narrow metadata consistency assertions; no game simulations or new engine tests",
+    "No full physical 2024 face/map parity certification",
+    "No new ruling on #78, land-fort mutual elimination or coastal forage",
+    "No gamecode/card changes by this reviewer"
+  ],
+  "files_written_by_this_followup": [
+    "research/pass10_edition.md",
+    "evidence/pass10/edition_postfix_review.json"
+  ]
+}

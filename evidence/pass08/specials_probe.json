@@ -1,0 +1,1174 @@
+{
+  "scope": "32 bounded timing contracts,2RedRiverfactioncontracts,4conditionalEP\u2192FIeligibilitychecks and2lawfulDispatch-scopecomparisons; not turns/games or complete card-effect execution",
+  "timing_contracts": 34,
+  "recomputed_eligibility_cases": 4,
+  "dispatch_scope_comparisons": 2,
+  "records": [
+    {
+      "case": "EP_first_opportunity",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          81,
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP",
+      "expected": "EP",
+      "trace": {
+        "accepted": [
+          "EP"
+        ],
+        "rejected": {
+          "FI": "A mandatory held event must be resolved first",
+          "ordinary": "A mandatory held event must be resolved first"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_specials_reserved_early",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "ordinary",
+      "expected": "ordinary",
+      "trace": {
+        "accepted": [
+          "ordinary"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_early_OC": "Foreign Intervention OC requires its official late-hand window"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_FI_penultimate_with_EP",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_penultimate_OC",
+      "expected": "FI_penultimate_OC",
+      "trace": {
+        "accepted": [
+          "FI_penultimate_OC"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "eligible_FI_penultimate_with_EP",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_last_untriggered_OC",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_eligible_event",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_ineligible_OC",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_last_OC",
+      "expected": "FI_last_OC",
+      "trace": {
+        "accepted": [
+          "FI_last_OC"
+        ],
+        "rejected": {
+          "FI_unqualified_EC": "Special event has not qualified"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "no_voluntary_special_discard",
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {
+          "EP_forbidden_discard": "Official restrictions forbid voluntary discard"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_first_opportunity",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          81,
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP",
+      "expected": "EP",
+      "trace": {
+        "accepted": [
+          "EP"
+        ],
+        "rejected": {
+          "FI": "A mandatory held event must be resolved first",
+          "ordinary": "A mandatory held event must be resolved first"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_specials_reserved_early",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "ordinary",
+      "expected": "ordinary",
+      "trace": {
+        "accepted": [
+          "ordinary"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_early_OC": "Foreign Intervention OC requires its official late-hand window"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_FI_penultimate_with_EP",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_penultimate_OC",
+      "expected": "FI_penultimate_OC",
+      "trace": {
+        "accepted": [
+          "FI_penultimate_OC"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "eligible_FI_penultimate_with_EP",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_last_untriggered_OC",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_eligible_event",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_ineligible_OC",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_last_OC",
+      "expected": "FI_last_OC",
+      "trace": {
+        "accepted": [
+          "FI_last_OC"
+        ],
+        "rejected": {
+          "FI_unqualified_EC": "Special event has not qualified"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "no_voluntary_special_discard",
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {
+          "EP_forbidden_discard": "Official restrictions forbid voluntary discard"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_first_opportunity",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          81,
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP",
+      "expected": "EP",
+      "trace": {
+        "accepted": [
+          "EP"
+        ],
+        "rejected": {
+          "FI": "A mandatory held event must be resolved first",
+          "ordinary": "A mandatory held event must be resolved first"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_specials_reserved_early",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "ordinary",
+      "expected": "ordinary",
+      "trace": {
+        "accepted": [
+          "ordinary"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_early_OC": "Foreign Intervention OC requires its official late-hand window"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_FI_penultimate_with_EP",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_penultimate_OC",
+      "expected": "FI_penultimate_OC",
+      "trace": {
+        "accepted": [
+          "FI_penultimate_OC"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "eligible_FI_penultimate_with_EP",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_last_untriggered_OC",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_eligible_event",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_ineligible_OC",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_last_OC",
+      "expected": "FI_last_OC",
+      "trace": {
+        "accepted": [
+          "FI_last_OC"
+        ],
+        "rejected": {
+          "FI_unqualified_EC": "Special event has not qualified"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "no_voluntary_special_discard",
+      "dispatch": "CSA-02",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {
+          "EP_forbidden_discard": "Official restrictions forbid voluntary discard"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_first_opportunity",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          81,
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP",
+      "expected": "EP",
+      "trace": {
+        "accepted": [
+          "EP"
+        ],
+        "rejected": {
+          "FI": "A mandatory held event must be resolved first",
+          "ordinary": "A mandatory held event must be resolved first"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_specials_reserved_early",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82,
+          14
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "ordinary",
+      "expected": "ordinary",
+      "trace": {
+        "accepted": [
+          "ordinary"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_early_OC": "Foreign Intervention OC requires its official late-hand window"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "untriggered_FI_penultimate_with_EP",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_penultimate_OC",
+      "expected": "FI_penultimate_OC",
+      "trace": {
+        "accepted": [
+          "FI_penultimate_OC"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "eligible_FI_penultimate_with_EP",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81,
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "EP_early_OC": "Unfulfilled Emancipation OC is last-card only",
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "EP_last_untriggered_OC",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_eligible_event",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [
+          82
+        ],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_required",
+      "expected": "FI_required",
+      "trace": {
+        "accepted": [
+          "FI_required"
+        ],
+        "rejected": {
+          "FI_forbidden_OC": "Eligible Foreign Intervention cannot be spent as OC"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "FI_last_ineligible_OC",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          82
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "FI_last_OC",
+      "expected": "FI_last_OC",
+      "trace": {
+        "accepted": [
+          "FI_last_OC"
+        ],
+        "rejected": {
+          "FI_unqualified_EC": "Special event has not qualified"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "no_voluntary_special_discard",
+      "dispatch": "CSA-06",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          81
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "selected": "EP_last_OC",
+      "expected": "EP_last_OC",
+      "trace": {
+        "accepted": [
+          "EP_last_OC"
+        ],
+        "rejected": {
+          "EP_forbidden_discard": "Official restrictions forbid voluntary discard"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      }
+    },
+    {
+      "case": "RedRiver_faction_use",
+      "side": "USA",
+      "selected": "Red_OC",
+      "trace": {
+        "accepted": [
+          "Red_OC"
+        ],
+        "rejected": {
+          "Red_discard": "Union must use Red River as OC with its printed consequences",
+          "Red_EC": "Union must use Red River as OC with its printed consequences"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "limit": "OC effect/geography/SW not executed; actualcard disposition checked in manuscript review"
+    },
+    {
+      "case": "RedRiver_faction_use",
+      "side": "CSA",
+      "selected": "Red_OC",
+      "trace": {
+        "accepted": [
+          "Red_OC",
+          "Red_discard"
+        ],
+        "rejected": {
+          "Red_EC": "Wrong faction for this event"
+        },
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "limit": "OC effect/geography/SW not executed; actualcard disposition checked in manuscript review"
+    }
+  ],
+  "recomputed_eligibility": [
+    {
+      "side": "USA",
+      "CSA_SW_before_EP": [
+        110,
+        "+"
+      ],
+      "CSA_SW_after_EP": [
+        97,
+        "-"
+      ],
+      "FI_last_use": "OC",
+      "limit": "No intervening SW effects stipulated; EP3SP removal and other effects not executed"
+    },
+    {
+      "side": "CSA",
+      "CSA_SW_before_EP": [
+        110,
+        "+"
+      ],
+      "CSA_SW_after_EP": [
+        97,
+        "-"
+      ],
+      "FI_last_use": "OC",
+      "limit": "No intervening SW effects stipulated; EP3SP removal and other effects not executed"
+    },
+    {
+      "side": "USA",
+      "CSA_SW_before_EP": [
+        130,
+        "+"
+      ],
+      "CSA_SW_after_EP": [
+        117,
+        "-"
+      ],
+      "FI_last_use": "EC",
+      "limit": "No intervening SW effects stipulated; EP3SP removal and other effects not executed"
+    },
+    {
+      "side": "CSA",
+      "CSA_SW_before_EP": [
+        130,
+        "+"
+      ],
+      "CSA_SW_after_EP": [
+        117,
+        "-"
+      ],
+      "FI_last_use": "EC",
+      "limit": "No intervening SW effects stipulated; EP3SP removal and other effects not executed"
+    }
+  ],
+  "FI_dispatch_scope": [
+    {
+      "dispatch": "CSA-02",
+      "selected": "Nashville_fort14",
+      "expected": "Nashville_fort14",
+      "source_meaning": "Lawful choice; demonstrates row82 timing wording must be scoped to global/Dispatch procedure, not synthetic early mandatory authority"
+    },
+    {
+      "dispatch": "CSA-06",
+      "selected": "FI82",
+      "expected": "FI82",
+      "source_meaning": "Lawful choice; demonstrates row82 timing wording must be scoped to global/Dispatch procedure, not synthetic early mandatory authority"
+    }
+  ],
+  "source_hashes": {
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "scripts/pass08_specials_probe.py": "3927c68bc98bfc65e985556d46b2f36d1d54978d27f50bc17d904174481a268f"
+  },
+  "limits": [
+    "Legalboard/fortcounter/LOC supplied externally",
+    "Negative proposals deliberately exercise contract guards",
+    "Special qualification/current SW supplied/recomputed externally",
+    "No initiative generator, forced-discard/deckshuffle effect engine or resource effect engine",
+    "No full campaign, physicaltest or strength claim"
+  ]
+}

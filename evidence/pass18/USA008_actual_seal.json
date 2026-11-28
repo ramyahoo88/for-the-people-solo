@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-11-25T19:03:26.382450+00:00",
+  "status": "FROZEN_ACTUAL30_AUDIT",
+  "passed": true,
+  "bounded_checks": 62,
+  "same_card_clone_replays": 1,
+  "new_games": 0,
+  "actual_after_hash": "b56cd463de6001c993d236abaec9375f5a76f89ec6effd6b418fbad24e8f40c0",
+  "information_handling_error_disclosed": true,
+  "sha256": {
+    "research/pass18_USA008_actual_review.md": "ffd34863e2db385b4cd63295cfc1495e8719fda1d825fdb0ab970916f4c3455b",
+    "evidence/pass18/USA008_actual_check.py": "a8988b613b754df20c83056c21698eb5022d8f1fd7f36bac1d4171e7b0c33be7",
+    "evidence/pass18/USA008_actual_review.json": "ae066a0c40c1877ee69ac91f748f5fc56b5fed5077f75d2ebca4fb43e3de5883"
+  }
+}

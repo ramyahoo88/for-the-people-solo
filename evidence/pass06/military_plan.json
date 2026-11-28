@@ -1,0 +1,69 @@
+{
+  "scope": "One selected Union activation with a legal human Confederate interception, battle and forced stop; not a turn/game",
+  "development_status": "Exploratory fixed branch: preliminary CRT queries informed the constructed inputs and dice; frozen here before script execution, not an untouched confirmation sample",
+  "dispatch": "USA-07",
+  "union_hand": [
+    15,
+    12,
+    68
+  ],
+  "opponent_public_card_count": 2,
+  "union_army": {
+    "space": "Clarksville TN",
+    "commander": "Grant",
+    "infantry": 6,
+    "cavalry": 0,
+    "elite": 1,
+    "subordinates": [
+      "Sherman",
+      "Thomas"
+    ]
+  },
+  "confederate_interceptor": {
+    "space": "Murfreesboro TN",
+    "general": "J. Johnston",
+    "infantry": 4,
+    "cavalry": 0,
+    "elite": 0
+  },
+  "target": {
+    "space": "Nashville TN",
+    "control": "CSA",
+    "infantry_before_interception": 0,
+    "fort": false,
+    "unspent_resource_value": 5
+  },
+  "fixed_dice": {
+    "interception": 1,
+    "attacker_battle": 1,
+    "defender_battle": 1,
+    "attacker_general_casualty": 4,
+    "defender_general_casualty": 4
+  },
+  "final_battle_drms": {
+    "attacker": 9,
+    "defender": 4
+  },
+  "retreat": "Murfreesboro TN",
+  "public_source_stipulations": [
+    "Union controls Clarksville and Dover; a supplied Union fort and one infantry at Dover plus an unobstructed Cumberland/Ohio route to Cairo supply Clarksville",
+    "Union controls Bowling Green and Franklin; Murfreesboro is the only legal friendly-controlled supplied defender retreat destination",
+    "Murfreesboro-Tullahoma-Chattanooga-Missionary Ridge-Dalton-Kingston-Atlanta is CSA controlled, free of Union SP, with a CSA fort and one infantry at Chattanooga; Atlanta is an unspent CSA resource",
+    "Both battle forces have a legal LOC at battle; the attacker traces through Clarksville; the defender does not trace through that attacker-origin space",
+    "No other interception/mandatory event, capital, cavalry, optional general ability or event modifier applies; all unnamed forces are irrelevant to this activation",
+    "This is a constructed legal local position; a complete history from campaign setup has not been reconstructed",
+    "The one existing Union elite marker is legitimately present from an earlier legal event; it is not an additional SP. Its prior event and full setup history are not reconstructed."
+  ],
+  "initial_sw": {
+    "USA": [
+      100,
+      "+"
+    ],
+    "CSA": [
+      100,
+      "-"
+    ]
+  },
+  "amendment": "The original resource-protection omission was caught by the script assertion before any saved valid trace. Thomas2 and elite1 produce18/36, not27. Fixed casualty dice4/4 are declared before amended execution.",
+  "blockade_before": 0
+}

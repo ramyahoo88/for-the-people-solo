@@ -1,0 +1,58 @@
+{
+  "side": "CSA",
+  "public_view_hash": "15c058ee0a33e391c2667a4768d9e0128efcf2140e498bb5eb1225bd86559e90",
+  "phase": "reinforcement_B_CSA",
+  "phase_choices": {
+    "strategic": [
+      { "origin": "Artesia", "destination": "Manassas", "infantry": 1, "mode": "ordinary" },
+      { "origin": "Branchville", "destination": "Manassas", "infantry": 1, "mode": "ordinary" },
+      { "origin": "Charlotte", "destination": "Manassas", "infantry": 1, "mode": "ordinary" },
+      { "origin": "Albany", "destination": "Manassas", "infantry": 1, "mode": "ordinary" },
+      { "origin": "Baldwin", "destination": "Manassas", "infantry": 1, "mode": "ordinary" }
+    ]
+  },
+  "public_needs": [
+    {
+      "space": "Manassas",
+      "current_infantry": 3,
+      "required_total_infantry": 8,
+      "deficit": 5,
+      "basis": "Preserve the finite capital-approach defense need recorded before the Strategy deal. The Union Army now actually has the legal maximum 15 infantry at Washington. Eight defenders exceed half that strength, preventing ordinary post-victory Army continuation through a battle at Manassas under 5.73. This is no guarantee of winning the battle or covering every event/approach."
+    }
+  ],
+  "policy_reason": {
+    "rank_and_donors": "Fill the existing capital-defense need before ordinary concentration. The chosen donors are unassigned inland reinforcement sources with no general, fort, capital role, other stated field-force need or useful port/resource garrison to preserve. Each has one removable infantry. Their needs and surplus tie, so use current Dispatch West, East, Center and ascending printed names: Artesia; Branchville; Charlotte; Albany; Baldwin. This precedes donors with an actual useful field command or port/resource role, including the existing New Orleans river defense.",
+    "legal_floors": "Every chosen origin initially contains exactly one infantry and no general, cavalry, Army or fort. Removing its infantry strands no general and empties no Army. These inland origins have no current capital or essential-link soft guard. No generic guard is invented for each empty friendly space. Richmond retains its infantry and fort, New Orleans retains both infantry and its fort, and every existing commanded field force is preserved.",
+    "quantities": [
+      { "origin": "Artesia", "before_deficit": 5, "removable_surplus": 1, "capacity_before": 7, "move": 1, "Manassas_after": 4 },
+      { "origin": "Branchville", "before_deficit": 4, "removable_surplus": 1, "capacity_before": 6, "move": 1, "Manassas_after": 5 },
+      { "origin": "Charlotte", "before_deficit": 3, "removable_surplus": 1, "capacity_before": 5, "move": 1, "Manassas_after": 6 },
+      { "origin": "Albany", "before_deficit": 2, "removable_surplus": 1, "capacity_before": 4, "move": 1, "Manassas_after": 7 },
+      { "origin": "Baldwin", "before_deficit": 1, "removable_surplus": 1, "capacity_before": 3, "move": 1, "Manassas_after": 8 }
+    ],
+    "stopping": "Five infantry use five of the actual seven CSA strategic-movement allowance. The stated finite need is then filled. No further known concrete deficit requires another transfer; stop with two allowance unused instead of manufacturing an unlimited non-Army reserve. None of the incoming Manassas infantry is reused as a donor.",
+    "no_extra_actions": "The five transfers move infantry only. Beauregard and every other general, cavalry, Army and fort marker remain in place. Manassas remains its actual Corps location; no free Army creation, normal activation, PC conversion, hand draw or general placement occurs. No future Strategy card or blind identity is assumed."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash 15c058ee0a33e391c2667a4768d9e0128efcf2140e498bb5eb1225bd86559e90. Turn 2, reinforcement_B_CSA, Manassas three infantry with Beauregard; all five listed donors one infantry with no general; actual Union Washington Army fifteen infantry. No cards have been dealt. The requested phase is authorized despite current_side null.",
+    "rules": "2024 10.21-10.22: in-supply infantry may strategically move over friendly rail, CSA maximum seven. No Army-LOC exception is invoked because the receiver is not yet an Army. 5.73 supplies the finite defense basis. docs/FORCE_PROCEDURE.md section I supplies the need/donor/surplus/quantity/stopping procedure.",
+    "routes": {
+      "Artesia": ["Artesia", "Tupelo", "Corinth", "Tuscumbia", "Decatur, AL", "Steven", "Chattanooga", "Missionary Ridge", "Cleveland, TN", "Knoxville", "Rodgersville", "Saltville", "Wytheville", "Lynchburg", "Charlottesville", "Gordonsville", "Culpepper", "Manassas"],
+      "Branchville": ["Branchville", "Charleston, SC", "Kingston, SC", "Florence", "Marion, SC", "Wilmington, NC", "Strickland Depot", "Goldsboro", "Weldon", "Hickford Jct", "Petersburg", "Richmond", "Hanover", "Gordonsville", "Culpepper", "Manassas"],
+      "Charlotte": ["Charlotte", "Salisbury", "Greensboro", "Hillsborough", "Raleigh", "Weldon", "Hickford Jct", "Petersburg", "Richmond", "Hanover", "Gordonsville", "Culpepper", "Manassas"],
+      "Albany": ["Albany", "Smithville", "Macon", "Barnesville", "Atlanta", "Kingston, GA", "Dalton", "Cleveland, TN", "Knoxville", "Rodgersville", "Saltville", "Wytheville", "Lynchburg", "Charlottesville", "Gordonsville", "Culpepper", "Manassas"],
+      "Baldwin": ["Baldwin", "Live Oak", "Lantin", "Tebeauville", "Screvern", "Walthourville", "Savannah", "Charleston, SC", "Kingston, SC", "Florence", "Marion, SC", "Wilmington, NC", "Strickland Depot", "Goldsboro", "Weldon", "Hickford Jct", "Petersburg", "Richmond", "Hanover", "Gordonsville", "Culpepper", "Manassas"]
+    },
+    "route_validation": "Every consecutive pair is an actual currently available rail connection from the permitted factual data/simulation/map_east.json, map_center.json or map_west.json. All traversed spaces are presently CSA controlled and free of Union SPs. No road-only, neutral, B&O, river/naval, Northeast Alabama dotted or not-yet-built rail connection is substituted. Pro-Union spaces are traversed legally by rail, not used as arrival destinations. Strategic movement has no ordinary activation-distance cap.",
+    "donor_LOCs": {
+      "Artesia": ["Artesia", "Gainesville Jct", "Canton City", "Jackson, MS"],
+      "Branchville": ["Branchville", "Augusta"],
+      "Charlotte": ["Charlotte", "Salisbury", "Melvers", "Fayetteville, NC"],
+      "Albany": ["Albany", "Smithville", "Macon"],
+      "Baldwin": ["Baldwin", "Live Oak", "Lantin", "Thomasville", "Albany", "Smithville", "Macon"]
+    },
+    "endpoint_LOC": ["Manassas", "Fredericksburg", "Hanover", "Richmond"],
+    "supply_and_organization": "The listed friendly land LOCs end in actual unspent resource spaces. Manassas ends with eight infantry and its existing single general, satisfying stationary Corps general support; the Corps movement cap does not prohibit a stationary eight-SP location. No origin loses political control merely because its infantry departs.",
+    "format": "Each phase_choices.strategic record contains exactly StrategicTransfer fields origin, destination, infantry, mode. All five destinations are Manassas; actual total moved is five and both sides' total infantry are conserved."
+  }
+}

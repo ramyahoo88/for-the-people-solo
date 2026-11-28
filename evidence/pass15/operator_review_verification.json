@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-11-25T17:56:56.871313+00:00",
+  "status": "frozen_independent_review_through_actual_index24",
+  "pilot_seed": 1,
+  "source_plan_contracts": 40,
+  "actual_transition_contracts": 61,
+  "actual_event_activations": 3,
+  "actual_response_calls": 24,
+  "child_review_successful_isolated_replays_of_same_card24": 2,
+  "replay_scope": "Same single actual accepted card on clones, including final metadata/source freeze rerun; not separate plays or games",
+  "actual_checker_failed_runs": 1,
+  "failure": "Initial raw Dispatch RNG tuple/list equality; canonical JSON hashes and unchanged counters confirmed no extra Dispatch",
+  "actual_explanation_corrections_recorded": 1,
+  "historical_normal_plays": 9,
+  "Summer_normal_plays": {
+    "USA": 1,
+    "CSA": 0
+  },
+  "completed_turns": 1,
+  "completed_games": 0,
+  "win_rates_available": false,
+  "oneSPguard_adopted": false,
+  "after_state": "afff02ada179a0db4f838453d4bfe5f55efb1723b57dd55cc24d0b59670d20ff",
+  "hashes": {
+    "research/pass15_operator_review.md": "29f743c494c5558e27e073234767f30ede158041df6a3032ca57bf26eaafb1c5",
+    "evidence/pass15/operator_review_USA005_preplan.py": "19c48a71e2be197f39cf3725e873be2960eb1d28a2be5a3d8fd409d90fd7e9a0",
+    "evidence/pass15/operator_review_USA005_preplan.json": "086754bb21cd1e53f6604d6a9413eafb35750c0bde3450a9a8c9127d07c82a80",
+    "evidence/pass15/operator_review_USA005_actual.py": "840c20ac4d7f9f01f83117166a8637f921863e38b16ffcede87c1340410444bf",
+    "evidence/pass15/operator_review_USA005_actual.json": "8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac",
+    "evidence/pass15/operator_review_084.png": "b4f514ae223c69641d0eb784f02ed99d72d9f675ba709741db5a45e5d61e052d"
+  },
+  "limits": [
+    "Threeactualunopposedmoves; battle/interrupt/cancellation/failedgunsbranchesnotexercisedbythistrace",
+    "Recordedownpublicoperatorchoicesarenotanautonomousall-actionsbotplanner",
+    "Sourceandbookkeepingacceptanceisnotguaranteedstrategyorbalancedstrength",
+    "EarlierexplanationerrorsandbaselineoneSPendpointweaknessremainrecorded",
+    "Onecardreplaydoesnotaddanothernormalplayorgamesample"
+  ],
+  "private_hand_identities_written": false,
+  "frozen_previous_passes_modified": false
+}

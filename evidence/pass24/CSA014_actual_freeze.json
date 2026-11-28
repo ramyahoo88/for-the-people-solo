@@ -1,0 +1,18 @@
+{
+  "status": "frozen_actual54_own_public_political_review",
+  "actual_index": 54,
+  "own_public_hash_before": "86f25f18e02befd5fbf22dbf65330a7d750f8145dfb82b0588e0bdbfedb747d6",
+  "own_public_hash_after": "e5be49c13d3fdb89a3771022eea08d8debfc06fe1ffd858496215304021d8f05",
+  "bounded_actual_checks_confirmed": 19,
+  "source_and_input_bindings_unchanged": true,
+  "artifacts": {
+    "research/pass24_CSA014_politics_review.md": "48db769e7fb1a93cefe380d8e678bb5a32f98ab55c169a1e76f21438386a111e",
+    "evidence/pass24/CSA014_actual_review.py": "e1fd0d6d7012a642c8863e48a3aacb9d86faa9a6ac99e1a59581e22211883c98",
+    "evidence/pass24/CSA014_actual_review.json": "cbfc409c8d60af8ae80c6d6f201ac6e4ab24daf40cc466d9a82fe3ef724e6411"
+  },
+  "private_journal_other_hand_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false,
+  "source_test_package_edits": false,
+  "record53_action_reviewed": false,
+  "state_control_or_SW_award_or_scenario_ending": false
+}

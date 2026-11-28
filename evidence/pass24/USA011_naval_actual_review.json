@@ -1,0 +1,414 @@
+{
+  "audit": "USA011 observed actual51 second pilot naval assault",
+  "recorded_utc": "2026-11-25T21:14:20.306929+00:00",
+  "verdict": "Accepted for this observed one-action naval/payment/LOC/CRT/control scope.",
+  "scope": "Only authorized own-USA after050/after051, frozen ownUSA011 choice, played receipt, original immutable module/map/card and static primary/source evidence. No private state, journal, RNG, opposing held hand/unplayed plan, game query or unit-test rerun. No exhaustive global target-choice certification.",
+  "input_sha256": {
+    "evidence/pass24/public_USA_after050.json": "a6bae6db64fc15152fe29e04480c4460873ba15cb3cb162c7a1e0d82d9600a17",
+    "evidence/pass24/public_USA_after051.json": "1a22a0df7861533ced05ff50b50e6acde1aaab7bf26ec795f6e86089e59ab7ba",
+    "evidence/pass13/operator_pilot/USA_011.json": "eb6f801691e5328736bd841ea71ab584cdc40d7ad2277e2d40f7810bf79c9572",
+    "evidence/pass24/USA011_actual_receipt.json": "bfac610a1f68bdf52b73e4e5c1e069ee5de1dbc794f06fc77d9acd154aa33310"
+  },
+  "source_sha256": {
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba"
+  },
+  "original_module_member_sha256": {
+    "images/030.png": "d50052b849f788467aa148aadea0d54ca2c1484efacc21ad3e9d6626fac5298d",
+    "images/FTP map-2014C BR.png": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99"
+  },
+  "fresh_visual_observations": [
+    "Original card030 image: GloryHallelujah,Union3OC; eventreinforcement text not used",
+    "Original map crop: FortPulaski labelledSAVANNAH, sea-facing association arrow, no ordinary road/rail toSavannah"
+  ],
+  "public_hashes": {
+    "before": "da26f2b1f431e7f21cd233e49abd85a9bfe5fe00851bb2a95617ceb154f9fbe3",
+    "after": "e74ef15fb55d1978ef6ce6401e6e54fe3928bfde837463ca27dd940f004589f4"
+  },
+  "public_hashes_independently_recomputed": true,
+  "all_frozen_pass23_consumers_unchanged": true,
+  "payment": {
+    "card": 30,
+    "use": "OC",
+    "ops": 3,
+    "paid_once_discarded": true,
+    "reinforcement_event_not_invoked": true,
+    "admiral_bonus": 0,
+    "guns_bonus": 0,
+    "replacement_draw": false,
+    "event_removal": false
+  },
+  "positive_origin_LOC": {
+    "actual_query_space": "Fort Fisher",
+    "battle_approach": "Fort Fisher",
+    "result": {
+      "status": "supplied",
+      "path": [
+        "Fort Fisher"
+      ],
+      "source": "Fort Fisher",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "coastal_sea_source",
+          "rule": "6.11/6.61/8.2",
+          "basis": "Sea-facing coastal fort;6.11/6.61/8.2 and published pp7-8 occupied-Pulaski LOC witness"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "route": {
+    "status": "allowed",
+    "path": [
+      "Fort Fisher",
+      "Fort Pulaski"
+    ],
+    "stations": [
+      "Fort Fisher",
+      "@sea",
+      "Fort Pulaski"
+    ],
+    "running_guns": [],
+    "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+    "rule_sections": [
+      "6.11",
+      "6.22",
+      "6.23",
+      "6.3",
+      "6.5",
+      "8.11",
+      "8.12",
+      "10.23"
+    ]
+  },
+  "actual_battle": {
+    "inputs": {
+      "attacker_sp": 2,
+      "defender_sp": 0,
+      "attacker_drm": 4,
+      "defender_drm": 2,
+      "resource_or_capital": false,
+      "defender_fort": true,
+      "defender_general": false,
+      "naval": true,
+      "attacker_force": "division",
+      "land_fort_mutual_elimination_profile": "fort_survives"
+    },
+    "drm": {
+      "USA": {
+        "parts": {
+          "commander": 0,
+          "subordinates": 0,
+          "elite": 0,
+          "ratio": 4,
+          "fort": 0,
+          "interception": 0,
+          "opponent_out_of_supply": 0,
+          "event": 0,
+          "amphibious": 0
+        },
+        "total": 4,
+        "subordinates": [],
+        "commander": null
+      },
+      "CSA": {
+        "parts": {
+          "commander": 0,
+          "subordinates": 0,
+          "elite": 0,
+          "ratio": 0,
+          "fort": 0,
+          "interception": 0,
+          "opponent_out_of_supply": 0,
+          "event": 0,
+          "amphibious": 2
+        },
+        "total": 2,
+        "subordinates": [],
+        "commander": null
+      },
+      "amphibious_category": {
+        "attacker": 0,
+        "defender": 2,
+        "net_capped": -2
+      }
+    },
+    "recorded_dice": [
+      {
+        "purpose": "battle",
+        "attacker_die": 3,
+        "defender_die": 2
+      }
+    ],
+    "independent_primary_table_expected_outcome": {
+      "attacker_die": 3,
+      "defender_die": 2,
+      "attacker_modified": 7,
+      "defender_modified": 4,
+      "raw_crt_against_attacker": 1,
+      "raw_crt_against_defender": 1,
+      "asterisk_printed": true,
+      "asterisk_effective": true,
+      "battle_winner": "attacker",
+      "attacker_sp_before_retreat": 1,
+      "defender_sp_before_retreat": 0,
+      "occupation": "attacker",
+      "may_continue_before_other_checks": false,
+      "mutual_elimination_rescue": false,
+      "possible_general_casualty_window": false
+    },
+    "casualties": {
+      "USA": {
+        "infantry_losses": 1,
+        "cavalry_losses": [],
+        "general_casualty": null
+      },
+      "CSA": {
+        "infantry_losses": 0,
+        "cavalry_losses": [],
+        "general_casualty": null
+      }
+    },
+    "retreats": {},
+    "continue_allowed": false
+  },
+  "actual_RNG_limit": "Observed receipt records only actual battle3/2 and no gun/general-casualty roll. Reviewer did not inspect or replay the private dice stream.",
+  "response_limit": "Three implemented windows/no played response decisions; public opponent count3 unchanged. This ordinary3OC has its actual OC response windows, not the earlier93EC exemption; held identities are uninspected.",
+  "destination_positive_LOC": "After-statePulaski1USA at a sea-facing coastal fort with no enemy intervening fort/weapon.6.11/8.1/8.2 and the official pp7\u20138 occupied-Pulaski conversion example positively support outward seaLOC. This is source/public-state inference, not OOSimmunity or a live/future query.",
+  "coastal_association_edge": {
+    "id": "center-180",
+    "a": "Fort Pulaski",
+    "b": "Savannah",
+    "modes": [
+      "coastal"
+    ],
+    "river": null,
+    "naval_control_crossing": null,
+    "blue_bar_at_endpoints": {
+      "Fort Pulaski": null,
+      "Savannah": null
+    },
+    "available_from_turn": 1,
+    "source": "2014map visual",
+    "reviewed": true,
+    "notes": [
+      "Printed coastal-fort to guarded-port association arrow. This is NOT a land edge; actual 6.13/6.53/6.82 permissions apply."
+    ]
+  },
+  "Savannah_remains_open": {
+    "port_control": "CSA",
+    "associated_Pulaski_control": "CSA",
+    "other_resource_LOC": [
+      "Savannah",
+      "Millen",
+      "Augusta"
+    ],
+    "resource_value": 4,
+    "route_edges": [
+      {
+        "id": "center-101",
+        "a": "Savannah",
+        "b": "Millen",
+        "modes": [
+          "rail"
+        ],
+        "river": null,
+        "naval_control_crossing": false,
+        "blue_bar_at_endpoints": {
+          "Savannah": false,
+          "Millen": false
+        },
+        "available_from_turn": 1,
+        "source": "2014map visual",
+        "reviewed": true,
+        "notes": []
+      },
+      {
+        "id": "center-078",
+        "a": "Augusta",
+        "b": "Millen",
+        "modes": [
+          "rail"
+        ],
+        "river": null,
+        "naval_control_crossing": false,
+        "blue_bar_at_endpoints": {
+          "Augusta": false,
+          "Millen": false
+        },
+        "available_from_turn": 1,
+        "source": "2014map visual",
+        "reviewed": true,
+        "notes": []
+      }
+    ],
+    "rule": "10.52 all three public conditions still hold; occupation alone causes no closure or general OOS finding."
+  },
+  "source_Fisher_after": {
+    "infantry_USA": 0,
+    "pc": "USA",
+    "printed_coastal_fort_retained": true,
+    "Wilmington_gate_and_closed_BR_status_retained": true
+  },
+  "Pulaski_after": {
+    "infantry_USA": 1,
+    "pc": null,
+    "implicit_control": "CSA",
+    "Savannah_guard_still_active": true,
+    "fort_capture_SW_not_awarded": true
+  },
+  "SW_unchanged": {
+    "USA": {
+      "value": 99,
+      "direction": "-"
+    },
+    "CSA": {
+      "value": 97,
+      "direction": "-"
+    }
+  },
+  "public_changes": [
+    {
+      "path": "/current_side",
+      "before": "USA",
+      "after": "CSA"
+    },
+    {
+      "path": "/normal_round/USA",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "path": "/objectives/USA/plays_remaining",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "path": "/objectives/USA/target",
+      "before": null,
+      "after": "Fort Pulaski"
+    },
+    {
+      "path": "/own_hand",
+      "before": [
+        125,
+        124,
+        30
+      ],
+      "after": [
+        125,
+        124
+      ]
+    },
+    {
+      "path": "/spaces/Fort Fisher/infantry/USA",
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "/spaces/Fort Pulaski/infantry/USA",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "path": "/strategy_discard",
+      "before": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56
+      ],
+      "after": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56,
+        30
+      ]
+    },
+    {
+      "path": "/strategy_round",
+      "before": 5,
+      "after": 6
+    }
+  ],
+  "infantry_totals": {
+    "USA": [
+      27,
+      26
+    ],
+    "CSA": [
+      24,
+      24
+    ]
+  },
+  "normal_round_before": {
+    "USA": 2,
+    "CSA": 3
+  },
+  "normal_round_after": {
+    "USA": 3,
+    "CSA": 3
+  },
+  "objective_after": {
+    "target": "Fort Pulaski",
+    "plays_remaining": 1
+  },
+  "limitations": "Second actual naval assault in this same pilot, not a fresh seed/full game/strength sample. No later PCplay, resource/state/ending/reinforcement credit or extra action inferred."
+}

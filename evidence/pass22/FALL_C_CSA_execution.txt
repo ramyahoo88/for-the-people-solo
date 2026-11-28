@@ -1,0 +1,39 @@
+{
+  "accepted": true,
+  "index": 42,
+  "turn": 3,
+  "phase": "general_reveal",
+  "receipt": {
+    "action_id": "reinforcement-C-CSA",
+    "rule_sections": [
+      "3.1.C",
+      "10.61-10.64",
+      "5.54"
+    ],
+    "implemented": true,
+    "details": {
+      "public_placements": [
+        {
+          "side": "CSA",
+          "pool": "regular",
+          "space": "Richmond",
+          "slot": 1,
+          "first_for_leaderless_army": false
+        },
+        {
+          "side": "CSA",
+          "pool": "regular",
+          "space": "Richmond",
+          "slot": 2,
+          "first_for_leaderless_army": false
+        }
+      ],
+      "cohort_counts": {
+        "regular": 2,
+        "cavalry": 0
+      },
+      "scope": "Actual schedule and due returns, destination before identity, simultaneous reveal pending"
+    }
+  }
+}
+{"turn": 3, "phase": "general_reveal", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 42, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

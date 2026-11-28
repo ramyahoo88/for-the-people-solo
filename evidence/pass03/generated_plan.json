@@ -1,0 +1,66 @@
+{
+  "study": "Restricted legal-candidate Spring1861 policy pilot",
+  "seeds": [
+    32001,
+    32002
+  ],
+  "CSA_seed_offset": 100000,
+  "normal_hands": {
+    "USA": [
+      29,
+      43,
+      44,
+      68
+    ],
+    "CSA": [
+      91,
+      12,
+      50,
+      42
+    ]
+  },
+  "source": "GMT2024 setup11 andworkedexample5-8;11.3/12.1.4;actualprovidedfaces",
+  "scope": "Actual policy.choose selects among restricted externally grounded event/paidPC/oneDivision candidates. Not fullactiongenerator, campaign, strengthsample orproof ofoptimality. Bothseatsuseownhand only andpublicboard/counts.",
+  "candidate_scope": [
+    "Political OC in neutral unoccupied eligible easternKY/WV spaces, noMO politicalcandidate",
+    "USA29EC easternKY/WV targets underprintedconditions",
+    "USA44EC WV eligible PC flips",
+    "USA43EC KansasCityMO infantry1 withinitialneutralMissourisupplyrouteunchanged",
+    "USA68EC blockade+1",
+    "CSA91EC ownSW+1",
+    "CSA12EC USASW-3",
+    "CSA50EC USASW-1",
+    "CSA42EC up3enemyKYPC removals andownmandatoryremoval",
+    "USA ordinaryDivision1 fromColumbusOH toWheelingWV usingprintedexample subroute ifnotenemycontrolled"
+  ],
+  "exclusions": [
+    "Otherlegalmoves/targets/events/forts/commands/attacks",
+    "Mapgraphoracle",
+    "Generalarrivalortransport;Springreinforcements skipped",
+    "Reactionsunavailablefromthesehands;movementhasnoeligibleenemyinterceptor indeclaredroutefixture"
+  ],
+  "candidate_ties": "CurrentDispatch theatre/name order;onepackedtargetproposalperstate/card,upOCvalue eligible spaces.",
+  "objective_TTL": "Two totalnormalplays includinginitiatingplay;clear onthresholdachievement orTTLexpiry",
+  "checks": [
+    "Real4cardhands/spending",
+    "Atleast2usefulcandidatechoicespernormaldecisionwhenavailable",
+    "Resourceconservation/normalphasearithmetic",
+    "Publiccandidateproviderunchangedbyopponentidentitypermutation",
+    "Twoindependent executions byte-identical records"
+  ],
+  "source_hashes": {
+    "src/policy.py": "3ebcd29052085b25bca527152374f0e124c857fa25e1a04848504ccec7bd9cf0",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a"
+  },
+  "execution_policy_freeze": "cf4ec0c47ab54ec546aa0d70c9e86645015e0af420666cd27197da2ab3b227da",
+  "amendment": "Parent independently added critical-response/payment-group fields while this generator was being constructed. Inputs/seeds remain unchanged. Earlier exploratory outputs retained. Final execution uses frozen current source in a fresh process, guards against source changes during execution. These are development fixtures, not fresh independent confirmation.",
+  "later_source_amendments": [
+    {
+      "recorded_utc": "2026-11-25T08:05:29.688048+00:00",
+      "source_hash": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+      "reason": "Independentreviewcorrectedresponsefactionguardandordinaryurgencyconsistency;pilotcriticalflagsremainempty. Archivepriorfrozenrecordsandsource, rerunfresh, expectidenticalturnrecords. Developmentnotfreshconfirmation."
+    }
+  ]
+}

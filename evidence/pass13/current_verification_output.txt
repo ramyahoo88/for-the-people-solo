@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scoped_groups": 10,
+  "complete_games": 1,
+  "completed_operator_scenarios": 1,
+  "automated_games": 0,
+  "full_campaigns": 0,
+  "new_games_from_replay": 0,
+  "normal_plays_current_turn": 11,
+  "normal_plays_total": 28
+}

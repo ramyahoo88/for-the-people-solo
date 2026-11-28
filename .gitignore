@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tmp/
+LIBRARY_IDENTITY.json
+For_the_People_A_House_Divided_Development.zip
+*.vmod
+*.vmod.zip

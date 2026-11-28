@@ -1,0 +1,31 @@
+{
+  "reviewed_at_utc": "2026-11-25T12:58:49.132868+00:00",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "results": "test_actual_dice_sp_transaction_and_no_immediate_capture (__main__.NavalReview.test_actual_dice_sp_transaction_and_no_immediate_capture) ... ok\ntest_actual_faces_agree_with_payment_metadata (__main__.NavalReview.test_actual_faces_agree_with_payment_metadata) ... ok\ntest_candidate_order_does_not_change_target_or_payment (__main__.NavalReview.test_candidate_order_does_not_change_target_or_payment) ... ok\ntest_one_oc_cannot_pay_for_the_same_naval_move (__main__.NavalReview.test_one_oc_cannot_pay_for_the_same_naval_move) ... ok\ntest_reproduction_matches_completed_receipt (__main__.NavalReview.test_reproduction_matches_completed_receipt) ... ok\ntest_second_play_pays_one_real_card_and_changes_only_fort_control (__main__.NavalReview.test_second_play_pays_one_real_card_and_changes_only_fort_control) ... ok\ntest_seed_uses_actual_shuffled_prefix_and_paid_round_history (__main__.NavalReview.test_seed_uses_actual_shuffled_prefix_and_paid_round_history) ... ok\ntest_source_crt_range_requires_one_loss_and_one_survivor (__main__.NavalReview.test_source_crt_range_requires_one_loss_and_one_survivor) ... ok\ntest_sw_change_uses_real_fort_transaction_and_each_direction (__main__.NavalReview.test_sw_change_uses_real_fort_transaction_and_each_direction) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.023s\n\nOK\n",
+  "reviewed_sha256": {
+    "scripts/pass11_naval_trace.py": "2582226ef5cbcd48ca2257b3cf3eaad3598412df14156370aa8262b9b590b081",
+    "research/pass11_naval.md": "c31dcbef49d867af7cc735133d59102e5f2a5bb644d592642029ab8d9889f4be",
+    "evidence/pass11/naval_trace.json": "8a608bd78a971832ef6461ae902c3723f50fc9e50fc0a8e9d93a6d715c2941c9",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "manual_source_checks": [
+    "Official2024 rendered printed pp8 and34; searchable pp7,24,27-29,35,39-40",
+    "Supplied actual card faces12/15/17, and original map coastal strip, visually read",
+    "LOC rests on6.11/6.61/6.62.4/8.2 plus explicit pp7-8 Pulaski conversion witness; not8.3 immunity alone"
+  ],
+  "limits": [
+    "Bounded two-play constructed position; no full-history reachability or all-action enumeration",
+    "No full rules/route/supply oracle or complete game tested",
+    "Commercial visual-source files temporary; no deliverable imagery copied"
+  ],
+  "complete_games": 0,
+  "physical_trials": 0
+}

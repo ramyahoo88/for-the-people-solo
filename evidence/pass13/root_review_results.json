@@ -1,0 +1,24 @@
+{
+  "scope": "Independent bounded source contracts; no games, strength, physical/browser or full-negative supply claim",
+  "methods": 14,
+  "failures": 0,
+  "errors": 0,
+  "source_stable": true,
+  "source_hashes": {
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490"
+  },
+  "passed": true,
+  "rules_source_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+  "limits": [
+    "Constructed named positions, not generated bot games",
+    "Two attrition cases explicitly stipulate ordinaryOOS; actual positive Valley/source paths are independently queried",
+    "Rendered2024pp20/21/35/38 read; source sections5.29/5.61/8.1-8.42/9/11.22-11.23/12.6",
+    "Same implementation/runtime, independent expected behavior and test author"
+  ],
+  "test_output": "test_actual_medium_defeat_does_not_discount_published_six (__main__.SourceContracts.test_actual_medium_defeat_does_not_discount_published_six) ... ok\ntest_capital_flight_and_real_loc_designated_replacement (__main__.SourceContracts.test_capital_flight_and_real_loc_designated_replacement) ... ok\ntest_excluded_battle_approach_is_excluded_from_source_pair_too (__main__.SourceContracts.test_excluded_battle_approach_is_excluded_from_source_pair_too) ... ok\ntest_later_enemy_round_defeat_preserves_own_last_round_discount (__main__.SourceContracts.test_later_enemy_round_defeat_preserves_own_last_round_discount) ... ok\ntest_missing_actual_old_round_record_blocks_material_discount (__main__.SourceContracts.test_missing_actual_old_round_record_blocks_material_discount) ... ok\ntest_new_size_forage_matches_seven_five_four_source_example (__main__.SourceContracts.test_new_size_forage_matches_seven_five_four_source_example) ... ok\ntest_no_voluntary_present_capital_relocation_with_actual_loc (__main__.SourceContracts.test_no_voluntary_present_capital_relocation_with_actual_loc) ... ok\ntest_one_force_valley_benefit_uses_actual_destination_loc (__main__.SourceContracts.test_one_force_valley_benefit_uses_actual_destination_loc) ... ok\ntest_policy_view_hides_opposing_ep_qualification_and_future_randomness (__main__.SourceContracts.test_policy_view_hides_opposing_ep_qualification_and_future_randomness) ... ok\ntest_previous_turn_own_loss_survives_actual_deal_reset (__main__.SourceContracts.test_previous_turn_own_loss_survives_actual_deal_reset) ... ok\ntest_promoted_second_does_not_leave_stale_designation_for_next_loss (__main__.SourceContracts.test_promoted_second_does_not_leave_stale_designation_for_next_loss) ... ok\ntest_real_loc_nondesignated_csa_replacement_pays_exact_additional_ten (__main__.SourceContracts.test_real_loc_nondesignated_csa_replacement_pays_exact_additional_ten) ... ok\ntest_supplied_border_site_is_not_original_union_home_capital_site (__main__.SourceContracts.test_supplied_border_site_is_not_original_union_home_capital_site) ... ok\ntest_whole_dover_port_fact_cannot_prove_western_bar (__main__.SourceContracts.test_whole_dover_port_fact_cannot_prove_western_bar) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 5.535s\n\nOK\n"
+}

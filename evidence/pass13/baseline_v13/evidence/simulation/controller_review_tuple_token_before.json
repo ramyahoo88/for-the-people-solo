@@ -1,0 +1,12 @@
+{
+  "scope": "Accepted tuple-token idempotency boundary, not game",
+  "old_face": "USA-18",
+  "new_face": "USA-08",
+  "accepted_tuple_marker": [
+    1,
+    1
+  ],
+  "extra_reveal": true,
+  "state_changed": true,
+  "controller_sha256": "da879f43764d5238701f3e3ae56ccf6c0e52066ac5d7dbc9e20d2fa7eaed8121"
+}

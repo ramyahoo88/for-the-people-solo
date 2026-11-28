@@ -1,0 +1,73 @@
+{
+  "scope": "Post-correction exact seed1 source position, route predicates only; not actual game execution",
+  "source_sha256": "1d1bb7f910a2e9cb3cec239837cf7b573fefc7fcea8ac5ecaa810b2f293d25bc",
+  "actual_initial_state_sha256": "a660d5c197d3dcb7ac37c9dc60df693283be982c4b013274a759321ba2d888d1",
+  "seed": 1,
+  "routes": {
+    "New Orleans": {
+      "status": "blocked",
+      "path": [],
+      "stations": [],
+      "running_guns": [],
+      "reason": "6.82 destination coastal port is guarded by Confederate-controlled Forts St. Philip/Jackson",
+      "rule_sections": [
+        "6.11",
+        "6.22",
+        "6.82"
+      ]
+    },
+    "Forts St. Philip/Jackson": {
+      "status": "allowed",
+      "path": [
+        "St. Louis",
+        "Cairo",
+        "Columbus, KY",
+        "New Madrid",
+        "Memphis",
+        "Vicksburg",
+        "Grand Gulf",
+        "Port Hudson",
+        "Baton Rouge",
+        "New Orleans",
+        "Forts St. Philip/Jackson"
+      ],
+      "stations": [
+        "St. Louis",
+        "Cairo",
+        "Columbus, KY",
+        "New Madrid",
+        "Memphis",
+        "@yazoo_north",
+        "@arkansas_mouth",
+        "@yazoo_south",
+        "Vicksburg",
+        "Grand Gulf",
+        "@red_mouth",
+        "Port Hudson",
+        "Baton Rouge",
+        "New Orleans",
+        "Forts St. Philip/Jackson"
+      ],
+      "running_guns": [
+        "Columbus, KY"
+      ],
+      "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+      "rule_sections": [
+        "6.11",
+        "6.22",
+        "6.23",
+        "6.3",
+        "6.5",
+        "6.82",
+        "8.11",
+        "8.12",
+        "10.23"
+      ]
+    }
+  },
+  "sources": {
+    "official_rules": "2024 printed page29 section6.82, rendered and visually read",
+    "transit": "6.11 force placed only in destination; 6.22 ordinary enemy port transit allowed",
+    "qa": "https://forthepeopleqa.wordpress.com/qa/ freshly reopened; no contrary approach exception"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Final source/player parity against the clean verified candidate; later changes are receipt/report/checkpoint metadata only",
+  "clean_candidate_archive_sha256": "9454e8a407eb706586a3b3b19fc205abbc5f26c048a2042e34b06e0a69a6094e",
+  "files_compared": 93,
+  "all_source_data_scripts_tests_player_artifacts_unchanged": true,
+  "current_simulation_verification_passed": true,
+  "complete_games": 0,
+  "full_campaigns": 0
+}

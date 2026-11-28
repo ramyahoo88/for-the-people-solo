@@ -1,0 +1,9 @@
+{
+  "source_sha256": "69370b9009236f6fb54e0eb3abddfba21c615a0e531a2c0acec9477c302e6090",
+  "state_sha256": "5f7192555e796145542601f4f887a5357afb0ed064f68e8e4184c92f777bce9e",
+  "fixture": "ActualArmyMcDowell withBurnsideP6/ShermanP5/PleasontonPNone; detach1inf+ShermanWAtoAnnapolis with12OC3",
+  "expected": "Prepared legal naval move; commander and requiredsecond remain",
+  "scope": "One independent constructed source defect witness, not a game",
+  "reproduced": true,
+  "observed": "TypeError: '>' not supported between instances of 'NoneType' and 'int'"
+}

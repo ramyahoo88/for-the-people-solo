@@ -1,0 +1,21 @@
+test_forage_recomputes_threshold_after_loss (test_phase_math.AttritionExamples.test_forage_recomputes_threshold_after_loss) ... ok
+test_invalid_force_or_supply (test_phase_math.AttritionExamples.test_invalid_force_or_supply) ... ok
+test_no_identity_exemption_inferred (test_phase_math.AttritionExamples.test_no_identity_exemption_inferred) ... ok
+test_normal_size_boundaries (test_phase_math.AttritionExamples.test_normal_size_boundaries) ... ok
+test_printed_foraging_seven_sp_example (test_phase_math.AttritionExamples.test_printed_foraging_seven_sp_example) ... ok
+test_printed_foraging_three_sp_example (test_phase_math.AttritionExamples.test_printed_foraging_three_sp_example) ... ok
+test_invalid_sw_inputs (test_phase_math.StrategicWillExamples.test_invalid_sw_inputs) ... ok
+test_known_opening_resource_free_sw_events (test_phase_math.StrategicWillExamples.test_known_opening_resource_free_sw_events) ... ok
+test_no_premature_ending_or_clamp_within_supplied_step (test_phase_math.StrategicWillExamples.test_no_premature_ending_or_clamp_within_supplied_step) ... ok
+test_ordered_destroyed_confederate_army_large_win (test_phase_math.StrategicWillExamples.test_ordered_destroyed_confederate_army_large_win) ... ok
+test_ordered_destroyed_union_army_large_win (test_phase_math.StrategicWillExamples.test_ordered_destroyed_union_army_large_win) ... ok
+test_printed_large_loss_after_previous_gain_is_eight (test_phase_math.StrategicWillExamples.test_printed_large_loss_after_previous_gain_is_eight) ... ok
+test_printed_large_win_after_previous_loss_is_five (test_phase_math.StrategicWillExamples.test_printed_large_win_after_previous_loss_is_five) ... ok
+test_resource_destruction_has_separate_faction_directions (test_phase_math.StrategicWillExamples.test_resource_destruction_has_separate_faction_directions) ... ok
+test_same_direction_no_fortune_bonus (test_phase_math.StrategicWillExamples.test_same_direction_no_fortune_bonus) ... ok
+test_zero_does_not_flip_direction (test_phase_math.StrategicWillExamples.test_zero_does_not_flip_direction) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.001s
+
+OK

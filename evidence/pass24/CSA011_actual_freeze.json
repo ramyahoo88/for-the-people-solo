@@ -1,0 +1,18 @@
+{
+  "status": "frozen_actual48_own_public_and_receipt_only",
+  "actual_index": 48,
+  "own_public_hash_before": "e40ee5d595b539fbcb1266ce1fa3fa1635ccdfabc464dadc9fe87af73da043cb",
+  "own_public_hash_after": "0c96a321ff0a3fbaf9c60ac1d6bd95748879ca7b4158e03478ee50f7d9f04cf9",
+  "bounded_actual_checks_confirmed": 16,
+  "input_and_source_bindings_unchanged": true,
+  "artifacts": {
+    "research/pass24_CSA011_army_review.md": "40e0acef2847c436cfbe9e9c5f5e20130e94bda3bfa553c3a0bf92959efe8b78",
+    "evidence/pass24/CSA011_actual_review.py": "1b10ce887d32c0931386382233cb838376b0d6e962c0d9893ef2f5aa9fac0161",
+    "evidence/pass24/CSA011_actual_review.json": "469f6f197ea0be24db9a9f43eee2e04e016c8b665a23b7747bd99fb044975f6d"
+  },
+  "private_journal_opponent_hand_or_RNG_read": false,
+  "game_action_phase_or_test_execution": false,
+  "source_test_package_edits": false,
+  "scenario_ending_adjudicated": false,
+  "scope_ends_at_actual_index": 48
+}

@@ -1,0 +1,32 @@
+{
+  "accepted": true,
+  "index": 10,
+  "turn": 1,
+  "phase": "political_state",
+  "receipt": {
+    "action_id": "political-occupation-conversion",
+    "rule_sections": [
+      "3.42.1",
+      "11.1",
+      "5.53",
+      "6.84",
+      "12.2",
+      "12.4",
+      "12.11"
+    ],
+    "implemented": true,
+    "details": {
+      "conversions": [],
+      "resources_destroyed": [],
+      "coastal_captures": [],
+      "cavalry_pc_removals": [],
+      "sw_transactions": [],
+      "supply_checks": [],
+      "not_resolved_here": [
+        "state control and Mississippi step2",
+        "capital replacement choices"
+      ]
+    }
+  }
+}
+{"turn": 1, "phase": "political_state", "current_side": null, "normal_plays": 8, "accepted_operator_choices": 10, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

@@ -1,0 +1,150 @@
+{
+  "scope": "ActualWorldState/map/sourcefixedpointcounterexample; notplayedgame",
+  "source_sections": [
+    "5.53",
+    "8.1",
+    "11.1"
+  ],
+  "phase_source_before": "e174e3d11b37f8eec4a6149ba4fb1bd7b55ab6ee5b214e5c9289dee5f423d909",
+  "lex_before_cavalry_removal": {
+    "status": "unknown",
+    "path": [],
+    "source": null,
+    "reason": "No positive LOC found; incomplete or unresolved rules cannot prove OOS",
+    "evidence": {
+      "completeness": {
+        "land_complete": false,
+        "river_complete": false,
+        "naval_complete": false,
+        "sources_complete": false
+      },
+      "unresolved": [
+        "Acquia Creek: naval-control source status unknown",
+        "Alexandria: naval-control source status unknown",
+        "Alton: naval-control source status unknown",
+        "Arkansas Post: naval-control source status unknown",
+        "Baton Rouge: naval-control source status unknown",
+        "Cairo: naval-control source status unknown",
+        "Cedar Key: naval-control source status unknown",
+        "Charleston, SC: naval-control source status unknown",
+        "Charleston, WV: naval-control source status unknown",
+        "Cincinnati: naval-control source status unknown",
+        "Clarksville, TN: naval-control source status unknown",
+        "Columbus, GA: naval-control source status unknown",
+        "Columbus, KY: naval-control source status unknown",
+        "Decatur, AL: naval-control source status unknown",
+        "Dover, TN: naval-control source status unknown",
+        "Evansville: naval-control source status unknown",
+        "Fernandina: naval-control source status unknown",
+        "Fort Fisher: naval-control source status unknown",
+        "Fort Gadson: naval-control source status unknown",
+        "Fort Morgan: naval-control source status unknown",
+        "Fort Pulaski: naval-control source status unknown",
+        "Fort Sumter: naval-control source status unknown",
+        "Forts St. Philip/Jackson: naval-control source status unknown",
+        "Grand Ecore: naval-control source status unknown",
+        "Grand Gulf: naval-control source status unknown",
+        "Jacksonville, FL: naval-control source status unknown",
+        "Little Rock: naval-control source status unknown",
+        "Louisville: naval-control source status unknown",
+        "Memphis: naval-control source status unknown",
+        "Mobile: naval-control source status unknown",
+        "Morehead City: naval-control source status unknown",
+        "Nashville: naval-control source status unknown",
+        "New Bern: naval-control source status unknown",
+        "New Madrid: naval-control source status unknown",
+        "New Orleans: naval-control source status unknown",
+        "Norfolk: naval-control source status unknown",
+        "Paducah: naval-control source status unknown",
+        "Parkersburg: naval-control source status unknown",
+        "Pensacola: naval-control source status unknown",
+        "Pittsburg Landing: naval-control source status unknown",
+        "Port Hudson: naval-control source status unknown",
+        "Sabine City: naval-control source status unknown",
+        "Savannah: naval-control source status unknown",
+        "Shreveport: naval-control source status unknown",
+        "St. Augustine: naval-control source status unknown",
+        "St. Louis: naval-control source status unknown",
+        "St. Marks: naval-control source status unknown",
+        "Terre Haute: naval-control source status unknown",
+        "Tuscumbia: naval-control source status unknown",
+        "Urbanna: naval-control source status unknown",
+        "Vicksburg: naval-control source status unknown",
+        "Vincennes: naval-control source status unknown",
+        "Washington, DC: naval-control source status unknown",
+        "Wheeling: naval-control source status unknown",
+        "Wilmington, NC: naval-control source status unknown",
+        "Yazoo City: naval-control source status unknown"
+      ],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "lex_after_cavalry_removal": {
+    "status": "supplied",
+    "path": [
+      "Lexington, KY",
+      "Falmouth",
+      "Cincinnati",
+      "Columbus, OH",
+      "Sidney"
+    ],
+    "source": "Sidney",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.12"
+      ],
+      "source_evidence": {
+        "type": "north_edge_union_rail",
+        "rule": "8.2"
+      },
+      "links": [
+        {
+          "from": "Lexington, KY",
+          "to": "Falmouth",
+          "source_record_id": "center:0040",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        },
+        {
+          "from": "Falmouth",
+          "to": "Cincinnati",
+          "source_record_id": "center:0115",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        },
+        {
+          "from": "Cincinnati",
+          "to": "Columbus, OH",
+          "source_record_id": "center:0029",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        },
+        {
+          "from": "Columbus, OH",
+          "to": "Sidney",
+          "source_record_id": "center:0026",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        }
+      ],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "initial_state_hash": "cb82cd75aa143304db205bc9b3ea857de077d86027a330adc583072378bb22ca",
+  "expected": "RemoveFalmouthenemyPCwithrealcavalry;thenconvertLexingtonwithnewlyvalidLOCinthisPCphase",
+  "observed": {
+    "exception": "RulesBlocked",
+    "message": "Required infantryPC eligibility has unknownLOC",
+    "falmouth_control": "CSA",
+    "lexington_control": "CSA",
+    "state_hash": "cb82cd75aa143304db205bc9b3ea857de077d86027a330adc583072378bb22ca"
+  },
+  "phase_source_after": "e174e3d11b37f8eec4a6149ba4fb1bd7b55ab6ee5b214e5c9289dee5f423d909"
+}

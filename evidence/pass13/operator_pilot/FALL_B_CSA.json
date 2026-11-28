@@ -1,0 +1,26 @@
+{
+  "public_view_hash": "d43e6852b88082ee7f0979ce881b84effb519ba528f4feb36864240e94f2ebab",
+  "side": "CSA",
+  "phase": "reinforcement_B_CSA",
+  "phase_choices": {
+    "strategic": [
+      {"origin": "Mobile", "destination": "Richmond", "infantry": 2, "mode": "ordinary"},
+      {"origin": "New Orleans", "destination": "Richmond", "infantry": 2, "mode": "ordinary"},
+      {"origin": "Charleston, SC", "destination": "Richmond", "infantry": 1, "mode": "ordinary"},
+      {"origin": "Morehead City", "destination": "Richmond", "infantry": 1, "mode": "ordinary"},
+      {"origin": "Chattanooga", "destination": "Manassas", "infantry": 1, "mode": "ordinary"}
+    ]
+  },
+  "notes": [
+    "Fall 1861 skips Step A under 10.1B/10.7: no new infantry. This uses seven existing infantry, the entire CSA 10.22 allowance, without moving a general or cavalry brigade.",
+    "Highest need is Richmond: current 1 infantry plus Stuart's 1 cavalry; required infantry total 7, a six-infantry deficit, to make 8 total SP and deny a 2:1 numerical ratio to the public 15-infantry Union Army. This improves capital defense and is not a claim of certain defense. Public Pope has a legal ordinary approach through Strasburg, Staunton, Charlottesville, Gordonsville and Hanover; protecting Manassas alone does not remove that threat.",
+    "Secondary need is fortified Manassas: current 1 infantry, desired 8 against the public 15-infantry Army to prevent its ordinary 2:1 victory-and-continue condition. After filling Richmond only one strategic capacity remains, so Manassas reaches 2 and this secondary deficit remains six. Stop at seven moved; do not invent arrivals or promise a future card.",
+    "Selected origins have no generals, cavalry, Army, capital or essential link to this defensive objective requiring an infantry floor. They have no separately established local infantry deficit. Among this uncommitted rear class, Mobile and New Orleans have the largest removable surplus, two each; the face-up East/Center/West theatre and ascending-name ties put Mobile first, then Charleston SC and Morehead City among the one-SP rail donors, then Chattanooga. Existing forts remain forts when emptied. Charleston WV's threatened field force and all stationary general support are preserved.",
+    "Mobile route witness: Mobile > Pollard > Greenville, AL > Montgomery > Opelika > Newnan > Atlanta > Kingston, GA > Dalton > Cleveland, TN > Knoxville > Rodgersville > Saltville > Wytheville > Lynchburg > Appomattox Court House > Burkeville > Amelia C.H. > Richmond.",
+    "New Orleans route witness: New Orleans > Springfield, LA > Holmsville > Jackson, MS > Canton City > Winona > Grenada > Oxford > Grand Jct > Corinth > Tuscumbia > Decatur, AL > Steven > Chattanooga > Missionary Ridge > Cleveland, TN > Knoxville > Rodgersville > Saltville > Wytheville > Lynchburg > Appomattox Court House > Burkeville > Amelia C.H. > Richmond.",
+    "Charleston SC route witness: Charleston, SC > Branchville > Columbia, SC > Chester > Charlotte > Salisbury > Greensboro > Hillsborough > Raleigh > Weldon > Hickford Jct > Petersburg > Richmond.",
+    "Morehead City route witness: Morehead City > New Bern > Goldsboro > Weldon > Hickford Jct > Petersburg > Richmond.",
+    "Chattanooga route witness: Chattanooga > Missionary Ridge > Cleveland, TN > Knoxville > Rodgersville > Saltville > Wytheville > Lynchburg > Charlottesville > Gordonsville > Culpepper > Manassas.",
+    "Every witness uses existing turn-3 railroad connections and friendly-controlled spaces free of Union SPs in the sole own-public position. Each donor has a land LOC to friendly resources/capital. No coastal association, neutral space, B&O connection, 1864 railroad, naval transfer or Army-receipt exception is used. These are strategic routes, not claims of ordinary Strategy-round movement permissions. Route witnesses remain notes, not extra action payload keys."
+  ]
+}

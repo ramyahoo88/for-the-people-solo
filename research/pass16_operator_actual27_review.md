@@ -1,0 +1,15 @@
+# Independent actual CSA006 review: index 27
+
+This review uses only immutable states026/027, journal27 and its frozen owning-actor choice. It changes no game/source file or earlier audit, and reads no mutable current view or later Union plan.
+
+The actual play spends card **63 once as OC** for the 5.65 reorganization of **J. Johnston alone**, without infantry, cavalry or Army marker. Any ordinary OC value permits this function; it is not a Strategy-two Corps activation. The actual remaining hand's lowest OC is two, with enemy-event63 preferred by the printed payment rule. Its Union event does not fire.
+
+The exact four-road route is Winchester–Strasburg–Culpepper–Wilderness–Manassas, using `east:0092/0094/0105/0106`. All entries are friendly, free of enemy SPs/forts and within the ten-point road limit. The shorter Strasburg–Manassas rail connection cannot be mixed into this road reorganization under5.65. A general alone is not a force and cannot be intercepted under5.66. The start has no Army-command protection issue; Winchester keeps its one infantry and no stranded general. Manassas finishes with seven infantry and four regular generals, within its stationary support limit.
+
+Bragg and J. Johnston now tie at the highest political rating eight. Choosing Johnston for the inactive Corps is legal under5.31 and gives his defense two rather than Bragg's zero. This is an owning tie choice, not Army relief, a free Army appointment or addition of other Corps generals' ratings. No actual battle or interception has used the rating yet.
+
+The independent checker passes **36 contracts**. Only Johnston's location and the two affected general rosters change. All infantry, Stuart/cavalry, Army rosters, Richmond defense, forts, PCs, capitals, resources, blockade and SW are conserved. Totals remain **35 Union infantry /27 Confederate infantry plus1cavalry SP**, with SW **103 plus/103 plus**. Both affected locations have positive actual LOCs. No card is drawn, shuffled or removed; no random step or extra Dispatch occurs. The normal counters become Summer two/two and Union acts next.
+
+The actor explicitly recognizes that the old Richmond delivery succeeded and abandons that stale objective before selecting the new Manassas command-support goal. The saved result correctly starts the new goal at two and counts this play once, leaving Manassas/one. Its delivery has now succeeded, so the already recorded runner limitation still requires the next fresh Confederate decision to clear that achieved memory before priorities. The old Richmond commitment is not reused or extended, and no official resource is granted by the memory correction.
+
+One isolated same-choice replay matches the full accepted receipt and exact after-state hash `af502f4d30379ae7aa8a3d45fd22aec27b4dcb365ae47ee94878dd420f7dc752`. It is the same card on a clone, not another play or game. The evidence now contains **12 historical normal plays**, one completed Spring turn and **0 completed scenarios/Campaigns**. This general-only transition establishes neither full rules coverage, balanced strength nor a win rate.

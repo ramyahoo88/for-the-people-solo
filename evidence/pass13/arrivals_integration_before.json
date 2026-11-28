@@ -1,0 +1,24 @@
+{
+  "scope": "Two confirmed integration defects before correction, not games",
+  "reinforcement_source_sha256": "88b9fce9e1abd940c0796c698c7e01e96c897f68212a1dfd2222629e8690c1d6",
+  "findings": [
+    {
+      "id": "StMarks117",
+      "trigger": "Pay actual held Confederate117EC with two StMarks placements through play_board_event",
+      "observed_public_flag": {"st_marks_blockade_runner": true},
+      "expected": "StMarks can become an open actual blockade port when all10.52 conditions hold",
+      "observed_reinforcement_port_open": false,
+      "cause": "Reinforcement code read an obsolete coverage.event117_active field instead of the actual public event consequence",
+      "fix": "Read state.event_flags.st_marks_blockade_runner and thread that exact value into SupplyResolver"
+    },
+    {
+      "id": "MississippiPC",
+      "trigger": "Remove all actual Confederate forts/ironclads; coastals Union-controlled; retain CSA PC on inland ports",
+      "observed_actual_naval_resolver": true,
+      "observed_reinforcement_fallback_without_naval_resolver": false,
+      "expected": "Enemy PC alone does not deny Union naval control; a missing actual naval oracle must not falsely certify no reduction",
+      "cause": "Any non-Union PC was incorrectly treated as proof that the whole-river10.42 condition fails",
+      "fix": "Only an actual listed Confederate fort/coastal fort/ironclad is a negative witness without a naval oracle; otherwise block unknown"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "rules_page_45.png": {
+    "bytes": 180843,
+    "sha256": "f816bbee1b9a8a5d1b153d242b1ae33975a67faffdc7660ab13e020597a2ed38"
+  },
+  "rules_module_2014.pdf": {
+    "bytes": 3673230,
+    "sha256": "cbad3d3a6f37483ebd1362d8758bfd5b43464a1212e1d2c3b0e9e5ced9f5c922"
+  },
+  "rules_page_28.png": {
+    "bytes": 357410,
+    "sha256": "dddd3a5a6429f24bd9bbad2a9ee320d37635bf2697c36a077757172bcd700528"
+  },
+  "rules_module_2014_raw.txt": {
+    "bytes": 248097,
+    "sha256": "26c7a6b8dd7d5a2f63f5b3b82a2bfcebc36ad8b19c574ae8fe22085c08902b20"
+  },
+  "rules_page_25.png": {
+    "bytes": 181520,
+    "sha256": "41839d8b5c2b13b93072ece488a63905f51d01725708ca991d51d6c63b88f2aa"
+  },
+  "rules_page_46.png": {
+    "bytes": 180874,
+    "sha256": "8e559ec90a96c9b4e58474488ec89383259fba4d4b0dc53514fdd6d3ae011a18"
+  },
+  "rules_2014_2024_diff.txt": {
+    "bytes": 31396,
+    "sha256": "5a5ba06a4c7d53e9979680d8ac2d4016b80756741363e944817b73bf206a69df"
+  },
+  "rules_2024.pdf": {
+    "bytes": 5598100,
+    "sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "rules_page_39.png": {
+    "bytes": 159676,
+    "sha256": "640c6e470d4634e0d9a8c87a317f4d849dd83495656cdc119d8deba89d37f6a5"
+  },
+  "rules_page_34.png": {
+    "bytes": 237246,
+    "sha256": "6a97f066ed3bac50519aab65c6129daee1416fd2b13061ff76a8b2cdec950763"
+  },
+  "rules_page_26.png": {
+    "bytes": 196596,
+    "sha256": "9cde57cd3848b812497022e8c2db25e7ab078b598d558c30999c12ed59437c1f"
+  },
+  "rules_2024_raw.txt": {
+    "bytes": 255390,
+    "sha256": "d18c6a3676ab574db187dcfbfe4decf8180d1b180c6669a5dd7e383ea84f613d"
+  },
+  "rules_audit.md": {
+    "bytes": 30563,
+    "sha256": "db3fdfec57a94532e6389537d7136f4e0c775010bf66a8e59d65186abfd522ad"
+  },
+  "rules_2024_layout.txt": {
+    "bytes": 375504,
+    "sha256": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba"
+  }
+}

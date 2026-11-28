@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:38:55.999531+00:00",
+  "accepted_actual_play": "USA_004",
+  "checks_passed": 25,
+  "checks": [
+    "full actual before and after journal hashes",
+    "exact own public input hash",
+    "no opponent identity or future RNG exposed",
+    "actual last held card35 only",
+    "only one real OC discarded no extra draw",
+    "unseen opposing hand unchanged",
+    "battle and general RNG unchanged",
+    "one paid round proper alternation",
+    "actual one PC target only",
+    "neutral Border eligibility independently sufficient",
+    "no displaced-capital political prohibition",
+    "one actual infantry remains but no movement",
+    "exact only CharlestonPC board change",
+    "positive actual LOC although neutral permission does not require it",
+    "receipt correctly uses neutral Border permission not inventedLOC",
+    "live inclusive second objective play then clears",
+    "new Dispatch does not outrank useful live objective",
+    "public WestVirginia threat has no assumed opponent identity",
+    "one OC cannot remove empty hostile markers under11.3",
+    "no state control or early border reward",
+    "infantry and actual generalArmycavalry identities conserved",
+    "no EliteUnits event effect",
+    "no resource capital fort or naval bonus",
+    "no SW reward for ordinary neutral PC",
+    "no complete turn or game claim"
+  ],
+  "public_view_hash": "6c97cc7d589992f5b27a4d9b4a914a1bb00dc7f56e433d60ab7fc3fee0886e1f",
+  "actual_positive_supply": {
+    "status": "supplied",
+    "path": [
+      "Charleston, WV"
+    ],
+    "source": "Charleston, WV",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.12"
+      ],
+      "source_evidence": {
+        "type": "naval_controlled_port",
+        "rule": "8.2"
+      },
+      "links": [],
+      "excluded_spaces": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "permission_used": "11.3A neutral Border space: positiveLOC not required by this branch",
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "evidence/pass13/operator_pilot/USA_004.json": "a00d38ee348e626ac585535b0a174890cfd6725b55a34bbc0ea245f7980ba74c",
+    "evidence/pass13/operator_pilot/private_after_006.json": "80ed411a55138132b80e79cb9ddf64cc75af13b2e5d0798a612c7223df51f8b1",
+    "evidence/pass13/operator_pilot/private_after_007.json": "c4e9a18e30ebdb7027c46061b0be34d3ccb2324331f5e6e26442791f3b3417da"
+  },
+  "limits": [
+    "One actual final Union Spring play; remaining CSA play and all mandatory phases still pending at this audited checkpoint",
+    "Baseline exposed one-SP choice remains unchanged; no policy improvement adopted"
+  ]
+}

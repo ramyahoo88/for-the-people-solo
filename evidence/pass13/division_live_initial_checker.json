@@ -1,0 +1,14 @@
+{
+  "scope": "Initial author checker run before fixture correction; no engine defect confirmed by these failures",
+  "tests_run": 9,
+  "failures": 1,
+  "errors": 2,
+  "source_sha256": "546bf0d71bbb3dbed83bf9e47341be3ae69f7b3bb6cbc3f23a0763c03026eab1",
+  "test_source_sha256": "ed1dc246cbd42cc41c082a2dc9c956f254219de0d520a47109002cca35dec022",
+  "fixture_errors": [
+    "Winchester VA and Manassas have no direct actual land edge; use via Strasburg",
+    "Washington OH and Columbus OH have no direct land edge; use Jackson OH as second movement",
+    "Columbus OH is not adjacent to Washington OH for interception; use actual adjacent Zanesville"
+  ],
+  "exact_requested_live_Cincinnati_Charleston_branch": "passed"
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Repeated deterministic fixed activation record, not independent game sample",
+  "byte_identical": true,
+  "trace_sha256": "744c9d3509a60f9db9381ef2aea209881f7567ef1d1c2fad99187bde47adbffa",
+  "map_source_member": "images/FTP map-2014C BR.png",
+  "map_source_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "checks_passed": 30
+}

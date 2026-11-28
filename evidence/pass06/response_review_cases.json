@@ -1,0 +1,52 @@
+{
+  "scope": "Manual source-derived response accounting specifications, not event-engine executions or games",
+  "reviewed_utc": "2026-11-25T10:54:31.819624+00:00",
+  "cases": [
+    {
+      "id": "130_printed_replacement",
+      "side": "USA",
+      "preconditions": [
+        "Actual held130",
+        "Legal battle-start window",
+        "Confederate fort present"
+      ],
+      "hand_before": [
+        130,
+        12
+      ],
+      "hand_after": [
+        "12",
+        "actual_next_drawn_card"
+      ],
+      "hand_count_after": 2,
+      "draws": 1,
+      "removal": [
+        130
+      ],
+      "next_normal_round": "Retained under actual card count and turn order"
+    },
+    {
+      "id": "1_ordinary_no_replacement",
+      "side": "USA",
+      "preconditions": [
+        "Actual held1",
+        "Its eligible Confederate activation window"
+      ],
+      "hand_before": [
+        1,
+        12
+      ],
+      "hand_after": [
+        12
+      ],
+      "hand_count_after": 1,
+      "draws": 0,
+      "next_normal_round": "Retained under actual card count and turn order"
+    }
+  ],
+  "authority": {
+    "provided_face130_sha256": "d489a2b19e7547edc6dbef577f9659332abf641fb373a8216c74a22b0eb61629",
+    "publisher_list": "research/event_cards_manifest.txt:306-309",
+    "current_event_guidance": "data/event_policy.json card130"
+  }
+}

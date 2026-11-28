@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "scope": "Pass13 timestamped current implementation and claim inventory. These are inventory assertions, not simulated games or a new engine suite.",
+  "inventory_started_utc": "2026-11-25T16:20:38Z",
+  "inventory_captured_utc": "2026-11-25T16:35:45.999507+00:00",
+  "assertions_checked_utc": "2026-11-25T16:37:21.734961+00:00",
+  "author": "responses_engine",
+  "provenance": {
+    "inventory_author_also_authored": [
+      "src/simulation/responses.py",
+      "src/simulation/response_policy.py",
+      "src/simulation/campaign.py"
+    ],
+    "response_algorithm_independent_audit": false,
+    "battle_interoperability_review": "Four separate source-derived battle-input methods; not a full independent audit of the author's response policy.",
+    "independence_limit": "Same engine/runtime and shared source profile. Current source read is not independent physical play or a second full rules engine."
+  },
+  "assertions": [
+    {
+      "name": "new_utc_timestamp",
+      "passed": true
+    },
+    {
+      "name": "all_33_unique_prior_ids_preserved",
+      "passed": true
+    },
+    {
+      "name": "four_narrow_implemented_components_only",
+      "passed": true
+    },
+    {
+      "name": "status_summary_matches_rows",
+      "passed": true
+    },
+    {
+      "name": "every_system_has_bounded_scope",
+      "passed": true
+    },
+    {
+      "name": "full_prior_manifest_data_preserved",
+      "passed": true
+    },
+    {
+      "name": "prior_manifest_byte_hash_preserved",
+      "passed": true
+    },
+    {
+      "name": "fullgame_policy_winrate_readiness_false",
+      "passed": true
+    },
+    {
+      "name": "all_complete_game_counts_zero",
+      "passed": true
+    },
+    {
+      "name": "win_rates_unmeasured",
+      "passed": true
+    },
+    {
+      "name": "final_all_project_count_not_invented",
+      "passed": true
+    },
+    {
+      "name": "registry_is_actual_branch_union",
+      "passed": true
+    },
+    {
+      "name": "frozen_live_division_and_author_receipt",
+      "passed": true
+    },
+    {
+      "name": "response_campaign_author_provenance_explicit",
+      "passed": true
+    },
+    {
+      "name": "eight_play_snapshot_prefix_preserved",
+      "passed": true
+    }
+  ],
+  "assertion_counts": {
+    "checked": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "passed": true,
+  "inventory_check_history": [
+    {
+      "scope": "Preliminary inventory concurrency validation, not an engine rule test.",
+      "assertions_checked": 15,
+      "passed": 14,
+      "failed": 1,
+      "failed_name": "five_unique_paid_operator_plays_no_games",
+      "failure": "The live operator journal advanced beyond five normal plays while the current-read assertion still expected five; services.py also changed during that read.",
+      "correction": "Root confirmed eight Spring normal plays and no further service edits planned. Refreshed timestamp/source snapshot and bind canonical hashes of those eight records; later phase appends no longer invalidate the captured prefix.",
+      "later_observation_utc": "2026-11-25T16:34:45.747120+00:00",
+      "later_observed_normal_plays": 8
+    }
+  ],
+  "historical_manifest": {
+    "audit_id": "simulation_coverage_audit_v3_supply_phase",
+    "original_byte_sha256": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+    "status_counts": {
+      "implemented": 4,
+      "partial": 22,
+      "blocked": 7
+    },
+    "comparison_source": "Existing durable v13 ZIP member for-the-people/data/simulation/rules_coverage.json, read only.",
+    "full_prior_manifest_preserved_at": "data/simulation/rules_coverage.json:review_history[-1].manifest_snapshot",
+    "historical_acceptance_snapshot": {
+      "integrated_component_tests": 79,
+      "independent_kernel_tests": 17,
+      "complete_games": 0,
+      "full_campaigns": 0,
+      "physical_trials": 0,
+      "note": "Countsaretestmethods, not simulatedgames. Seventeenindependenttestsinclude16passingkernelboundariespluscorrected5.24excess-SPcontrol.",
+      "historic_kernel_basis": {
+        "receipt": "evidence/simulation/core_review_results.json",
+        "tests": 17,
+        "note": "Retainedhistoricalcore sourcehashes; newWorldState borderhistoryfields are notsilentlyrestamped."
+      },
+      "supply_phase_author_tests": 49,
+      "independent_supply_phase_tests": 17,
+      "scope": "Componentacceptanceonly; noactualcompletegame/turn asserted."
+    },
+    "scope": "Historical counts only; not restamped as current."
+  },
+  "current_manifest": {
+    "path": "data/simulation/rules_coverage.json",
+    "audit_id": "simulation_coverage_audit_v4_pass13_inventory",
+    "sha256": "78589ea4127e7df83044166e1c2df8d5fb5e7b0703734ef10e5dc337698499bf",
+    "status_counts": {
+      "implemented": 4,
+      "partial": 29,
+      "blocked": 0
+    },
+    "readiness": {
+      "all_critical_systems_accepted": false,
+      "may_run_until_first_blocker": true,
+      "unattended_fullgame_ready": false,
+      "full_paper_policy_ready": false,
+      "published_win_rate_ready": false
+    },
+    "status_count_warning": "Classification of 33 system rows, not a completion percentage or 29 complete systems."
+  },
+  "source_hashes": {
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/rules_coverage.json": "78589ea4127e7df83044166e1c2df8d5fb5e7b0703734ef10e5dc337698499bf",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a"
+  },
+  "report_hashes": {
+    "research/pass13_battle.md": "e7485d7b017fff3fed4755ecb1e305663eeee235f6c26e11910f5615c780f205",
+    "research/pass13_board_events.md": "e52f5fb785fa9b348dc379f3c3c754bd03637fc5750acb134c5859874d5a5950",
+    "research/pass13_board_events_review.md": "57b5a0f7523911cd13eb80c8fda46b22722a04a11f4307feef70d2975ebee7ee",
+    "research/pass13_coverage_review.md": "0dcf24ce8d413201639a4ca04c990f1f348fb7e8263cd988a97c02abd62386bf",
+    "research/pass13_division_live.md": "15f7452b34789fb12a8b3ae2e190df3b447e4875a1f09d401d69931bca368c99",
+    "research/pass13_division_live_review.md": "285c55e2c6376d26fd7069f0645eb62b48c35452d66905ab4e94808e39206696",
+    "research/pass13_military.md": "0ecc95abf4d5bcb86663729226c0e8c978e7a478faf9b2bc5c4de00164d7e2f2",
+    "research/pass13_military_review.md": "7831c2da4dc6b6176a46c6dba997d51710faa0f2c50e9e57fb7c80136b03c88a",
+    "research/pass13_naval.md": "dbe2260bd4780d8a8676d7e2114a1f34d2eca46ea020815b237ab54996424812",
+    "research/pass13_naval_review.md": "f6f551fc2d8841868e4d7791235d0bb48fbbca5bca26d852dea86e2212ee6728",
+    "research/pass13_operator_review.md": "b88d96d17c600a8e4476fa41ee5f26fc025d86d7fc584a91df4834551c9330d0",
+    "research/pass13_planner.md": "6e6eccb1cad13c840eee55e0f76af28c61c02534964e94ecd0b5772a45171c3a",
+    "research/pass13_reinforcements.md": "5412a7a6c9665f009603622bd8fea1787e3d2d74f9a2ef831e9375cad19c15d0",
+    "research/pass13_responses.md": "97a450065db717b26f128c3c1d72401bf7fcb04a6c76316af183452e9c4e9fdf",
+    "research/pass13_root_review.md": "cc9e1e4dcf14a25eb6c9a52c2b231ce889479ab665f935bdd761a6704782d394",
+    "research/pass13_services_review.md": "08f79d49cc358f86fb2742703ec0c3d5826c79738ff8ba5b592f274739739c4d"
+  },
+  "source_stability": {
+    "compared_to_utc": "2026-11-25T16:35:45.999507+00:00",
+    "unchanged_except_intended_manifest": true,
+    "other_changes": []
+  },
+  "scoped_receipts_as_of_capture": [
+    {
+      "path": "evidence/pass13/responses_validation.json",
+      "sha256": "53389ed93a7198a0a5a40cc7336f8c44969ccce956d2a34bbc78e14a19a8155b",
+      "recorded_counts": {
+        "tests_run": 39,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "completed_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/responses.py",
+        "src/simulation/campaign.py",
+        "src/simulation/response_policy.py",
+        "tests/simulation/test_responses.py",
+        "tests/simulation/test_campaign.py",
+        "tests/simulation/test_response_policy.py",
+        "research/pass13_responses.md",
+        "research/pass13_responses_validation.py",
+        "src/simulation/military.py",
+        "src/simulation/battle.py",
+        "src/simulation/turns.py",
+        "src/simulation/state.py",
+        "data/module_cards.json",
+        "data/dispatch_decks.json"
+      ],
+      "all_bound_files_current": true,
+      "mismatches": [],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/battle_response_review.json",
+      "sha256": "96a7bdc79e3e45e90f816dfde7de4eca9cfee03b58835de363cec8924f754899",
+      "recorded_counts": {
+        "tests_run": 4,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "full_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/responses.py",
+        "src/simulation/battle.py",
+        "research/pass13_battle_response_review.py",
+        "data/module_cards.json"
+      ],
+      "all_bound_files_current": true,
+      "mismatches": [],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/battle_verification.json",
+      "sha256": "c7cba38105b1c1e06aec5ad0971cb053a759f3b22ce0f0b9084b2fe3c95e14c1",
+      "recorded_counts": {
+        "author_methods_passed": 36,
+        "completed_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/battle.py",
+        "tests/simulation/test_battle.py",
+        "src/simulation/naval_retreat.py",
+        "src/simulation/naval.py",
+        "src/simulation/supply.py",
+        "src/combat.py",
+        "research/rules_2024.pdf"
+      ],
+      "all_bound_files_current": false,
+      "mismatches": [
+        {
+          "path": "src/simulation/naval_retreat.py",
+          "receipt_sha256": "4fd4d872d3785e815653c1a007767a5e91cda421828bcb6fed367ca6fdc746c7",
+          "current_sha256": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b"
+        },
+        {
+          "path": "src/simulation/naval.py",
+          "receipt_sha256": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+          "current_sha256": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7"
+        }
+      ],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/military_review.json",
+      "sha256": "1c6c33e583a6f1cbb3d72f73b068ba6caa1895cc71d572013b259e4fe31c368c",
+      "recorded_counts": {
+        "methods_run": 12,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "completed_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/military.py",
+        "src/simulation/campaign.py",
+        "src/simulation/state.py",
+        "src/simulation/turns.py",
+        "research/pass13_military_review.py"
+      ],
+      "all_bound_files_current": false,
+      "mismatches": [
+        {
+          "path": "src/simulation/military.py",
+          "receipt_sha256": "2f5ac27a7537c850a9838b61ac8aad013d19a902f43ba38bd71f8382b16161f1",
+          "current_sha256": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae"
+        }
+      ],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/naval_receipt_postfix.json",
+      "sha256": "116154a69b3474d3cf9c3283d7ca76f52ac1880007ce24298d65d211de0123da",
+      "recorded_counts": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "completed_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/naval.py",
+        "src/simulation/naval_actions.py",
+        "src/simulation/naval_retreat.py",
+        "data/simulation/naval_network.json",
+        "tests/simulation/test_naval.py",
+        "tests/simulation/test_naval_actions.py",
+        "tests/simulation/test_naval_retreat.py",
+        "src/simulation/battle.py",
+        "src/simulation/military.py",
+        "src/simulation/responses.py",
+        "src/simulation/state.py",
+        "src/simulation/supply.py"
+      ],
+      "all_bound_files_current": true,
+      "mismatches": [],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/naval_review.json",
+      "sha256": "ae58cb76e6504eded8e491594316cf60b5e74dd847e942a0983825f3c503ce94",
+      "recorded_counts": {
+        "methods": 25,
+        "failures": 0,
+        "errors": 0,
+        "passed": true
+      },
+      "bound_paths": [
+        "src/simulation/naval.py",
+        "src/simulation/naval_actions.py",
+        "data/simulation/naval_network.json",
+        "research/pass13_naval_review.py"
+      ],
+      "all_bound_files_current": false,
+      "mismatches": [
+        {
+          "path": "src/simulation/naval.py",
+          "receipt_sha256": "1d1bb7f910a2e9cb3cec239837cf7b573fefc7fcea8ac5ecaa810b2f293d25bc",
+          "current_sha256": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7"
+        }
+      ],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/root_review_results.json",
+      "sha256": "46b491b0602b6f0bf4d0af4460ee475fdcf292fa52f1d017a37cd2cd0732b115",
+      "recorded_counts": {
+        "methods": 14,
+        "failures": 0,
+        "errors": 0,
+        "passed": true
+      },
+      "bound_paths": [
+        "src/simulation/administration.py",
+        "src/simulation/phase_actions.py",
+        "src/simulation/supply.py",
+        "src/simulation/state.py",
+        "src/simulation/battle.py",
+        "src/simulation/phases.py"
+      ],
+      "all_bound_files_current": false,
+      "mismatches": [
+        {
+          "path": "src/simulation/battle.py",
+          "receipt_sha256": "34e4918ac60906faea1396de629edefc79f0560c6e39d04e5282a33b884b3d4c",
+          "current_sha256": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797"
+        }
+      ],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/services_review.json",
+      "sha256": "f8fc944b5d31fa96681f2d2d6f0c82d6533a3973ae59900d2857f91b6fd8b8ca",
+      "recorded_counts": {
+        "tests_run": 5,
+        "failures": 0,
+        "errors": 0,
+        "passed": true
+      },
+      "bound_paths": [
+        "src/simulation/services.py",
+        "src/simulation/reorganization.py",
+        "src/simulation/board_events.py",
+        "research/pass13_services_review.py"
+      ],
+      "all_bound_files_current": false,
+      "mismatches": [
+        {
+          "path": "src/simulation/services.py",
+          "receipt_sha256": "89fc70b476b26d748ce026c4b504bff89fe07d2d738d5d03b0680192db6fbbf1",
+          "current_sha256": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22"
+        }
+      ],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/board_events_review.json",
+      "sha256": "e6a7e98f73047b9a7e0a4c07a00fcfd5a8cb27074fcdd9047cbfcdf73e929704",
+      "recorded_counts": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "completed_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/board_events.py",
+        "src/simulation/state.py",
+        "src/simulation/battle.py",
+        "src/simulation/turns.py",
+        "src/simulation/supply.py",
+        "research/pass13_board_events_review.py"
+      ],
+      "all_bound_files_current": true,
+      "mismatches": [],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/division_live_initial_checker.json",
+      "sha256": "8f07875c84bd898a47af8de69011cb391038ec1d4ea522c33dcac7b05fa623b7",
+      "recorded_counts": {
+        "tests_run": 9,
+        "failures": 1,
+        "errors": 2
+      },
+      "bound_paths": [],
+      "all_bound_files_current": null,
+      "mismatches": [],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/division_live_receipt.json",
+      "sha256": "6e40cda4d6b8437bf103926e098e559b0bb001aeffc08f258af9d761663db040",
+      "recorded_counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "completed_games": 0
+      },
+      "bound_paths": [
+        "src/simulation/division_live.py",
+        "tests/simulation/test_division_live.py",
+        "src/simulation/military.py",
+        "src/simulation/battle.py",
+        "src/simulation/responses.py",
+        "src/simulation/response_policy.py",
+        "src/simulation/division_move.py",
+        "src/simulation/services.py",
+        "src/simulation/naval.py",
+        "src/simulation/state.py",
+        "src/simulation/turns.py",
+        "src/simulation/graph.py"
+      ],
+      "all_bound_files_current": false,
+      "mismatches": [
+        {
+          "path": "src/simulation/services.py",
+          "receipt_sha256": "d6d64b65ba45a205a7151eee5c98048d003417214eb93038edc9d4e3119ddc03",
+          "current_sha256": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22"
+        }
+      ],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    },
+    {
+      "path": "evidence/pass13/division_live_review.json",
+      "sha256": "caf9f6303e5ecab5e0e23419912a570009c8df939efbea04dee178612d454bf6",
+      "recorded_counts": {
+        "methods": 21,
+        "failures": 0,
+        "errors": 0,
+        "passed": true
+      },
+      "bound_paths": [
+        "src/simulation/division_live.py",
+        "src/simulation/military.py",
+        "src/simulation/response_policy.py",
+        "src/simulation/responses.py",
+        "src/simulation/battle.py",
+        "src/simulation/services.py",
+        "research/pass13_division_live_review.py"
+      ],
+      "all_bound_files_current": true,
+      "mismatches": [],
+      "missing_paths": [],
+      "interpretation": "Scoped historical/current receipt only; not replayed by this inventory."
+    }
+  ],
+  "pilot_journal_as_of_capture": {
+    "path": "evidence/pass13/operator_pilot/journal.json",
+    "sha256": "353ed9e1bdf8236688dbf739c4a27595d26d1ff34202fa639e484969bfed6460",
+    "unique_normal_plays": 8,
+    "records": [
+      {
+        "index": 1,
+        "choice_file": "USA_001.json",
+        "side": "USA",
+        "card_number": 58,
+        "use": "EC",
+        "kind": "naval",
+        "target": "Forts St. Philip/Jackson",
+        "canonical_record_sha256": "8d03d9a71630bed0b449d62f38d2879cdc94232af53927b6788cc10c17924162",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 2,
+        "choice_file": "CSA_001.json",
+        "side": "CSA",
+        "card_number": 17,
+        "use": "EC",
+        "kind": "event",
+        "target": "New Orleans",
+        "canonical_record_sha256": "54d1f15787a2417ad1b76aee264306ae27154f9506a482443d2adc1a6ee2167e",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 3,
+        "choice_file": "USA_002.json",
+        "side": "USA",
+        "card_number": 66,
+        "use": "OC",
+        "kind": "politics",
+        "target": "Forts St. Philip/Jackson",
+        "canonical_record_sha256": "dc9b3debd134fc99366ebc23f54d0cf0778798417c8fd673ccb99ffbbdbed3d2",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 4,
+        "choice_file": "CSA_002.json",
+        "side": "CSA",
+        "card_number": 61,
+        "use": "OC",
+        "kind": "fort",
+        "target": "New Orleans",
+        "canonical_record_sha256": "1107fc8b4dbfdd9faa724d02b4dba5163ba8ed8f8448db9ed1f27ce645738f4e",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 5,
+        "choice_file": "USA_003.json",
+        "side": "USA",
+        "card_number": 64,
+        "use": "OC",
+        "kind": "move",
+        "target": "Charleston, WV",
+        "canonical_record_sha256": "5dbaa98ab2c28a178ac76ddcb328d4d2386b03df06ccf777c5ab4c5bd7d212bb",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 6,
+        "choice_file": "CSA_003.json",
+        "side": "CSA",
+        "card_number": 16,
+        "use": "OC",
+        "kind": "politics",
+        "target": "West Virginia",
+        "canonical_record_sha256": "b3d3784b8559c73631c27a6119d7a4ba3906ddb02b47bb7e500c5a7b5feac834",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 7,
+        "choice_file": "USA_004.json",
+        "side": "USA",
+        "card_number": 35,
+        "use": "OC",
+        "kind": "politics",
+        "target": "Charleston, WV",
+        "canonical_record_sha256": "990014b4b6ce5e3fd02cd5805311f190b930db735d132147822d3826f0efea4b",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      },
+      {
+        "index": 8,
+        "choice_file": "CSA_004.json",
+        "side": "CSA",
+        "card_number": 98,
+        "use": "OC",
+        "kind": "politics",
+        "target": "West Virginia",
+        "canonical_record_sha256": "40ee4e690c092d238b30470adb1541a2855bea59170030a95259f82dec57a926",
+        "record_hash_encoding": "UTF-8 sorted-key compact JSON, ensure_ascii=False"
+      }
+    ],
+    "complete_games": 0,
+    "automated_games": 0,
+    "scope": "Snapshot of the eight completed paid Spring normal plays. Root may subsequently append mandatory phase records; per-record canonical hashes preserve this prefix."
+  },
+  "pilot_later_read": {
+    "checked_utc": "2026-11-25T16:37:21.734961+00:00",
+    "normal_plays": 8,
+    "total_records": 14,
+    "sha256": "353ed9e1bdf8236688dbf739c4a27595d26d1ff34202fa639e484969bfed6460",
+    "scope": "Later phase records may append; captured eight normal-record hashes are the inventory's scope."
+  },
+  "event_registry_observed": {
+    "scalar": 32,
+    "board": 55,
+    "overlap": [
+      2,
+      26,
+      123
+    ],
+    "union": 84
+  },
+  "completion_claims": {
+    "completed_1861_scenarios": 0,
+    "completed_campaigns": 0,
+    "automated_games": 0,
+    "physical_playtests": 0,
+    "win_rates": null,
+    "unattended_fullgame_ready": false,
+    "full_paper_policy_ready": false,
+    "published_win_rate_ready": false,
+    "full_project_unit_methods": null,
+    "full_project_count_status": "pending_root_final_run"
+  },
+  "limitations": [
+    "Inventory does not rerun all source author suites or aggregate their methods as final test count.",
+    "Receipt bindings that differ from current files are retained as historical named-source evidence; root's frozen-tree verification must record any later execution.",
+    "A registered event identity means at least one branch, not a fully executable card.",
+    "Eight manual paid plays, one older scripted kernel turn and two stopped starts do not establish an unattended bot turn/scenario/campaign or strength.",
+    "Full candidate generation, material route/response/event/phase branches and final adjudication remain partial as listed in the manifest."
+  ]
+}

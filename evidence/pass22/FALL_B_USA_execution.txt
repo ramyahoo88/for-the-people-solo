@@ -1,0 +1,270 @@
+{
+  "accepted": true,
+  "index": 39,
+  "turn": 3,
+  "phase": "reinforcement_B_CSA",
+  "receipt": {
+    "action_id": "reinforcement-B-USA",
+    "rule_sections": [
+      "3.1.B",
+      "10.21-10.24",
+      "5.29",
+      "5.34"
+    ],
+    "implemented": true,
+    "details": {
+      "transfers": [
+        {
+          "origin": "Urbana",
+          "destination": "Washington, DC",
+          "infantry": 3,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Urbana",
+              "La Fayette",
+              "Greencastle",
+              "Indianapolis",
+              "Dayton",
+              "Columbus, OH",
+              "Zanesville",
+              "Wheeling",
+              "Grafton",
+              "Harpers Ferry",
+              "Frederick",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "center:0007",
+              "center:0014",
+              "center:0016",
+              "center:0019",
+              "center:0027",
+              "center:0031",
+              "center:0117",
+              "east:0019",
+              "east:0139",
+              "east:0017",
+              "east:0016",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:0:0:Urbana",
+            "turn3:USA:0:1:Urbana",
+            "turn3:USA:0:2:Urbana"
+          ]
+        },
+        {
+          "origin": "Zanesville",
+          "destination": "Washington, DC",
+          "infantry": 2,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Zanesville",
+              "Wheeling",
+              "Grafton",
+              "Harpers Ferry",
+              "Frederick",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "center:0117",
+              "east:0019",
+              "east:0139",
+              "east:0017",
+              "east:0016",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:1:0:Zanesville",
+            "turn3:USA:1:1:Zanesville"
+          ]
+        },
+        {
+          "origin": "Pittsburgh",
+          "destination": "Washington, DC",
+          "infantry": 2,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Pittsburgh",
+              "Johnstown",
+              "Lewistown",
+              "Harrisburg",
+              "York",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "east:0001",
+              "east:0002",
+              "east:0003",
+              "east:0005",
+              "east:0008",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:2:0:Pittsburgh",
+            "turn3:USA:2:1:Pittsburgh"
+          ]
+        },
+        {
+          "origin": "Columbus, OH",
+          "destination": "Washington, DC",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Columbus, OH",
+              "Zanesville",
+              "Wheeling",
+              "Grafton",
+              "Harpers Ferry",
+              "Frederick",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "center:0031",
+              "center:0117",
+              "east:0019",
+              "east:0139",
+              "east:0017",
+              "east:0016",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:3:0:Columbus, OH"
+          ]
+        },
+        {
+          "origin": "Springfield, IL",
+          "destination": "Washington, DC",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Springfield, IL",
+              "Decatur, IL",
+              "Urbana",
+              "La Fayette",
+              "Greencastle",
+              "Indianapolis",
+              "Dayton",
+              "Columbus, OH",
+              "Zanesville",
+              "Wheeling",
+              "Grafton",
+              "Harpers Ferry",
+              "Frederick",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "center:0004",
+              "center:0006",
+              "center:0007",
+              "center:0014",
+              "center:0016",
+              "center:0019",
+              "center:0027",
+              "center:0031",
+              "center:0117",
+              "east:0019",
+              "east:0139",
+              "east:0017",
+              "east:0016",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:4:0:Springfield, IL"
+          ]
+        },
+        {
+          "origin": "Indianapolis",
+          "destination": "Washington, DC",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Indianapolis",
+              "Dayton",
+              "Columbus, OH",
+              "Zanesville",
+              "Wheeling",
+              "Grafton",
+              "Harpers Ferry",
+              "Frederick",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "center:0019",
+              "center:0027",
+              "center:0031",
+              "center:0117",
+              "east:0019",
+              "east:0139",
+              "east:0017",
+              "east:0016",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:5:0:Indianapolis"
+          ]
+        },
+        {
+          "origin": "Philadelphia",
+          "destination": "Washington, DC",
+          "infantry": 1,
+          "mode": "ordinary",
+          "route": {
+            "status": "allowed",
+            "path": [
+              "Philadelphia",
+              "Wilmington, DE",
+              "Baltimore",
+              "Washington, DC"
+            ],
+            "edge_ids": [
+              "east:0011",
+              "east:0014",
+              "east:0018"
+            ],
+            "reason": "10.21 friendly-controlled railroad route"
+          },
+          "infantry_tokens": [
+            "turn3:USA:6:0:Philadelphia"
+          ]
+        }
+      ],
+      "used": 11,
+      "limit": 15,
+      "before_infantry": 28,
+      "after_infantry": 28,
+      "scope": "Chosen real infantry transfers; no general/cavalry strategic movement"
+    }
+  }
+}
+{"turn": 3, "phase": "reinforcement_B_CSA", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 39, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

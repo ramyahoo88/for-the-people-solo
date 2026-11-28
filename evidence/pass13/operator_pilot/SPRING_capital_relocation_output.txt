@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "index": 9,
+  "turn": 1,
+  "phase": "political_pc",
+  "receipt": {
+    "action_id": "national-capital-replacement",
+    "rule_sections": [
+      "3.41",
+      "11.23",
+      "12.4",
+      "12.6"
+    ],
+    "implemented": true,
+    "details": {
+      "placements": [],
+      "sw_transactions": [],
+      "supply_checks": []
+    }
+  }
+}
+{"turn": 1, "phase": "political_pc", "current_side": null, "normal_plays": 8, "accepted_operator_choices": 9, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

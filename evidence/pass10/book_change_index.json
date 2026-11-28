@@ -1,0 +1,15 @@
+{
+  "previous_pdf_sha256": "61679699a98ef3b2fb9336fd2b6324db46ea69937caf196cc2c3312714703b13",
+  "current_pdf_sha256": "7c972c959adc4ad772ce49e2631c23bf0456ca11892dbffb3b5a846cff561480",
+  "before_pages": 19,
+  "after_pages": 19,
+  "changed_pages": [
+    1,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}

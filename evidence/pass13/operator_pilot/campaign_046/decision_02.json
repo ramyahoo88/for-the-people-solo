@@ -1,0 +1,29 @@
+{
+  "public_view_hash": "357ab1015099e8d723e981e82e4e5950ebade42bc0108aa5b8291468101178fd",
+  "ledger_hash": "0d640fad65c0be985376e1d91a3c73f4f9dcb1ab4925f878d3537f08f1ee1478",
+  "decision": {
+    "kind": "CORPS",
+    "activation_id": "CSA-99-02",
+    "origin": "Charleston, WV",
+    "commander": "Smith",
+    "infantry": 4,
+    "companions": ["Beauregard"],
+    "cavalry": [],
+    "steps": [
+      {"action": "move", "destination": "Lewisburg", "edge_id": "east:0103", "mode": "road"},
+      {"action": "move", "destination": "Wytheville", "edge_id": "east:0104", "mode": "road"},
+      {"action": "move", "destination": "Lynchburg", "edge_id": "east:0027", "mode": "rail"},
+      {"action": "move", "destination": "Appomattox Court House", "edge_id": "east:0030", "mode": "rail"},
+      {"action": "move", "destination": "Burkeville", "edge_id": "east:0031", "mode": "rail"},
+      {"action": "move", "destination": "Amelia C.H.", "edge_id": "east:0032", "mode": "rail"},
+      {"action": "move", "destination": "Richmond", "edge_id": "east:0035", "mode": "rail"}
+    ]
+  },
+  "notes": [
+    "Fresh actual slot2 ledger records CSA-99-01 cancelled at Richmond. The Manassas transfer did not happen: Manassas still has two infantry, and Richmond still has seven infantry plus Stuart. Nevertheless Van Dorn, Stuart and the five selected Richmond infantry are marked used and cannot activate again in this Campaign.",
+    "Re-evaluate SECURE after that real cancellation: use the largest wholly unused supplied field Corps, Smith with Charleston WV's four infantry and Beauregard, to reinforce the capital directly. This finite support move raises Richmond from seven to eleven infantry plus its existing cavalry, without assuming that the Manassas gate was strengthened. Smith's public political rating six exceeds the existing regular generals there, providing a regular defense rating of one under the actual Corps command rule; no Army or cavalry combat bonus is invented.",
+    "The four-infantry field package is legal within the six-SP Corps cap. Beauregard is the sole additional general and must accompany the full departure to avoid leaving him without SPs or a fort. The source keeps its existing CSA PC; no new PC or free conversion is requested. Every moving component is absent from the actual used ledger, and no cancelled first-slot component is moved, picked up or counted again.",
+    "Seven existing friendly road/rail links fit the normal eight-space Corps allowance. The first two links are roads, so no all-rail bonus is claimed. The southern route through Lewisburg and Wytheville avoids the public northern approach/interception concerns; no eligible adjacent Union land interceptor can enter its empty intermediate steps. Richmond already contains CSA infantry and has a valid capital/resource LOC.",
+    "Stop on arrival in Richmond once the concrete four-infantry support transfer is complete. No battle, pickup, drop, naval move, extra card payment or third activation is planned. Resolve any actual response or compulsory stop without replaying the used first force; this is the last permitted Minor Campaign slot."
+  ]
+}

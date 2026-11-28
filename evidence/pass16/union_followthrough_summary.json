@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Independent actualUSA006/index26 review only; same-card clone replay is not a new sample/game.",
+  "accepted": true,
+  "accepted_utc": "2026-11-25T18:23:47.599690+00:00",
+  "checks_passed": 56,
+  "source_stable": true,
+  "actual_receipt": "evidence/pass16/union_followthrough_actual.json",
+  "actual_receipt_sha256": "668e24a50839112e3f0a593808e9212855464c22e692278e3008183f3c4eff2b",
+  "checker": "evidence/pass16/union_followthrough_check.py",
+  "immutable_before": "evidence/pass13/operator_pilot/private_after_025.json",
+  "immutable_after": "evidence/pass13/operator_pilot/private_after_026.json",
+  "actual_pre_state_hash": "27218f0828ea2cbda4040a94a1813a63a1c4d2ff96f358091ae43235706e99ab",
+  "actual_post_state_hash": "e33da569f1c029eddc3f55edb9c563aa6b26165134a58c397d45b6eed81adca2",
+  "own_public_hash": "33ea739ec11dc461557ea3e89b456a31a40a302602a69fddb353fc2dbf8a587f",
+  "payment": {
+    "card": 101,
+    "use": "OC",
+    "ops": 3,
+    "normal_cards_paid": 1,
+    "replacement_draws": 0
+  },
+  "targets": [
+    "Wheeling",
+    "Parkersburg",
+    "Grafton"
+  ],
+  "no_early_state_or_sw": true,
+  "WestVirginia_state_control": "CSA",
+  "Union_WV_PC_count": 4,
+  "SW": {
+    "USA": {
+      "value": 103,
+      "direction": "+"
+    },
+    "CSA": {
+      "value": 103,
+      "direction": "+"
+    }
+  },
+  "normal_round": {
+    "USA": 2,
+    "CSA": 1
+  },
+  "objective": {
+    "target": null,
+    "plays_remaining": 0
+  },
+  "required_normal_dispatch": "USA04→USA12 once before action; no extra during effect",
+  "full_receipt_and_poststate_reproduced": true,
+  "isolated_same_card_replays": 1,
+  "new_games_from_replay": 0,
+  "completed_games": 0,
+  "future_CSA006_read": false,
+  "pilot_or_prior_passes_mutated": false,
+  "source_author_overlap": "Reviewer wrote response/Campaign/framework checks, not political_action.py or actualUSA006choice.",
+  "limits": [
+    "One exact recorded political operation; not completeSummer/scenario or strength.",
+    "Future Political phase/state/SW award contingent, not booked here.",
+    "No exhaustive alternative-policy certification or independent rules implementation."
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "infantry": 4,
+  "losses": [],
+  "first_stopped": null,
+  "formation": {
+    "kind": "CORPS",
+    "side": "USA",
+    "commander": "Burnside",
+    "army": null,
+    "infantry": 3,
+    "cavalry": [],
+    "generals": [
+      "Burnside"
+    ],
+    "elite": 0,
+    "space": "Falmouth"
+  },
+  "endpoint": "Falmouth",
+  "entries": [
+    {
+      "kind": "response",
+      "window": "activation",
+      "from": "Cincinnati",
+      "to": "Cincinnati",
+      "details": {
+        "implemented": true,
+        "source_sections": [
+          "4.25",
+          "5.81-5.83",
+          "7.2",
+          "7.6"
+        ],
+        "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+        "decisions": []
+      }
+    },
+    {
+      "kind": "response",
+      "window": "before_expenditure",
+      "from": "Cincinnati",
+      "to": "Falmouth",
+      "details": {
+        "implemented": true,
+        "source_sections": [
+          "4.25",
+          "5.81-5.83",
+          "7.2",
+          "7.6"
+        ],
+        "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+        "decisions": []
+      }
+    },
+    {
+      "kind": "response",
+      "window": "entry",
+      "from": "Cincinnati",
+      "to": "Falmouth",
+      "details": {
+        "implemented": true,
+        "source_sections": [
+          "4.25",
+          "5.81-5.83",
+          "7.2",
+          "7.6"
+        ],
+        "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+        "battle_context": {
+          "intercepted": false
+        },
+        "decisions": [
+          {
+            "action": "retreat_before_battle",
+            "destination": "Lexington, KY",
+            "success": false,
+            "automatic": false,
+            "die": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "response",
+      "window": "battle_start",
+      "from": "Cincinnati",
+      "to": "Falmouth",
+      "details": {
+        "implemented": true,
+        "source_sections": [
+          "4.25",
+          "5.81-5.83",
+          "7.2",
+          "7.6"
+        ],
+        "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+        "battle_context": {
+          "intercepted": false,
+          "responses": []
+        },
+        "decisions": []
+      }
+    },
+    {
+      "kind": "battle",
+      "details": {
+        "source_sections": [
+          "7.3",
+          "7.4",
+          "7.5",
+          "7.6",
+          "7.7",
+          "7.8",
+          "12.3",
+          "12.7"
+        ],
+        "inputs": {
+          "attacker_sp": 3,
+          "defender_sp": 1,
+          "attacker_drm": 2,
+          "defender_drm": 0,
+          "resource_or_capital": false,
+          "defender_fort": false,
+          "defender_general": false,
+          "naval": false,
+          "attacker_force": "corps",
+          "land_fort_mutual_elimination_profile": "fort_survives"
+        },
+        "drm": {
+          "USA": {
+            "parts": {
+              "commander": 0,
+              "subordinates": 0,
+              "elite": 0,
+              "ratio": 2,
+              "fort": 0,
+              "interception": 0,
+              "opponent_out_of_supply": 0,
+              "event": 0
+            },
+            "total": 2,
+            "subordinates": [],
+            "commander": "Burnside"
+          },
+          "CSA": {
+            "parts": {
+              "commander": 0,
+              "subordinates": 0,
+              "elite": 0,
+              "ratio": 0,
+              "fort": 0,
+              "interception": 0,
+              "opponent_out_of_supply": 0,
+              "event": 0
+            },
+            "total": 0,
+            "subordinates": [],
+            "commander": null
+          }
+        },
+        "supply_evidence": {
+          "USA": {
+            "actual_query_space": "Cincinnati",
+            "battle_approach": "Cincinnati",
+            "result": {
+              "provider_value": true
+            }
+          },
+          "CSA": {
+            "actual_query_space": "Falmouth",
+            "battle_approach": "Cincinnati",
+            "result": {
+              "provider_value": true
+            }
+          }
+        },
+        "rolls": [
+          {
+            "purpose": "battle",
+            "attacker_die": 6,
+            "defender_die": 1
+          }
+        ],
+        "outcome": {
+          "attacker_die": 6,
+          "defender_die": 1,
+          "attacker_modified": 8,
+          "defender_modified": 1,
+          "raw_crt_against_attacker": 0,
+          "raw_crt_against_defender": 1,
+          "asterisk_printed": true,
+          "asterisk_effective": true,
+          "battle_winner": "attacker",
+          "attacker_sp_before_retreat": 3,
+          "defender_sp_before_retreat": 0,
+          "occupation": "attacker",
+          "may_continue_before_other_checks": true,
+          "mutual_elimination_rescue": false,
+          "possible_general_casualty_window": false
+        },
+        "casualties": {
+          "USA": {
+            "infantry_losses": 0,
+            "cavalry_losses": [],
+            "general_casualty": null
+          },
+          "CSA": {
+            "infantry_losses": 1,
+            "cavalry_losses": [],
+            "general_casualty": null
+          }
+        },
+        "retreats": {},
+        "sw_transactions": [],
+        "winner": "USA",
+        "occupation": "attacker",
+        "continue_allowed": true,
+        "operation_capture_dependencies": [
+          "actual counter-fort removal/return and12.11SW",
+          "actual11.22capital consequences at the correct battle-win condition",
+          "later separate Army/OC/phase PC conversion; occupation does not flip PC"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "scope": "Current-engine exact replay of recorded operator choices; not a new sample or independent rules engine",
+  "accepted_records_replayed": 14,
+  "checks": [
+    {
+      "index": 1,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 2,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 3,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 4,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 5,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 6,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 7,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 8,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 9,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 10,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 11,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 12,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 13,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    },
+    {
+      "index": 14,
+      "before_and_after_match": true,
+      "receipt_matches": true
+    }
+  ],
+  "source_hashes": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "78589ea4127e7df83044166e1c2df8d5fb5e7b0703734ef10e5dc337698499bf",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+    "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+  },
+  "complete_games": 0,
+  "automated_games": 0,
+  "final_state_hash": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01"
+}

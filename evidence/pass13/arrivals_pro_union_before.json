@@ -1,0 +1,17 @@
+{
+  "scope": "Confirmed author defect before correction; no game or win-rate evidence",
+  "source_sha256": "19ad06d5d151637b3fff57482cfad99016b01baadd179b3c484ee0d2a8244284",
+  "original_map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "position": "new_1861_state(1), actual map properties attached, turn2, phase reinforcement_A_CSA",
+  "call": "resolve_infantry_arrivals(state,graph,'CSA',actual SupplyResolver.loc,choices=None)",
+  "expected": "No ordinary10.43 arrival in any printed Pro-Union space",
+  "observed": "Default original-state allocation selected Alston, an actual Pro-Union SC space",
+  "cause": "East partition lacked a pro-Union property; code consulted only center-partition unionist_space metadata",
+  "independent_discovery": "Event-engine author completed a whole-map source scan and sent8actualidentities; reinforcement author independently viewed the four eastern named squares",
+  "fix": "Explicit source-verified eight-space inventory blocks ordinary CSA arrivals, independent of missing optional map property fields",
+  "initial_test_fixture_errors": [
+    "Hostile Harrisburg and Philadelphia can cut Washington's railroad; a test expecting East8 was repaired to make lost Washington/East4 explicit",
+    "Hickman was an invalid physical-space name; neutral-Army witness was replaced with real Cincinnati-Falmouth-Lexington",
+    "Fort Morgan and FayettevilleAR in the printed Summer example require named positive source witnesses where the unfinished naval LOC graph cannot yet prove them"
+  ]
+}

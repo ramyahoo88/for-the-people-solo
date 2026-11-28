@@ -1,0 +1,26 @@
+{
+  "public_view_hash": "55650ee2860841362574a27f69194e5295b03048477d78d6a3f69947551bf96c",
+  "kind": "politics",
+  "side": "USA",
+  "card_number": 56,
+  "use": "OC",
+  "purpose": "POLITICS",
+  "target": "Fort Fisher",
+  "objective": "Fort Fisher",
+  "payload": {"targets": ["Fort Fisher"]},
+  "policy_reason": {
+    "priority": "Complete the live FortFisher control objective on its final normal play before reading USA-23's ATTACK/CAMPAIGN/MANEUVER/POLITICS/SUPPORT order. No compulsory own event,certified immediate victory,certain next-activation capital/automatic defeat,threatened Army destruction or lost essential LOCoverrides follow-through. Actual fourcards on each side do not invoke the expiring-gain shortcut. New WEST/EAST/CENTERascending ties do not abandon an achieved occupation whose real control action is still payable.",
+    "new_enemy_army_review": "The current public ArmyofNorthernVirginia is at Richmond with11infantry+Stuart1SP,Smithcommander,four subordinates,and a fort. Its creation has actually reducedCSA SWto98minus. It does not itself move or capture anything. Washington retains its12-SPArmy,fivegenerals,fort and positive eastern LOC. Direct CSAentry across the Manassas-Washington blue bar remains prohibited by Washington's fort. A route through Frederick still requires real battles and cannot be certified as automatic capital capture or Army destruction; Washington has legal friendly retreat connections and substantial surviving strength. Do not invent the opposing remaining hand or treat an unknown Campaign/event as certain.",
+    "payment": "Actual hand56/125/124/30has1/1/2/3OC. Use lowest eligible1OC56CSSHunley,an enemy-side CSAevent,before the useful own125random-hand event. No actual held Union response can pay this same function while requiring preservation. Cards124and30cost more OCand have useful own alternatives. The Hunleyevent does not fire for USAand no naval weapon is created. Spend only this card for exactly one PCflip.",
+    "comparison": "A new attack,reinforcement,random enemy-card removal or command change would leave the already occupied coastal objective politically unfinished. The remaining1OC125can also pay the identical PCbut loses the ordinary enemy-event payment preference. No combination with movement/fort/event is allowed. The chosen play completes the current concrete gain in one action without relying on a future reinforcement phase beyond the scenario endpoint.",
+    "result_and_stop": "Place USA PCat FortFisher and stop. Complete and clear the two-normal-play objective. Apply the actual coastal-fort capture SWand associated Wilmington access/blockade-port consequences now,not backdated to the amphibious landing. No infantry or general moves and no new battle/CRToccurs."
+  },
+  "source_checks": {
+    "boundary_and_context": "Used only fresh own public_USA_current.json at actual48,own hand[56,125,124,30],opponent count4and authorized static rules/policy/card sources. No opposing view,private history,journal,future hand/plan or RNGwas inspected. Current turn3strategyUSA,normal roundsUSA1/CSA2,USA103plus/CSA98minus. The own objective FortFisher has1play left and its2USAinfantry remain on the map.",
+    "placement_legality": "FortFisher still has implicitCSAcontrol(pc:null/home_side:CSA),2USAinfantry,no enemy infantry/general/weapon,and its printed coastal fort. Supplied friendly infantry permits the OCPCplacement under11.3A. The USAcapital is not displaced. The event-only PCrestrictions do not apply to this actual OCfunction.",
+    "positive_loc": "The occupying coastal endpoint can trace outward by sea to a friendly Union coastal port,with its own space excepted from intermediate-control requirements. The actual Potomac/Atlantic route has no intervening hostile coastal fort or AcquiaCreek fort/ironclad. Washington's separate friendly eastern rail LOC remains intact. No military-occupation-equals-control shortcut or Division battle-supply exception is used.",
+    "actual_effects": "Under12.11capture of this Confederate coastal fort givesUSA+1andCSA-1. Current directions are alreadyUSAplus/CSAminus,so the expected immediate SWisUSA104plus/CSA97minus,without another fortune-direction bonus. The actual PCflip also closes WilmingtonNC's blockade-running port under10.52and permits naval access past its associated fort under6.13/6.82. The coastal fort is not destroyed or returned as a fort counter. No NCstate,resource,large-battle or Army SWaward occurs.",
+    "scenario_checkpoint": "Rule13.2still governs at the end of Fall1861after the actual turn procedures. This one-point transaction does not produce CSA SW<80or MO+KY+WVcontrol,so it is not a scenario win. No postscenario reinforcement credit is counted for the port closure. Known Fallweariness5and current plus-to-minus direction would leaveUSA96from104if no intervening effect changed that input,above85; unknown remaining enemy plays are not certified as harmless or as a forced defeat. Final victory is not checked early or called complete here.",
+    "references": ["docs/DESIGN_SPECIFICATION.md3.1-3.6,4,5POLITICS,6", "data/event_policy.json56/125/124/30", "research/rules_2024_layout.txt1.2,6.13,6.25,6.82,8.1-8.2,10.52,11.3,12.4,12.9,12.11,13.2"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "accepted": true,
+  "index": 14,
+  "turn": 2,
+  "phase": "reinforcement_A_USA",
+  "receipt": {
+    "action_id": "1861-turn-continues",
+    "rule_sections": [
+      "3.6",
+      "13.2"
+    ],
+    "implemented": true,
+    "details": {
+      "turn": 1
+    }
+  }
+}
+{"turn": 2, "phase": "reinforcement_A_USA", "current_side": null, "normal_plays": 8, "accepted_operator_choices": 14, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

@@ -1,0 +1,197 @@
+{
+  "scope": "Two restricted policy-generated fullturnpilots, not fullgames/humanwinrates",
+  "runs": [
+    {
+      "seed": 32001,
+      "checks": 37,
+      "passed": 37,
+      "repeated_byte_identical": true,
+      "canonical_sha256": "a6e859e7a9ed52c1b30872a066182ff2f451b6bb2c2625cacf2500f07cd6e885",
+      "actions": [
+        [
+          "USA",
+          43,
+          "OC",
+          "MANEUVER",
+          "West Virginia"
+        ],
+        [
+          "CSA",
+          50,
+          "OC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "USA",
+          44,
+          "EC",
+          "POLITICS",
+          "West Virginia"
+        ],
+        [
+          "CSA",
+          91,
+          "OC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "USA",
+          29,
+          "EC",
+          "POLITICS",
+          "West Virginia"
+        ],
+        [
+          "CSA",
+          12,
+          "EC",
+          "EVENT",
+          "Strategic Will"
+        ],
+        [
+          "USA",
+          68,
+          "OC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "CSA",
+          42,
+          "OC",
+          "POLITICS",
+          "West Virginia"
+        ]
+      ],
+      "final_SW": {
+        "USA": {
+          "value": 104,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      },
+      "state_control": {
+        "West Virginia": "USA"
+      },
+      "final_SP": {
+        "USA": 18,
+        "CSA": 12
+      },
+      "useful_choice_counts": [
+        17,
+        11,
+        10,
+        8,
+        7,
+        5,
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 32002,
+      "checks": 37,
+      "passed": 37,
+      "repeated_byte_identical": true,
+      "canonical_sha256": "ba0e89fe6daf444371a867c3a827c08e21c3d18850b89cfe07ae96c197ef1c84",
+      "actions": [
+        [
+          "USA",
+          29,
+          "EC",
+          "POLITICS",
+          "West Virginia"
+        ],
+        [
+          "CSA",
+          12,
+          "EC",
+          "EVENT",
+          "Strategic Will"
+        ],
+        [
+          "USA",
+          44,
+          "EC",
+          "POLITICS",
+          "West Virginia"
+        ],
+        [
+          "CSA",
+          50,
+          "OC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "USA",
+          43,
+          "OC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "CSA",
+          42,
+          "EC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "USA",
+          68,
+          "OC",
+          "POLITICS",
+          "Kentucky"
+        ],
+        [
+          "CSA",
+          91,
+          "OC",
+          "POLITICS",
+          "West Virginia"
+        ]
+      ],
+      "final_SW": {
+        "USA": {
+          "value": 104,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      },
+      "state_control": {
+        "West Virginia": "USA"
+      },
+      "final_SP": {
+        "USA": 18,
+        "CSA": 12
+      },
+      "useful_choice_counts": [
+        17,
+        11,
+        12,
+        8,
+        6,
+        6,
+        3,
+        3
+      ]
+    }
+  ],
+  "script_sha256": "28e0c472fe411e047340cca4d308527be84fba9771e8bd1ce057a539d483d966",
+  "plan_sha256": "def8fa47c48d567bd8d82cc2c1162d984e150209767f68e630338c096d95a429",
+  "source_hashes": {
+    "src/policy.py": "3ebcd29052085b25bca527152374f0e124c857fa25e1a04848504ccec7bd9cf0",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a"
+  }
+}

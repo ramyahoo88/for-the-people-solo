@@ -1,0 +1,323 @@
+{
+  "scope": "Visual transcription of all named module spaces in nine eastern state groups and their inspected printed connections; structural research input, not a complete legal-action engine.",
+  "completed_utc": "2026-11-25T13:24:30.570440+00:00",
+  "nodes": 84,
+  "edges": 146,
+  "node_counts_by_state": {
+    "North Carolina": 17,
+    "South Carolina": 12,
+    "Virginia": 29,
+    "West Virginia": 7,
+    "DC": 1,
+    "Delaware": 3,
+    "Maryland": 3,
+    "New Jersey": 3,
+    "Pennsylvania": 9
+  },
+  "edge_counts_by_mode": {
+    "rail": 82,
+    "road": 58,
+    "coastal": 3,
+    "river": 3
+  },
+  "cross_region_edges": [
+    {
+      "a": "Pittsburgh",
+      "b": "Coshocton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pittsburgh": false,
+        "Coshocton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Saltville",
+      "b": "Rodgersville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Saltville": false,
+        "Rodgersville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Branchville",
+      "b": "Augusta",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Branchville": false,
+        "Augusta": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charleston, SC",
+      "b": "Savannah",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charleston, SC": false,
+        "Savannah": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Branchville",
+      "b": "Savannah",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Branchville": false,
+        "Savannah": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Zanesville",
+      "b": "Wheeling",
+      "modes": [
+        "rail"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Zanesville": false,
+        "Wheeling": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed rail enters Wheeling through its west blue bar."
+      ]
+    },
+    {
+      "a": "Jackson, OH",
+      "b": "Parkersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Jackson, OH": false,
+        "Parkersburg": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed rail enters Parkersburg through its west blue bar."
+      ]
+    }
+  ],
+  "port_nodes": [
+    "Acquia Creek",
+    "Annapolis",
+    "Atlantic City",
+    "Baltimore",
+    "Charleston, SC",
+    "Charleston, WV",
+    "Dover, DE",
+    "Fort Fisher",
+    "Fort Monroe",
+    "Fort Sumter",
+    "Morehead City",
+    "New Bern",
+    "Norfolk",
+    "Parkersburg",
+    "Philadelphia",
+    "Urbanna",
+    "Washington, DC",
+    "Wheeling",
+    "Wilmington, DE",
+    "Wilmington, NC"
+  ],
+  "resource_nodes": {
+    "Richmond": 12,
+    "Fayetteville, NC": 3,
+    "Charleston, SC": 3
+  },
+  "union_state_capital_nodes": [
+    "Annapolis",
+    "Dover, DE",
+    "Harrisburg",
+    "Philadelphia",
+    "Trenton"
+  ],
+  "rail_north_exit_nodes": [
+    "Harrisburg",
+    "Philadelphia",
+    "Pittsburgh",
+    "Trenton"
+  ],
+  "blue_bar_records": [
+    {
+      "a": "Manassas",
+      "b": "Washington, DC",
+      "modes": [
+        "rail"
+      ],
+      "river": "Potomac",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Manassas": false,
+        "Washington, DC": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Blue bar lies only on the Washington west edge, at this rail entry. Apply actual directional6.24/6.25/6.63 rules separately."
+      ]
+    },
+    {
+      "a": "Zanesville",
+      "b": "Wheeling",
+      "modes": [
+        "rail"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Zanesville": false,
+        "Wheeling": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed rail enters Wheeling through its west blue bar."
+      ]
+    },
+    {
+      "a": "Jackson, OH",
+      "b": "Parkersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Jackson, OH": false,
+        "Parkersburg": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed rail enters Parkersburg through its west blue bar."
+      ]
+    }
+  ],
+  "dated_records": [
+    {
+      "a": "Danville",
+      "b": "Greensboro",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Danville": false,
+        "Greensboro": false
+      },
+      "available_from_turn": 10,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed 1864 rail construction; the parallel road is separately recorded from turn1."
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "2024-physical-parity",
+      "severity": "blocking_full_fidelity",
+      "detail": "All edges are hand-read from supplied2014 map artwork; full2024 physical-map equivalence remains unverified."
+    },
+    {
+      "id": "naval-pressure-network",
+      "severity": "blocking_full_fidelity",
+      "detail": "Riverine movement links are not a complete directional Union naval-pressure/origin graph. Do not derive pressure from this edge list alone."
+    },
+    {
+      "id": "special-rule-enforcement",
+      "severity": "blocking_full_fidelity",
+      "detail": "Per-endpoint blue bars, B&O restrictions, dated rail and coastal associations require actual rules handlers; structural paths are not legal-move certificates."
+    }
+  ],
+  "checks": {
+    "all_nodes_exact_module_names": true,
+    "all_edge_endpoints_exact_module_names": true,
+    "all_edges_have_eastern_endpoint": true,
+    "unique_mode_date_records": true,
+    "all_eastern_module_nodes_present": true,
+    "three_associated_coastal_forts": true
+  },
+  "map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "json_sha256": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+  "full_games": 0,
+  "new_legal_action_claims": 0,
+  "source_map_digest_verified_from_actual_extracted_bytes": true,
+  "source_map_digest": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "transcription_corrections_before_parent_freeze": [
+    "Self-review tight crop5400,800,6010,1200 confirmed short Wilderness\u2013Fredericksburg road.",
+    "Independent reviewer confirmed missing Pittsburgh\u2013Uniontown road at crop4960,200,5140,420.",
+    "Independent reviewer confirmed missing Goldsboro\u2013Fayetteville road at NC crop4400,1570,6200,2620."
+  ],
+  "independent_review_status": "All84nodes/144pre-fixrecords visually reviewed; source-confirmed road additions applied. Separate final-hash postfix receipt/check binds146currentrecords.",
+  "pre_independent_review_json_sha256": "144d99f9593bed56bba5ca63e3cdb346339e6da001a4914c86c8fdcbb8045acc",
+  "independent_review": {
+    "scope": "All84nodes and144pre-fixrecords of2014 map transcription; two source-confirmed road additions,146currentrecords. Not a full legal-action or2024 physical-component audit.",
+    "report": "research/simulation_map_east_review.md",
+    "receipt": "evidence/simulation/map_east_review_receipt.json",
+    "hash_pinned_check": "evidence/simulation/map_east_review_check.py"
+  }
+}

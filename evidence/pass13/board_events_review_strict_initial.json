@@ -1,0 +1,18 @@
+{
+  "scope": "Independent bounded board-event contracts; no completed games",
+  "strict_original_map_source": true,
+  "tests": 16,
+  "failures": 0,
+  "errors": 1,
+  "skips": 0,
+  "passed": false,
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/board_events.py": "4875f176491f79203c4528507e7d10e792fb8b57747abf19c461287a88a54ccc",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/battle.py": "34e4918ac60906faea1396de629edefc79f0560c6e39d04e5282a33b884b3d4c",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "research/pass13_board_events_review.py": "ef2a81fb603b4abc27783f25191e50d3b0caf74bdd422458e8b0c29581a55f2a"
+  }
+}

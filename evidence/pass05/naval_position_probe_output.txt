@@ -1,0 +1,1 @@
+{"scope": "Two baseline-order executions of externally source-checked named naval fixture; not automated route/LOC legality or game", "selected": {"Cairo": "Nashville", "Nashville": "Nashville"}, "fixture_sha256": "01fa8f6dc4adb7a1f9fb4262c8b4c7ccfe0ef00f2ad75577b80a0550fe80a744", "source_sha256": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567"}

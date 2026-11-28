@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:17.214210+00:00",
+  "accepted_actual_index": 23,
+  "phase": "initiative",
+  "checks_passed": 14,
+  "checks": [
+    "actualinitiative prepost hashes",
+    "exactCSA ownpublic firstsideinputhash",
+    "actualUnionfirst permittedunder3.31",
+    "noCampaigncommitment orfreeEC",
+    "bothrealhands andalldeckzonesunchanged",
+    "zeroactualSummernormalplaysafterinitiative",
+    "actualinitiativedidnotdrawDispatch",
+    "nobattle/general/card randomstep",
+    "nophysicalboard orpublicresourcechange",
+    "historicaleightSpringnormalplaysnotlostbycounterreset",
+    "actualsourceinputbindingindex22",
+    "actualsourceinputbindingindex23",
+    "actualstatecardcomponentinvariants",
+    "noSummerturn scenarioorCampaigncompletion"
+  ],
+  "public_view_hash": "1c139a7de3c7455fa1d1e6caac24e244ca568c9d092e8207713216c21edb30e7",
+  "actual_before_state": "b0fecafe6ecb4891240f79754c8e4ce93d9ca12eabeba84b38f961cac3b707dd",
+  "actual_after_state": "68fd5eccddda429aca536cbc6a4bf7fc0c704b3e8a42296b91854ce45352d6d3",
+  "public_first_side": "USA",
+  "Campaign_commitment": null,
+  "hand_identities_written": false,
+  "Summer_normal_plays": 0,
+  "historical_actual_normal_plays": 8,
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "scripts/run_operator_pilot.py": "37360dfad8aec923b6eadad1744fbfee9181e4809573a4c90be1d646f3a93a3f",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "evidence/pass13/operator_pilot/private_after_021.json": "f48d4c844a9e0e3c3742356ae4339b9fda46cc3ee3071d553c0d5f95f82a83a6",
+    "evidence/pass13/operator_pilot/private_after_022.json": "35def6f892445adc1c9db23965b591d0efded1a17e126c76159609c959a70f5b",
+    "evidence/pass13/operator_pilot/private_after_023.json": "8f24c1fe0d232a641fc4814d288e0140b792373d9992806892316958679a7a71"
+  },
+  "limits": [
+    "UnionfirstislegalwhetherornotCSAheldaCampaign; no privatehandpropertyispublishedhere",
+    "TheactualpendingnormalDispatchpreparationisaseparatecontrollerstep,notaninitiativebonus",
+    "Only10alreadydealtcardscomparedprivately; nofuturecardqueriedforpolicy",
+    "OnecompletedSpringturnremainsapartial1861pilotwithrecordedpolicydeviations"
+  ]
+}

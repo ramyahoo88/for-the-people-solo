@@ -1,0 +1,15 @@
+{
+  "kind": "campaign",
+  "side": "CSA",
+  "card_number": 99,
+  "use": "EC",
+  "purpose": "SECURE",
+  "target": "Richmond",
+  "payload": {},
+  "public_view_hash": "6c3596046c95c05931accb4db3a56c7307f452fbbd34ca9fa3cf78d2c6eafec4",
+  "notes": [
+    "Fulfill the actual3.31 initiative commitment by playing held Minor Campaign99 as an event on the first normal CSA round. This consumes that one real card and allows only its two distinct legal activations.",
+    "SECURE the current Richmond capital against the public Washington15-infantry Army's ordinary approach through the two-infantry Manassas gate and Pope's separate public approach. The concrete gate need is eight total SP at Manassas, preventing a15-SP attacker from satisfying the ordinary at-least2:1 victory-and-continue condition; retain a legal supplied capital defense throughout.",
+    "Fresh Dispatch CSA-15 supplies Center/West/East and descending-name ties, but emergency defense and the committed actual Campaign event take precedence. No fixed activation list is supplied. Choose each activation only from its fresh own-public request and used-component ledger; resolve every response/battle fully before selecting the next. No component reuse, free Army creation, extra SP or ordinary OC activation shortcut is authorized."
+  ]
+}

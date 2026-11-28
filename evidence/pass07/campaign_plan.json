@@ -1,0 +1,26 @@
+{
+  "scope":"One complete selected Confederate Minor Campaign with a legal human Union interrupt; not a turn or game",
+  "status":"Constructed exploratory local position frozen before recorded execution; no random outcome or untouched confirmation sample",
+  "dispatch":"CSA-07",
+  "own_hand":[85,12,15],
+  "human_private_hand_for_accounting_only":[1,68],
+  "opponent_public_count":2,
+  "army":{"id":"Army-ANV","space":"Manassas VA","commander":"Lee","subordinate":"Longstreet","infantry_ids":["ANV-i1","ANV-i2","ANV-i3","ANV-i4","ANV-i5","ANV-i6"]},
+  "corps":{"general":"Ewell","space":"Richmond VA","infantry_ids":["Richmond-i1","Richmond-i2","Richmond-i3"],"stationary_guard_ids":["Richmond-i4"]},
+  "first_target":{"space":"Culpeper VA","control":"USA","infantry":1,"general":null,"fort":false,"resource_or_capital":false,"in_supply":false},
+  "original_second_route":["Richmond VA","Hanover VA","Wilderness VA","Culpeper VA"],
+  "replanned_routes":[["Richmond VA","Hanover VA","Fredericksburg VA","Manassas VA"],["Richmond VA","Hanover VA","Wilderness VA","Manassas VA"]],
+  "first_army_components":["Army-ANV","Lee","Longstreet","ANV-i1","ANV-i2","ANV-i3","ANV-i4","ANV-i5","ANV-i6"],
+  "second_corps_components":["Ewell","Richmond-i1","Richmond-i2","Richmond-i3"],
+  "public_stipulations":[
+    "Virginia remains Confederate controlled. Manassas, Richmond, Hanover, Wilderness, Fredericksburg, Strasburg and Gordonsville are CSA controlled and free of Union SP; Richmond remains the CSA capital and unspent Resource Space",
+    "CSA LOC Manassas-Fredericksburg-Hanover-Richmond is open; the Army, Corps and every actual endpoint are supplied",
+    "Union Culpeper has no LOC: its adjacent land exits Manassas, Wilderness, Strasburg and Gordonsville are CSA controlled; Culpeper is not a port",
+    "The Richmond source has four infantry and Ewell only; no inactive general is stranded; one infantry and the existing fort remain guarding the capital",
+    "No adjacent Union general can legally intercept either intermediate space. Manassas already contains six CSA infantry, so ordinary interception into that enemy-occupied destination is forbidden",
+    "No elite, cavalry, special general capability, mandatory event or current emergency applies. No full history from campaign setup or complete map graph is reconstructed"
+  ],
+  "initial_sw":{"CSA":[100,"+"],"USA":[100,"-"]},
+  "actual_dice":[],
+  "interrupt":{"card":1,"use":"EC","timing":"After first Confederate force activation is declared, before it displaces","effect":"Cancel that activation; first-force components remain spent for this Campaign"}
+}

@@ -1,0 +1,48 @@
+{
+  "side": "USA",
+  "public_view_hash": "50d08c725ed11efd770d7c9abce0fd423e076731d6c0077201497f65db385d72",
+  "phase": "reinforcement_C_USA",
+  "phase_choices": {
+    "generals": {
+      "placements": [
+        ["regular", "Washington, DC"],
+        ["regular", "Washington, DC"],
+        ["regular", "Washington, DC"],
+        ["regular", "Washington, DC"],
+        ["regular", "Washington, DC"],
+        ["regular", "Washington, DC"],
+        ["regular", "Washington, DC"]
+      ]
+    }
+  },
+  "policy_reason": {
+    "scope": "Announce exactly seven regular-general destinations before any identity is selected. Keep every arrival face down until both factions finish their placements and the actual simultaneous reveal step occurs. This file does not draw, reveal, promote or move a general, spend a Strategy card, or change infantry.",
+    "cohort": "The ordinary public turn2Union schedule contains7regular generals and0cavalry generals. There are no due publicly returning Union generals or optional replacement cohorts. The current public pool counts0/0are the pre-configuration state of StepC, not permission to omit the actual scheduled arrivals. The list contains exactly7regular entries and no cavalry entry, following the actual regular-then-cavalry parser order.",
+    "first_destination": "There is no supplied leaderless Union Army: the Army of the Potomac at Washington already has McDowell. No current objective requires a supplied leaderless infantry force. The next printed category is a supplied Army without a non-cavalry subordinate, which selects Washington with15infantry and none. Announce the first regular arrival there and count that face-down arrival as satisfying the Army's subordinate need without learning its identity.",
+    "remaining_destinations": "After the first announcement, the subordinate-empty category is no longer falsely repeated. The next printed category is the largest supplied infantry field force with legal placement capacity. Washington remains15infantry, ahead of Urbana4, Zanesville3, HarpersFerry2, Pittsburgh2and the1-SP positions. Each of the next six regular destinations is therefore also Washington. The growing face-down general count is checked at each announcement; no identity, political rating, activation rating or combat rating affects the next destination.",
+    "known_public_needs": "The largest useful field Army also guards the national capital. The current public Manassas concentration is8infantry but has no Army marker, and Washington's15-SP Army/fort/LOC remain intact. No new hypothetical emergency or future Strategy hand is needed to justify the printed subordinate/largest-field-force priorities. Blindly scattering arrivals to smaller forces would contradict the current original policy; concentrating all7is recorded as that policy's actual choice rather than an assumed optimal distribution.",
+    "command_and_stop": "McDowell remains the current Army commander. Rule10.63's first-arrival command rule applies to a leaderless Army and does not grant free replacement here. All future relief, command change, reorganization or Corps detachment must obey its actual costs and political hierarchy after the legal reveal. Stop after these seven blind placements; no additional pool, optional replacement or Strategy deal is created."
+  },
+  "source_checks": {
+    "public_boundary": "Used only the current own public_USA_current.json, official10.61-10.64, FORCE H, static public schedule/type metadata and the actual StepC parser. The schedule was reduced to cohort type/count; no hidden draw, RNG state, private hand, test fixture or future drawn identity was read. The destination sequence is identical under every permutation of the7regular identities.",
+    "schedule_count_method": "Checked public GENERAL_SCHEDULE turn2USA quantity against static data/module_generals.json cavalry flags, reporting only regular7/cavalry0. Public visible due-return count is0. No selected identity is stored in this choice file. The actual executor must configure the legal cohort and randomly draw from its separate pool only after announcing each corresponding destination.",
+    "positive_supply": "Washington is USA-controlled with15infantry, no enemy SP and its existing Union fort. Its positive friendly rail LOC is Washington-Baltimore-WilmingtonDE-Philadelphia, with Philadelphia a north-edge rail exit. CSA control of WV and its B&O segment does not lie on this route. No unsupported naval-source shortcut or hypothetical future route is required.",
+    "placement_capacity": {
+      "infantry": 15,
+      "cavalry_sp": 0,
+      "existing_regular_generals": 1,
+      "existing_face_down_arrivals": 0,
+      "total_generals_after_each_new_announcement": [2, 3, 4, 5, 6, 7, 8],
+      "checks": "Official10.61 counts the existing general and all unrevealed arrivals against the SP-based placement cap. Every announced total is at most15, so the final8generals/15SPis legal. The separate Army density requirement G<=S+3is also satisfied. No future cavalry conversion is reserved because this actual Union cohort has0cavalry; no infantry is consumed."
+    },
+    "api": "phase_choices.generals.placements is the ordered list consumed by resolve_general_arrivals. Each entry is exactly[pool_type,physical_space]. All7are type regular. The function validates exact cohort length and separate regular/cavalry pool order, applies leaderless priority, and calls blind placement before the later reveal phase. Do not let engine fallback destination sorting replace this explicit public-only policy list.",
+    "timing": "Both current Strategy hands are empty and no Summer deal has occurred. This StepC list is committed before identities. Do not inspect the first revealed leader to alter later destinations, and do not reveal Union arrivals before the Confederate placement step is complete.",
+    "references": [
+      "docs/FORCE_PROCEDURE.md sectionH",
+      "docs/DESIGN_SPECIFICATION.md section8",
+      "research/rules_2024_layout.txt rules10.61-10.64 and5.29",
+      "src/simulation/reinforcements.py public GENERAL_SCHEDULE, _general_legal andresolve_general_arrivals",
+      "data/module_generals.json public cavalry type flags"
+    ]
+  }
+}

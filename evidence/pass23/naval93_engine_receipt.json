@@ -1,0 +1,203 @@
+{
+  "after_hash": "90b01c40d93ea562da351097a21c21b5e29105d4777fe2ac11623f8a498feffd",
+  "battle_inputs": {
+    "attacker_drm": 4,
+    "attacker_force": "division",
+    "attacker_sp": 3,
+    "defender_drm": 2,
+    "defender_fort": true,
+    "defender_general": false,
+    "defender_sp": 0,
+    "land_fort_mutual_elimination_profile": "fort_survives",
+    "naval": true,
+    "resource_or_capital": false
+  },
+  "battle_rolls": [
+    {
+      "attacker_die": 1,
+      "defender_die": 1,
+      "purpose": "battle"
+    }
+  ],
+  "before_hash": "e9da52212782936c33c680e20694a91328f18886f253c206d3c7ece52d9ac456",
+  "casualties": {
+    "CSA": {
+      "cavalry_losses": [],
+      "general_casualty": null,
+      "infantry_losses": 0
+    },
+    "USA": {
+      "cavalry_losses": [],
+      "general_casualty": null,
+      "infantry_losses": 1
+    }
+  },
+  "discard": [
+    93
+  ],
+  "drm": {
+    "CSA": {
+      "commander": null,
+      "parts": {
+        "amphibious": 2,
+        "commander": 0,
+        "elite": 0,
+        "event": 0,
+        "fort": 0,
+        "interception": 0,
+        "opponent_out_of_supply": 0,
+        "ratio": 0,
+        "subordinates": 0
+      },
+      "subordinates": [],
+      "total": 2
+    },
+    "USA": {
+      "commander": null,
+      "parts": {
+        "amphibious": 0,
+        "commander": 0,
+        "elite": 0,
+        "event": 0,
+        "fort": 0,
+        "interception": 0,
+        "opponent_out_of_supply": 0,
+        "ratio": 4,
+        "subordinates": 0
+      },
+      "subordinates": [],
+      "total": 4
+    },
+    "amphibious_category": {
+      "attacker": 0,
+      "defender": 2,
+      "net_capped": -2
+    }
+  },
+  "endpoint": "Fort Fisher",
+  "exact_two_battle_dice_consumed": true,
+  "fisher_infantry": 2,
+  "formation": {
+    "assault_bonus": 0,
+    "card_number": 93,
+    "cavalry": null,
+    "destination": "Fort Fisher",
+    "general": null,
+    "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+    "guns_bonus": 0,
+    "infantry": 3,
+    "origin": "Washington, DC",
+    "pre_state_hash": "e9da52212782936c33c680e20694a91328f18886f253c206d3c7ece52d9ac456",
+    "requested_path": null,
+    "reserved_state_hash": "77ead480224f902ec4b767d3ff80ea652e21adad3de11ad569a82def694f0ccc",
+    "route": {
+      "path": [
+        "Washington, DC",
+        "Acquia Creek",
+        "Fort Fisher"
+      ],
+      "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+      "rule_sections": [
+        "6.11",
+        "6.22",
+        "6.23",
+        "6.3",
+        "6.5",
+        "8.11",
+        "8.12",
+        "10.23"
+      ],
+      "running_guns": [],
+      "stations": [
+        "Washington, DC",
+        "Acquia Creek",
+        "@sea",
+        "Fort Fisher"
+      ],
+      "status": "allowed"
+    },
+    "side": "USA",
+    "use": "EC"
+  },
+  "hands": {
+    "CSA": [
+      112
+    ],
+    "USA": [
+      15
+    ]
+  },
+  "new_tests_sha256": "a749d56bed2604e5708a92eedce54c9bfb32ffa1739c067c5708b0dc3727a1ee",
+  "normal_round": {
+    "CSA": 0,
+    "USA": 1
+  },
+  "objectives": {
+    "CSA": {
+      "plays_remaining": 2,
+      "target": "Washington, DC"
+    },
+    "USA": {
+      "plays_remaining": 1,
+      "target": "Fort Fisher"
+    }
+  },
+  "operator_path": "RulesServices.execute(ActionProposal(kind='naval', card=93, use='EC'))",
+  "pc_unchanged": true,
+  "production_after_sha256": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+  "production_before_sha256": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+  "removed": [],
+  "responses": [
+    {
+      "decisions": [],
+      "implemented": true,
+      "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+      "source_sections": [
+        "4.25",
+        "5.81-5.83",
+        "7.2",
+        "7.6"
+      ]
+    },
+    {
+      "battle_context": {
+        "intercepted": false
+      },
+      "decisions": [],
+      "implemented": true,
+      "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+      "source_sections": [
+        "4.25",
+        "5.81-5.83",
+        "7.2",
+        "7.6"
+      ]
+    },
+    {
+      "battle_context": {
+        "intercepted": false,
+        "responses": []
+      },
+      "decisions": [],
+      "implemented": true,
+      "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+      "source_sections": [
+        "4.25",
+        "5.81-5.83",
+        "7.2",
+        "7.6"
+      ]
+    }
+  ],
+  "scope": "Controlled new-state fixture, not a pilot state or future-RNG sample",
+  "source_face": {
+    "path": "tmp/pass22_USA009_naval_audit/093.png",
+    "printed_permission": "Union naval move up to three SP plus one general; 2 OC; no star or admiral bonus",
+    "sha256": "282dcba1003565ca9c55208c3fe165d77c9644497c95e4224d3415cbac2798b5"
+  },
+  "strategy_round": 1,
+  "sw_unchanged": true,
+  "usa_infantry_after": 18,
+  "usa_infantry_before": 19,
+  "washington_infantry": 2
+}

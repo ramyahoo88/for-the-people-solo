@@ -1,0 +1,20 @@
+{
+  "library_version": 16,
+  "file_id": "file_000000008aac81f5938226f83c9f233b",
+  "zip_sha256": "fe23eb75487b51a86bfa39da4a982a6a622b9a51485eb95c0f27443b490d7139",
+  "reason": "Exactsaved27-record711-method/source milestone beforeactualbattles/Summerclosure/nonbattlelossfix",
+  "files": [
+    "CHECKPOINT.json",
+    "CONTINUATION.md",
+    "SIMULATION_STATUS.md",
+    "README.md",
+    "evidence/SNAPSHOT_VERIFICATION.json",
+    "evidence/unit_test_output.txt",
+    "evidence/pass13/current_verification.json",
+    "evidence/pass13/operator_pilot/journal.json",
+    "evidence/pass13/operator_pilot/private_state.json",
+    "evidence/pass13/operator_pilot/replay_current.json",
+    "src/simulation/battle.py",
+    "scripts/pass06_clean_rebuild.py"
+  ]
+}

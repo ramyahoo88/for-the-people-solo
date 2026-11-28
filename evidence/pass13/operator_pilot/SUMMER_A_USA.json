@@ -1,0 +1,79 @@
+{
+  "side": "USA",
+  "public_view_hash": "67534e792c359277389da149a7a3a026778562d4ab11573a32b7d62451d83c31",
+  "phase": "reinforcement_A_USA",
+  "phase_choices": {
+    "arrivals": {
+      "reductions": {"EAST": 0, "CENTRAL": 0, "WEST": 0},
+      "allocations": {
+        "EAST": [["Washington, DC", 8]],
+        "CENTRAL": [["Zanesville", 6]],
+        "WEST": [["Urbana", 4]]
+      }
+    }
+  },
+  "policy_reason": {
+    "phase_scope": "Prepare only the actual Summer1861 StepA Union infantry arrival choice. Place18new infantry if and only if the real phase executor accepts the stated regional/control/LOC proofs. This file performs no state mutation, Strategic Movement, blind general placement, Strategy deal or normal card action.",
+    "public_needs_before_deal": [
+      {
+        "destination": "Washington, DC",
+        "rank": "Useful existing field Army and national capital; no certified current automatic-loss crisis or active objective supersedes it.",
+        "current_infantry": 4,
+        "current_cavalry_sp": 0,
+        "required_total_infantry": 15,
+        "initial_deficit": 11,
+        "mandatory_eastern_arrivals": 8,
+        "after_step_A_infantry": 12,
+        "remaining_deficit_for_later_step_B": 3,
+        "reason": "Apply FORCE I's provisional ordinary Army concentration goal15minus existing cavalrySP to the only current Union Army, the Army of the Potomac. The current commander and4infantry already form a real useful field Army. No future general identity, Strategy card, promised attack or fictional emergency is required to identify this concentration need. Mandatory8eastern arrivals satisfy eight of its eleven missing infantry."
+      }
+    ],
+    "east": "Washington is USA-controlled, supplied and connected by a positive all-friendly rail path to a northern map-edge exit, so10.31 mandates all8EAST infantry in Washington. The fallback4inPA/DE/NJ is not invoked merely because West Virginia and its B&O path are now Confederate-controlled.",
+    "central": "No OH/IN location can place StepA infantry directly into Washington. Choose a legal regional source that can feed the highest remaining Army need by actual later Strategic Movement. Zanesville has a friendly rail route to that Army and to the northern map edge. Under the current face-up LongWar Dispatch, Ohio is CENTER and ranks before Indiana's WEST; among otherwise tied Ohio feeder sources, descending printed names choose Zanesville. Place the fixed6CENTRAL infantry there.",
+    "west": "Choose a legal Illinois/StLouis source able to feed the same highest remaining need through friendly rail. All these source spaces are WEST under the printed theatre labels; descending names choose Urbana. It is not an invented Vandalia identity: the actual Illinois map name Salem/Vandalia is a different lower-ranked location. Place the fixed4WEST infantry at Urbana, which has a real rail connection through LaFayette and the friendly national network.",
+    "arrival_surplus_limit": "The mandatory regional arrivals total10outside Washington, while the declared post-EAST Army deficit is only3. All10must still be placed legally under10.31. They are staged at eligible feeders while the highest need remains unfilled until StepB; this is not a declared non-Army requirement for an unlimited reserve and is not permission to transfer all10into a12-SP Army. Only3later arrivals/transfers would be needed for the stated15-SP goal. The remaining7are actual mandatory regional surplus at legal source locations; no additional secondary deficit is fabricated merely to spend Strategic Movement capacity.",
+    "secondary_positions": "CharlestonWV1is a vulnerable supplied garrison, not a threatened Army or currently declared essential Army/capital connection. FortsPJ1/Fremont and FortMonroe1/Butler remain useful supplied coastal positions, but neither has a higher public emergency or active objective. StLouis is empty but still Union-controlled and has no current threatened Army. None is assigned an arbitrary inflated reserve target ahead of the useful Army. Reassess actual lower-priority needs at StepB from the then-current public position; this StepA file does not preexecute them.",
+    "stopping": "Stop after the18authorized arrivals. The expected immediate totals from these placements alone are Washington12, Zanesville6, Urbana4 and35USA infantry on the board overall. Army strength15is a later goal, not the StepA result."
+  },
+  "source_checks": {
+    "information_boundary": "Used only the current own public_USA_current.json at turn2 reinforcement_A_USA, previously authorized player rules/policy, static public map/component data and pure MapGraph connectivity queries. Both actual hands are empty and the Strategy draw count is public122; no card order or opponent hand was inspected. No arriving general was drawn or placed and no unrevealed identity is used. The reinforcement schedule's eligible pool must remain blind when its actual later placement phase is reached.",
+    "api": "Checked the actual src/simulation/reinforcements.py arrival parser. The function is named _union_arrivals in this checkout; it reads choices.allocations with exact uppercase region keys EAST, CENTRAL, WEST. Each allocation is an ordered [physical_space_name, positive_integer] pair. The exact reductions object has all three keys and sums to the actual zero penalty. No engine default destination_order or automatic fallback placement is relied upon.",
+    "actual_entitlement": "Official10.31: EAST8when Washington's special rail condition holds, CENTRAL6inOH/IN, WEST4inILorStLouis. Turn2 has a full StepA under10.1; the StepA omission on turn3 is irrelevant. There are no public Confederate-controlled original Union state capitals, foreign_intervention is false, and Washington is not a Union state capital for this penalty. Thus reductions are0/0/0and available arrivals8+6+4=18. No regional arrivals are lost because each chosen region has a proved legal site.",
+    "washington_special_rail_test": {
+      "status": "positive public witness",
+      "path": ["Washington, DC", "Baltimore", "Wilmington, DE", "Philadelphia"],
+      "edge_ids": ["east:0018", "east:0014", "east:0011"],
+      "mode": "rail throughout",
+      "north_exit": "Philadelphia",
+      "checks": "Every path space is USA-controlled by actual/implicit PC, free of CSA infantry and CSA fort. Philadelphia's reviewed map property north_exit_rail is true. This route is independent of Confederate-controlled Wheeling/Grafton and the B&O line. A generic naval LOC alone would not establish this8-versus4rail condition."
+    },
+    "central_legal_site": {
+      "space": "Zanesville",
+      "state": "Ohio",
+      "north_path": ["Zanesville", "Columbus, OH", "Sidney"],
+      "north_edge_ids": ["center:0031", "center:0026"],
+      "north_exit": "Sidney",
+      "future_army_rail_path": ["Zanesville", "Coshocton", "Pittsburgh", "Johnstown", "Lewistown", "Harrisburg", "York", "Baltimore", "Washington, DC"],
+      "future_army_edge_ids": ["center:0032", "center:0036", "east:0001", "east:0002", "east:0003", "east:0005", "east:0008", "east:0018"],
+      "checks": "Zanesville is a friendly-controlled OH space without CSA SP/fort. Both witness paths are currently all-friendly rail; Sidney has the reviewed northern-exit property. This proves ordinary LOC and the special north-edge road/rail condition for arrivals, as well as a lawful possible later feeder route without using enemy WV. No transfer is executed here."
+    },
+    "west_legal_site": {
+      "space": "Urbana",
+      "state": "Illinois",
+      "north_path": ["Urbana", "La Fayette"],
+      "north_edge_ids": ["center:0007"],
+      "north_exit": "La Fayette",
+      "future_army_rail_path": ["Urbana", "La Fayette", "Greencastle", "Indianapolis", "Dayton", "Columbus, OH", "Coshocton", "Pittsburgh", "Johnstown", "Lewistown", "Harrisburg", "York", "Baltimore", "Washington, DC"],
+      "future_army_edge_ids": ["center:0007", "center:0014", "center:0016", "center:0019", "center:0027", "center:0030", "center:0036", "east:0001", "east:0002", "east:0003", "east:0005", "east:0008", "east:0018"],
+      "checks": "Urbana is a friendly-controlled Illinois space without CSA SP/fort. Both paths use friendly rail, and LaFayette has the reviewed northern-exit property. The route's crossing into Indiana does not make Urbana a CENTRAL arrival space; its actual destination is Illinois. No sea route, gun roll, neutral WV rail or future construction is assumed."
+    },
+    "caps_and_timing": "The only Army receives8directly, rising4to12within15-SP capacity. Zanesville and Urbana have no Army marker, and receiving mandatory regional infantry there is not Army creation or an extra strategic allowance. Ordinary Union StepB capacity is15, but no capacity is consumed by StepA placements and unused future capacity cannot generate additional movement. Generals and cavalry are not moved by these allocations.",
+    "references": [
+      "docs/FORCE_PROCEDURE.md sectionI",
+      "docs/DESIGN_SPECIFICATION.md sections4 and8",
+      "research/rules_2024_layout.txt rules10.1,10.21-10.24,10.31 and8.1-8.2",
+      "src/simulation/reinforcements.py REGIONS,_allocations,_union_arrivals and region eligibility inputs",
+      "data/simulation/map_east.json and map_center.json; pure MapGraph source-ID queries"
+    ]
+  }
+}

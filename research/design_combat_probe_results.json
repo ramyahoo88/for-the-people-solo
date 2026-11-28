@@ -1,0 +1,109 @@
+{
+  "scope": "raw CRT prospects only; not a complete battle engine",
+  "cases": [
+    {
+      "a": 3,
+      "d": 6,
+      "a_drm": 2,
+      "d_drm": 3,
+      "protected_space": false,
+      "battle_size": "medium",
+      "raw_attacker_wins": 11,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "11/36",
+      "mean_capped_a_losses_before_survivor_exceptions": "11/6",
+      "mean_capped_d_losses_before_survivor_exceptions": "3/2"
+    },
+    {
+      "a": 3,
+      "d": 6,
+      "a_drm": 2,
+      "d_drm": 3,
+      "protected_space": true,
+      "battle_size": "medium",
+      "raw_attacker_wins": 9,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "1/4",
+      "mean_capped_a_losses_before_survivor_exceptions": "11/6",
+      "mean_capped_d_losses_before_survivor_exceptions": "3/2"
+    },
+    {
+      "a": 6,
+      "d": 3,
+      "a_drm": 0,
+      "d_drm": 0,
+      "protected_space": false,
+      "battle_size": "medium",
+      "raw_attacker_wins": 6,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "1/6",
+      "mean_capped_a_losses_before_survivor_exceptions": "1",
+      "mean_capped_d_losses_before_survivor_exceptions": "1"
+    },
+    {
+      "a": 6,
+      "d": 3,
+      "a_drm": 0,
+      "d_drm": 0,
+      "protected_space": true,
+      "battle_size": "medium",
+      "raw_attacker_wins": 6,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "1/6",
+      "mean_capped_a_losses_before_survivor_exceptions": "1",
+      "mean_capped_d_losses_before_survivor_exceptions": "1"
+    },
+    {
+      "a": 6,
+      "d": 3,
+      "a_drm": 4,
+      "d_drm": 0,
+      "protected_space": false,
+      "battle_size": "medium",
+      "raw_attacker_wins": 30,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "5/6",
+      "mean_capped_a_losses_before_survivor_exceptions": "1",
+      "mean_capped_d_losses_before_survivor_exceptions": "2"
+    },
+    {
+      "a": 6,
+      "d": 3,
+      "a_drm": 0,
+      "d_drm": 4,
+      "protected_space": false,
+      "battle_size": "medium",
+      "raw_attacker_wins": 2,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "1/18",
+      "mean_capped_a_losses_before_survivor_exceptions": "13/6",
+      "mean_capped_d_losses_before_survivor_exceptions": "1"
+    },
+    {
+      "a": 12,
+      "d": 12,
+      "a_drm": 4,
+      "d_drm": 8,
+      "protected_space": false,
+      "battle_size": "large",
+      "raw_attacker_wins": 2,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "1/18",
+      "mean_capped_a_losses_before_survivor_exceptions": "35/6",
+      "mean_capped_d_losses_before_survivor_exceptions": "4"
+    },
+    {
+      "a": 12,
+      "d": 12,
+      "a_drm": 8,
+      "d_drm": 4,
+      "protected_space": false,
+      "battle_size": "large",
+      "raw_attacker_wins": 30,
+      "die_pairs": 36,
+      "raw_attacker_win_fraction": "5/6",
+      "mean_capped_a_losses_before_survivor_exceptions": "13/3",
+      "mean_capped_d_losses_before_survivor_exceptions": "5"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "public_view_hash": "165597dd8a645a75c84c9849600af97b980604950b3de68bed7266cee226f8e1",
+  "side": "CSA",
+  "phase": "reinforcement_C_CSA",
+  "phase_choices": {
+    "generals": {
+      "placements": [
+        ["regular", "Richmond"],
+        ["regular", "Richmond"]
+      ]
+    }
+  },
+  "notes": [
+    "This is the existing Fall1861 turn3 Step C, after the accepted own strategic movement and Union's empty general placement. The printed turn3 CSA cohort is two regular generals and no cavalry general. The not-yet-initialized public pool counts of zero do not authorize skipping the printed arrivals.",
+    "No supplied leaderless CSA Army requires first placement, and the public CSA objective is null. FORCE_PROCEDURE H therefore chooses the largest supplied infantry field force with legal placement capacity: Richmond has seven infantry, exceeding Charleston WV's four and Manassas's two.",
+    "Announce Richmond for regular arrival1 before randomly selecting its identity; keep it face down. Announce Richmond for regular arrival2 before randomly selecting its identity; keep it face down. Richmond remains the largest supplied force after the first face-down arrival. Neither identity may alter either destination.",
+    "Richmond has a friendly LOC and seven infantry plus Stuart's existing one-SP cavalry brigade. Existing Stuart and both face-down arrivals total three generals against eight actual SP, satisfying 10.61 placement capacity even when all arrivals are counted together. No new cavalry conversion, extra SP or free Army creation is requested.",
+    "Reveal both factions' completed placements together at the official 10.61 window. These are destination choices only: no future identity, rating, card or command assignment was used. No game/source/tests/package execution was performed by this actor."
+  ]
+}

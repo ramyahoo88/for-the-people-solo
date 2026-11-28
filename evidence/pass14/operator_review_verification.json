@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-25T17:15:13.146442+00:00",
+  "finished_utc": "2026-11-25T17:15:17.242278+00:00",
+  "reason": "Freeze check on current operator JSON/source-binding boundary and corrected independent privacy-token assertion; same nine actual transitions, not new samples",
+  "all_passed": true,
+  "runs": [
+    {
+      "script": "evidence/pass14/operator_review_summer_USA_A.py",
+      "sha256": "b53fd58f7fdbb424eefc2101575c9fe532d153ac02e6cce5fa8d8d2e8d62b497",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2117,
+      "stdout": "{\"choice\": \"SUMMER_A_USA\", \"checks_passed\": 41, \"infantry\": {\"USA\": 35, \"CSA\": 15}, \"completed_games\": 0}",
+      "stderr": ""
+    },
+    {
+      "script": "evidence/pass14/operator_review_summer_CSA_A.py",
+      "sha256": "0d6b6d17a83ed37852f333a3e7e084813a100e6c3b0810b860358ea7f1605f77",
+      "exit_code": 0,
+      "elapsed_seconds": 2.7847,
+      "stdout": "{\"choice\": \"SUMMER_A_CSA\", \"checks_passed\": 73, \"policy_deviations\": 1, \"infantry\": {\"USA\": 35, \"CSA\": 28}, \"used_dice\": [3, 1, 2, 4], \"completed_games\": 0}",
+      "stderr": ""
+    },
+    {
+      "script": "evidence/pass14/operator_review_summer_USA_B.py",
+      "sha256": "da627842778518e3ad3ba494a29e0c48c94491f7c19dcaf9e04e891b948058fd",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1958,
+      "stdout": "{\"choice\": \"SUMMER_B_USA\", \"checks_passed\": 27, \"infantry\": {\"USA\": 35, \"CSA\": 28}, \"used_strategic\": 3, \"completed_games\": 0}",
+      "stderr": ""
+    },
+    {
+      "script": "evidence/pass14/operator_review_summer_CSA_B.py",
+      "sha256": "b0be36c462e081351b46c951abe33b861d083c4275f4844837fa02f8c43191e2",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2613,
+      "stdout": "{\"choice\": \"SUMMER_B_CSA\", \"checks_passed\": 52, \"infantry\": {\"USA\": 35, \"CSA\": 28}, \"used_strategic\": 5, \"completed_games\": 0}",
+      "stderr": ""
+    },
+    {
+      "script": "evidence/pass14/operator_review_summer_USA_C.py",
+      "sha256": "460d65d0557d77c058451464c350cf75a9a2803286abde733ebb57c03c314153",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2032,
+      "stdout": "{\"choice\": \"SUMMER_C_USA\", \"checks_passed\": 32, \"unrevealed_regular\": 7, \"identities_private\": true, \"completed_games\": 0}",
+      "stderr": ""
+    },
+    {
+      "script": "evidence/pass14/operator_review_summer_CSA_C_and_reveal.py",
+      "sha256": "8d9ea1f72ad5a58193d3f499c46cc590d1b4cc10af3b87e2fa91d9970f2fde83",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2678,
+      "stdout": "{\"CSAblind_checks\": 27, \"simultaneous_reveal_checks\": 22, \"USA_infantry\": 35, \"CSA_infantry\": 27, \"CSA_cavalry_SP\": 1, \"next_phase\": \"deal\", \"completed_games\": 0}",
+      "stderr": ""
+    },
+    {
+      "script": "evidence/pass14/operator_review_summer_deal_and_initiative.py",
+      "sha256": "da8c6d1db836b73d28bb512d466de6bfa3a3899dd621695d8c4aaadc1c47bf3d",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1691,
+      "stdout": "{\"deal_checks\": 20, \"initiative_checks\": 14, \"hand_sizes\": {\"USA\": 5, \"CSA\": 5}, \"first_side\": \"USA\", \"Summer_normal_plays\": 0, \"historical_normal_plays\": 8, \"completed_games\": 0}",
+      "stderr": ""
+    }
+  ],
+  "transitions": [
+    {
+      "transition": "SUMMER_A_USA",
+      "actual_index": 15,
+      "contracts_passed": 41,
+      "evidence_sha256": "c35ea3351ca28aac3974ff4fa26efd31156c82541568f1e72192a788bf2192ea"
+    },
+    {
+      "transition": "SUMMER_A_CSA",
+      "actual_index": 16,
+      "contracts_passed": 73,
+      "evidence_sha256": "2052341881f055cc44004ea05ce3011ac796ada7362d608e0e749d94e02af1fe"
+    },
+    {
+      "transition": "SUMMER_B_USA",
+      "actual_index": 17,
+      "contracts_passed": 27,
+      "evidence_sha256": "fceca08cea74b66026e8c8f1aa8f6b6cc3dd090a663df024ce6d88ddcf67a052"
+    },
+    {
+      "transition": "SUMMER_B_CSA",
+      "actual_index": 18,
+      "contracts_passed": 52,
+      "evidence_sha256": "e66678f36bce7b130416502eb68dd718042f1ce7e2c31fd1f7693c4cd203b532"
+    },
+    {
+      "transition": "SUMMER_C_USA",
+      "actual_index": 19,
+      "contracts_passed": 32,
+      "evidence_sha256": "be1c2f11ff756ace705b44bcc43b5fead853b1da31aa5d8a5d6210ae9cba3f3c"
+    },
+    {
+      "transition": "SUMMER_C_CSA",
+      "actual_index": 20,
+      "contracts_passed": 27,
+      "evidence_sha256": "6c25caf3d73c99d7f0d2ac5bc517c49af349e0529a58741b8b787ae5e268dfd3"
+    },
+    {
+      "transition": "SUMMER_general_reveal",
+      "actual_index": 21,
+      "contracts_passed": 22,
+      "evidence_sha256": "d5007ba0501c9efd8b601b40e20128aa05f5984c01ff4a36e4975ca318aaa689"
+    },
+    {
+      "transition": "SUMMER_deal",
+      "actual_index": 22,
+      "contracts_passed": 20,
+      "evidence_sha256": "e92faa6bfde8220fe37a9f9eb56b8e61ee09b4617def88c645d7d7937043b759"
+    },
+    {
+      "transition": "SUMMER_initiative",
+      "actual_index": 23,
+      "contracts_passed": 14,
+      "evidence_sha256": "ab111b088aa1c7ec5e04c80ba8a7dec5d2f820a925b30585824902d477db69f4"
+    }
+  ],
+  "reinforcement_contracts": 274,
+  "deal_initiative_contracts": 34,
+  "total_contracts": 308,
+  "unique_actual_reinforcement_steps": 7,
+  "unique_actual_deal_and_initiative_steps": 2,
+  "recorded_operator_policy_deviations": 1,
+  "resolved_IO_halts": 1,
+  "cumulative_historical_normal_plays_through23": 8,
+  "Summer_normal_plays_through23": 0,
+  "completed_game_turns": 1,
+  "completed_games": 0,
+  "win_rates_available": false,
+  "one_sp_guard_adopted": false,
+  "source_hashes": {
+    "scripts/run_operator_pilot.py": "37360dfad8aec923b6eadad1744fbfee9181e4809573a4c90be1d646f3a93a3f",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "research/pass14_operator_review.md": "063941995342aaaa527970bb07bc8bc706eff7aa24304b2a0113ec7127799bdc",
+    "evidence/pass13/operator_pilot/private_after_023.json": "8f24c1fe0d232a641fc4814d288e0140b792373d9992806892316958679a7a71"
+  },
+  "limits": [
+    "No change or rerun of frozenPass13reviewfiles",
+    "Operatorpilotremainsimperfectpaper-policyexecution; legaldoesnotmeanallbotchoicesconformant",
+    "Currentactualstatehasprivate5cardhands; thisverificationpublishesnoidentities",
+    "AnyactualSummernormalplaysafterindex23areoutside thisfrozencheckpoint"
+  ]
+}

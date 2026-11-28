@@ -1,0 +1,176 @@
+{
+  "scope": "24 fixed-card-spending fixtures; not full games or independent board samples",
+  "policy_sha256": "5861994f0f474b559a2888aa713488536c0d22b7e5054f16994346b3f0101386",
+  "fixture_sha256": "5685ede6bb6a2ea0adcb8dd7c3896e4d50a9094150d710e7ab0bb2539be78d78",
+  "cases": [
+    {
+      "dispatch": "USA-01",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-02",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-03",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-04",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-05",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-06",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-07",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-08",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-09",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-10",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-11",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-12",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-13",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-14",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-15",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-16",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-17",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-18",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-19",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-20",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-21",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-22",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-23",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    },
+    {
+      "dispatch": "USA-24",
+      "selected_card": 1,
+      "same_legal_fort_result": true,
+      "held_cancel_after": false,
+      "scope": "Conditional ordinary-land activation response only; no prediction of opponent play"
+    }
+  ],
+  "retained_response_count": 0
+}

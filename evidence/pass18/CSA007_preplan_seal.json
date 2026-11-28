@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-11-25T18:51:34.499962+00:00",
+  "status": "FROZEN_PREEXECUTION_REVIEW",
+  "checks_passed": 58,
+  "checks_failed": 0,
+  "conditional_pairs": 180,
+  "selected_ordinary_pairs": 36,
+  "live_actions_paid_or_executed": 0,
+  "games": 0,
+  "sha256": {
+    "research/pass18_CSA007_preplan.md": "3271697b5b041264c5ac27b5dca159966e555777e0f26bcceb1ac3534e70611a",
+    "evidence/pass18/CSA007_preplan_check.py": "9d370101d129ace8dc2fc282a677d41398cfdce3a2112e15442cd4e461178759",
+    "evidence/pass18/CSA007_preplan_choice.json": "f9e137b68e5b2841523b0a7139ea7a15dffcf74d514bf6705b52e8f32b77ee62",
+    "evidence/pass18/CSA007_preplan_public.json": "237e4a19e9432cb1da24d1609e26938775e5c53a3b091d2a65de418ba52ecf13",
+    "evidence/pass18/CSA007_preplan_review.json": "27714d4b5afb476f7e6c66ec85f602b5e1c7482a19b27573daa03009fb9d10e4"
+  },
+  "choice_still_matches_frozen_actor_file": true
+}

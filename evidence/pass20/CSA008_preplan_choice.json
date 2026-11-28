@@ -1,0 +1,73 @@
+{
+  "choice_number": 8,
+  "public_view_hash": "706f81c78c95dc486a3981d5b89ac252e08bd9dbf606119b9be23c60a5aea3b4",
+  "kind": "event",
+  "side": "CSA",
+  "card_number": 27,
+  "use": "EC",
+  "purpose": "EVENT",
+  "target": "USA hand",
+  "payload": { "choices": {} },
+  "objective": "West Virginia",
+  "objective_achieved": false,
+  "execution_status": "PLANNED ONLY. No card identity, random choice, discard, Special effect, board change or phase award is resolved in this file. Freeze choice and notes for acceptance.",
+  "objective_reassessment": {
+    "previous_target": "Charleston, WV",
+    "activation_status": "The move and infantry occupation are achieved: current Charleston holds five CSA infantry with Smith and Beauregard. Clear the completed activation goal before priorities rather than spending a card to repeat it.",
+    "political_status": "Its PC is still USA, four WV PC are currently USA, and the state flag is still CSA. The occupation's automatic later conversion and retention of state control are pending effects, not an accomplished SW/state award.",
+    "new_target": "West Virginia",
+    "new_clock": "Begin the finite political-holding objective with this normal play. At most the one actual remaining own card may follow. Check the actual discard/Special result and last normal choice; clear when the political objective is actually achieved or expires."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "No actual compulsory held card or certain automatic victory/defeat precedes the state-control opportunity. Current capital defense remains infantry/Stuart/fort; no force is moved by this event.",
+      "Two actual own cards and one opposing card remain. Finish an expiring gain has priority before generic Dispatch EVENT ranking. Retain the supplied occupation that can prevent Union's pending four-space WV takeover.",
+      "The current CSA-14 also lists EVENT first, but the reason for this particular eligible event is the approaching political check and real remaining enemy counterplay, not convenience or an assumed opposing identity."
+    ],
+    "selected_effect": "Spend held #27 as its printed Confederate event: randomly remove one Strategy card from the Union hand and discard it. The public hand count is exactly one. The event therefore removes that last opposing normal-play card without needing to inspect or choose its identity. The orchestrator must still perform and record the actual random/mandatory disposition procedure.",
+    "counterplay_comparison": [
+      {
+        "function": "Immediate OC political conversion",
+        "assessment": "A real three-OC play could legally flip Charleston now using its supplied CSA infantry, with two further legal PC placements elsewhere. That does not settle WV: the remaining opposing card may pay a public Corps move from Grafton into empty CSA Franklin, WV, restoring the fourth Union PC at the subsequent occupation phase. Neither filling an already-CSA marker nor irrelevant extra PC blocks that entry. Do not confuse an immediate marker flip with a guaranteed end-phase state result."
+      },
+      {
+        "function": "Another board reinforcement or movement",
+        "assessment": "One movement could garrison one threatened WV approach, but both Franklin and Weston are empty CSA spaces accessible from Grafton. A legal counter can use the other. Corps/Army creation is not a free PC conversion or an automatic complete defense of both approaches. A dice-dependent interception or battle is not certified as preventing every last-card counterplay."
+      },
+      {
+        "function": "#49 direct SW event now",
+        "assessment": "The printed two-point Union SW loss is useful, but leaves the opponent's one actual normal card and the known state-control counterplay. #49 remains an actual legal final own card after #27; no draw, extra activation or promised future card is required to avoid moving the Charleston garrison. Its later use is reassessed at the actual next Dispatch and priority window."
+      },
+      {
+        "function": "#27 forced discard now",
+        "assessment": "Selected. It removes the one intervening opposing normal decision while preserving every actual garrison, general and LOC. The supplied Charleston infantry can then receive its real automatic occupation conversion at the prescribed phase, provided the actual remaining own action and mandatory effects leave that condition intact."
+      }
+    ],
+    "public_counter_route": "For example, Burnside may legally activate Grafton's five infantry with Buell as its one equal-political companion and move one road edge to Franklin, WV. Both generals move, so no unsupported general remains. Franklin is empty and no current CSA force is adjacent for a legal ordinary interception there. At the political check that Corps can trace supply through now-USA Grafton and the friendly Ohio-port network. This is a public ordinary capability; the event does not assume that the unseen last card actually pays its two-OC cost.",
+    "other_state_targets": "Kentucky and Missouri each currently have only one CSA PC and require seven. Two three-OC plays could potentially reach a threshold, but spending both on OC would leave the last opposing choice and the present WV loss exposed; legal enemy PC/counterplay can also obstruct those plans. The existing supplied WV occupation has a concrete expiring effect and the held discard can remove its immediate normal counterplay. Do not invent a certain new ten-SW border gain.",
+    "actual_card_window": "After the actual #27 resolution, the CSA still owes its one held #49 normal play. Union at zero cards receives no invented pass card or replacement. Apply 3.32 normally: the remaining real own card is played under a fresh normal decision. This event does not itself play #49 or force its later use.",
+    "resources_and_safety": "No SP, cavalry, general, Army, fort, capital or PC moves. Both existing capital defenses and the supplied five-infantry Charleston occupation remain. There is no attack or force package, and no risk threshold is substituted for printed event legality."
+  },
+  "mandatory_discard_handling": {
+    "randomness": "Do not provide an opposing identity or hand index as an actor choice. Resolve a uniform random selection from the real nonempty hand using the orchestrator's normal concealed procedure; only its actual discarded/revealed card becomes public.",
+    "ordinary_card": "An ordinary discarded card's event does not fire, and #27 has no replacement draw. Do not add a normal Union play after its last card is removed.",
+    "Special_cards": "Under 2024 4.4 an actually discarded Special Event still occurs if its actual conditions are met. Check the revealed card and legal conditions at that real window; never use own_special_eligibility to pretend the opponent's hidden condition is known. Current CSA SW 103 is below Foreign Intervention's 110 threshold. Any actually eligible Emancipation trigger must be resolved, including its real SW/disposition/flags, before the next decision.",
+    "uncertainty": "The identity and any eligible Special consequence are unknown before actual resolution. This file certifies only the printed last-card removal, not an exact final SW total or an automatic scenario result. Reassess the actual outcome before spending #49."
+  },
+  "phase_forecast_if_current_board_conditions_remain": {
+    "occupation": "Political step 1 must convert Charleston's USA PC to CSA because its five actual infantry have the present friendly LOC. Attrition is later; do not apply it early or manufacture an early conversion.",
+    "state_control": "After that conversion, CSA has Franklin, Weston, Lewisburg and Charleston: four WV PC. USA has Wheeling, Grafton and Parkersburg: three. The existing CSA state flag remains because Union has fewer than its four-space threshold. No second first-control +5 is awarded; this avoids a potential future change rather than earning a new five-SW gain now.",
+    "known_other_effects": "No current resource is newly occupied for destruction; no capital or Army is removed. CSA forts at New Orleans, Columbus, KY and other real river gates deny a full Union Mississippi-control bonus. This is Summer, so Fall War Weariness and War Guilt do not apply at its step even if a Special is subsequently triggered. The 1861 scenario is scored at Fall turn 3, not now.",
+    "limits": "The actual forced-discard Special resolution and final own normal action occur first. They must be resolved from their real text and resulting position; no hypothetical unseen effect is silently assumed absent, and no exact SW projection or victory is certified here."
+  },
+  "source_checks": {
+    "public_input": "Only current public_CSA_current.json, hash 706f81c78c95dc486a3981d5b89ac252e08bd9dbf606119b9be23c60a5aea3b4; CSA strategy turn 2; own_hand [49,27]; opponent_card_count one; current CSA-14; residual Charleston objective reassessed. Current SW both 103(+), state_control West Virginia CSA, emancipation false, foreign_intervention false.",
+    "actual_face_27": "Viewed unchanged original supplied-module images/027.png at tmp/actor_card_faces/027.png: Confederate randomly removes one Strategy card from the Union hand, which is discarded. This is the actual held EC and normal timing, not an OC action or hidden-hand peek.",
+    "actual_face_49": "Viewed unchanged original supplied-module images/049.png at tmp/actor_card_faces/049.png: Union SW reduced by two. It supplies an actual legal remaining normal option; no later card is imagined.",
+    "current_WV_PC": { "CSA": ["Franklin, WV", "Weston", "Lewisburg"], "USA": ["Wheeling", "Grafton", "Parkersburg", "Charleston, WV"] },
+    "Charleston_LOC": ["Charleston, WV", "Lewisburg", "Wytheville", "Lynchburg"],
+    "LOC_check": "Exact road/rail edges in factual map_east.json, traversing current friendly spaces after the force's own space and reaching the connected intact CSA resource network. No enemy PC is pre-flipped to make the proof.",
+    "rules": "2024 3.32 remaining actual cards; 4.4/4.41/4.42 Special forced-discard timing; 11.1/11.3 occupation versus OC placement; 12.1.3-12.1.4 actual border-state threshold and change; 12.8 current fort witnesses; 12.9 Summer versus Fall; 13.2 actual 1861 end timing.",
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md section 3 expiring-gain priority, section 4 bounded named objective and uncertain effects, section 5 EVENT, section 6 actual EC; data/event_policy.json #27 RANDOM_HAND guidance and actual conditional Special checks."
+  }
+}

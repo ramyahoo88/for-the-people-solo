@@ -1,0 +1,596 @@
+"""Public-information construction and ranking of actual A House Divided plays.
+
+This is an explicit developing policy, not a ready full-game flag. Proposals
+are generated without private WorldState, other hands, future cards or RNG.
+Live rule services must certify routes, effects, prospects and public crises.
+An unresolved candidate is retained as a frontier and blocks when it could
+precede the selected candidate; execution support never filters preferences.
+"""
+from __future__ import annotations
+
+from collections import Counter, deque
+from collections.abc import Mapping
+from copy import deepcopy
+from dataclasses import asdict, dataclass, field, fields, replace
+from hashlib import sha256
+from itertools import combinations
+import json
+from pathlib import Path
+
+from src.policy import Candidate, PublicContext, choose, load_cards, rank_key
+from .graph import MapGraph, GraphNotReady
+from .state import RulesBlocked
+from .board_events import PRO_UNION_SPACES
+from .supply import BR_PORTS
+
+ROOT=Path(__file__).resolve().parents[2]
+CARDS=load_cards()
+EVENTS={x['number']:x for x in json.loads((ROOT/'data/event_policy.json').read_text())['cards']}
+EAST={'Virginia','West Virginia','North Carolina','South Carolina','Maryland','Pennsylvania','DC','Delaware','New Jersey'}
+CENTER={'Kentucky','Tennessee','Georgia','Alabama','Florida','Ohio'}
+BORDERS={'Missouri':7,'Kentucky':7,'West Virginia':4}
+ARMIES={'USA':('Army of the Potomac','Army of the Tennessee','Army of the Cumberland','Army of the Missouri'),
+        'CSA':('Army of Northern Virginia','Army of Tennessee','Army of Mississippi','Army of the West')}
+MANDATORY_FIELDS={'id','purpose','card_number','use','target','legal'}
+
+
+@dataclass(frozen=True)
+class ActionProposal:
+    kind:str
+    side:str
+    card_number:int
+    use:str
+    purpose:str
+    target:str
+    payload:dict
+    id:str=''
+    target_tier:int=6
+    plays_to_benefit:int=1
+    known_sw_benefit:int=0
+    exposed_infantry:int=0
+    package:str=''
+
+
+@dataclass(frozen=True)
+class Assessment:
+    legal:bool|None
+    reason:str=''
+    candidate_fields:dict=field(default_factory=dict)
+    execution_supported:bool|None=True
+    details:dict=field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class ActionDecision:
+    proposal:ActionProposal|None
+    candidate:Candidate|None
+    diagnostics:dict
+    blocked:bool=False
+    reason:str=''
+
+
+def _hash(x):
+    return sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+def _side(view):
+    side=view.get('current_side')
+    if side not in {'USA','CSA'}:raise ValueError('A real acting faction is required')
+    return side
+
+
+def _enemy(side):return 'CSA' if side=='USA' else 'USA'
+
+
+def _control(space):return space['pc'] if space['pc'] is not None else space['home_side']
+
+
+def _sp(view,side,name):
+    s=view['spaces'][name]
+    return s['infantry'][side]+sum(view['cavalry'][c]['sp'] for c in s['cavalry'] if view['cavalry'][c]['side']==side)
+
+
+def _theatre(view,name):
+    state=view['spaces'][name]['state'] if name in view['spaces'] else ''
+    return 'EAST' if state in EAST else 'CENTER' if state in CENTER else 'WEST'
+
+
+def _name(name,descending=False):
+    key=tuple(ord(x) for x in name.casefold())+(0,)
+    return tuple(-x for x in key) if descending else key
+
+
+def _props(graph,name):return graph.nodes.get(name,{}).get('properties',{})
+
+
+def _objective(view,side):
+    value=view.get('objectives',{}).get(side,{})
+    return value.get('target') if value.get('plays_remaining',0)>0 else None
+
+
+def _tier(view,graph,side,name,*,political=False):
+    s=view['spaces'][name];enemy=_enemy(side);control=_control(s)
+    if name==_objective(view,side):return 3
+    if political and s['state'] in BORDERS:
+        own=sum(_control(x)==side for x in view['spaces'].values() if x['state']==s['state'])
+        if own+max((CARDS[n]['ops'] for n in view['own_hand']),default=0)>=BORDERS[s['state']]:return 3
+    if side=='USA' and not s['resource_destroyed'] and (_props(graph,name).get('resource_value') or 0)>0 and control!=side:return 4
+    if name in BR_PORTS and control!=side:return 4
+    if _sp(view,enemy,name)>0:return 5
+    return 6
+
+
+def _target_key(view,graph,dispatch,side,name,*,political=False):
+    return (_tier(view,graph,side,name,political=political),int(name!=_objective(view,side)),
+            dispatch['theatres'].index(_theatre(view,name)),_name(name,dispatch['tie_direction']=='descending'))
+
+
+def _proposal(view,graph,kind,card,use,purpose,target,payload,*,package='',plays=1):
+    side=_side(view)
+    core={'kind':kind,'side':side,'card_number':card,'use':use,'purpose':purpose,'target':target,'payload':payload,'package':package}
+    ident=kind+'-'+str(card)+'-'+_hash(core)[:18]
+    return ActionProposal(**core,id=ident,target_tier=_tier(view,graph,side,target) if target in view['spaces'] else 6,
+                          plays_to_benefit=plays,exposed_infantry=int(payload.get('infantry',0)))
+
+
+def _query(services,method,view,*args):
+    fn=getattr(services,method,None)
+    if fn is None:return None
+    before=_hash(view);answer=fn(deepcopy(view),*args)
+    if before!=_hash(view):raise ValueError('Rule service mutated policy view')
+    return answer
+
+
+def _loc_status(services,view,side,name):
+    value=_query(services,'loc_status',view,side,name)
+    if isinstance(value,str):return value
+    if hasattr(value,'status'):return value.status
+    if isinstance(value,Mapping):return value.get('status')
+    return 'supplied' if value is True else 'out_of_supply' if value is False else 'unknown'
+
+
+def _floor(view,graph,side,name,leaving):
+    s=view['spaces'][name];left=[g for g in s['generals'] if g not in leaving and view['generals'][g]['side']==side]
+    cav=sum(view['cavalry'][c]['side']==side and view['cavalry'][c]['general'] not in leaving for c in s['cavalry'])
+    if s['army'] and view['armies'][s['army']]['commander'] not in leaving:
+        floor=max(1-cav,len(left)-cav-3,0)
+    else:
+        fort=s['fort']==side or s['coastal_fort']
+        floor=max((0 if fort else 1) if left else 0,len(left)-cav-1,0)
+    if name==view['capitals'].get(side):
+        adjacent=False
+        for mode in ('land',):
+            for n,edge in graph.structural_neighbors(name,mode=mode,turn=view['turn']):
+                #6.24 forbids entering a river-crossed enemy fort from that
+                #end. The opening Manassas-Washington edge is the concrete
+                #counterexample to calling every structural neighbor a threat.
+                bars=edge.get('blue_bar_at_endpoints',{})
+                if bars.get(name) is True and (s['fort']==side or s['coastal_fort']):continue
+                if _sp(view,_enemy(side),n):adjacent=True
+        # Exact crossing/threat legality remains a service check. Retaining two
+        # for an actually prohibited neighbor cannot silently certify safety.
+        floor=max(floor,2 if adjacent else 1)
+    return min(s['infantry'][side],floor)
+
+
+def _second(view,dispatch,army):
+    s=view['spaces'][army['space']];names=[g for g in s['generals'] if g!=army['commander']]
+    if not names:return None
+    highest=max(view['generals'][g]['political'] for g in names)
+    return sorted((g for g in names if view['generals'][g]['political']==highest),key=lambda n:_name(n,dispatch['tie_direction']=='descending'))[0]
+
+
+def _formations(view,graph,dispatch,card):
+    """Source packages; actual legality/safety is still independently assessed."""
+    side=_side(view);ops=CARDS[card]['ops'];forms=[]
+    for origin,s in sorted(view['spaces'].items()):
+        own_regular=[g for g in s['generals'] if view['generals'][g]['side']==side and not view['generals'][g]['cavalry']]
+        own_cav=[c for c in s['cavalry'] if view['cavalry'][c]['side']==side]
+        army=view['armies'].get(s['army'])
+        protected={army['commander'],_second(view,dispatch,army)} if army and army['side']==side else set()
+        for g in own_regular:
+            general=view['generals'][g]
+            if general['strategy']>ops:continue
+            if army and army['commander']==g:
+                companions=tuple(n for n in own_regular if n!=g)
+                cavalry=tuple(own_cav);cap=15-len(cavalry)
+                floor=_floor(view,graph,side,origin,set(companions)|{g}|{view['cavalry'][c]['general'] for c in cavalry})
+                full=min(cap,s['infantry'][side]-floor)
+                if full+len(cavalry)>0:
+                    forms.append({'kind':'ARMY','origin':origin,'commander':g,'army':s['army'],'companions':companions,'cavalry':cavalry,'infantry':full,'second_in_command':_second(view,dispatch,army),'package':'field','range':6,'offense':general['offense']})
+                    if full>1:forms.append({**forms[-1],'infantry':1,'package':'light'})
+            elif g not in protected:
+                others=[n for n in own_regular if n!=g and n not in protected and view['generals'][n]['political']<=general['political']]
+                optional_cav=[c for c in own_cav if view['cavalry'][c]['general'] not in protected and view['generals'][view['cavalry'][c]['general']]['political']<=general['political']]
+                cavalry=tuple(optional_cav[:1]);companions=()
+                if not cavalry and others:
+                    companions=(sorted(others,key=lambda n:(-view['generals'][n]['offense'],-view['generals'][n]['defense'],-view['generals'][n]['political'],_name(n,dispatch['tie_direction']=='descending')))[0],)
+                leaving={g,*companions,*[view['cavalry'][c]['general'] for c in cavalry]}
+                floor=_floor(view,graph,side,origin,leaving);full=min(6-len(cavalry),s['infantry'][side]-floor)
+                if full+len(cavalry)>0:
+                    forms.append({'kind':'CORPS','origin':origin,'commander':g,'army':None,'companions':companions,'cavalry':cavalry,'infantry':full,'second_in_command':_second(view,dispatch,army) if army else None,'package':'field','range':10,'offense':general['offense']})
+                    if full>1:forms.append({**forms[-1],'infantry':1,'cavalry':(),'package':'light'})
+        for c in own_cav:
+            g=view['cavalry'][c]['general']
+            if g in protected or view['generals'][g]['strategy']>ops:continue
+            forms.append({'kind':'CAVALRY','origin':origin,'commander':g,'army':None,'companions':(),'cavalry':(c,),'infantry':0,'second_in_command':_second(view,dispatch,army) if army else None,'package':'field','range':12,'offense':view['generals'][g]['offense']})
+        floor=_floor(view,graph,side,origin,set());full=min(3,ops,s['infantry'][side]-floor)
+        if full>0:
+            forms.append({'kind':'DIVISION','origin':origin,'commander':None,'army':None,'companions':(),'cavalry':(),'infantry':full,'package':'field','range':7,'offense':0})
+            if full>1:forms.append({**forms[-1],'infantry':1,'package':'light'})
+    return forms
+
+
+def _pc_targets(view,graph,dispatch,services):
+    side=_side(view);pool=[];unknown=[]
+    for n,s in view['spaces'].items():
+        if _control(s)==side or _sp(view,_enemy(side),n) or s['fort']==_enemy(side) or s['coastal_fort']:continue
+        neutral=s['state'] in BORDERS and s['pc'] is None and _control(s) is None and not s['fort']
+        if neutral:pool.append(n)
+        elif s['infantry'][side]>0:
+            status=_loc_status(services,view,side,n)
+            if status=='supplied':pool.append(n)
+            elif status=='unknown':unknown.append(n)
+    return sorted(pool,key=lambda n:_target_key(view,graph,dispatch,side,n,political=True)),unknown
+
+
+def _reinforce_order(view,graph,dispatch,side,pool):
+    objective=_objective(view,side)
+    def key(n):
+        s=view['spaces'][n];army=view['armies'].get(s['army'])
+        deficit=(15-len(s['cavalry'])-s['infantry'][side]) if army and army['side']==side else 0
+        return (int(n!=view['capitals'].get(side)),int(n!=objective),int(not army),-deficit,
+                _target_key(view,graph,dispatch,side,n))
+    return sorted(pool,key=key)
+
+
+def _event_choices(view,graph,dispatch,services,number):
+    """Concrete common card choices plus explicit unresolved selector frontier.
+
+    This function never silently calls an unimplemented selector unhelpful.
+    Remaining selectors yield a proposal marked selector_unresolved.
+    """
+    side=_side(view);enemy=_enemy(side);event=EVENTS[number];family=event['event_family'];spaces=view['spaces']
+    if family in {'own_sw','enemy_sw','enemy_sw_blockade_scaled','sw_side_dependent','blockade','blockade_reduction','amphibious','amphibious_reduction','random_amphibious_reduction','blockade_and_optional_pc','permanent_supply_denial','random_hand_loss','special_foreign_intervention'}:
+        return [('',{})]
+    if number in {69,71}:return [('',{'branch':'blockade'}),('',{'branch':'amphibious'})]
+    if number==2:
+        pool=[n for n,s in spaces.items() if s['state']=='Ohio' and not _sp(view,'USA',n) and s['fort']!='USA' and _control(s)!='CSA']
+        pool=sorted(pool,key=lambda n:_target_key(view,graph,dispatch,side,n,political=True))
+        return [('',{'branch':'sw'})]+([(pool[0],{'branch':'pc','targets':pool[:2]})] if len(pool)>=2 else [])
+    if number in {26,123} and side=='USA':return [('',{})]
+    if family=='elite':
+        return [(a['space'],{'army':n}) for n,a in sorted(view['armies'].items()) if a['side']==side]
+    if family in {'ironclad','naval_defense','remove_ironclad'}:
+        pool=[n for n,s in spaces.items() if _control(s)=='CSA' and (_props(graph,n).get('port') or s['coastal_fort'])]
+        if number==60:pool=[n for n,s in spaces.items() if any(k.lower().replace('css ','') in {'ironclad','virginia','arkansas','tennessee'} for k in s['naval_weapons'])]
+        pool=sorted(pool,key=lambda n:_target_key(view,graph,dispatch,side,n))
+        if number==51:return [(pool[0],{'targets':pool[:3]})] if len(pool)>=3 else [(pool[0] if pool else '',{'selector_unresolved':event['target_selector']})]
+        return [(n,{'target':n} if number==60 else {'targets':[n]}) for n in pool]
+    if family in {'pc','pc_or_sw'}:
+        state='Missouri' if number in {11,123} else 'West Virginia' if number==44 else None
+        pool=[]
+        for n,s in spaces.items():
+            if _control(s)==side or _sp(view,enemy,n) or s['fort']==enemy or s['coastal_fort']:continue
+            if state and s['state']!=state:continue
+            if number==123 and n=='St. Louis':continue
+            if number==46 and (s['state']!='Tennessee' or n not in PRO_UNION_SPACES):continue
+            pool.append(n)
+        pool=sorted(pool,key=lambda n:_target_key(view,graph,dispatch,side,n,political=True))
+        count=3 if number in {11,44} else 2
+        return [(pool[0],{'targets':pool[:count]})] if len(pool)>=count else [('',{'selector_unresolved':event['target_selector']})]
+    if family.startswith('reinforcement') or family in {'sw_or_reinforcement','special_port_reinforcement'}:
+        pool=[];unknown=[]
+        need_loc=number in {9,22,37,38,40,41,80,114}
+        for n,s in spaces.items():
+            if _sp(view,enemy,n) or s['fort']==enemy or (s['coastal_fort'] and _control(s)==enemy):continue
+            if side=='CSA' and number!=80 and n in PRO_UNION_SPACES:continue
+            control=_control(s)
+            if number in {9,10}:
+                if number==9 and _sp(view,'USA',n)==0:continue
+                if number==10 and n!=view['capitals']['USA'] and (not s['army'] or view['armies'][s['army']]['side']!='USA'):continue
+            elif number==28:
+                if n!='St. Louis':continue
+            elif number in {33,43}:
+                if s['state']!=('Kentucky' if number==33 else 'Missouri') or control not in {None,side}:continue
+            elif number in {17,21,23,26,106}:
+                if n not in BR_PORTS or (n=='St. Marks' and not view.get('event_flags',{}).get('st_marks_blockade_runner')):continue
+                if number!=26:
+                    opened=_query(services,'port_open',view,n)
+                    if opened is None:unknown.append(n);continue
+                    if not opened:continue
+            elif control!=side:continue
+            if number in {22,37} and view['state_control'].get(s['state'])!='CSA':continue
+            if number in {38,41} and s['state']!='Tennessee':continue
+            if number==79 and s['state']!='Arkansas':continue
+            if number==118 and s['state']!='Texas':continue
+            if number==114 and s['state'] not in {'New Jersey','Delaware','Pennsylvania'} and n!='Washington, DC':continue
+            if number==117 and (n!='St. Marks' or view['state_control'].get('Florida')!='CSA'):continue
+            if number==47:
+                if s['state'] not in {'Kentucky','Missouri','Maryland','Delaware'} or not s['generals'] and not s['army']:continue
+            loc_needed=need_loc or number==10 and n!=view['capitals']['USA']
+            if loc_needed:
+                loc=_loc_status(services,view,side,n)
+                if loc=='unknown':unknown.append(n);continue
+                if loc!='supplied':continue
+            pool.append(n)
+        pool=_reinforce_order(view,graph,dispatch,side,pool)
+        count={9:3,10:3,17:3,21:3,22:3,23:2,26:2,28:1,30:3,33:1,37:3,38:2,40:5,41:2,43:1,47:2,79:1,80:3,106:3,114:5,117:2,118:2}.get(number)
+        if count is None:return [('',{'selector_unresolved':event['target_selector']})]
+        choices=[]
+        if number in {9,17,21,22,23,26,37,106}:
+            selected=[];states=set()
+            for n in pool:
+                if number in {22,37} and spaces[n]['state'] in states:continue
+                selected.append(n);states.add(spaces[n]['state'])
+                if len(selected)==count:break
+            if len(selected)==count or number in {17,21,23,26,106} and not unknown:
+                choices=[(selected[0] if selected else '',{'placements':selected})]
+        elif number==40 and pool:
+            placements=[]
+            for n in pool:
+                placements.extend([n]*min(2,count-len(placements)))
+                if len(placements)==count:break
+            if len(placements)==count:choices=[(placements[0],{'placements':placements})]
+        else:
+            choices=[(n,{'placements':[n]*count,**({'fort':False} if number==117 else {})}) for n in pool]
+        if unknown or not choices:
+            choices.append((unknown[0] if unknown else '',{'selector_unresolved':event['target_selector'],'unknown_targets':unknown}))
+        return choices
+    return [('',{'selector_unresolved':event['target_selector']})]
+
+
+def _structural_route_table(graph,origin,turn,maximum,descending=False):
+    """Bounded two-prefix BFS, shared across targets and payment alternatives.
+
+    The result is a candidate source only. Pruning prefixes is another explicit
+    policy-parity gap, since legal route finding depends on the actual force.
+    It cannot certify no route from an absent table entry.
+    """
+    found={origin:[]};q=deque([(origin,(origin,),())])
+    while q:
+        name,spaces,edge_ids=q.popleft()
+        if len(edge_ids)>=maximum:continue
+        neighbors=graph.structural_neighbors(name,mode='land',turn=turn)
+        neighbors.sort(key=lambda item:(_name(item[0],descending),item[1]['source_record_id']))
+        for other,edge in neighbors:
+            if other in spaces:continue
+            routes=found.setdefault(other,[])
+            entry=(spaces+(other,),edge_ids+(edge['source_record_id'],))
+            if len(routes)>=2 or entry in routes:continue
+            routes.append(entry);q.append((other,*entry))
+    return found
+
+
+def generate_proposals(view,graph,dispatch,services):
+    """Enumerate sourced public proposals without claiming their legality.
+
+    Ordinary political/movement/construction are explicit. Event selectors
+    still outside this implementation remain visible frontier proposals.
+    """
+    side=_side(view);enemy=_enemy(side);out=[]
+    hand=sorted(view['own_hand']);names=list(view['spaces'])
+    pc_pool,pc_unknown=_pc_targets(view,graph,dispatch,services)
+    route_cache={}
+    for card in hand:
+        ops=CARDS[card]['ops']
+        if card not in {81,82} and not(side=='USA' and card==14):
+            out.append(_proposal(view,graph,'discard',card,'DISCARD','FALLBACK','',{}))
+        if pc_pool:
+            # Every possible first target is represented, with source-ranked
+            # sequential followers. LOC-chain alternatives remain explicit.
+            for first in pc_pool:
+                targets=[first]+[n for n in pc_pool if n!=first][:max(0,ops-1)]
+                out.append(_proposal(view,graph,'politics',card,'OC','POLITICS',first,{'targets':tuple(targets)}))
+        for target in pc_unknown:
+            out.append(_proposal(view,graph,'politics',card,'OC','POLITICS',target,{'targets':(target,),'loc_unresolved':True}))
+        for n,s in view['spaces'].items():
+            if _control(s)!=side or _sp(view,enemy,n):continue
+            if not s['fort'] and not s['coastal_fort'] and ops>=(1 if side=='USA' else 3):
+                out.append(_proposal(view,graph,'fort',card,'OC','FORT',n,{'space':n}))
+            if ops>=2 and not s['army'] and _sp(view,side,n)>=5:
+                generals=[g for g in s['generals'] if view['generals'][g]['side']==side and not view['generals'][g]['cavalry']]
+                if generals:
+                    highest=max(view['generals'][g]['political'] for g in generals)
+                    available=[a for a in ARMIES[side] if a not in view['armies'] and not any(x.get('name')==a for x in view.get('army_return_track',[]))]
+                    for g in generals:
+                        if view['generals'][g]['political']==highest and available:
+                            out.append(_proposal(view,graph,'army',card,'OC','COMMAND',n,{'space':n,'army_name':available[0],'commander':g}))
+        forms=_formations(view,graph,dispatch,card)
+        targets=sorted(names,key=lambda n:_target_key(view,graph,dispatch,side,n))
+        for target in targets:
+            ts=view['spaces'][target];target_enemy=_sp(view,enemy,target)>0 or ts['fort']==enemy or ts['coastal_fort'] and _control(ts)==enemy
+            support=ts['infantry'][side]>0 and (ts['army'] is not None or target==_objective(view,side))
+            if _control(ts)==side and not support:continue
+            for form in forms:
+                origin=form['origin']
+                if origin==target:
+                    routes=[None] if form['kind']=='ARMY' and _control(ts)!=side or form['kind']=='CAVALRY' and ts['pc']==enemy else []
+                else:
+                    key=(origin,form['range'])
+                    if key not in route_cache:
+                        route_cache[key]=_structural_route_table(graph,origin,view['turn'],form['range'],dispatch['tie_direction']=='descending')
+                    routes=route_cache[key].get(target,[])
+                for route in routes:
+                    if route is None:steps=[];spaces=(origin,);eids=()
+                    else:
+                        spaces,eids=route;steps=[]
+                        records={e['source_record_id']:e for e in graph.edges}
+                        for endpoint,eid in zip(spaces[1:],eids):
+                            edge=records[eid];modes=[m for m in ('rail','road') if m in edge['modes'] and graph.available(edge,m,view['turn'])]
+                            steps.append({'action':'move','destination':endpoint,'edge_id':eid,'mode':modes[0]})
+                    if form['kind']=='ARMY' and form['infantry'] and _control(ts)!=side:steps.append({'action':'convert'})
+                    if form['kind']=='CAVALRY' and ts['pc']==enemy and ts['home_side'] in {None,side}:steps.append({'action':'remove_pc'})
+                    payload={k:deepcopy(v) for k,v in form.items() if k not in {'package','range','offense'}}
+                    payload.update(steps=tuple(steps),route=tuple(spaces),edge_ids=tuple(eids),objective_target=target,expected_enemy_entry=target_enemy)
+                    if form['kind']=='DIVISION':payload.update(modes=tuple(x['mode'] for x in steps if x['action']=='move'))
+                    purpose='ATTACK' if target_enemy else 'SUPPORT' if support else 'RAID' if side=='CSA' and form['kind']=='CAVALRY' else 'MANEUVER'
+                    out.append(_proposal(view,graph,'move',card,'OC',purpose,target,payload,package=form['package']))
+        special_allowed=(card not in {81,82} or view.get('own_special_eligibility',{}).get(str(card)) is True)
+        if CARDS[card]['event_side'].upper() in {side,'BOTH'} and special_allowed:
+            for target,choices in _event_choices(view,graph,dispatch,services,card):
+                family=EVENTS[card]['event_family']
+                purpose='CAMPAIGN' if 'campaign' in family else 'NAVAL' if family=='naval_move' else 'EVENT'
+                out.append(_proposal(view,graph,'event',card,'EC',purpose,target,{'choices':choices,'event_family':family,'selector':EVENTS[card]['target_selector']}))
+        # A paid reorganization/relief and ordinary naval operation are whole
+        # game functions. Their missing complete target construction is visible,
+        # rather than implying that no useful legal such function exists.
+        for kind,purpose in [('relief','COMMAND'),('reorganize','COMMAND')]+([('naval','NAVAL')] if ops>=3 else []):
+            out.append(_proposal(view,graph,kind,card,'OC',purpose,'',{'selection_unresolved':True}))
+    return out
+
+
+def _assessment(services,view,dispatch,proposal):
+    fn=getattr(services,'assess',None)
+    if fn is None:return Assessment(None,'Live proposal assessment service is missing')
+    # The planner already owns a fresh public copy. Check its immutable binding
+    # before returning a decision, avoiding thousands of repeated full-board
+    # copies for a read-only rules service.
+    binding=_hash(asdict(proposal))
+    result=fn(view,dispatch,proposal)
+    if binding!=_hash(asdict(proposal)):
+        raise ValueError('Rule service mutated the proposed action or payload')
+    if isinstance(result,dict):result=Assessment(**result)
+    if not isinstance(result,Assessment) or result.legal not in {True,False,None} or type(result.legal) not in {bool,type(None)}:
+        raise ValueError('Rule service must return a tri-state Assessment')
+    return result
+
+
+def _candidate(view,graph,proposal,assessment,*,optimistic=False,scan_complete=False):
+    overrides=dict(assessment.candidate_fields)
+    if set(overrides)&MANDATORY_FIELDS:raise ValueError('Rule assessment cannot change proposal identity, action, payment, target or legal result')
+    permitted={f.name for f in fields(Candidate)}
+    if set(overrides)-permitted:raise ValueError('Unknown Candidate assessment fields')
+    base={'id':proposal.id,'purpose':proposal.purpose,'card_number':proposal.card_number,'use':proposal.use,
+          'target':proposal.target,'theatre':_theatre(view,proposal.target),'legal':assessment.legal is True,
+          'tier':proposal.target_tier,'plays_to_benefit':proposal.plays_to_benefit,
+          'known_sw_benefit':proposal.known_sw_benefit,'infantry_exposed':proposal.exposed_infantry,
+          'minimum_ops':1,'meaningful':proposal.use!='DISCARD',
+          'payment_group':_hash({k:v for k,v in asdict(proposal).items() if k not in {'id','card_number'}}) if proposal.use=='OC' else None}
+    if proposal.kind=='move':
+        base['minimum_ops']=proposal.payload['infantry'] if proposal.payload['kind']=='DIVISION' else view['generals'][proposal.payload['commander']]['strategy']
+    elif proposal.kind=='army':base['minimum_ops']=2
+    elif proposal.kind=='fort':base['minimum_ops']=1 if proposal.side=='USA' else 3
+    base.update(overrides)
+    if optimistic:
+        base.update(legal=True,meaningful=True,event_legal=proposal.use=='EC')
+        base.setdefault('urgency',5 if scan_complete else 0)
+        base['known_sw_benefit']=max(base.get('known_sw_benefit',0),10**6)
+        if base.get('requires_battle') or proposal.purpose=='ATTACK':
+            base.update(favorable_pairs=36,prospect_outcome='verified_objective')
+    return Candidate(**base)
+
+
+def _bounded_known_candidates(view,dispatch,context,candidates,by_id,assessments):
+    """Apply the paper's three-target/two-formation/one-rescue workload limit.
+
+    The live service has already established actual legal source/route/effect
+    eligibility. Unknown proposals are never removed by this known-only sieve.
+    Urgent/compulsory candidates retain their prescribed global priority.
+    """
+    urgent=[c for c in candidates if c.urgency<5]
+    ordinary=[c for c in candidates if c.urgency>=5]
+    chosen=list(urgent);report={}
+    for purpose in sorted({c.purpose for c in ordinary}):
+        group=[c for c in ordinary if c.purpose==purpose]
+        # A discard has no target/formation investigation and remains fallback.
+        if all(c.use=='DISCARD' for c in group):chosen.extend(group);continue
+        useful=[c for c in group if c.meaningful]
+        targets=sorted({c.target for c in useful},key=lambda n:min(rank_key(c,context,dispatch,CARDS) for c in useful if c.target==n))[:3]
+        record={'targets':targets,'formations':{}}
+        for target in targets:
+            rows=[c for c in useful if c.target==target]
+            moving=[c for c in rows if by_id[c.id].kind=='move']
+            chosen.extend(c for c in rows if by_id[c.id].kind!='move')
+            if not moving:continue
+            formations={}
+            for c in moving:
+                p=by_id[c.id];d=p.payload
+                key=(d['kind'],d['origin'],d['commander'],tuple(d.get('companions',())),tuple(d.get('cavalry',())))
+                formations.setdefault(key,[]).append(c)
+            def full_key(key):
+                cs=formations[key];p=by_id[max(cs,key=lambda c:by_id[c.id].payload['infantry']).id];d=p.payload
+                offense=view['generals'][d['commander']]['offense'] if d['commander'] else 0
+                return (-(d['infantry']+len(d.get('cavalry',()))),-offense,min(c.minimum_ops for c in cs),_name(d['commander'] or d['origin'],dispatch['tie_direction']=='descending'))
+            keys=sorted(formations,key=full_key)
+            first=keys[0];selected=[first]
+            remaining=[k for k in keys if k!=first]
+            if remaining:
+                second=min(remaining,key=lambda k:(min(c.minimum_ops for c in formations[k]),full_key(k)))
+                selected.append(second)
+            initial=[c for k in selected for c in formations[k]]
+            accepted,_=choose(context,dispatch,initial,CARDS)
+            if accepted is None and any(c.requires_battle or c.purpose=='ATTACK' for c in initial):
+                remaining=[k for k in keys if k not in selected]
+                if remaining:
+                    totals={key:max((assessments[c.id].details.get('offensive_total',-1) for c in formations[key]),default=-1) for key in remaining}
+                    if any(type(n)is not int or n<0 for n in totals.values()):
+                        record['rescue_unresolved']=True
+                    else:
+                        selected.append(min(remaining,key=lambda key:(-totals[key],full_key(key))))
+            chosen.extend(c for key in selected for c in formations[key])
+            record['formations'][target]=[list(k[:3]) for k in selected]
+        report[purpose]=record
+    return chosen,report
+
+
+def plan_normal(view:Mapping,graph:MapGraph,services,dispatch=None)->ActionDecision:
+    """Return a real public-information proposal or the first unresolved frontier.
+
+    ``dispatch`` may be explicit or services.dispatch. All actual execution
+    remains the caller's duty. This constructor still reports its documented
+    incomplete route, event, reorganization and Campaign selector coverage.
+    """
+    view=deepcopy(dict(view));side=_side(view)
+    if any(k in view for k in {'hands','opponent_hand','enemy_hand','deck','seed','dice_rng_state','general_rng_state','draw_pile'}):
+        raise ValueError('Planner input contains private/future game data')
+    if view.get('phase')!='strategy' or view.get('game_over') or view.get('resolving_cards'):raise ValueError('Planner needs a free actual normal Strategy round')
+    dispatch=deepcopy(dispatch if dispatch is not None else getattr(services,'dispatch',None))
+    if not isinstance(dispatch,dict) or dispatch.get('side')!=side:raise ValueError('Actual current same-side Dispatch required')
+    public_binding=_hash(view);dispatch_binding=_hash(dispatch)
+    hand=tuple(view['own_hand'])
+    if len(set(hand))!=len(hand) or any(type(n)is not int or n not in CARDS for n in hand):raise ValueError('Actual unique own hand required')
+    global_state=_query(services,'global_context',view,dispatch) or {}
+    own_special=view.get('own_special_eligibility',{})
+    eligible=tuple(n for n in (81,82) if own_special.get(str(n)) is True)
+    context=PublicContext(side,hand,mandatory_event_ids=tuple(global_state.get('mandatory_event_ids',())),
+        special_event_eligible=tuple(global_state.get('special_event_eligible',eligible)),
+        strategy_round=view.get('normal_round',{}).get(side,0)+1,cards_left=len(hand),
+        opponent_cards_left=view['opponent_card_count'],objective=_objective(view,side),
+        objective_plays_remaining=view.get('objectives',{}).get(side,{}).get('plays_remaining',0),
+        critical_response_ids=tuple(global_state.get('critical_response_ids',())))
+    proposals=generate_proposals(view,graph,dispatch,services)
+    candidates=[];unknown=[];assessed={};by_id={p.id:p for p in proposals}
+    for p in proposals:
+        a=_assessment(services,view,dispatch,p);assessed[p.id]=a
+        if a.legal is None:unknown.append((p,a))
+        elif a.legal:candidates.append(_candidate(view,graph,p,a))
+    if _hash(view)!=public_binding or _hash(dispatch)!=dispatch_binding:
+        raise ValueError('Read-only rule service mutated planner public input or Dispatch')
+    candidates,bounds=_bounded_known_candidates(view,dispatch,context,candidates,by_id,assessed)
+    selected,diagnostics=choose(context,dispatch,candidates,CARDS)
+    scan=global_state.get('public_priority_scan_complete') is True
+    threatening=[]
+    for p,a in unknown:
+        possible=_candidate(view,graph,p,a,optimistic=True,scan_complete=scan)
+        if selected is None or rank_key(possible,context,dispatch,CARDS)<=rank_key(selected,context,dispatch,CARDS):
+            threatening.append({'id':p.id,'kind':p.kind,'purpose':p.purpose,'target':p.target,'reason':a.reason})
+    diagnostics.update(proposal_count=len(proposals),assessed_legal=len(candidates),unresolved_count=len(unknown),
+        unresolved_precedence=threatening,public_priority_scan_complete=scan,
+        paper_workload_sieve=bounds,
+        full_policy_constructor_ready=False,
+        construction_limits=['Two shortest structural routes do not establish two shortest legal routes',
+            'Intermediate pickup/drop and staging/LOC-conversion plans remain incomplete',
+            'Some whole-event, command, ordinary naval and Campaign selectors remain explicit frontiers',
+            'Current construction is not yet accepted as complete paper-policy parity'])
+    if not scan:
+        return ActionDecision(None,None,diagnostics,True,'Complete public immediate-win/defeat/Army priority scan is not certified')
+    if any(v.get('rescue_unresolved') for v in bounds.values()):
+        return ActionDecision(None,None,diagnostics,True,'Failure-only third-formation offensive comparison remains unresolved')
+    if threatening:
+        return ActionDecision(None,None,diagnostics,True,'Unresolved legal/policy candidates could precede the selected action')
+    if selected is None:return ActionDecision(None,None,diagnostics,True,'No certified legal action and no legal discard')
+    p=by_id[selected.id]
+    diagnostics['selected_execution_supported']=assessed[p.id].execution_supported
+    return ActionDecision(p,selected,diagnostics)
+

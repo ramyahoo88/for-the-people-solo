@@ -1,0 +1,160 @@
+{
+  "status": "frozen_actual52_Memphis_fort_own_public_receipt_only",
+  "actual_index": 52,
+  "own_public_hash_before": "587cfd00225b0abc2c53a67e974fd97d6d47ac789159341c832eaca0805445d8",
+  "own_public_hash_after": "098d8c98d16b8fb122fd3a8eab73b3f5f164f6b673c78a17a21b8bc2d03ec138",
+  "checks": [
+    {
+      "name": "Both own-public hashes validate and exact precheck051 view used",
+      "status": "confirmed"
+    },
+    {
+      "name": "Frozen choice and every prechecked source/input binding remain unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual52 implemented receipt names only CSA Memphis fort6.86",
+      "status": "confirmed"
+    },
+    {
+      "name": "Complete spatial diff is exactly Memphis fort; all infantry/generals/PC/resources stationary",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly one available CSA counter consumed1\u21920; no Union/return-counter mutation",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual CSA counterfort count5\u21926 conserves six current counters",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual positive supply receipt equals independent precheck Memphis source witness",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual held130 exists exactly once for ordinary OC payment",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly130 normal-discarded from own hand3\u21922, no event removal or replacement",
+      "status": "confirmed"
+    },
+    {
+      "name": "One normal CSA play3\u21924, Strategy6\u21927, USA next",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly seven expected public fields changed; every other field identical",
+      "status": "confirmed"
+    },
+    {
+      "name": "No SW, Army, general, cavalry, movement, event, objective or result effect",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual52 remains normal named1861 Strategy; no retired concept/early ending executed",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_actual_checks_confirmed": 13,
+  "actual_effect": {
+    "space": "Memphis",
+    "fort": "CSA",
+    "available_CSA_counters": [
+      1,
+      0
+    ],
+    "existing_infantry": 1,
+    "existing_general": "Polk",
+    "SW_unchanged": {
+      "USA": {
+        "value": 99,
+        "direction": "-"
+      },
+      "CSA": {
+        "value": 97,
+        "direction": "-"
+      }
+    },
+    "payment": "130OC3 normal discard",
+    "own_hand_counts": [
+      3,
+      2
+    ],
+    "next_side": "USA"
+  },
+  "unchanged_own_public_field_names": [
+    "schema",
+    "scenario",
+    "turn",
+    "phase",
+    "sw",
+    "generals",
+    "armies",
+    "cavalry",
+    "capitals",
+    "blockade",
+    "amphibious",
+    "emancipation",
+    "foreign_intervention",
+    "event_flags",
+    "own_special_eligibility",
+    "state_control",
+    "border_first_control",
+    "objectives",
+    "opponent_card_count",
+    "strategy_draw_count",
+    "strategy_removed",
+    "resolving_cards",
+    "general_pool_counts",
+    "blind_arrivals",
+    "fort_return_track",
+    "army_return_track",
+    "cavalry_sp_return_track",
+    "destroyed_resources",
+    "mississippi_bonus_awarded",
+    "game_over",
+    "result",
+    "face_up_dispatch",
+    "dispatch_draw_count",
+    "dispatch_discards"
+  ],
+  "source_and_precheck_bindings": {
+    "evidence/pass24/public_CSA_after051.json": "4fcfd468a2f1e933b120cde6bc5b01467b64021d3229832a005cd5f6a58e98aa",
+    "evidence/pass13/operator_pilot/CSA_013.json": "6a89344c19f5699f7b08ce25261fc957f5463bbd07b270ab4e0be7c85dc3db5c",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef"
+  },
+  "actual_input_bindings": {
+    "evidence/pass24/public_CSA_after051.json": "4fcfd468a2f1e933b120cde6bc5b01467b64021d3229832a005cd5f6a58e98aa",
+    "evidence/pass24/public_CSA_after052.json": "12ea9692577527e1e8c3c4d642e776c1ee21f33dd71161f83df386df96cbad67",
+    "evidence/pass24/CSA013_actual_receipt.json": "1b5c56614702590d705407ec4d4caf0937b92f1312d3982eb3c43a6114f01bff",
+    "evidence/pass24/CSA013_Memphis_precheck.json": "97ea22a24a7e9274ea5b54ac00e8bbaa4f3429f0b28e3c50f4e39eaf064fe787",
+    "evidence/pass24/CSA013_precheck.py": "6a2899701df98ca9ee53da08f95093fdf2c03609c0568ca8997162527f229727",
+    "evidence/pass13/operator_pilot/CSA_013.json": "6a89344c19f5699f7b08ce25261fc957f5463bbd07b270ab4e0be7c85dc3db5c"
+  },
+  "Monroe_Nashville_or_companion_omission_executed": false,
+  "D_policy_changed_or_omission_adopted": false,
+  "private_journal_opponent_hand_or_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false,
+  "source_test_package_edits": false,
+  "future_reinforcement_credit_or_scenario_result": false,
+  "evidence_scope": "Own-public and actual played receipt only; no independent private-state/RNG check"
+}

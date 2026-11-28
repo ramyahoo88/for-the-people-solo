@@ -1,0 +1,33 @@
+{
+  "accepted": true,
+  "index": 60,
+  "turn": 3,
+  "phase": "attrition",
+  "receipt": {
+    "action_id": "Fall-weariness-and-guilt",
+    "rule_sections": [
+      "3.42.3",
+      "12.9",
+      "12.4"
+    ],
+    "implemented": true,
+    "details": {
+      "transactions": [
+        {
+          "side": "USA",
+          "base": -5,
+          "cause": "Fall war weariness",
+          "before": {
+            "value": 107,
+            "direction": "+"
+          },
+          "after": {
+            "value": 99,
+            "direction": "-"
+          }
+        }
+      ]
+    }
+  }
+}
+{"turn": 3, "phase": "attrition", "current_side": null, "normal_plays": 11, "accepted_operator_choices": 60, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

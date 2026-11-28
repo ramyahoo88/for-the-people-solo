@@ -1,0 +1,12 @@
+{
+  "scope": "Desk walkthrough and retained pilot objective-clock inspection, not physical playtest",
+  "pilot_source_sha256": "04c23bffbc205c62670a7860097ac40510b8b5eb9f9d2d870b94ca7e5343836f",
+  "selected_card": 43,
+  "selected_use": "OC",
+  "dispatch": "USA-03",
+  "objective_remaining_after_selection": 1,
+  "assertions": 4,
+  "finding": "Inclusive-two objective intent in pilot; paper text needs explicit selection-play inclusion",
+  "tabletop_trials": 0,
+  "timed_trials": 0
+}

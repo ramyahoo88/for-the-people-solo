@@ -1,0 +1,51 @@
+{
+  "scope": "Independent kernel contract review; production fixes by model author; no played games",
+  "findings": [
+    {
+      "id": "K01",
+      "title": "Stable zero-SP Army accepted",
+      "source": "5.21",
+      "pre_fix_reproduction": "new_1861_state(17);WashingtonUSAinfantry=0;validate accepted",
+      "pre_fix_sha256": null,
+      "hash_limit": "Reported ad hoc before formal suite existed; no pre-fix hash captured",
+      "status": "fixed",
+      "postfix_test": "test_stable_zero_sp_army_is_rejected"
+    },
+    {
+      "id": "K02",
+      "title": "Army/space references could disagree",
+      "source": "Internal physical-piece consistency",
+      "pre_fix_reproduction": "new_1861_state(17);ArmyofPotomac.space=Richmond whileWashington.space.army stillAotP;validate accepted",
+      "pre_fix_sha256": null,
+      "hash_limit": "Reported ad hoc before formal suite existed; no pre-fix hash captured",
+      "status": "fixed",
+      "postfix_test": "test_army_space_links_must_agree"
+    },
+    {
+      "id": "K03",
+      "title": "Aggregate Army location incorrectly capped15SP",
+      "source": "5.24 and5.11",
+      "pre_fix_reproduction": "new_1861_state(17);WashingtonUSAinfantry=16;validate raised15SPcaperror",
+      "pre_fix_sha256": "5e1dbe1abc93b8ab8e6fde922649034488f9dfba0a1b39492f6592d26d8a9cf4",
+      "evidence": [
+        "core_review_army_excess_before.json",
+        "core_review_pre_excess_fix.json"
+      ],
+      "status": "fixed",
+      "postfix_test": "test_army_location_may_hold_excess_infantry"
+    }
+  ],
+  "terminal_note": "Missing-result terminal flag hardening was fixed before fresh reproduction; current direct/phase atomic checks reject. Not counted as a reproduced current defect.",
+  "current_source_sha256": {
+    "src/simulation/state.py": "eec756b02a43340bfa32580d70dec3d532831f0560bdfa384b7cdd76b52ee62b",
+    "src/simulation/turns.py": "825c9b6f57dcaa9a71bc6f7c8e7753f6f4e7ad44f8185771cf4b3abe1c29fccb",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "research/simulation_core_review.md": "d500765175be773926db8cbffb990daaba6d219537af6f93cf4e7059516d049e",
+    "evidence/simulation/core_review_assertions.py": "425e0a44b2ed893e921c86b7f113332267c1411c4c3391c0b0489c1823cd735c"
+  },
+  "independent_tests_passed": 17,
+  "integrated_component_tests_passed": 79,
+  "completed_games": 0,
+  "full_campaigns": 0
+}

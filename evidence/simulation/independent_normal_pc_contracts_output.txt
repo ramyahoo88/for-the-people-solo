@@ -1,0 +1,23 @@
+test_CSA_coastal_recapture_stops_without_free_capture_or_SW (__main__.PoliticalReview.test_CSA_coastal_recapture_stops_without_free_capture_or_SW) ... ok
+test_CSA_native_resource_recovery_keeps_destruction_and_pays_no_SW (__main__.PoliticalReview.test_CSA_native_resource_recovery_keeps_destruction_and_pays_no_SW) ... ok
+test_a_destroyed_resource_never_pays_again (__main__.PoliticalReview.test_a_destroyed_resource_never_pays_again) ... ok
+test_actual_nashville_five_SW_and_fortune_with_real_one_OC (__main__.PoliticalReview.test_actual_nashville_five_SW_and_fortune_with_real_one_OC) ... ok
+test_counterfort_and_enemy_capital_pending_effects_cannot_be_evaded (__main__.PoliticalReview.test_counterfort_and_enemy_capital_pending_effects_cannot_be_evaded) ... ok
+test_displaced_own_capital_forbids_OC_payment (__main__.PoliticalReview.test_displaced_own_capital_forbids_OC_payment) ... ok
+test_fisher_coastal_capture_uses_PC_not_occupation_and_only_one_card (__main__.PoliticalReview.test_fisher_coastal_capture_uses_PC_not_occupation_and_only_one_card) ... ok
+test_last_unknown_eligibility_rolls_back_the_two_valid_prefixes (__main__.PoliticalReview.test_last_unknown_eligibility_rolls_back_the_two_valid_prefixes) ... ok
+test_mid_card_instant_ending_is_blocked_instead_of_playing_past_it (__main__.PoliticalReview.test_mid_card_instant_ending_is_blocked_instead_of_playing_past_it) ... ok
+test_neutral_border_exception_and_weapon_removal_without_LOC (__main__.PoliticalReview.test_neutral_border_exception_and_weapon_removal_without_LOC) ... ok
+test_partial_spending_is_explicitly_unsupported_not_declared_illegal (__main__.PoliticalReview.test_partial_spending_is_explicitly_unsupported_not_declared_illegal) ... ok
+test_reaching_WV_threshold_waits_for_actual_political_state_phase (__main__.PoliticalReview.test_reaching_WV_threshold_waits_for_actual_political_state_phase) ... ok
+test_single_target_instant_CSA_zero_ends_without_another_round (__main__.PoliticalReview.test_single_target_instant_CSA_zero_ends_without_another_round) ... ok
+test_stale_prepared_plan_rejects_without_any_effect (__main__.PoliticalReview.test_stale_prepared_plan_rejects_without_any_effect) ... ok
+test_target_port_resource_and_only_its_empty_fort_apply_real_SW (__main__.PoliticalReview.test_target_port_resource_and_only_its_empty_fort_apply_real_SW) ... ok
+test_three_sequential_placements_are_paid_and_do_not_convert_fourth (__main__.PoliticalReview.test_three_sequential_placements_are_paid_and_do_not_convert_fourth) ... ok
+test_unordered_inputs_are_rejected_without_reserving_a_card (__main__.PoliticalReview.test_unordered_inputs_are_rejected_without_reserving_a_card) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.446s
+
+OK
+

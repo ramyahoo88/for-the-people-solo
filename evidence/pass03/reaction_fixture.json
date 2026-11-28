@@ -1,0 +1,20 @@
+{
+  "fixture_id": "R03-CAPITAL-LAND-RESERVE",
+  "scope": "Constructed legal public-position fragment and fixed-action card-spending comparison; not a complete game or exhaustive best-action search",
+  "profile": "GMT2024 core with130 actual Strategy cards; optional rules off",
+  "period": "1863 after Lee has entered play",
+  "public_position": {
+    "Washington DC": "Union-controlled, national capital present, ungarrisoned Union fort, no mobile Union SP/general",
+    "Frederick MD": "Confederate-controlled, Lee with4infantry in an Army, with an actualLOC",
+    "Cincinnati OH": "Union-controlled, supplied, no fort, no enemySP; an available Union fort counter exists",
+    "other_forces": "Not specified or evaluated; this comparison freezes an already selected legal Cincinnati fort action and does not establish that it is the best complete turn action",
+    "connection_authority": "2024 extensive example shows Washington-Frederick as a normal land connection;6.63 restricts Manassas-Washington crossing, not an invented direct route here",
+    "human_remaining_card_count": 2,
+    "human_card_identities": "Unknown and never supplied to the bot"
+  },
+  "own_hand": [1,12],
+  "ordinary_action_compared": "Build a Union fort in Cincinnati, cost payable by either1OC#1 or3OC#12 under6.86; same fort, same placement",
+  "conditional_probe": "If the next enemy play activates the Frederick force by an ordinary legal land move into Washington, actual held#1 can cancel that activation at its printed window. If#1 was already spent asOC, this cancellation is unavailable. No actual human hand/activation is assumed or revealed.",
+  "unknown_branches": ["Human might not activate that force", "Campaign can have additional distinct activations", "Human events/removals can change the position", "A superior immediate defense might exist among unmodeled whole-board actions"],
+  "evidence_before_outcome": "Inputs and legal effect comparison frozen before running the actual policy ranking script"
+}

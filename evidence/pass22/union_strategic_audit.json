@@ -1,0 +1,555 @@
+{
+  "status": "PUBLIC_PAPER_GRAPH_CHECKS_PASS",
+  "public_view_hash": "f8abe2aed6db9c4aa97cfc23b4b8a52a36a613757476d74d83843fa4fb0057e9",
+  "input_sha256": {
+    "evidence/pass13/operator_pilot/public_USA_current.json": "678ea6982a69a3c7622882212847310aa709e4c89745408ba561dc8d93c6a6b3",
+    "evidence/pass13/operator_pilot/FALL_B_USA.json": "66a9a48210a1efbdd491f85f358e3bbe3e394fe817ab33c93a03354eacb58209",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef"
+  },
+  "bound_phase": {
+    "turn": 3,
+    "phase": "reinforcement_B_USA",
+    "own_hand_count": 0,
+    "opponent_hand_count": 0
+  },
+  "transfers": [
+    {
+      "origin": "Urbana",
+      "infantry": 3,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 8,
+      "destination_after": 7,
+      "recorded_route": {
+        "origin": "Urbana",
+        "spaces": [
+          "Urbana",
+          "La Fayette",
+          "Greencastle",
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0007",
+          "center:0014",
+          "center:0016",
+          "center:0019",
+          "center:0027",
+          "center:0031",
+          "center:0117",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 12,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Urbana",
+          "La Fayette",
+          "Greencastle",
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0007",
+          "center:0014",
+          "center:0016",
+          "center:0019",
+          "center:0027",
+          "center:0031",
+          "east:0137",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ],
+        "edges": 12
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Urbana",
+          "La Fayette"
+        ],
+        "edge_ids": [
+          "center:0007"
+        ],
+        "edges": 1
+      }
+    },
+    {
+      "origin": "Zanesville",
+      "infantry": 2,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 6,
+      "destination_after": 9,
+      "recorded_route": {
+        "origin": "Zanesville",
+        "spaces": [
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0117",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 6,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "east:0137",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ],
+        "edges": 6
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Zanesville",
+          "Columbus, OH",
+          "Sidney"
+        ],
+        "edge_ids": [
+          "center:0031",
+          "center:0026"
+        ],
+        "edges": 2
+      }
+    },
+    {
+      "origin": "Pittsburgh",
+      "infantry": 2,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 4,
+      "destination_after": 11,
+      "recorded_route": {
+        "origin": "Pittsburgh",
+        "spaces": [
+          "Pittsburgh",
+          "Johnstown",
+          "Lewistown",
+          "Harrisburg",
+          "York",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "east:0001",
+          "east:0002",
+          "east:0003",
+          "east:0005",
+          "east:0008",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 6,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Pittsburgh",
+          "Johnstown",
+          "Lewistown",
+          "Harrisburg",
+          "York",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "east:0001",
+          "east:0002",
+          "east:0003",
+          "east:0005",
+          "east:0008",
+          "east:0018"
+        ],
+        "edges": 6
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Pittsburgh"
+        ],
+        "edge_ids": [],
+        "edges": 0
+      }
+    },
+    {
+      "origin": "Columbus, OH",
+      "infantry": 1,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 3,
+      "destination_after": 12,
+      "recorded_route": {
+        "origin": "Columbus, OH",
+        "spaces": [
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0031",
+          "center:0117",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 7,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0031",
+          "east:0137",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ],
+        "edges": 7
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Columbus, OH",
+          "Sidney"
+        ],
+        "edge_ids": [
+          "center:0026"
+        ],
+        "edges": 1
+      }
+    },
+    {
+      "origin": "Springfield, IL",
+      "infantry": 1,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 2,
+      "destination_after": 13,
+      "recorded_route": {
+        "origin": "Springfield, IL",
+        "spaces": [
+          "Springfield, IL",
+          "Decatur, IL",
+          "Urbana",
+          "La Fayette",
+          "Greencastle",
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0004",
+          "center:0006",
+          "center:0007",
+          "center:0014",
+          "center:0016",
+          "center:0019",
+          "center:0027",
+          "center:0031",
+          "center:0117",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 14,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Springfield, IL",
+          "Decatur, IL",
+          "Urbana",
+          "La Fayette",
+          "Greencastle",
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0004",
+          "center:0006",
+          "center:0007",
+          "center:0014",
+          "center:0016",
+          "center:0019",
+          "center:0027",
+          "center:0031",
+          "east:0137",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ],
+        "edges": 14
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Springfield, IL",
+          "Bloomington, IL"
+        ],
+        "edge_ids": [
+          "center:0001"
+        ],
+        "edges": 1
+      }
+    },
+    {
+      "origin": "Indianapolis",
+      "infantry": 1,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 1,
+      "destination_after": 14,
+      "recorded_route": {
+        "origin": "Indianapolis",
+        "spaces": [
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0019",
+          "center:0027",
+          "center:0031",
+          "center:0117",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 9,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Zanesville",
+          "Wheeling",
+          "Grafton",
+          "Harpers Ferry",
+          "Frederick",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "center:0019",
+          "center:0027",
+          "center:0031",
+          "east:0137",
+          "east:0019",
+          "east:0139",
+          "east:0017",
+          "east:0016",
+          "east:0018"
+        ],
+        "edges": 9
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Indianapolis",
+          "Dayton",
+          "Sidney"
+        ],
+        "edge_ids": [
+          "center:0019",
+          "center:0025"
+        ],
+        "edges": 2
+      }
+    },
+    {
+      "origin": "Philadelphia",
+      "infantry": 1,
+      "source_after": 0,
+      "source_pc": null,
+      "source_home_side": "USA",
+      "remaining_deficit": 0,
+      "destination_after": 15,
+      "recorded_route": {
+        "origin": "Philadelphia",
+        "spaces": [
+          "Philadelphia",
+          "York",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "east:0007",
+          "east:0008",
+          "east:0018"
+        ]
+      },
+      "shortest_edges": 3,
+      "descending_shortest_witness": {
+        "spaces": [
+          "Philadelphia",
+          "York",
+          "Baltimore",
+          "Washington, DC"
+        ],
+        "edge_ids": [
+          "east:0007",
+          "east:0008",
+          "east:0018"
+        ],
+        "edges": 3
+      },
+      "source_positive_north_rail_LOC": {
+        "spaces": [
+          "Philadelphia"
+        ],
+        "edge_ids": [],
+        "edges": 0
+      }
+    }
+  ],
+  "destination_positive_north_rail_LOC": {
+    "spaces": [
+      "Washington, DC",
+      "Baltimore",
+      "Wilmington, DE",
+      "Philadelphia"
+    ],
+    "edge_ids": [
+      "east:0018",
+      "east:0014",
+      "east:0011"
+    ],
+    "edges": 3
+  },
+  "blue_bar_edges_on_recorded_routes": [
+    "center:0117"
+  ],
+  "B_and_O_edge": "east:0139",
+  "projected_arithmetic": {
+    "USA_infantry_before": 28,
+    "USA_infantry_after": 28,
+    "Washington_before": 4,
+    "Washington_after": 15,
+    "capacity_used": 11,
+    "capacity_limit": 15,
+    "unused_expires": 4,
+    "preserved_infantry": {
+      "Frederick": 1,
+      "Wheeling": 1,
+      "Parkersburg": 1,
+      "Winchester, VA": 4,
+      "Grafton": 4,
+      "Fort Monroe": 1,
+      "Forts St. Philip/Jackson": 1
+    },
+    "general_moves": 0,
+    "cavalry_moves": 0,
+    "new_infantry": 0,
+    "card_draws": 0
+  },
+  "limits": [
+    "No game-runtime import, execution, RNG, live-state mutation, or full test suite.",
+    "Public JSON is the sole position input; only listed static sources were read.",
+    "Projection is paper arithmetic, not an observed reinforcement receipt.",
+    "Private used-token ledger is not exposed by public view; executor must enforce its once-only guard.",
+    "Shortest claim is within supplied reviewed 2014 module graph at turn 3, not full physical-2024 map parity.",
+    "No claim of global optimality, campaign strength, or prior test independence."
+  ]
+}

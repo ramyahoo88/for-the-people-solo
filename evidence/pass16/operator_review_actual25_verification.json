@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-25T18:16:49.393683+00:00",
+  "status": "frozen_actual25_independent_review",
+  "pilot_seed": 1,
+  "actual_transition_contracts": 36,
+  "actual_response_calls": 9,
+  "isolated_same_card_replays": 1,
+  "new_game_samples_from_replay": 0,
+  "recorded_paper_bookkeeping_gaps": 1,
+  "historical_normal_plays": 10,
+  "completed_games": 0,
+  "after_state": "05d9d6d0a484ce4f9c2e4037d2d76855d2890754b4ffabf5ceabb61774a3fc7e",
+  "frozen_preplan_and_previous_passes_modified": false,
+  "hashes": {
+    "research/pass16_operator_actual25_review.md": "f50efd8ce9470d35d30f093447383fbbfb02df4f816f91385d0bd5e7a9337e1a",
+    "evidence/pass16/operator_review_CSA005_actual.py": "80a2902d84aaf70ebc641a59cc5e6acfb568e4985cc2dee41cf774e63c018ca4",
+    "evidence/pass16/operator_review_CSA005_actual.json": "35a34640dab1603eeef059e46f9d865dd72a14498901723c5d40315130c46230"
+  },
+  "limits": [
+    "SingleunopposedCavalrymove; battle/interrupt/casualtybranchesnotexercised",
+    "Preexecutionplanned-choicecorrectiondoesnotprovetheoriginalpolicyoperatorenumeratedallcandidates",
+    "StaleRichmonddeliverymemoryretainedasobservedpaper-administrationgap; actualworldnotedited",
+    "Isolatedreplayisthesameactualcardnotnewgameorwinratesample"
+  ]
+}

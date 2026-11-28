@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "c888fa2aa0b187b5f4bf81c64f693e346bac25739a76b9d6262431ddd2eb0248",
+  "library_version": 17,
+  "file_id": "file_00000000e1bc81f59a54a52da6679894",
+  "basis": "Exact actual saved archive; before continuing acceptedFallrecord39",
+  "members": {
+    "CHECKPOINT.json": "a416f2fbec541b8da9c423034c0772fab6499b0274445c7c2e618f155c80eb88",
+    "CONTINUATION.md": "967d17045250023afc59fee35bda64222886e5b901c2c8becac1b581d08dec03",
+    "SIMULATION_STATUS.md": "77470d36c46a646b52db28c8271e618e89dfa3e00efa4edcbeb0e8819e17d584",
+    "README.md": "7890a76cdb78740379e26cfac43d1042caf41c0fcba703460680b9fdfe77c3e6",
+    "evidence/pass13/operator_pilot/journal.json": "810350a16eb2cfb4373ca4d4a1e167e78052e3d2f99ea3f75e2a53c62ef037aa",
+    "evidence/pass13/operator_pilot/private_state.json": "42c4539f535163d9f186a5000757c220a28fbe6a8df1ddb8a315b4212cd9b0d6",
+    "evidence/pass13/operator_pilot/replay_current.json": "50c6559b5d510c081cdf5cf6f5452aa58d27602b9e77c3c3ee3393a8b7f187aa"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Before requested paid-Campaign-naval support; API inventory, not a simulated game",
+  "source_sha256": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+  "has_prepare_campaign_naval_move": false,
+  "has_execute_prepared_naval_activation": false,
+  "requested_branch": "Actual84MajorCampaignEC: Cairo1inf/noGeneral to empty enemy-PC Parkersburg; outer ledger owns slot/components"
+}

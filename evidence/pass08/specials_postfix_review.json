@@ -1,0 +1,16 @@
+{
+  "reviewed_utc": "2026-11-25T11:53:27.273714+00:00",
+  "scope": "Independent targeted row82/SPECIAL_FI wording review after scope clarification, not full130row rerun/eventengine",
+  "event_policy_sha256": "6d3be89b50d635d559cbd175e7ced197e4d1e824f5befe13217ae40c2fff0f4e",
+  "baseline_event_policy_sha256": "36356199032e5daf92c0b53d6894fc6d4312819bf0a6d6a8dc78a0846c3d2270",
+  "guidance": "Confederate: when the EVENT purpose is reached, prefer Foreign Intervention while eligible; higher global priorities and mandatory EP still take precedence. Union: delay while a legal operation can lower Confederate SW below the trigger, but at the required final slot play the event if still eligible; otherwise legal OC. Preserve EP as the last card if both are held.",
+  "selector": "Threshold and last/penultimate slot rule; When the EVENT purpose is reached, CSA prefers the eligible event, Union legally delays to try lowering threshold. Forced discard can trigger. Normal OC/discard reshuffle cleanup remains.",
+  "checks": [
+    "Both scope earlyCSA preference to EVENT selection",
+    "Official required final/penultimate rule retained",
+    "EP priority and global priorities remain",
+    "Forceddiscard trigger retained",
+    "No syntheticearlymandatoryauthority orproductionpolicychange"
+  ],
+  "judgment": "Coherent with actual4.42 optiontolegallydelay and existingfirstapplicableDispatch procedure"
+}

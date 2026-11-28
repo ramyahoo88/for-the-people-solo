@@ -1,0 +1,34 @@
+{
+  "public_view_hash": "ed6285608f846f304b875d544d5961d666ce64f547709d7f93386b8c924ed8eb",
+  "kind": "politics",
+  "side": "USA",
+  "card_number": 66,
+  "use": "OC",
+  "purpose": "POLITICS",
+  "target": "Forts St. Philip/Jackson",
+  "objective": "Forts St. Philip/Jackson",
+  "payload": {
+    "targets": ["Forts St. Philip/Jackson"]
+  },
+  "policy_reason": {
+    "priority": "Follow through on the live Forts St. Philip/Jackson objective, which has exactly one normal play remaining. The actual Porter move left Fremont and 1 USA infantry occupying the hostile-controlled fort. A useful, payable and safe one-PC operation now achieves the outstanding political-control effect, so specification 3.6 places it before reading the new Dispatch's SECURE, COMMAND, FORT, SUPPORT, MANEUVER purposes. This is the explicit follow-through priority, not a claim that POLITICS is printed on USA-08.",
+    "overrides_checked": "Own hand is [35,66,64], with no compulsory Special Event. Neither side has a certified automatic victory in the public position; Washington's 5-infantry Army, fort and LOC remain intact. Manassas cannot directly cross into fortified Washington. A hypothetical battle through another route is not a certain capital capture. No threatened Army, essential-link crisis or expiring end-turn rescue overrides follow-through. Three opposing cards remain, so the expiring-gain shortcut does not apply.",
+    "target_bound": "Exactly one target is assessed: the existing objective. The actual supplied infantry permits the needed OC PC placement in this coastal-fort space under 11.3A. No new theatre shortlist, formation candidate, package, movement route or CRT assessment is needed for this nonmovement action.",
+    "payment": "All three ordinary held cards are 1 OC; no held response requires preservation. Card 66 Wilson's Creek is an own/both-side event with no current event target for this active fort-control objective and no garrison-rescue requirement. Use it for the one-OC function before otherwise useful own events: card 35 can place an elite marker in the existing Army lacking one, and card 64 has a current SW-direction benefit while Union SW is on its minus side. Do not fire the Wilson's Creek event, move a Corps, or combine any other function with this PC placement.",
+    "effect_and_stop": "Place the USA PC marker at the occupied fort and stop. This achieves the objective and it must be cleared after this normal play; do not refresh its two-play clock. Apply the actual coastal-fort capture effect now, along with the resulting public control/port/naval-pressure consequences. There is no additional infantry, naval movement, event effect or free activation."
+  },
+  "source_checks": {
+    "public_inputs": "Read only the fresh own public_USA_current.json wrapper and previously authorized public policy/component/rules sources. Current side USA, turn1 strategy phase, rounds USA1/CSA1, own hand [35,66,64], opponent hand count3, face-up Dispatch USA-08 Protect the Republic with EAST/CENTER/WEST and cautious27. Opponent's public played card17 and resulting infantry at New Orleans/Mobile/Savannah are public facts; no opponent hand identity or future draw is used.",
+    "actual_placement": "2024 11.3A allows an OC PC marker in a space with friendly in-supply infantry; the fort has 1 USA infantry, Fremont and no enemy SP. USA capital has not been captured this turn. The 11.3D prohibition on certain event PC placements does not prohibit this OC. The existing direct sea LOC outward from the occupied endpoint to a friendly Union coastal port follows the 8.1 own-space exception already independently checked for the preceding landing; no hostile intermediate coastal fort is passed.",
+    "control_not_occupation": "The public fort PC is still null in a CSA home space, meaning implicit CSA control under 1.2. Prior amphibious occupation alone did not capture political control. This paid placement now changes it. No benefit is backdated to the Porter landing.",
+    "known_sw_effect": "Under 12.11 a captured Confederate coastal fort gives USA +1 SW and CSA -1 SW. Current directions USA minus and CSA plus invoke 12.4: expected USA100(-) to103(+), CSA100(+) to96(-), subject to the real executor's complete actual effects. No battle SW, resource destruction or state-control value applies.",
+    "river_and_port_effect": "The 6.6 initial-configuration note says capture of either Columbus KY or Fort Phillip/Jackson opens the western Mississippi/Yazoo/Arkansas/Red region, while Dover continues to deny the Tennessee/Cumberland system. New Orleans's associated coastal fort is now USA-controlled, closing that blockade-running port under 10.52 even while its public CSA infantry remains there. Sabine City still supplies another West Gulf port, so this is not complete West Gulf closure. Columbus and Dover still remain Confederate forts, so no full-Mississippi reinforcement reduction or 12.8 one-time bonus is claimed.",
+    "safety": "The PC operation moves no force, leaves Washington and every current formation unchanged, and does not expose a new endpoint or require a die roll. The occupied isolated coastal-fort destination has no ordinary enemy land approach for an immediate overrun. Apply actual future legal responses if they arise; do not infer an unseen opposing card.",
+    "references": [
+      "docs/DESIGN_SPECIFICATION.md sections 3.6, 4, 5 POLITICS and 6",
+      "data/module_cards.json cards 35,64,66",
+      "data/event_policy.json cards 35,64,66",
+      "research/rules_2024_layout.txt rules 1.2, 6.6 initial-configuration note, 6.82, 8.1-8.2, 10.52, 11.3, 12.4, 12.8 and 12.11"
+    ]
+  }
+}

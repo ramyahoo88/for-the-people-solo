@@ -1,0 +1,16 @@
+{
+  "public_view_hash": "f2eb42f812e4b44dbb6836ec49190b04031f0ddb285f5aef24f4a59451b58a81",
+  "side": "CSA",
+  "phase": "initiative",
+  "notes": [
+    "Own actual six-card hand includes Minor Campaign99. Under official3.31 choose CSA first and commit to playing that actual card as an event on the first normal CSA round. Initiative grants no free activation or additional card.",
+    "This satisfies the paper initiative exception for an actual public imminent capital crisis: the Union 15-infantry Army at Washington can attack the current2-infantry Manassas fort and, on a qualifying victory, continue toward Richmond within its ordinary six-space allowance. Pope's4-infantry Corps also has a separate ordinary approach to Richmond. No Union hand identity is inferred.",
+    "Concrete two-force defensive Campaign commitment: first activate Van Dorn at Richmond as a Corps with5 infantry and Stuart's1-SP cavalry brigade. Move Richmond > Hanover > Gordonsville > Culpepper > Manassas and stop. This fills the six-total-SP Manassas deficit: its2 infantry become7 infantry plus Stuart, eight total SP. The public15-SP Union Army then fails the ordinary at-least2:1 continuation condition there. Richmond retains Pemberton with2 infantry and its fort after this activation.",
+    "Second, subject to the actual first activation and responses, activate the distinct Smith Corps at Charleston WV with all4 infantry and Beauregard as its one permitted general companion. Move Charleston, WV > Lewisburg > Wytheville > Lynchburg > Appomattox Court House > Burkeville > Amelia C.H. > Richmond and stop. Seven ordinary land connections fit the Corps allowance. Richmond then has6 infantry, its fort, Pemberton, Smith and Beauregard. The southern route avoids Pope's adjacent Strasburg interception possibility.",
+    "Both contemplated routes use existing friendly road/rail connections and supplied endpoints; no battle is planned. The moving Corps packages obey the six-total-SP/one-companion cap. Stuart supplies the real discretionary-retreat benefit under7.23, not a non-Army cavalry-intelligence or combat-rating bonus. Stationary generals retain legal SP support; the Richmond capital guard remains after the first move. No component of the first activated Corps is reused by the second. No Army creation, PC conversion, relief or reinforcement is bundled into these moves.",
+    "This is a legal defensive commitment, not a claim that either fort is invulnerable or that an unknown enemy response cannot alter the second activation. Recompute after each actual activation/response under4.31. Freeze only initiative here; the first normal Campaign action must be bound to its fresh own-public view."
+  ],
+  "kind": "initiative",
+  "first_side": "CSA",
+  "campaign_card": 99
+}

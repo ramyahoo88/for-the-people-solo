@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-25T18:49:18.760799+00:00",
+  "pilot_seed": 1,
+  "actual27": {
+    "card": 63,
+    "kind": "general-only5.65",
+    "general": "J. Johnston",
+    "route": [
+      "Winchester, VA",
+      "Strasburg",
+      "Culpepper",
+      "Wilderness",
+      "Manassas"
+    ],
+    "source_infantry_left": 1,
+    "destination_infantry": 7,
+    "after_hash": "af502f4d30379ae7aa8a3d45fd22aec27b4dcb365ae47ee94878dd420f7dc752"
+  },
+  "actual28": {
+    "moving_force": "Pope6",
+    "endpoint": "Winchester, VA",
+    "surviving_attacker_infantry": 5,
+    "source_CSA_infantry_final": 0,
+    "after_hash": "7fe9a7849894ffbd91915fd749ec6af9aaa571af48ad04416d515db5a97e4d93"
+  },
+  "limits": [
+    "Actualcompletedplaysareobservations,notnewexperiments",
+    "Counterfactualopponentchoiceisnotassumedunchanged",
+    "Noownoropposinghandidentitieswritten"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-11-25T17:38:08.875173+00:00",
+  "passed": true,
+  "methods": 50,
+  "failures": 0,
+  "errors": 0,
+  "groups": {
+    "new_campaign_division_author_methods": 15,
+    "existing_ordinary_division_author_methods": 14,
+    "previous_independent_division_methods_rerun_unchanged": 21
+  },
+  "command": "python3 -m unittest tests.simulation.test_campaign_division tests.simulation.test_division_live research.pass13_division_live_review -v",
+  "actual_output_seconds": 10.394,
+  "source_hashes": {
+    "src/simulation/division_live.py": "e20e8eb1b5c96985fddd11eec66703c498135cad8761be9e38630ab455bd8d87",
+    "tests/simulation/test_campaign_division.py": "2c58b50609eb4ca1411a88740b5cfac1d779320c2a0f5cf60820ac9d070da14a",
+    "tests/simulation/test_division_live.py": "8c5cb1d9fb29490a23c0b1be9e965a4f50dc0b218e733c0a16bf21012d6c8edb",
+    "research/pass13_division_live_review.py": "3bfd421b938073115d37e1e616c2116a493c6ece5c5a363745be0e6f5a95c87b",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "output_sha256": "0b1fa8aec3db0afcc6f818f2526d229a69a35681ba823a595a2ba474d2480a16",
+  "initial_run": {
+    "methods": 12,
+    "failures": 1,
+    "errors": 1,
+    "classification": "Checker fixture defects: tuple/list serialization representation of unchanged Dispatch RNG, and guessed Cairo-Centralia adjacency. Corrected to canonical JSON equality and actual Cairo-Jonesborough edge. No engine correction needed. Three distinct new boundaries added before final15 methods.",
+    "retained_output": "evidence/pass13/campaign_division_initial_output.txt",
+    "output_sha256": "20baf7f5a126d3c2bd4ebecd57c5ab9f46c2aabd87182b1597f7d74f23053a2e"
+  },
+  "seeds": {
+    "constructed_world_and_dispatch": 713,
+    "illustrative_interception_dice": 2,
+    "illustrative_winning_crt_dice": 25
+  },
+  "historical_independent_receipt_preserved": {
+    "path": "evidence/pass13/division_live_review.json",
+    "sha256": "caf9f6303e5ecab5e0e23419912a570009c8df939efbea04dee178612d454bf6",
+    "bound_engine": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd"
+  },
+  "scope": "Actual reserved-Campaign Division activation and ordinary regressions; previous independent suite is a current-source regression, not a new independent review of the Campaign extension.",
+  "not_claimed": {
+    "complete_games": 0,
+    "physical_playtests": 0,
+    "strength_or_balance_estimate": false,
+    "full_paper_policy_parity": false
+  },
+  "output_path": "evidence/pass13/campaign_division_conditional_citation_output.txt",
+  "metadata_correction": {
+    "problem": "Campaign extension unconditionally added4.31 to ordinary OC receipt source_sections, causing exact historical replay mismatch at ordinaryDivision record5 despite matching physical/card/RNG fields.",
+    "correction": "4.31 citation conditional on actual Campaign EC; original ordinary receipt tuple restored. No physical rule, resource or policy change.",
+    "root_failure_evidence": "evidence/pass14/replay_division_extension_failure.json",
+    "previous_receipt": "evidence/pass13/campaign_division_before_conditional_citation.json",
+    "previous_receipt_sha256": "11a7da8fc7e403a6809fb2dc7aaad200b83cab3c8525d2c452ff4fc492fa5433"
+  }
+}

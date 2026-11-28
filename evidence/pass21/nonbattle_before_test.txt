@@ -1,0 +1,53 @@
+test_actual_combat_commander_tie_still_needs_owning_choice (test_nonbattle_losses.NonbattleLossTests.test_actual_combat_commander_tie_still_needs_owning_choice) ... ok
+test_actual_full_attrition_uses_positive_LOC_and_physical_losses (test_nonbattle_losses.NonbattleLossTests.test_actual_full_attrition_uses_positive_LOC_and_physical_losses) ... ERROR
+test_actual_overloss_rejected_before_any_mutation (test_nonbattle_losses.NonbattleLossTests.test_actual_overloss_rejected_before_any_mutation) ... ERROR
+test_actual_tied_Grafton_loss_changes_only_one_infantry (test_nonbattle_losses.NonbattleLossTests.test_actual_tied_Grafton_loss_changes_only_one_infantry) ... ERROR
+
+======================================================================
+ERROR: test_actual_full_attrition_uses_positive_LOC_and_physical_losses (test_nonbattle_losses.NonbattleLossTests.test_actual_full_attrition_uses_positive_LOC_and_physical_losses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_nonbattle_losses.py", line 48, in test_actual_full_attrition_uses_positive_LOC_and_physical_losses
+    receipt=resolve_attrition_with_choices(s,loc)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/phase_actions.py", line 71, in resolve_attrition_with_choices
+    losses.append(apply_force_loss(work,side,name,normal.normal_loss,cavalry_losses=cav,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/battle.py", line 757, in apply_force_loss
+    force = defending_formation(state, side, space)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/battle.py", line 205, in defending_formation
+    raise RulesBlocked("Defending Corps commander tie needs its owning choice",
+src.simulation.state.RulesBlocked: Defending Corps commander tie needs its owning choice
+
+======================================================================
+ERROR: test_actual_overloss_rejected_before_any_mutation (test_nonbattle_losses.NonbattleLossTests.test_actual_overloss_rejected_before_any_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_nonbattle_losses.py", line 73, in test_actual_overloss_rejected_before_any_mutation
+    apply_force_loss(s,'USA','Grafton',6,cause='invalid test request')
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/battle.py", line 757, in apply_force_loss
+    force = defending_formation(state, side, space)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/battle.py", line 205, in defending_formation
+    raise RulesBlocked("Defending Corps commander tie needs its owning choice",
+src.simulation.state.RulesBlocked: Defending Corps commander tie needs its owning choice
+
+======================================================================
+ERROR: test_actual_tied_Grafton_loss_changes_only_one_infantry (test_nonbattle_losses.NonbattleLossTests.test_actual_tied_Grafton_loss_changes_only_one_infantry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_nonbattle_losses.py", line 30, in test_actual_tied_Grafton_loss_changes_only_one_infantry
+    result=apply_force_loss(s,'USA','Grafton',1,cause='normal attrition9.1')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/battle.py", line 757, in apply_force_loss
+    force = defending_formation(state, side, space)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/battle.py", line 205, in defending_formation
+    raise RulesBlocked("Defending Corps commander tie needs its owning choice",
+src.simulation.state.RulesBlocked: Defending Corps commander tie needs its owning choice
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.239s
+
+FAILED (errors=3)

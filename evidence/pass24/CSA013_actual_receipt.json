@@ -1,0 +1,63 @@
+{
+  "action_id": "build-fort-Memphis",
+  "rule_sections": [
+    "4.1E",
+    "6.86"
+  ],
+  "implemented": true,
+  "details": {
+    "side": "CSA",
+    "space": "Memphis",
+    "supply_checks": [
+      {
+        "side": "CSA",
+        "space": "Memphis",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Memphis"
+          ],
+          "source": "Memphis",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.11"
+            ],
+            "source_evidence": {
+              "type": "paired_confederate_resource",
+              "paired_source_path": [
+                "Memphis",
+                "Arkansas Post",
+                "Little Rock"
+              ],
+              "links": [
+                {
+                  "from": "Memphis",
+                  "to": "Arkansas Post",
+                  "source_record_id": "west:0099",
+                  "mode": "river",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Arkansas Post",
+                  "to": "Little Rock",
+                  "source_record_id": "west:0093",
+                  "mode": "river",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ]
+            },
+            "links": [],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      }
+    ],
+    "forts_remaining": 0
+  }
+}

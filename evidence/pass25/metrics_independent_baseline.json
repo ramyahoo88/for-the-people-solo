@@ -1,0 +1,710 @@
+{
+  "status": "pre_writer_freeze_read_only_baseline",
+  "old_four_script_sha256": {
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "scripts/verify_pass13.py": "c4bac6c8443073bfd5020104c128c492d7de1473bd07f43699017835de8c688f",
+    "scripts/verify.py": "3f24f003e1ea77a05d1cb2e557abebe405331b4d37c08491cd752ac94d152907",
+    "scripts/recheck_legacy84.py": "21da694255c088d93ae828cabc760741563be2a20f9333be23bb13d16e5fbed2"
+  },
+  "v19_game_and_input_source_pins": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "scripts/operator_campaign_choices.py": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/campaign_live.py": "18568cac21375d9a813175f65390fa528364800702576756abd242c1ec632f84",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_live.py": "e20e8eb1b5c96985fddd11eec66703c498135cad8761be9e38630ab455bd8d87",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "ef8f849f850c773eaf32a2a108ab602a03257e086982990227fd9ded1ab2c848",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+  },
+  "terminal_files": {
+    "private_state.json": "74ab1dd2a7dbf47b0623f14a148a47e7b75d5da583e8d5b87171be1192358f39",
+    "journal.json": "c0f7c042674b29fe113ce9186abbc04cb4cae8e68004e90afb9a069eeb529222",
+    "replay_current.json": "dcc262a090c54587872a32be310ad16eeddcfd55ffc2a28d392329e1cc794c42",
+    "public_USA_current.json": "4684e070528d5221034b8af73d1955441605d4667070085faacafd5bfd15077b",
+    "public_CSA_current.json": "6e78be4725bf63cfbba6ef7ae9dfab42252f559e7322bb5090d8550540ebcbba"
+  },
+  "opaque_terminal_world_canonical_sha256": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19",
+  "accepted_record_list_sha256": "e5b16c1403d5b59023d0cfaa9fa9fa7584c19fcf0687e46cc5b380a34408628b",
+  "accepted_record_identity_and_hash": [
+    {
+      "index": 1,
+      "command_present": false,
+      "command_or_legacy_default": "play",
+      "choice_kind": "naval",
+      "row_sha256": "8d03d9a71630bed0b449d62f38d2879cdc94232af53927b6788cc10c17924162"
+    },
+    {
+      "index": 2,
+      "command_present": false,
+      "command_or_legacy_default": "play",
+      "choice_kind": "event",
+      "row_sha256": "54d1f15787a2417ad1b76aee264306ae27154f9506a482443d2adc1a6ee2167e"
+    },
+    {
+      "index": 3,
+      "command_present": false,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "dc9b3debd134fc99366ebc23f54d0cf0778798417c8fd673ccb99ffbbdbed3d2"
+    },
+    {
+      "index": 4,
+      "command_present": false,
+      "command_or_legacy_default": "play",
+      "choice_kind": "fort",
+      "row_sha256": "1107fc8b4dbfdd9faa724d02b4dba5163ba8ed8f8448db9ed1f27ce645738f4e"
+    },
+    {
+      "index": 5,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "move",
+      "row_sha256": "5dbaa98ab2c28a178ac76ddcb328d4d2386b03df06ccf777c5ab4c5bd7d212bb"
+    },
+    {
+      "index": 6,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "b3d3784b8559c73631c27a6119d7a4ba3906ddb02b47bb7e500c5a7b5feac834"
+    },
+    {
+      "index": 7,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "990014b4b6ce5e3fd02cd5805311f190b930db735d132147822d3826f0efea4b"
+    },
+    {
+      "index": 8,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "40ee4e690c092d238b30470adb1541a2855bea59170030a95259f82dec57a926"
+    },
+    {
+      "index": 9,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "0d1ab54d1673bfab759880c4e7798535a955ae5ef8cd79da80003fd096c904a4"
+    },
+    {
+      "index": 10,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "f461652cc6df7c6d7c2dbb319392d0e8a4e73fbf9e4700d7fd380355b7e1d31a"
+    },
+    {
+      "index": 11,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "0ef8321a8adce6fb72dc0a6661d3bf1334d4771024e26be93dca5b3e8d4593d2"
+    },
+    {
+      "index": 12,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "0b6affd78bc04207e496bc47cb2b69956e965234ef3a49c5bfe4d6277cba549b"
+    },
+    {
+      "index": 13,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "fa1d262cc9d8d1e73f313c80effb85a5e17f581cd03ec4c7629afe9d0200c48b"
+    },
+    {
+      "index": 14,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "249d29ca3fdb83aa5ca46605a38ebdc60bea1df7241cf2d4ad5c54b7b26b68d9"
+    },
+    {
+      "index": 15,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "f70135a52f16f3763f9e22a8bef0f7939c3253de1b543012ac7feffe43fcf43e"
+    },
+    {
+      "index": 16,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "7c2d291a3ca3495cb7a168bf936bd97868c46565a6d92d994ad030ee3cfbde8f"
+    },
+    {
+      "index": 17,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "90258448a2b890746e14f354109cf9034ceb499a061d87a531c597716434066d"
+    },
+    {
+      "index": 18,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "4c67e775fd92dffbfd5dfaa7f5a0a9af1e530fb1ee6a8eb249445a24be577f16"
+    },
+    {
+      "index": 19,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "82f40fbe842a623fbd16c3c0ecd865f2a249702d3ff2d58bf1aefbf6c9c727d8"
+    },
+    {
+      "index": 20,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "ff6fad9ea7cf3aaf1f55d7dfbdb1544e860ffb336c4bcfbafb51884a13f5d3f9"
+    },
+    {
+      "index": 21,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "8333270d75a8903d4a5fd07e122514d1770c25ef8777e8c7a82d3eeec8ee0bdb"
+    },
+    {
+      "index": 22,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "b440a3837c152735c9a0613e8706663cc5f10a8919b3a0bfbc547d03de1c6931"
+    },
+    {
+      "index": 23,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "initiative",
+      "row_sha256": "3d0c8e01a9b3c5638f088fffbcd2d217d85418489439af88106cbe0169d25e22"
+    },
+    {
+      "index": 24,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "event",
+      "row_sha256": "c579a2f4807739fad09a79ccc722887c08bea6d18d12fab4899666ed3f28c1ac"
+    },
+    {
+      "index": 25,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "move",
+      "row_sha256": "68d977d6c4d1ffa2b83d6858d48670803ed7868a84426fa917c652877c32b0ce"
+    },
+    {
+      "index": 26,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "1353a72c7de0a749cc4ccad6416bc97b10a0279dbf860f71f711a97ad1717490"
+    },
+    {
+      "index": 27,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "reorganization",
+      "row_sha256": "8ec876ca91868e08b1cc3ffbe018d4ef59c53d5b95d00b3e54de1e668bcbe27c"
+    },
+    {
+      "index": 28,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "move",
+      "row_sha256": "13b0b3d89a79b7868f85b4ccd1801c9ba63687e79ce6b307df8f2f9c5bcbe3a2"
+    },
+    {
+      "index": 29,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "move",
+      "row_sha256": "e28f286aee904080ed39b56c18efa6102ee7da8881ea82c76a8481103539ae45"
+    },
+    {
+      "index": 30,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "77bbefb83a9606d72e3f5a872588c48d375ee7286f944e408aabc0981fc2093f"
+    },
+    {
+      "index": 31,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "event",
+      "row_sha256": "cec3c71264ed29f4dfa3a2eccce57b74d418211b0eb9c3c144ac838a2da75475"
+    },
+    {
+      "index": 32,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "fort",
+      "row_sha256": "f2e8c7d9e6a73bb3b7922a191828c3b4688086fdbf2d6b2caed2c677dae4d291"
+    },
+    {
+      "index": 33,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "379da28668d4569fc8a2a265541e8589c267c5c994392af0e5dd434ba194f3b2"
+    },
+    {
+      "index": 34,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "28bef539c55a18efdaf3f47b39e891fe4d21e183dee065e1639ad768dc382924"
+    },
+    {
+      "index": 35,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "5394e383a648a7c3ed40330435cf4ba424eb8ffd8c24225be6ca9170923c11c8"
+    },
+    {
+      "index": 36,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "c4da7c6586887f5a0387ae8d98cf18b8b8266bdd57fe37657dca06bd19131235"
+    },
+    {
+      "index": 37,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "be80a0e2447359a1f099053cf7af40de8be4af1db3214887d9e9899144518d58"
+    },
+    {
+      "index": 38,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "0a09c1c0d4ee16eea4df102056df9ddaedce76f3fce400fc70ee9bdcf8dd4b80"
+    },
+    {
+      "index": 39,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "1aba2dea29ddb3dae933becdd03e76bdcdd9dc08a2a2f672cfd7623efe7570c7"
+    },
+    {
+      "index": 40,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "a436df152f4c78037a2ebd1250628c12c9b69cc89b8946b27a55a7c4e3f022a1"
+    },
+    {
+      "index": 41,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "435ac9f64fbb9e5e1ee9421fc5e1a31f8e3af59601879e4cdc844702d2c00e92"
+    },
+    {
+      "index": 42,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "fbd6896b7c9e987e8b71da2cf5430e904bf2aeacbfc117498b4f685c1c69803e"
+    },
+    {
+      "index": 43,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "5bfd4f8242c7900d5bb0dc1466627fcfd7b04824a1e6a0dcc765ebf739d7eb75"
+    },
+    {
+      "index": 44,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "0d662d373d4c328b2b16cdcb124439aa800e180d6b00052431d59ccbd8470ecc"
+    },
+    {
+      "index": 45,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "initiative",
+      "row_sha256": "55f655dae587e376d4f5c961f5d76cdf2533368270333810d6ae42b268ec0412"
+    },
+    {
+      "index": 46,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "campaign",
+      "row_sha256": "52b4cb63aba0671ea9dd6441f9de4f43c1bba46a0433f000bac02c27dcee7dac"
+    },
+    {
+      "index": 47,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "naval",
+      "row_sha256": "4be94f9cdae1f378a917222b52af28c7c7e14d100bb30e9f6556105d1fd79c9a"
+    },
+    {
+      "index": 48,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "army",
+      "row_sha256": "469f975485fe1cbddbfc3836704a3b0cbb3690f38cfd064d32581b92eff1b7c3"
+    },
+    {
+      "index": 49,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "2f8de0e8b6282d468f0caf3aac3eadf9a9ab2ae8ccfae16a5b71d0b187cf30b5"
+    },
+    {
+      "index": 50,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "event",
+      "row_sha256": "77c459d2d7f37304ac0a2f02b3b2048a2e18c7286a2f56f9571847fcc21ddd74"
+    },
+    {
+      "index": 51,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "naval",
+      "row_sha256": "05d4c40ade7386812e0c2ab4a097f76092a829e27501fde3d65d7f0edb066bef"
+    },
+    {
+      "index": 52,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "fort",
+      "row_sha256": "fbe432ce4d339af41a9329ed3eb3ba5f5e1fa09f17a896eff4862373f1489dd6"
+    },
+    {
+      "index": 53,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "5c55697d11737b4d6aa8151cb62334bc8b2af74f956659d3bf8d18442e075dbf"
+    },
+    {
+      "index": 54,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "b27d125035649ae024663dddd15254382147c646c7c68a82943892677261ac7c"
+    },
+    {
+      "index": 55,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "move",
+      "row_sha256": "5aaaee0542d273b677154da09b737197c950c0d5b06927de5963eecd37ac1e6e"
+    },
+    {
+      "index": 56,
+      "command_present": true,
+      "command_or_legacy_default": "play",
+      "choice_kind": "politics",
+      "row_sha256": "74a69a06a0573a0910dcfee77566a0710183a5c626504d2b9781c3d5fed0d0b1"
+    },
+    {
+      "index": 57,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "49bfc62f4ce93fe372740ea80e728f392e9e3f8af57254ede39caa08fd35a2a4"
+    },
+    {
+      "index": 58,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "ff881f252a6c4753085674fba6a35816fbf8d22aa83c4306b84d89f35bd47444"
+    },
+    {
+      "index": 59,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "2642aabe88a145c1c25b0144e08cfca0664cad9d7920549cf66f17147befaa56"
+    },
+    {
+      "index": 60,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "4e168d51ef655e95b00bc9499348656a2747978d4a497832f4b7b519cc0f58f4"
+    },
+    {
+      "index": 61,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "c0aa897a3f8cc31543588c13ee848830949dab50505bced3e1888171b16a5258"
+    },
+    {
+      "index": 62,
+      "command_present": true,
+      "command_or_legacy_default": "phase",
+      "choice_kind": null,
+      "row_sha256": "7618153467b263912273770d4399c30ff581f3ad24b74949dc74d4e3c1b94896"
+    }
+  ],
+  "history_top_without_records_sha256": "1d15565b7b1056e36b6d31a8cebfbe6663c7bf1e17f9017e517abedee4efde9e",
+  "history_original_top_keys": [
+    "automated_games",
+    "complete_games",
+    "kind",
+    "limits",
+    "records",
+    "schema",
+    "seed",
+    "source_hashes_at_start"
+  ],
+  "public": {
+    "USA": {
+      "file_sha256": "4684e070528d5221034b8af73d1955441605d4667070085faacafd5bfd15077b",
+      "view_hash": "8882eda97d85393cbbdff0c56e49f7e160e44eede17c175b668ea393238c3128",
+      "view_keys": [
+        "amphibious",
+        "armies",
+        "army_return_track",
+        "available_forts",
+        "blind_arrivals",
+        "blockade",
+        "border_first_control",
+        "capitals",
+        "cavalry",
+        "cavalry_sp_return_track",
+        "current_side",
+        "destroyed_resources",
+        "dispatch_discards",
+        "dispatch_draw_count",
+        "emancipation",
+        "event_flags",
+        "face_up_dispatch",
+        "foreign_intervention",
+        "fort_return_track",
+        "game_over",
+        "general_pool_counts",
+        "generals",
+        "mississippi_bonus_awarded",
+        "normal_round",
+        "objectives",
+        "opponent_card_count",
+        "own_hand",
+        "own_special_eligibility",
+        "phase",
+        "resolving_cards",
+        "result",
+        "scenario",
+        "schema",
+        "spaces",
+        "state_control",
+        "strategy_discard",
+        "strategy_draw_count",
+        "strategy_removed",
+        "strategy_round",
+        "sw",
+        "turn"
+      ]
+    },
+    "CSA": {
+      "file_sha256": "6e78be4725bf63cfbba6ef7ae9dfab42252f559e7322bb5090d8550540ebcbba",
+      "view_hash": "a3fd5636c5147ecce255deacb7738714e58100ec727c7391971db8f7f14ffed4",
+      "view_keys": [
+        "amphibious",
+        "armies",
+        "army_return_track",
+        "available_forts",
+        "blind_arrivals",
+        "blockade",
+        "border_first_control",
+        "capitals",
+        "cavalry",
+        "cavalry_sp_return_track",
+        "current_side",
+        "destroyed_resources",
+        "dispatch_discards",
+        "dispatch_draw_count",
+        "emancipation",
+        "event_flags",
+        "face_up_dispatch",
+        "foreign_intervention",
+        "fort_return_track",
+        "game_over",
+        "general_pool_counts",
+        "generals",
+        "mississippi_bonus_awarded",
+        "normal_round",
+        "objectives",
+        "opponent_card_count",
+        "own_hand",
+        "own_special_eligibility",
+        "phase",
+        "resolving_cards",
+        "result",
+        "scenario",
+        "schema",
+        "spaces",
+        "state_control",
+        "strategy_discard",
+        "strategy_draw_count",
+        "strategy_removed",
+        "strategy_round",
+        "sw",
+        "turn"
+      ]
+    }
+  },
+  "partial_prefixes": {
+    "14": {
+      "public_path": "evidence/pass14/operator_review_SUMMER_A_USA_public_before.json",
+      "public_file_sha256": "07c16f15f2d2bdc6533e9891877a6375e336cd79d11b1a90058071c275836d45",
+      "public_view_hash": "67534e792c359277389da149a7a3a026778562d4ab11573a32b7d62451d83c31",
+      "next_record": 15,
+      "opaque_private_file_sha256": "b359bdc3cba7460aa5dae979fd65863d384cd46ce2b3b2cc21d85b9056cac5e7",
+      "opaque_world_canonical_sha256": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01",
+      "normal_plays_in_accepted_prefix": 8
+    },
+    "38": {
+      "public_path": "evidence/pass22/public_USA_before039.json",
+      "public_file_sha256": "678ea6982a69a3c7622882212847310aa709e4c89745408ba561dc8d93c6a6b3",
+      "public_view_hash": "f8abe2aed6db9c4aa97cfc23b4b8a52a36a613757476d74d83843fa4fb0057e9",
+      "next_record": 39,
+      "opaque_private_file_sha256": "42c4539f535163d9f186a5000757c220a28fbe6a8df1ddb8a315b4212cd9b0d6",
+      "opaque_world_canonical_sha256": "b020fe5396283b934d25dd475b340b4762b410b6111b4b2859b2da01ae103f43",
+      "normal_plays_in_accepted_prefix": 17
+    }
+  },
+  "historical_normal_play_count": 28,
+  "legacy_missing_command_indices": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "initiative_record_indices": [
+    23,
+    45
+  ],
+  "protected_Pass15_and_Pass23_files": {
+    "evidence/pass15/REPORT.md": "916b2e21cbb83b1dd68d591bb6a74307beb8621a81104ae0840426aeb167602a",
+    "evidence/pass15/automation_status.json": "0d36d1dc1335df8318cd098ee05c48ba5ccaf473fe22f81eb6142b213607177e",
+    "evidence/pass15/clean_rebuild.json": "8fac80f54102c66703b3425bde1df999d73ce41c49e655ee3cd4c1ba9cceaf9a",
+    "evidence/pass15/clean_rebuild_output.txt": "d774fc60cc322db57162d0641d11e10ff1a463a19c677751d50411a3a040043b",
+    "evidence/pass15/clean_source_parity.json": "5f230780fdad6c0ebf8f5f0b18f4caf4dcbd0a914a25fca442422f362e76beff",
+    "evidence/pass15/coverage_addendum.json": "4423926281d89946f661be8c7162bb0bad5bee166603d8404ea363c13693f51f",
+    "evidence/pass15/operator_review_084.png": "b4f514ae223c69641d0eb784f02ed99d72d9f675ba709741db5a45e5d61e052d",
+    "evidence/pass15/operator_review_USA005_actual.json": "8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac",
+    "evidence/pass15/operator_review_USA005_actual.py": "840c20ac4d7f9f01f83117166a8637f921863e38b16ffcede87c1340410444bf",
+    "evidence/pass15/operator_review_USA005_preplan.json": "086754bb21cd1e53f6604d6a9413eafb35750c0bde3450a9a8c9127d07c82a80",
+    "evidence/pass15/operator_review_USA005_preplan.py": "19c48a71e2be197f39cf3725e873be2960eb1d28a2be5a3d8fd409d90fd7e9a0",
+    "evidence/pass15/operator_review_verification.json": "8ad362e8845470b3d1881eeaf929604ce195ebe76028195d7ec0ec11135be30d",
+    "evidence/pass15/release_claims_review.json": "7fb913078439ca0d517d8ccedf7000041e4dcc0b9e13cc19efc91c7ece7ec03d",
+    "evidence/pass15/unit_output_provenance.json": "4967a6d9e8791caa25c4c9250143a379d8a1a7d6ba0afd86fe2cdb3978c9f8c3",
+    "evidence/pass23/REPORT.md": "9722294724d112c89e79c304277fad44f43dddd0957380b55b279f915ff1cf45",
+    "evidence/pass23/USA009_actual_receipt.json": "6afc0e7d2afa341bd338e4ad1551aa5e91961c1583ffae234e715e2d0d91908b",
+    "evidence/pass23/USA009_after_fix_execution.txt": "fa561259d4dae32377fdde6e31f9cd2f8160fdb6e884117c22fbd784c0aefe8e",
+    "evidence/pass23/USA009_before_fix_execution.txt": "8e4cf61e3089db7a2d4838204d15f546e280bead77e4f07d6176c3ec3a9bf297",
+    "evidence/pass23/USA009_naval_actual_review.json": "da5b00e4a1be02dca6ecf1778fb55ce3ae06d46b204baeab8e957bd18d219963",
+    "evidence/pass23/USA009_naval_postfix_review.json": "2a9c6bb485122de8ae028a9d5eef7ced5a2d4bea08e990d78c6f4c9e234dbfa5",
+    "evidence/pass23/USA009_naval_static_review.json": "939b5b64e0e737f8584c5d5c0d708937de9e4ac15b905a48d389132bc0108873",
+    "evidence/pass23/baseline_v18/CHECKPOINT.json": "6d95a3191811fa29a6b8ddf51e5a3c4b8fd766d9bfc12b9e21836e8d5fad6840",
+    "evidence/pass23/baseline_v18/CONTINUATION.md": "a4e31b408a76735ccc48a6f503ffc845c9ee70f043b76b0e08ec9a339118b4a4",
+    "evidence/pass23/baseline_v18/PROVENANCE.json": "7e5c8317fcada1f08255a068330f3489dbf2aabd0ffb9c6655611b659298ba2c",
+    "evidence/pass23/baseline_v18/README.md": "525e3bf1e6c31d70d9ab0d0fee41375c9489afc691d9790dc0c3461b089c49a9",
+    "evidence/pass23/baseline_v18/SIMULATION_STATUS.md": "150696301bbad013846408b3d16ce4b733b5927bd8bf288365f333925ef98539",
+    "evidence/pass23/baseline_v18/SNAPSHOT_VERIFICATION.json": "7215b0dad51c540bcc469a2469b2271494fff17f8e34b43899c3e056033da4b3",
+    "evidence/pass23/baseline_v18/current_verification.json": "e2512082061df2ec93b3613af32949f3e1e4751b3afd1f43a3abe37a2fe2c3e1",
+    "evidence/pass23/baseline_v18/journal.json": "aa43e7f8e0f714cd89ac3379db72e3732f531047b7ac3ff6a3286c15a941925d",
+    "evidence/pass23/baseline_v18/naval_actions.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "evidence/pass23/baseline_v18/private_state.json": "e9d31c2a248ba9c46037de443f886a23f3d7617eb64b408bed4e36bedd698ab2",
+    "evidence/pass23/baseline_v18/replay_current.json": "32eb7e076ca71454037258bba879460faebbd25ae10103ac1c6d663cc4f004a1",
+    "evidence/pass23/baseline_v18/unit_test_output.txt": "60cdc4d744b4381ba43dd9c8f6f705d1bb9a712d8fe3e873a09038c219ed8b95",
+    "evidence/pass23/baseline_v18/verify_pass13.py": "b8634c2dedb2f4e9d6673e38efd5c91dd707eec6f908748f642b610f8a559b9c",
+    "evidence/pass23/clean_rebuild.json": "9cbc3d4be3e344d29698d32987eca116af31567b2fa38db8f192ba9f82692c64",
+    "evidence/pass23/clean_rebuild_driver_output.txt": "ce3c9bc95a15793852906add93401ce829b318635baec716d39b920517ba8ca2",
+    "evidence/pass23/clean_rebuild_driver_stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/pass23/clean_rebuild_output.txt": "88971fdf96729527a021fedc4d71547a9ddcb896d73fca3046d551fce5541879",
+    "evidence/pass23/clean_source_parity.json": "432fab99a6a01b39cdb82a5d302511d7e6588e8f33dfbc46452989b59bc19baf",
+    "evidence/pass23/clean_unit_test_output.txt": "a9bd44c3f7029dc78a43f6cc0eca66bcba55ca2a3b3801e404eb09f9b7344c92",
+    "evidence/pass23/full_verification_output.txt": "88971fdf96729527a021fedc4d71547a9ddcb896d73fca3046d551fce5541879",
+    "evidence/pass23/full_verification_stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/pass23/legacy84_current_receipt.json": "73bf6bc6b00a6a5a6fb33c939a9482efe35be887806a4adb85e8d3250088a45a",
+    "evidence/pass23/legacy84_first46_current_receipt.json": "1ca9614b4121a8fd45f1a93d7f9a93ee7d75f66fb3a1539d29196866dfdf9151",
+    "evidence/pass23/legacy84_first46_output.txt": "c3be6624bd64b3d31449cf0c32a82ad5ec63016d8f934e0c3c636b8236172f6a",
+    "evidence/pass23/legacy84_first46_recheck.json": "d0e846cea2ffa3b54b4bccb1a5adbda698b692def724ee12f2cfca0557acf9b0",
+    "evidence/pass23/legacy84_integration_output.txt": "c9a82da00ca7e94cb9c4949dff91b89f39feee52d98257bfa7b095ec1585c9d1",
+    "evidence/pass23/legacy84_recheck.json": "59a7352691092272e614dabac763bc52b24b259a21928f025e6d833a3bd18fe7",
+    "evidence/pass23/legacy84_recheck_output.txt": "c3be6624bd64b3d31449cf0c32a82ad5ec63016d8f934e0c3c636b8236172f6a",
+    "evidence/pass23/naval93_actions_before.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "evidence/pass23/naval93_engine_receipt.json": "a3217fb86c6e08e797d37abe38aca89596129b897290a00754d8dd192f2611eb",
+    "evidence/pass23/naval93_engine_verify.py": "8c9249dadfffb2eee008f33317432cac7e0ce99fd3e40e804d9a2fad62bf3794",
+    "evidence/pass23/naval93_prefail_final_output.txt": "f2d4cc0713b9798fdf4c84b7210da27a313ddfb824a328d7e4baaee71e3d2065",
+    "evidence/pass23/naval93_prefail_output.txt": "4c5695caad02366f2f76602fc0c967b514cd3d53358a0c06be7815c2a9606052",
+    "evidence/pass23/naval93_source.diff": "9a14eb507746035231f63e172d333248c4f8c44983191df2cb249be918654c93",
+    "evidence/pass23/naval93_targeted_initial_output.txt": "381ad5263f5b271361dcfd39124f923f79740b3cdd299dc507015d8b55ab864c",
+    "evidence/pass23/naval93_targeted_output.txt": "bccc7789af755acf1bcd7b658b5c66849bb95c9a0c433b920334fc23eca9459c",
+    "evidence/pass23/public_CSA_before048.json": "6e5cf29eea6709abe83703271becab18ebfeb24b40a4cb0c993768d2e36011df",
+    "evidence/pass23/public_USA_after047.json": "1ee8e5154acfd4b375035f7fb7b8ce1bbfdcf17daa0389c1b6bf34b024fffdb1",
+    "evidence/pass23/root_unit_test_output.txt": "6a6cc34f72b04d7b2ae1e70fd3a0f5cd9b25d5e1b7ad045addc2268df6423c23",
+    "evidence/pass23/source_delta.json": "3af4bb368529b0e347566343c43cec5949331c534c9ec2b9e4ae08a941d66546"
+  },
+  "private_content_access": "Whole-file/canonical opaque hashes only; accepted-row count/identity/hash fields only; no hand/deck/random values inspected",
+  "metrics_helper_guard_or_game_execution": false
+}

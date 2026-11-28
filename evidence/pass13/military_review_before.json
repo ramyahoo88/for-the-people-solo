@@ -1,0 +1,28 @@
+{
+  "scope": "Two actual independent interactive repros before the author's coherent fix; no pre-fix source copy was retained",
+  "source_sha256": "4ab2102c92fb90c13d1f9bb1ee77f3b5c6f81fa58dcd36b6ee3dad004d36d953",
+  "witnesses": [
+    {
+      "case": "Army real second-in-command with cavalry",
+      "position": "Union Grant/Sherman, five infantry and Pleasonton Brigade at Cincinnati; Falmouth USA PC; actual held card9",
+      "operation": "prepare ARMY Grant5inf+Pleasonton Cincinnati to Falmouth",
+      "observed": "TypeError: '>' not supported between instances of 'NoneType' and 'int'",
+      "cause": "military._second includes cavalry's absent political rating in max"
+    },
+    {
+      "case": "Corps entering default Army with independent cavalry elsewhere",
+      "position": "Burnside2inf Cincinnati; leaderless Union Army1inf Falmouth; Pleasonton Brigade Cairo; actual held card9",
+      "operation": "actual prepared Burnside Corps move to Falmouth using empty-enemy response fixture",
+      "observed": "TypeError: '>' not supported between instances of 'NoneType' and 'int'",
+      "cause": "default Army's external-political-precedence query compares cavalry None with a regular political rating"
+    }
+  ],
+  "separate_source_gap": {
+    "rule": "5.91",
+    "position": "Burnside alone in zero-SP Union fort Cincinnati; zero-SP Union fort Falmouth; both controlled USA; actual held card9",
+    "operation": "eleven ordinary friendly-rail steps alternating Cincinnati/Falmouth; end supported by Falmouth fort",
+    "observed": "ValueError: Recorded movement/conversion instructions exceed the actual allowance",
+    "expected": "An independent general can move unlimited spaces along friendly rail; an ordinary Corps8+2 cap is inapplicable",
+    "source_sha256_at_observation": "827d6890fe8e946898c39bec954698b7ae2c24d5d18d9e2ecb99c8a62b30007a"
+  }
+}

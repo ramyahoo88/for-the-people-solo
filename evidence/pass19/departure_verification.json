@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-25T18:59:06.842751+00:00",
+  "status": "frozen_unadopted_departure_investigation",
+  "protocol_sha256": "35fd0efc5b73c0e66c7ecf5738ba5908f7bc063de2258a3d49a0db66a76582bb",
+  "final_unique_cases": 9,
+  "final_candidate_bindings": 18,
+  "final_contracts_passed": 39,
+  "actual_seed_reused": 1,
+  "new_seeds": [],
+  "completed_games": 0,
+  "adopted": false,
+  "finding": "LegalwithdrawalsavesCSA1SPbutalsosparesUSA1SPintheactualconditionalcounterstroke; sourcebenefitsandcheaper/guard/routecontrolspreventautomaticdominanceclaim",
+  "baseline_source_paper_choices_modified": false,
+  "hashes": {
+    "research/pass19_departure_proposal.md": "af69dc8b59f03565fc43f96fa2eeae0c5b4f37e87e3a3cdf40ee7ee25c4fd748",
+    "evidence/pass19/departure_protocol.json": "35fd0efc5b73c0e66c7ecf5738ba5908f7bc063de2258a3d49a0db66a76582bb",
+    "evidence/pass19/departure_hypothesis_frozen.md": "c2252d8f6e3e1f1f98003b02efbc8ffc452d846c31286356e65ec7a597e423dc",
+    "evidence/pass19/departure_witness.json": "f79e0131bdca5f55a29d143988de8dc135cb3728e778043b24697ed31de48889",
+    "evidence/pass19/departure_experiment.py": "1fda32b34f4c5a6ac34bbc691a9a9d168b8e0d20326822890f6b2d300271c902",
+    "evidence/pass19/departure_results.json": "160b7a0cda1efe1fb40d6f7aa105416da58f35a92accf7ad8101f37173bc283a",
+    "evidence/pass19/departure_run_history.json": "da114d689aa805d27cbf916675b1ea862a0b6f080fe0fef667d24cae3187335e"
+  },
+  "omissions": [
+    "Noalternatefullturnorcampaignandnoopponentreoptimization",
+    "ActualPope6same-responsecomparisonconditionalonly; enemycanchooseadifferentactiononadifferentboard",
+    "CounterfactualfortSWtransactionsandfutureArmycreation/attritioneffectsnotquantified",
+    "Constructedphysicalpositionsandcard-zonevariantnotclaimedhistoricallyreachablefromtheactualdeal",
+    "Unionactualhandcontrolhascheaperreorganization; nopositiveUnionlive-handpreferencevalidated",
+    "Preparationsandreferenceprojectionsnotfullresponseexecutions; interceptedbranchrepresentedbyconditionalCRT",
+    "NoStrengthorwinrateestimate"
+  ]
+}

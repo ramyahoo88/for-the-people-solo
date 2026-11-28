@@ -1,0 +1,891 @@
+{
+  "scope": "Two policy-selected constructed Union normalplays (onecomplete navalactivation plusone later normalpoliticalplay), NOT turn/campaign/fullrulesengine",
+  "dispatch_rng": {
+    "implementation": "Python random.Random viaactualDispatchDeck; NOT JavaScripthelper seed",
+    "seed": 6,
+    "fixture_seed_selection": "First matching seed enumerated0through6 for required fifth/sixth DispatchIDs02/01; no outcomes or strength used",
+    "prior_observed_draws": [
+      "USA-19",
+      "USA-03",
+      "USA-16",
+      "USA-09"
+    ],
+    "prior_draw_roles": [
+      "setupresponse",
+      "normalround1",
+      "normalround2",
+      "normalround3"
+    ],
+    "observed_trace_draws": [
+      "USA-02",
+      "USA-01"
+    ],
+    "prior_play_limit": "EarlierStrategyplays/boardchanges outsideconstructedtrace; onlyrealDispatchdeckhistoryconsumed"
+  },
+  "strategy_cards": "Constructedactualheld12/15/17; no Strategyshuffle/draw oropponentidentityinput",
+  "dice": {
+    "method": "Predeterminedexplicit1/2 pair; no RNG orselected favorable sample",
+    "attacker": 1,
+    "defender": 2
+  },
+  "source_authority": {
+    "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "map_member": "images/FTP map-2014C BR.png",
+    "map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "visual_crop": {
+      "box": [
+        4650,
+        1150,
+        6500,
+        3400
+      ],
+      "review": "FortMonroe/Fisher/Pulaski printedcoastalforts, Fisher-Wilmington/Pulaski-Savannah association, seaaccess; no mapgraphinferred"
+    },
+    "supply_basis": "6.11 identifiescoastalfortsasports;6.61 and6.62.4 distinguishcoastalfortfromitsassociatedmainlandport;8.2 permitsportwithUnionnavalcontrolasUSS,8.1 excludesforceownspacePCrequirement. Strongerworkedexamplepp7-8 landsUnionSPinCSA-PCPulaski thenexplicitlyconvertsitasin-supplyinfantrywithoutinterveningPulaskiaction.8.3coastalimmunityALONEdoesnotestablishLOC.",
+    "sections": [
+      "publishedexamplepp7-8",
+      "5.43",
+      "6.11-6.13",
+      "6.41-6.42",
+      "6.61",
+      "6.81-6.84",
+      "6.87",
+      "7.31-7.34",
+      "7.7-7.81",
+      "8.12-8.3",
+      "10.52",
+      "11.1",
+      "11.3A-D",
+      "12.3-12.4",
+      "12.11"
+    ],
+    "same_core_battle": "Officialexamplep7alreadyreconstructedpass02; noveltyhereactualpolicyselection+normalOCpayment+secondnormalPCplay, NOTnewindependentofficialexample"
+  },
+  "constructed_public_facts": [
+    "Summer1863 normalUnionround; allfouroptionsOFF; currentUnioncapitalnotcapturedthisturn",
+    "FortMonroeUnionPC exactly2infantry,noArmy/generals/cavalry; exactfieldpackage2,softguard0andnocommandfloor",
+    "Noimmediatewin/defeat/capital/Armyoressentialgateemergency; nounrelatednearcomplete statethreshold",
+    "Fisher/PulaskiCSAcoastalforts0SP,nogeneral/ironclad/torpedo/Hunley; associatedWilmington/SavannahCSAopenblockaderunnerportswithvalidCSALOCbeforecapture",
+    "FortMonroehassupplyseaccess; routesgosolelybyseaTOtargetcoastalfort,neverbeyondenemyfort; noConfederatenavalweaponorAquiarestrictiononroute",
+    "Noenemypublicforcecanlegallyintercept/enterrouteorendpointbeforethenextbotplay; nohumanresponsecardbecauseremaininghandcount0",
+    "FalmouthneutralBorderStatespace,noPC/enemySP/fort; UnionmayplacePCthereunder11.3A,notstatecontrolthreshold",
+    "Othermapstateandthreatsareexternalscreeningstipulations; nofullhistoricalreachabilityprooforcompletecandidateenumeration"
+  ],
+  "initial": {
+    "hand": [
+      12,
+      15,
+      17
+    ],
+    "opponent_cards_left": 0,
+    "objective": null,
+    "objective_plays_remaining": 0,
+    "infantry": {
+      "Fort Monroe": 2,
+      "Fort Fisher": 0,
+      "Fort Pulaski": 0
+    },
+    "pcs": {
+      "Fort Monroe": "USA",
+      "Fort Fisher": "CSA",
+      "Fort Pulaski": "CSA"
+    },
+    "sw": {
+      "USA": {
+        "value": 98,
+        "direction": "-"
+      },
+      "CSA": {
+        "value": 100,
+        "direction": "+"
+      }
+    }
+  },
+  "first_candidates": [
+    {
+      "id": "naval-Fort Fisher-12",
+      "purpose": "NAVAL",
+      "card_number": 12,
+      "use": "OC",
+      "target": "Fort Fisher",
+      "theatre": "EAST",
+      "legal": true,
+      "minimum_ops": 3,
+      "tier": 4,
+      "urgency": 5,
+      "plays_to_benefit": 2,
+      "known_sw_benefit": 3,
+      "infantry_exposed": 2,
+      "meaningful": true,
+      "favorable_pairs": 36,
+      "prospect_outcome": "capture_and_survive",
+      "requires_battle": true,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    },
+    {
+      "id": "naval-Fort Fisher-17",
+      "purpose": "NAVAL",
+      "card_number": 17,
+      "use": "OC",
+      "target": "Fort Fisher",
+      "theatre": "EAST",
+      "legal": true,
+      "minimum_ops": 3,
+      "tier": 4,
+      "urgency": 5,
+      "plays_to_benefit": 2,
+      "known_sw_benefit": 3,
+      "infantry_exposed": 2,
+      "meaningful": true,
+      "favorable_pairs": 36,
+      "prospect_outcome": "capture_and_survive",
+      "requires_battle": true,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    },
+    {
+      "id": "naval-Fort Pulaski-12",
+      "purpose": "NAVAL",
+      "card_number": 12,
+      "use": "OC",
+      "target": "Fort Pulaski",
+      "theatre": "CENTER",
+      "legal": true,
+      "minimum_ops": 3,
+      "tier": 4,
+      "urgency": 5,
+      "plays_to_benefit": 2,
+      "known_sw_benefit": 3,
+      "infantry_exposed": 2,
+      "meaningful": true,
+      "favorable_pairs": 36,
+      "prospect_outcome": "capture_and_survive",
+      "requires_battle": true,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    },
+    {
+      "id": "naval-Fort Pulaski-17",
+      "purpose": "NAVAL",
+      "card_number": 17,
+      "use": "OC",
+      "target": "Fort Pulaski",
+      "theatre": "CENTER",
+      "legal": true,
+      "minimum_ops": 3,
+      "tier": 4,
+      "urgency": 5,
+      "plays_to_benefit": 2,
+      "known_sw_benefit": 3,
+      "infantry_exposed": 2,
+      "meaningful": true,
+      "favorable_pairs": 36,
+      "prospect_outcome": "capture_and_survive",
+      "requires_battle": true,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    },
+    {
+      "id": "pc-Falmouth-15",
+      "purpose": "POLITICS",
+      "card_number": 15,
+      "use": "OC",
+      "target": "Falmouth",
+      "theatre": "CENTER",
+      "legal": true,
+      "minimum_ops": 1,
+      "tier": 6,
+      "urgency": 5,
+      "plays_to_benefit": 1,
+      "known_sw_benefit": 0,
+      "infantry_exposed": 0,
+      "meaningful": true,
+      "favorable_pairs": null,
+      "prospect_outcome": null,
+      "requires_battle": false,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    }
+  ],
+  "first_choice": {
+    "id": "naval-Fort Fisher-12",
+    "purpose": "NAVAL",
+    "card_number": 12,
+    "use": "OC",
+    "target": "Fort Fisher",
+    "theatre": "EAST",
+    "legal": true,
+    "minimum_ops": 3,
+    "tier": 4,
+    "urgency": 5,
+    "plays_to_benefit": 2,
+    "known_sw_benefit": 3,
+    "infantry_exposed": 2,
+    "meaningful": true,
+    "favorable_pairs": 36,
+    "prospect_outcome": "capture_and_survive",
+    "requires_battle": true,
+    "attack_is_forced": false,
+    "leaves_immediate_defeat": false,
+    "future_victory_certain": false,
+    "event_legal": false,
+    "event_usefulness": 0,
+    "preserve_for_objective": false,
+    "campaign_moves": [],
+    "naval_activations": 0,
+    "special_army_naval": false,
+    "ops_wasted": 0,
+    "payment_group": null
+  },
+  "first_policy_receipt": {
+    "accepted": [
+      "naval-Fort Fisher-12",
+      "naval-Fort Fisher-17",
+      "naval-Fort Pulaski-12",
+      "naval-Fort Pulaski-17",
+      "pc-Falmouth-15"
+    ],
+    "rejected": {},
+    "unavoidable_exposure_fallback": false,
+    "deferred_for_critical_response": [],
+    "scope": "Ranking externally checked legal candidates; not full game simulation"
+  },
+  "battle": {
+    "inputs": {
+      "attacker_sp": 2,
+      "defender_sp": 0,
+      "attacker_drm": 4,
+      "defender_drm": 2,
+      "resource_or_capital": false,
+      "defender_fort": true,
+      "defender_general": false,
+      "naval": true,
+      "attacker_force": "division",
+      "land_fort_mutual_elimination_profile": "fort_survives"
+    },
+    "exact_forecast": {
+      "model_version": "0.1.0",
+      "scope": "Conditional one-battle CRT prospects with immediate SP/occupation exceptions; not a legal-action generator or full battle/game engine. All survivors are before retreat and leader-casualty effects.",
+      "inputs": {
+        "attacker_sp": 2,
+        "defender_sp": 0,
+        "attacker_drm": 4,
+        "defender_drm": 2,
+        "resource_or_capital": false,
+        "defender_fort": true,
+        "defender_general": false,
+        "naval": true,
+        "attacker_force": "division",
+        "land_fort_mutual_elimination_profile": "fort_survives"
+      },
+      "battle_size": "small",
+      "die_pairs": 36,
+      "battle_win_pairs": 36,
+      "capture_pairs": 36,
+      "attacker_alive_pairs": 36,
+      "defender_alive_pairs": 0,
+      "attacker_continuation_pairs": 0,
+      "mutual_rescue_pairs": 0,
+      "general_casualty_window_pairs": 6,
+      "battle_win_fraction": "1",
+      "capture_fraction": "1",
+      "mean_attacker_sp_loss_before_retreat": "1",
+      "mean_defender_sp_loss_before_retreat": "0",
+      "omissions": [
+        "legality of the attack, participating force, route or final DRMs",
+        "interception, retreat before battle and event-card effects before rolls",
+        "retreat destination, extra retreat losses and surrender",
+        "general casualties, including a killed Army commander stopping movement",
+        "elite-unit removal, cavalry/general identity and Army organizational effects",
+        "Strategic Will, PC placement, Emancipation qualification and campaign timing",
+        "remaining movement allowance and other permissions to continue movement",
+        "events changing resolution beyond the supplied final DRMs"
+      ],
+      "interpretation": {
+        "land_fort_mutual_elimination": "Default fort_survives profile extends the surviving zero-SP fort principle from glossary/6.81 and the explicit amphibious cases in 18 to land battles. This is a documented inference, not a designer ruling. The alternate mutual_rescue profile permits sensitivity checks. Naval fort cases follow the explicit section18 result in both profiles."
+      }
+    },
+    "independent_joint_pairs": [
+      {
+        "a": 1,
+        "d": 1,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 1,
+        "d": 2,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 1,
+        "d": 3,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 1,
+        "d": 4,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 1,
+        "d": 5,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 1,
+        "d": 6,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 2,
+        "d": 1,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 2,
+        "d": 2,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 2,
+        "d": 3,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 2,
+        "d": 4,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 2,
+        "d": 5,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 2,
+        "d": 6,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 3,
+        "d": 1,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 3,
+        "d": 2,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 3,
+        "d": 3,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 3,
+        "d": 4,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 3,
+        "d": 5,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 3,
+        "d": 6,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 4,
+        "d": 1,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 4,
+        "d": 2,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 4,
+        "d": 3,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 4,
+        "d": 4,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 4,
+        "d": 5,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 4,
+        "d": 6,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 5,
+        "d": 1,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 5,
+        "d": 2,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 5,
+        "d": 3,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 5,
+        "d": 4,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 5,
+        "d": 5,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 5,
+        "d": 6,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 6,
+        "d": 1,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 6,
+        "d": 2,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 6,
+        "d": 3,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 6,
+        "d": 4,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 6,
+        "d": 5,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      },
+      {
+        "a": 6,
+        "d": 6,
+        "raw_loss_a": 1,
+        "raw_loss_d": 1,
+        "survivor_a": 1
+      }
+    ],
+    "recorded_roll_result": {
+      "attacker_die": 1,
+      "defender_die": 2,
+      "attacker_modified": 5,
+      "defender_modified": 4,
+      "raw_crt_against_attacker": 1,
+      "raw_crt_against_defender": 1,
+      "asterisk_printed": false,
+      "asterisk_effective": false,
+      "battle_winner": "attacker",
+      "attacker_sp_before_retreat": 1,
+      "defender_sp_before_retreat": 0,
+      "occupation": "attacker",
+      "may_continue_before_other_checks": false,
+      "mutual_elimination_rescue": false,
+      "possible_general_casualty_window": false
+    }
+  },
+  "after_landing": {
+    "hand": [
+      15,
+      17
+    ],
+    "opponent_cards_left": 0,
+    "normal_plays_spent": 1,
+    "objective": "Fort Fisher",
+    "objective_plays_remaining": 1,
+    "infantry": {
+      "Fort Monroe": 0,
+      "Fort Fisher": 1,
+      "Fort Pulaski": 0
+    },
+    "pcs": {
+      "Fort Monroe": "USA",
+      "Fort Fisher": "CSA",
+      "Fort Pulaski": "CSA",
+      "Wilmington": "CSA",
+      "Savannah": "CSA"
+    },
+    "sw": {
+      "USA": {
+        "value": 98,
+        "direction": "-"
+      },
+      "CSA": {
+        "value": 100,
+        "direction": "+"
+      }
+    },
+    "wilmington_open_blockade_port": true,
+    "naval_entry_into_wilmington_allowed": false,
+    "naval_movement_stopped": true,
+    "casualties": {
+      "USA": 1,
+      "CSA": 0
+    },
+    "strategy_discard": [
+      12
+    ]
+  },
+  "second_candidates": [
+    {
+      "id": "pc-Fisher-15",
+      "purpose": "POLITICS",
+      "card_number": 15,
+      "use": "OC",
+      "target": "Fort Fisher",
+      "theatre": "EAST",
+      "legal": true,
+      "minimum_ops": 1,
+      "tier": 3,
+      "urgency": 5,
+      "plays_to_benefit": 1,
+      "known_sw_benefit": 3,
+      "infantry_exposed": 0,
+      "meaningful": true,
+      "favorable_pairs": null,
+      "prospect_outcome": null,
+      "requires_battle": false,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    },
+    {
+      "id": "pc-Fisher-17",
+      "purpose": "POLITICS",
+      "card_number": 17,
+      "use": "OC",
+      "target": "Fort Fisher",
+      "theatre": "EAST",
+      "legal": true,
+      "minimum_ops": 1,
+      "tier": 3,
+      "urgency": 5,
+      "plays_to_benefit": 1,
+      "known_sw_benefit": 3,
+      "infantry_exposed": 0,
+      "meaningful": true,
+      "favorable_pairs": null,
+      "prospect_outcome": null,
+      "requires_battle": false,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    },
+    {
+      "id": "pc-Falmouth-15",
+      "purpose": "POLITICS",
+      "card_number": 15,
+      "use": "OC",
+      "target": "Falmouth",
+      "theatre": "CENTER",
+      "legal": true,
+      "minimum_ops": 1,
+      "tier": 6,
+      "urgency": 5,
+      "plays_to_benefit": 1,
+      "known_sw_benefit": 0,
+      "infantry_exposed": 0,
+      "meaningful": true,
+      "favorable_pairs": null,
+      "prospect_outcome": null,
+      "requires_battle": false,
+      "attack_is_forced": false,
+      "leaves_immediate_defeat": false,
+      "future_victory_certain": false,
+      "event_legal": false,
+      "event_usefulness": 0,
+      "preserve_for_objective": false,
+      "campaign_moves": [],
+      "naval_activations": 0,
+      "special_army_naval": false,
+      "ops_wasted": 0,
+      "payment_group": null
+    }
+  ],
+  "second_choice": {
+    "id": "pc-Fisher-15",
+    "purpose": "POLITICS",
+    "card_number": 15,
+    "use": "OC",
+    "target": "Fort Fisher",
+    "theatre": "EAST",
+    "legal": true,
+    "minimum_ops": 1,
+    "tier": 3,
+    "urgency": 5,
+    "plays_to_benefit": 1,
+    "known_sw_benefit": 3,
+    "infantry_exposed": 0,
+    "meaningful": true,
+    "favorable_pairs": null,
+    "prospect_outcome": null,
+    "requires_battle": false,
+    "attack_is_forced": false,
+    "leaves_immediate_defeat": false,
+    "future_victory_certain": false,
+    "event_legal": false,
+    "event_usefulness": 0,
+    "preserve_for_objective": false,
+    "campaign_moves": [],
+    "naval_activations": 0,
+    "special_army_naval": false,
+    "ops_wasted": 0,
+    "payment_group": null
+  },
+  "second_policy_receipt": {
+    "accepted": [
+      "pc-Fisher-15",
+      "pc-Fisher-17",
+      "pc-Falmouth-15"
+    ],
+    "rejected": {},
+    "unavoidable_exposure_fallback": false,
+    "deferred_for_critical_response": [],
+    "scope": "Ranking externally checked legal candidates; not full game simulation"
+  },
+  "final": {
+    "hand": [
+      17
+    ],
+    "opponent_cards_left": 0,
+    "normal_plays_spent": 2,
+    "objective": null,
+    "objective_plays_remaining": 0,
+    "infantry": {
+      "Fort Monroe": 0,
+      "Fort Fisher": 1,
+      "Fort Pulaski": 0
+    },
+    "pcs": {
+      "Fort Monroe": "USA",
+      "Fort Fisher": "USA",
+      "Fort Pulaski": "CSA",
+      "Wilmington": "CSA",
+      "Savannah": "CSA"
+    },
+    "sw": {
+      "USA": {
+        "value": 101,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 96,
+        "direction": "-"
+      }
+    },
+    "wilmington_open_blockade_port": false,
+    "naval_entry_into_wilmington_allowed": true,
+    "naval_movement_stopped": true,
+    "casualties": {
+      "USA": 1,
+      "CSA": 0
+    },
+    "strategy_discard": [
+      12,
+      15
+    ]
+  },
+  "checks": [
+    "Actual held cards12/15/17 are3/1/3OC and all CSA events",
+    "TwoSP ungarrisoned-coastal-fort battle is small",
+    "All36joint pairs independently capture with exactly1 survivingSP",
+    "All36joint pairs stop naval movement",
+    "OneSP alternative never survives or captures",
+    "Actual policy selects NAVAL under USA02 before useful unrelatedPC",
+    "Actual theatre order chooses FisherEast over PulaskiCenter",
+    "Actual equal3OC payment tie spends12 and retains17",
+    "First action spends exactlyone3OC",
+    "Recorded1/2 dice give modified5/4 and CRT1/1",
+    "No general casualty window on recordedroll and no generals present",
+    "LandingledgerFisherSPmatchesactualCRTsurvivor",
+    "LandingledgercasualtymatchesactualCRTloss",
+    "LandingSP ledger conserves twooriginalSP less oneactualcasualty",
+    "Ungarrisoned permanentMonroe remainsUnioncontrolled after emptying",
+    "Landing doesnot flipFisherPC oropenWilmington",
+    "Smalllandingbattle changesneitherSW",
+    "Actual seed6 setupresponse pluspriornormal1to3 thennormal4and5 reveals",
+    "ActualnextDispatchUSA01 followsliveFisherobjective",
+    "Actualnormalpoliticalplay usesheld15minimum1OC",
+    "ActualfortcaptureUnion1+fortune2 gives101plus",
+    "ActualfortcaptureCSA1+fortune3 gives96minus",
+    "PoliticalplayaddsnoSP/action/movement",
+    "Allrealheldcards accountedfor aftertwoplays",
+    "Opponentnormalcardsandunknownidentitiesnotused",
+    "Fishercaptureopensapproach andclosesWilmingtonblockaderunnereligibility",
+    "No navalmove intoWilmington or sameactivationlandmove occurs",
+    "Trace endswithoneunplayedStrategycard soNOTwholeturn"
+  ],
+  "passed": 28,
+  "failed": 0,
+  "source_hashes": {
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362"
+  },
+  "limits": [
+    "No campaign/turn result orstrengthclaim",
+    "Legality/LOC/sourcefacts externallysupplied,notenginegenerated",
+    "No opponenthandinspection/Strategydeckfutureknowledge",
+    "No attrition/reinforcement/fullPCphase resolved; futureblockadeeligibilityonly, noimmediatedeletedSPorblockedzoneSWpenalty",
+    "Full2024physicalcard/mapartparityunverified; realcardconditionsprevail",
+    "36CRTpairchecks areconditionalnot36games"
+  ]
+}

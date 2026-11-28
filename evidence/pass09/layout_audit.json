@@ -1,0 +1,772 @@
+{
+  "scope": "Independent visual layout review plus bounded PDF geometry/navigation checks; no campaign, timing, physical print, browser or commercial source re-audit.",
+  "renderer": {
+    "library": "PyMuPDF/fitz",
+    "version": "1.26.6",
+    "scale": 1.5,
+    "dpi": 108
+  },
+  "visually_reviewed": {
+    "For_the_People_Bot_Rules.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "For_the_People_Event_Guide.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "For_the_People_Print_and_Play.pdf": [
+      1
+    ]
+  },
+  "reviewed_images": "tmp/pass09_layout only; transient images excluded from package evidence",
+  "new_confirmed_player_impact_defects": [],
+  "geometry": {
+    "For_the_People_Bot_Rules.pdf": {
+      "page_size_pt": [
+        612.0,
+        792.0
+      ],
+      "min_font_pt": 7.0,
+      "body_bottoms": [
+        {
+          "page": 1,
+          "max_body_bbox_bottom_pt": 694.162109375
+        },
+        {
+          "page": 2,
+          "max_body_bbox_bottom_pt": 732.162109375
+        },
+        {
+          "page": 3,
+          "max_body_bbox_bottom_pt": 726.162109375
+        },
+        {
+          "page": 4,
+          "max_body_bbox_bottom_pt": 710.162109375
+        },
+        {
+          "page": 5,
+          "max_body_bbox_bottom_pt": 623.162109375
+        },
+        {
+          "page": 6,
+          "max_body_bbox_bottom_pt": 545.162109375
+        },
+        {
+          "page": 7,
+          "max_body_bbox_bottom_pt": 709.0537109375
+        },
+        {
+          "page": 8,
+          "max_body_bbox_bottom_pt": 715.162109375
+        },
+        {
+          "page": 9,
+          "max_body_bbox_bottom_pt": 731.162109375
+        },
+        {
+          "page": 10,
+          "max_body_bbox_bottom_pt": 728.162109375
+        },
+        {
+          "page": 11,
+          "max_body_bbox_bottom_pt": 732.162109375
+        },
+        {
+          "page": 12,
+          "max_body_bbox_bottom_pt": 719.162109375
+        },
+        {
+          "page": 13,
+          "max_body_bbox_bottom_pt": 735.162109375
+        },
+        {
+          "page": 14,
+          "max_body_bbox_bottom_pt": 701.162109375
+        },
+        {
+          "page": 15,
+          "max_body_bbox_bottom_pt": 699.162109375
+        },
+        {
+          "page": 16,
+          "max_body_bbox_bottom_pt": 448.162109375
+        },
+        {
+          "page": 17,
+          "max_body_bbox_bottom_pt": 731.162109375
+        },
+        {
+          "page": 18,
+          "max_body_bbox_bottom_pt": 612.162109375
+        },
+        {
+          "page": 19,
+          "max_body_bbox_bottom_pt": 248.162109375
+        }
+      ]
+    },
+    "For_the_People_Event_Guide.pdf": {
+      "page_size_pt": [
+        612.0,
+        792.0
+      ],
+      "min_font_pt": 7.0,
+      "body_bottoms": [
+        {
+          "page": 1,
+          "max_body_bbox_bottom_pt": 677.3017578125
+        },
+        {
+          "page": 2,
+          "max_body_bbox_bottom_pt": 726.3017578125
+        },
+        {
+          "page": 3,
+          "max_body_bbox_bottom_pt": 711.3017578125
+        },
+        {
+          "page": 4,
+          "max_body_bbox_bottom_pt": 713.3017578125
+        },
+        {
+          "page": 5,
+          "max_body_bbox_bottom_pt": 733.3017578125
+        },
+        {
+          "page": 6,
+          "max_body_bbox_bottom_pt": 739.3017578125
+        },
+        {
+          "page": 7,
+          "max_body_bbox_bottom_pt": 699.3017578125
+        },
+        {
+          "page": 8,
+          "max_body_bbox_bottom_pt": 724.3017578125
+        },
+        {
+          "page": 9,
+          "max_body_bbox_bottom_pt": 701.3017578125
+        },
+        {
+          "page": 10,
+          "max_body_bbox_bottom_pt": 734.3017578125
+        },
+        {
+          "page": 11,
+          "max_body_bbox_bottom_pt": 440.3017578125
+        },
+        {
+          "page": 12,
+          "max_body_bbox_bottom_pt": 744.169921875
+        },
+        {
+          "page": 13,
+          "max_body_bbox_bottom_pt": 688.169921875
+        },
+        {
+          "page": 14,
+          "max_body_bbox_bottom_pt": 699.169921875
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "packet_page_count",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "name": "Bot rules: page count",
+      "pass": true,
+      "detail": 19
+    },
+    {
+      "name": "Bot rules: bookmark destination text",
+      "pass": true,
+      "detail": {
+        "packet_page": 2,
+        "component_page": 1
+      }
+    },
+    {
+      "name": "Bot rules: printed index",
+      "pass": true,
+      "detail": "2-20"
+    },
+    {
+      "name": "Union Dispatches: page count",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "name": "Union Dispatches: bookmark destination text",
+      "pass": true,
+      "detail": {
+        "packet_page": 21,
+        "component_page": 1
+      }
+    },
+    {
+      "name": "Union Dispatches: printed index",
+      "pass": true,
+      "detail": "21-23"
+    },
+    {
+      "name": "Confederate Dispatches: page count",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "name": "Confederate Dispatches: bookmark destination text",
+      "pass": true,
+      "detail": {
+        "packet_page": 24,
+        "component_page": 1
+      }
+    },
+    {
+      "name": "Confederate Dispatches: printed index",
+      "pass": true,
+      "detail": "24-26"
+    },
+    {
+      "name": "Quick reference: page count",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "Quick reference: bookmark destination text",
+      "pass": true,
+      "detail": {
+        "packet_page": 27,
+        "component_page": 1
+      }
+    },
+    {
+      "name": "Quick reference: printed index",
+      "pass": true,
+      "detail": "27"
+    },
+    {
+      "name": "Battle prospect aid: page count",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "name": "Battle prospect aid: bookmark destination text",
+      "pass": true,
+      "detail": {
+        "packet_page": 28,
+        "component_page": 1
+      }
+    },
+    {
+      "name": "Battle prospect aid: printed index",
+      "pass": true,
+      "detail": "28-30"
+    },
+    {
+      "name": "Event guide: page count",
+      "pass": true,
+      "detail": 14
+    },
+    {
+      "name": "Event guide: bookmark destination text",
+      "pass": true,
+      "detail": {
+        "packet_page": 31,
+        "component_page": 1
+      }
+    },
+    {
+      "name": "Event guide: printed index",
+      "pass": true,
+      "detail": "31-44"
+    },
+    {
+      "name": "exact_bookmarks",
+      "pass": true,
+      "detail": [
+        [
+          1,
+          "Start here",
+          1
+        ],
+        [
+          1,
+          "Bot rules",
+          2
+        ],
+        [
+          1,
+          "Union Dispatches",
+          21
+        ],
+        [
+          1,
+          "Confederate Dispatches",
+          24
+        ],
+        [
+          1,
+          "Quick reference",
+          27
+        ],
+        [
+          1,
+          "Battle prospect aid",
+          28
+        ],
+        [
+          1,
+          "Event guide",
+          31
+        ]
+      ]
+    },
+    {
+      "name": "packet_index_exhaustive",
+      "pass": true,
+      "detail": [
+        {
+          "section": "Bot rules",
+          "packet_pages": [
+            2,
+            20
+          ]
+        },
+        {
+          "section": "Union Dispatches",
+          "packet_pages": [
+            21,
+            23
+          ]
+        },
+        {
+          "section": "Confederate Dispatches",
+          "packet_pages": [
+            24,
+            26
+          ]
+        },
+        {
+          "section": "Quick reference",
+          "packet_pages": [
+            27,
+            27
+          ]
+        },
+        {
+          "section": "Battle prospect aid",
+          "packet_pages": [
+            28,
+            30
+          ]
+        },
+        {
+          "section": "Event guide",
+          "packet_pages": [
+            31,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "name": "For_the_People_Bot_Rules.pdf: no offpage text",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "For_the_People_Bot_Rules.pdf: body clears footer rule at754pt",
+      "pass": true,
+      "detail": [
+        {
+          "page": 1,
+          "max_body_bbox_bottom_pt": 694.162109375
+        },
+        {
+          "page": 2,
+          "max_body_bbox_bottom_pt": 732.162109375
+        },
+        {
+          "page": 3,
+          "max_body_bbox_bottom_pt": 726.162109375
+        },
+        {
+          "page": 4,
+          "max_body_bbox_bottom_pt": 710.162109375
+        },
+        {
+          "page": 5,
+          "max_body_bbox_bottom_pt": 623.162109375
+        },
+        {
+          "page": 6,
+          "max_body_bbox_bottom_pt": 545.162109375
+        },
+        {
+          "page": 7,
+          "max_body_bbox_bottom_pt": 709.0537109375
+        },
+        {
+          "page": 8,
+          "max_body_bbox_bottom_pt": 715.162109375
+        },
+        {
+          "page": 9,
+          "max_body_bbox_bottom_pt": 731.162109375
+        },
+        {
+          "page": 10,
+          "max_body_bbox_bottom_pt": 728.162109375
+        },
+        {
+          "page": 11,
+          "max_body_bbox_bottom_pt": 732.162109375
+        },
+        {
+          "page": 12,
+          "max_body_bbox_bottom_pt": 719.162109375
+        },
+        {
+          "page": 13,
+          "max_body_bbox_bottom_pt": 735.162109375
+        },
+        {
+          "page": 14,
+          "max_body_bbox_bottom_pt": 701.162109375
+        },
+        {
+          "page": 15,
+          "max_body_bbox_bottom_pt": 699.162109375
+        },
+        {
+          "page": 16,
+          "max_body_bbox_bottom_pt": 448.162109375
+        },
+        {
+          "page": 17,
+          "max_body_bbox_bottom_pt": 731.162109375
+        },
+        {
+          "page": 18,
+          "max_body_bbox_bottom_pt": 612.162109375
+        },
+        {
+          "page": 19,
+          "max_body_bbox_bottom_pt": 248.162109375
+        }
+      ]
+    },
+    {
+      "name": "For_the_People_Event_Guide.pdf: no offpage text",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "For_the_People_Event_Guide.pdf: body clears footer rule at754pt",
+      "pass": true,
+      "detail": [
+        {
+          "page": 1,
+          "max_body_bbox_bottom_pt": 677.3017578125
+        },
+        {
+          "page": 2,
+          "max_body_bbox_bottom_pt": 726.3017578125
+        },
+        {
+          "page": 3,
+          "max_body_bbox_bottom_pt": 711.3017578125
+        },
+        {
+          "page": 4,
+          "max_body_bbox_bottom_pt": 713.3017578125
+        },
+        {
+          "page": 5,
+          "max_body_bbox_bottom_pt": 733.3017578125
+        },
+        {
+          "page": 6,
+          "max_body_bbox_bottom_pt": 739.3017578125
+        },
+        {
+          "page": 7,
+          "max_body_bbox_bottom_pt": 699.3017578125
+        },
+        {
+          "page": 8,
+          "max_body_bbox_bottom_pt": 724.3017578125
+        },
+        {
+          "page": 9,
+          "max_body_bbox_bottom_pt": 701.3017578125
+        },
+        {
+          "page": 10,
+          "max_body_bbox_bottom_pt": 734.3017578125
+        },
+        {
+          "page": 11,
+          "max_body_bbox_bottom_pt": 440.3017578125
+        },
+        {
+          "page": 12,
+          "max_body_bbox_bottom_pt": 744.169921875
+        },
+        {
+          "page": 13,
+          "max_body_bbox_bottom_pt": 688.169921875
+        },
+        {
+          "page": 14,
+          "max_body_bbox_bottom_pt": 699.169921875
+        }
+      ]
+    },
+    {
+      "name": "guide_all130_ids_once",
+      "pass": true,
+      "detail": {
+        "count": 130,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ]
+      }
+    },
+    {
+      "name": "guide_all42_routines_once",
+      "pass": true,
+      "detail": {
+        "count": 42,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "docs/DESIGN_SPECIFICATION.md": "266932b6272dcda46a4f497bb959dabca707d9e100d0ed1d7c29a04a003fa6d3",
+    "docs/FORCE_PROCEDURE.md": "eef9cb3b0f550fee80fce79c1624e725dbed957ea890d0b3fae12d5090277937",
+    "docs/REACTIONS.md": "344c28a66c445f16bb974bc6cd42949bf6457d0b65dccbe10b441b497c1039df",
+    "docs/QUICK_REFERENCE.md": "fe3b97d3037d369c339a473c468c5463fe15241e5acb883751e74c93452dff2d",
+    "docs/BATTLE_AID.md": "33573d1c0b270b8804331898a3edd7fd87876c881c0cbf4ccf5a5e22d3e0ebcc",
+    "data/event_policy.json": "6d3be89b50d635d559cbd175e7ced197e4d1e824f5befe13217ae40c2fff0f4e",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "scripts/build_printables.py": "02e5779e8d9a433520d383dee3f5bd33a3f1e300bc793d6f37758fc457ff998f",
+    "scripts/build_packet.py": "e191b3feb7405717d180bc6c82786660db928011dffdd7a9e84e5ea711677b68",
+    "output/For_the_People_Bot_Rules.pdf": "0eff655823937930a76561db7cb27c7455b09461c9dec0a03d737bcc819c0be0",
+    "output/For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+    "output/For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "output/For_the_People_Quick_Reference.pdf": "221b8abe47e0d11b378e832673411f7cd64dcbf2eb6cbdf380f282904b8e79c8",
+    "output/For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "output/For_the_People_Event_Guide.pdf": "eca6d9ae1308d94bcc3faa1dd48b0b3da5cb90e885cb9920477624c92f6e4766",
+    "output/For_the_People_Print_and_Play.pdf": "8a4e0fda2e779f7bc3c9e6afe13358e23706349a9d3bc755614cf814ad6e4df8"
+  },
+  "passed": true
+}

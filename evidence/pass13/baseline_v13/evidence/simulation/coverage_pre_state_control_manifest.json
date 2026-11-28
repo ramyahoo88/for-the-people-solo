@@ -1,0 +1,1421 @@
+{
+  "schema_version": 1,
+  "audit_id": "simulation_coverage_audit_v3_supply_phase",
+  "audited_utc": "2026-11-25T13:54:12.621408+00:00",
+  "scope": "Independent implementation inventory and source-grounded acceptance contracts for starting end-to-end validation; not a game simulation or fresh claim of complete rules fidelity.",
+  "source": {
+    "rules": "GMT For the People Rules of Play 2024",
+    "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+    "local_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "map": "Supplied module2014 map; full2024physical parity unverified"
+  },
+  "profile": {
+    "strategy_cards": "1-130, real normal hands",
+    "optional_general_capabilities": false,
+    "optional_cavalry_replacements": false,
+    "railroad_logistics": false,
+    "operations_queue": false,
+    "bot_resources": "unchanged human rules/resources"
+  },
+  "status_meaning": {
+    "implemented": "The stated bounded contract exists and has direct evidence. It is not a declaration that surrounding game systems are implemented.",
+    "partial": "A narrower component or externally supplied-case contract exists; named integration is missing.",
+    "blocked": "No accepted executable end-to-end contract was observed. Planned/in-progress files do not count as accepted."
+  },
+  "systems": [
+    {
+      "id": "P01",
+      "name": "Declared edition, cards and optional-rule profile",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "2",
+        "4",
+        "5.67",
+        "19",
+        "20"
+      ],
+      "required_contract": [
+        "Freeze source hashes and declared component/ruling profile before every attempt.",
+        "Reject silently enabled optional rules and alternate physical-card text."
+      ],
+      "state_fields": [
+        "rules_profile",
+        "source_hashes",
+        "assumptions"
+      ],
+      "observed_evidence": [
+        "data/rules_profile.json; all130 card identities; four optional settings false.",
+        "New engine profile enforcement not yet observed."
+      ],
+      "acceptance_cases": [
+        "Reject optional-general/logistics/queue configuration unless supported together.",
+        "Record material ruling when reached; never silently turn ambiguity into ordinary rule."
+      ]
+    },
+    {
+      "id": "S01",
+      "name": "Full1861 initial position",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "2.1-2.8",
+        "13.1",
+        "17.1"
+      ],
+      "required_contract": [
+        "Create the whole board, every starting SP/general/Army/fort/capital/PC, normal home control, neutral borders and tracks.",
+        "Apply setup-designated commanders, not policy re-ranking."
+      ],
+      "state_fields": [
+        "spaces",
+        "infantry",
+        "generals",
+        "armies",
+        "cavalry",
+        "forts",
+        "capitals",
+        "pc",
+        "state_control",
+        "sw",
+        "blockade",
+        "amphibious"
+      ],
+      "observed_evidence": [
+        "src/simulation/state.py constructs all244 spaces and official19Union/13Confederate startinginfantry, generals, Army, capitals, forts and control. Author31 tests and independent17kerneltests pass.",
+        "Initial-state component accepted; complete component properties/physicalprinting parity and laterpiece/resource transitions remain separateblocked/partial systems."
+      ],
+      "acceptance_cases": [
+        "Match all setup rows and19 Union/13 Confederate initial infantry.",
+        "Washington McDowellArmy5; ButlerMonroe1; starting CSA commanders/forts and neutral-border exceptions."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "src/simulation/state.py constructs all244 spaces and official19Union/13Confederate startinginfantry, generals, Army, capitals, forts and control. Author31 tests and independent17kerneltests pass.",
+        "remaining_scope": "Initial-state component accepted; complete component properties/physicalprinting parity and laterpiece/resource transitions remain separateblocked/partial systems."
+      }
+    },
+    {
+      "id": "M01",
+      "name": "Road, rail, navigable river and coastal map topology",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "5.11",
+        "5.9",
+        "5.10",
+        "6.2",
+        "6.24-6.26",
+        "6.6",
+        "8.1",
+        "10.2"
+      ],
+      "required_contract": [
+        "Separate land movement, navigation, supply and pressure topology.",
+        "Represent direction/end-specific crossing restrictions and dated/special connections; unknown is not absence."
+      ],
+      "state_fields": [
+        "map_nodes",
+        "land_edges",
+        "naval_edges",
+        "pressure_edges",
+        "crossing_restrictions",
+        "dated_connections"
+      ],
+      "observed_evidence": [
+        "All three traced map partitions now record244 nodes and432 edge records; src/simulation/graph.py preserves parallel records, dates, unknowns and legal_movement_certified=False. Six graph tests pass.",
+        "Node/structural query coverage is not reviewed fullforce/card/crossing/LOC/navalcontrol enforcement. Sourceunknowns remain explicit."
+      ],
+      "acceptance_cases": [
+        "Direct Clarksville-Nashville rail exists.",
+        "Dover, Paducah, Cairo, Manassas-Washington blue-bar direction; B&O restricted use; dated rail5.93.",
+        "Every node complete or explicit unresolved list; no connections inferred from proximity."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "All three traced map partitions now record244 nodes and432 edge records; src/simulation/graph.py preserves parallel records, dates, unknowns and legal_movement_certified=False. Six graph tests pass.",
+        "remaining_scope": "Node/structural query coverage is not reviewed fullforce/card/crossing/LOC/navalcontrol enforcement. Sourceunknowns remain explicit."
+      }
+    },
+    {
+      "id": "D01",
+      "name": "Real Strategy deck and card-zone conservation",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "3.2",
+        "4.2",
+        "4.4"
+      ],
+      "required_contract": [
+        "Shuffle actual1-130 cards; deal4/5/6/7 on turns1/2/3/4+; preserve hands/discard/removed/pending.",
+        "Reshuffle played and unplayed eligible cards when required; exclude permanently removed and held cards."
+      ],
+      "state_fields": [
+        "strategy_draw",
+        "hands",
+        "discard",
+        "removed",
+        "pending",
+        "reshuffle_required",
+        "rng_state"
+      ],
+      "observed_evidence": [
+        "StrategyDeck now conservesall130zones, actual4/5/6/7deals, savedRNG, actualSpecial/RedRiverdispositions and emptydeck/endturnreshuffles. Card-specific effects/eligibility and dispositions still require actualsource-aware authorization; no fullgame hasbeenplayed."
+      ],
+      "acceptance_cases": [
+        "All130 identities occur in exactly one zone; interrupted/removed/replacement cards conserved.",
+        "Turn1four, turn2five, turn3six, laterseven; no surplus bot draws.",
+        "One printed#130 replacement exactly once; empty-deck reshuffle and Special-trigger reshuffle."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    },
+    {
+      "id": "D02",
+      "name": "Dispatch draw cycle and reproducible RNG component",
+      "status": "implemented",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "A House Divided main1/4"
+      ],
+      "required_contract": [
+        "Use one faction24-card Dispatch deck; preserve seeded RNG state and draw/discard/current.",
+        "Separate initial response Dispatch, normal reveals, responses and Campaign submoves."
+      ],
+      "state_fields": [
+        "dispatch_draw",
+        "dispatch_discard",
+        "current_dispatch",
+        "dispatch_rng_state"
+      ],
+      "observed_evidence": [
+        "src/policy.py DispatchDeck and saved/replayed fixtures.",
+        "Pass11 source-audited seed6 setup/prior-normal/current-normal prefix."
+      ],
+      "acceptance_cases": [
+        "Snapshot/restore gives identical next draw.",
+        "No response/submove reveal; reshuffle preserves24 unique identities."
+      ]
+    },
+    {
+      "id": "T01",
+      "name": "Actual turn and phase sequence",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "2.8",
+        "3.1-3.6",
+        "10.1",
+        "10.7"
+      ],
+      "required_contract": [
+        "Turn1 has no Reinforcement Phase; turn2A/B/C; turn3B/C only.",
+        "Union-first reinforcement steps, alternating normal rounds with correct initiative, all hands exhausted, capital/PC/attrition/end in order."
+      ],
+      "state_fields": [
+        "turn",
+        "phase",
+        "phase_step",
+        "active_side",
+        "initiative_commitment",
+        "pending_activation"
+      ],
+      "observed_evidence": [
+        "src/simulation/turns.py mechanically enforces4/5/6/7 deal, actualreinforcement phase schedule, initiative commitment, alternating/unequalhands, responsepayments and blockedunregisteredphases. Author31/independent17 tests pass.",
+        "Phase handlers, fullinitiativepolicy, actualaction effects and wholeturn closure remain unavailable; synthetictransactionreceipts in tests are not implemented gamephases."
+      ],
+      "acceptance_cases": [
+        "Campaign initiative commitment cannot become arbitrary free first play.",
+        "Unequal hands and paid response preserve ordinary turn order.",
+        "No phase advance across unresolved operation or mandatory effect."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "src/simulation/turns.py mechanically enforces4/5/6/7 deal, actualreinforcement phase schedule, initiative commitment, alternating/unequalhands, responsepayments and blockedunregisteredphases. Author31/independent17 tests pass.",
+        "remaining_scope": "Phase handlers, fullinitiativepolicy, actualaction effects and wholeturn closure remain unavailable; synthetictransactionreceipts in tests are not implemented gamephases."
+      }
+    },
+    {
+      "id": "A01",
+      "name": "Real-card OC function and ordinary discard authority",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "4.1",
+        "4.23",
+        "5.14",
+        "5.41",
+        "6.11",
+        "11.3"
+      ],
+      "required_contract": [
+        "Each normal card funds exactly one permitted OC function or its event; actual cost/target restrictions enforced.",
+        "Ordinary unused card must be played/discarded; Special/UnionRedRiver restrictions preserved."
+      ],
+      "state_fields": [
+        "selected_card",
+        "use",
+        "function",
+        "oc_cost",
+        "legal_targets"
+      ],
+      "observed_evidence": [
+        "TurnDriver requiresactualheldcard/minimumOPS, onefunction/effecthandler and officialdiscardgates; missinghandler blocksatomically. Board-derivedfunction/target legality remains absent."
+      ],
+      "acceptance_cases": [
+        "3OC naval versus1OC insufficient; general strategy rating; Division SP count byOC.",
+        "No combined Army creation+move, event+OC, or manufactured pass."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    },
+    {
+      "id": "A02",
+      "name": "Army, Corps, Division and cavalry movement execution",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "5.1-5.5",
+        "5.7",
+        "5.9",
+        "5.10"
+      ],
+      "required_contract": [
+        "Validate every traversed connection and actual budget; pickups/drops, territory restrictions and stops use real organization.",
+        "Do not infer another activation or refresh allowance after a response."
+      ],
+      "state_fields": [
+        "active_force",
+        "route",
+        "movement_budget",
+        "moved_components",
+        "pickups",
+        "drops",
+        "organization"
+      ],
+      "observed_evidence": [
+        "docs/FORCE_PROCEDURE.md prescribes paper policy; src/formation_search.py only shortlists supplied candidates.",
+        "No general movement executor exists in accepted baseline."
+      ],
+      "acceptance_cases": [
+        "Army15/6; Corps6/8 with correct companion; Division1-3/5 no pickup; cavalry1/10 indivisible.",
+        "EnemyPC Division state restrictions and rail bonus; Army conversion spends point and supply condition.",
+        "Overrun/no fort versus real fort combat, casualty-induced stop and reroute without undo."
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "Command, general density and Army organizational effects",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "5.21-5.29",
+        "5.31-5.36",
+        "5.6",
+        "10.63",
+        "12.7",
+        "12.10"
+      ],
+      "required_contract": [
+        "Creation, commander designation/relief/demotion/reorganization and post-move density checkpoints charge actual SW/card costs.",
+        "Prevent voluntary illegal stranding and resolve mandatory losses/Army consolidation at their actual sequence."
+      ],
+      "state_fields": [
+        "generals",
+        "army_commander",
+        "second_in_command",
+        "political_ratings",
+        "return_track",
+        "army_markers"
+      ],
+      "observed_evidence": [
+        "state.py now checks physicalgeneral/cavalry/Army links, stableArmypositiveSP and density, preservesfortcounters, andallowslegal15Army+excessinfantryatthelocation under5.24/5.11.",
+        "Creation/relief/demotion/reorganization/generalcasualty/Armyremoval eventexecution andactualSW consequences remain unimplemented; no fullcommandengine."
+      ],
+      "acceptance_cases": [
+        "LeaderlessArmy first designated arrival commands.",
+        "Corps G<=S+1, Army G<=S+3 at required checkpoints; fort support exception.",
+        "Forced Army merge/removal before enemyPC retreat loss; no free commander upgrade."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "state.py now checks physicalgeneral/cavalry/Army links, stableArmypositiveSP and density, preservesfortcounters, andallowslegal15Army+excessinfantryatthelocation under5.24/5.11.",
+        "remaining_scope": "Creation/relief/demotion/reorganization/generalcasualty/Armyremoval eventexecution andactualSW consequences remain unimplemented; no fullcommandengine."
+      }
+    },
+    {
+      "id": "N01",
+      "name": "Naval and riverine operation execution",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "5.43",
+        "6.11-6.15",
+        "6.21-6.26",
+        "6.3-6.5",
+        "6.7-6.8"
+      ],
+      "required_contract": [
+        "Validate real3OC/event permission, source/destination, force cap, river route, fort/ironclad stops and gun rolls.",
+        "Keep naval movement mode distinct from land organization; no-general naval move may enter enemy port under5.43."
+      ],
+      "state_fields": [
+        "naval_route",
+        "naval_force",
+        "gun_roll",
+        "amphibious_modifier",
+        "naval_weapons"
+      ],
+      "observed_evidence": [
+        "src/naval_choice.py compares externally equivalent gun-risk ties only.",
+        "Pass11 complete constructed naval+PC operation is source-audited but not general route/execution engine."
+      ],
+      "acceptance_cases": [
+        "Ordinary up-to3SP+optional1general; special Army move consumes allCampaign activations.",
+        "One RunningGuns procedure maximum, coastal fort/ironclad cannot be passed without actual exception.",
+        "Failed assault returns origin, no land continuation; Confederate1SP river move cannot initiate assault."
+      ]
+    },
+    {
+      "id": "N02",
+      "name": "Naval-control pressure and blockade-port eligibility",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "6.6",
+        "6.63",
+        "6.82-6.85",
+        "8.12",
+        "10.52",
+        "12.8"
+      ],
+      "required_contract": [
+        "Derive control from current forts/ironclads and river topology, not a static space flag.",
+        "Separate coastal-fort occupation, PC control, associated-port access and blockade-runner status."
+      ],
+      "state_fields": [
+        "naval_control",
+        "fort_control",
+        "ironclads",
+        "associated_ports",
+        "blockade_ports",
+        "mississippi_bonus_claimed"
+      ],
+      "observed_evidence": [
+        "SupplyResolver now derives boundedcoastalsource/runnereligibility from thecanonical8associations andcurrentguardcontrol; missingriverclass/association facts no longerinventsea sources. NewOrleansdualcoast/riverpositivecase andCincinnati/MobileUNKNOWNcontrols pass.",
+        "Full dynamicriverpressure/naval-control engine, Mississippi control and allmovement/retreat effects remain unavailable; navaloracle facts areexternal."
+      ],
+      "acceptance_cases": [
+        "Dover/Cumberland/Tennessee and two-fort pressure cases.",
+        "Aquia/Washington exceptions; nonnavigable continuation versus navigable movement.",
+        "Fisher landing leavesCSA PC; later actual flip opensWilmington and ends runner eligibility."
+      ],
+      "bounded_acceptance": {
+        "accepted_scope": "SupplyResolver now derives boundedcoastalsource/runnereligibility from thecanonical8associations andcurrentguardcontrol; missingriverclass/association facts no longerinventsea sources. NewOrleansdualcoast/riverpositivecase andCincinnati/MobileUNKNOWNcontrols pass.",
+        "remaining_scope": "Full dynamicriverpressure/naval-control engine, Mississippi control and allmovement/retreat effects remain unavailable; navaloracle facts areexternal.",
+        "review": "research/simulation_supply_phase_review.md"
+      }
+    },
+    {
+      "id": "R01",
+      "name": "Response windows and ordinary interception",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "3.32",
+        "4.25",
+        "5.81-5.83",
+        "7.2"
+      ],
+      "required_contract": [
+        "Offer actual held eligible responses only at printed windows; finish each response and recompute state.",
+        "One ordinary interception attempt per enemy move, whole-force exceptions, no new normal Dispatch."
+      ],
+      "state_fields": [
+        "response_stack",
+        "interception_used",
+        "enemy_move_id",
+        "held_responses",
+        "reaction_cards_spent"
+      ],
+      "observed_evidence": [
+        "TurnDriver enforces actualresolvingresponsecardpayment, normalroundretention, #130singleprintedreplacement and atomicrollback; independentnestedresponsefixture passes.",
+        "Printedwindow eligibility, interception, prebattlechoices and fullresponse effects still need source-aware handlers; no general response scheduler."
+      ],
+      "acceptance_cases": [
+        "Failed interception can precede retreat-before-battle; successful interception forbids it.",
+        "No interception attempt after failed retreat-before-battle; no second ordinary attempt same move.",
+        "Paid interrupt preserves normal round; Campaign remaining distinct activations finish first."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "TurnDriver enforces actualresolvingresponsecardpayment, normalroundretention, #130singleprintedreplacement and atomicrollback; independentnestedresponsefixture passes.",
+        "remaining_scope": "Printedwindow eligibility, interception, prebattlechoices and fullresponse effects still need source-aware handlers; no general response scheduler."
+      }
+    },
+    {
+      "id": "B01",
+      "name": "Final combat modifiers and battle participants",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "6.41",
+        "6.87",
+        "7.4-7.5",
+        "8.3"
+      ],
+      "required_contract": [
+        "Derive correct battle size/command/subordinates/cavalry intelligence, supplied status, ratio, fort/elite/amphibious and cards.",
+        "Use modifiers at actual battle instant."
+      ],
+      "state_fields": [
+        "attacker",
+        "defender",
+        "battle_size",
+        "final_drms",
+        "elite_commitment",
+        "supply_at_battle"
+      ],
+      "observed_evidence": [
+        "src/combat.py requires caller-supplied final DRMs and participants.",
+        "Existing paper aid does not establish their board legality."
+      ],
+      "acceptance_cases": [
+        "Army-vs-Army comparison after cavalry intelligence; Corps no extra subordinate DRM.",
+        "Protected resource/capital negates asterisk; ratio+fort/amphibious cap separated."
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Conditional CRT and immediate survivor exceptions component",
+      "status": "implemented",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "5.72-5.73",
+        "6.42",
+        "6.81",
+        "7.31-7.34",
+        "7.81",
+        "7.10",
+        "18"
+      ],
+      "required_contract": [
+        "For externally valid encounter/finalDRMs apply official small/medium/large CRT, actual loss caps and immediate occupation/continuation exceptions.",
+        "Retain explicit land-fort interpretation rather than treating it as independently ruled."
+      ],
+      "state_fields": [
+        "battle_inputs",
+        "battle_dice",
+        "crt_losses",
+        "immediate_survivors",
+        "occupation"
+      ],
+      "observed_evidence": [
+        "src/combat.py; source-audited CRT table and56560 conditional forecasts.",
+        "Pass11 independent literalSmallCRT and one/two-SP ungarrisoned amphibious cases."
+      ],
+      "acceptance_cases": [
+        "Do not substitute actual capped losses for printedCRT winner comparison.",
+        "OneSP versus emptycoastalfort can formallywin yet failcapture;2SP at4/2 loses1survives.",
+        "7.33 eliminated-defender,7.34 mutual-loss and fort profile sensitivity."
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Full retreats, surrender, casualties and postbattle integration",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "5.24",
+        "5.29",
+        "5.34",
+        "7.2",
+        "7.6-7.7",
+        "7.82"
+      ],
+      "required_contract": [
+        "Apply prebattle legal destinations separately from six postbattle priority tiers/assigned chooser.",
+        "Resolve retreat losses, consolidation, surrender, general casualties, elite losses and resulting command/continuation."
+      ],
+      "state_fields": [
+        "retreat_destinations",
+        "retreat_chooser",
+        "casualty_pool",
+        "general_return_turns",
+        "elite_markers"
+      ],
+      "observed_evidence": [
+        "src/combat.py explicitly omits these systems.",
+        "Named pass06/07/08 manual branches are not general executors."
+      ],
+      "acceptance_cases": [
+        "Required highest retreat tier; victor chooses only tier5/6.",
+        "OneSP enemyPC loss after consolidation; fort removed after retreat, not before.",
+        "Modified10 casualty rolls with3:1/1:3 orOOS exemptions; actual commander death stop."
+      ]
+    },
+    {
+      "id": "L01",
+      "name": "LOC, ultimate sources and per-purpose supply",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "8.1-8.4",
+        "6.6",
+        "11.1"
+      ],
+      "required_contract": [
+        "Trace actual friendly/neutral/enemy river exceptions, blocked origin and CSA two-source requirement.",
+        "Distinguish combat, reinforcement, strategic movement, conversion and Shenandoah-attrition supply."
+      ],
+      "state_fields": [
+        "loc_paths",
+        "ultimate_supply_sources",
+        "foraging",
+        "shenandoah_use"
+      ],
+      "observed_evidence": [
+        "supply.py now proves positive live-world road/rail and explicitlyauthorizedriver LOC, sourcepairing, originexceptions, sourcealiases andcoastal8.2proofs;26author tests and17independentsupply/phasefixtures pass.",
+        "Negative LOC staysUNKNOWN withoutallfour explicitcompletenesscertificates andresolvedfacts. Dynamicnavalpressure, allmapclosure, Shenandoahone-forcechoice andsomeedgecases remain external."
+      ],
+      "acceptance_cases": [
+        "Defender cannot trace through attacker entry origin; amphibious origin-supply rule.",
+        "Occupiedcoastalfort conversion supported pp7-8; OOS immunity alone notLOC.",
+        "CSAresource with another validresource/runner path; Shenandoah onlyoneArmy/Corps forattrition."
+      ],
+      "bounded_acceptance": {
+        "accepted_scope": "supply.py now proves positive live-world road/rail and explicitlyauthorizedriver LOC, sourcepairing, originexceptions, sourcealiases andcoastal8.2proofs;26author tests and17independentsupply/phasefixtures pass.",
+        "remaining_scope": "Negative LOC staysUNKNOWN withoutallfour explicitcompletenesscertificates andresolvedfacts. Dynamicnavalpressure, allmapclosure, Shenandoahone-forcechoice andsomeedgecases remain external.",
+        "review": "research/simulation_supply_phase_review.md"
+      }
+    },
+    {
+      "id": "L02",
+      "name": "Ordinary attrition/forage arithmetic component",
+      "status": "implemented",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "9.1-9.2"
+      ],
+      "required_contract": [
+        "Apply normal loss using currenttotalSP, then actual eligible forage loss on reduced size.",
+        "Caller must supply actualLOC and explicit exemption/ruling."
+      ],
+      "state_fields": [
+        "initial_sp",
+        "normal_loss",
+        "after_normal",
+        "forage_loss",
+        "final_sp"
+      ],
+      "observed_evidence": [
+        "src/phase_math.py compute_attrition; independent numeric witnesses.",
+        "Newresolve_attrition removesactualinfantry atomically withnormal-then-foragenewsize, skipsimmaterialUNKNOWN at3\u21922withoutclaimingsupply, andblocksmaterialcoastal/Shenandoah/cavalry/generalconsequences. The originalarithmeticcomponent remainsimplemented; fullattrition choiceintegration ispartial."
+      ],
+      "acceptance_cases": [
+        "3OOS ->2, not1;7OOS ->5->4.",
+        "CavalrySP notnormallyimmune; coastal/lonecavalry forage ambiguity remains conditional."
+      ]
+    },
+    {
+      "id": "F01",
+      "name": "Infantry arrivals and blockade generation",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "10.1",
+        "10.3-10.5",
+        "10.7",
+        "12.5"
+      ],
+      "required_contract": [
+        "Compute real Unionregional schedule/reductions and Confederate state/border/zone arrivals.",
+        "Choose legal locations before Strategydeal; runner rolls and zonefailures changeSWatactualtime."
+      ],
+      "state_fields": [
+        "reinforcement_schedule",
+        "arrival_eligibility",
+        "regional_placements",
+        "runner_rolls",
+        "blockade"
+      ],
+      "observed_evidence": [
+        "docs/FORCE_PROCEDURE.md contains original placement policy; named arithmetic/transfer probes are not general arrivals."
+      ],
+      "acceptance_cases": [
+        "Turn2 fullA; turn3 noA.",
+        "Unionregional limits/controlledcapital/FI reductions; Confederatestate oneSP pereligible state.",
+        "Closedzone noeligibleport losesreal2SW; no extra fort/portcapture bonusSP."
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Strategic movement",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "10.21-10.24"
+      ],
+      "required_contract": [
+        "Move only eligible supplied infantry over actualallowed paths and realremaining15/7 capacity.",
+        "No general/cavalry move; Armyreceipt exception may mix modes/neutralLOC as permitted."
+      ],
+      "state_fields": [
+        "strategic_capacity_used",
+        "moved_infantry_ids",
+        "donors",
+        "paths",
+        "destination_deficits"
+      ],
+      "observed_evidence": [
+        "Paper reinforcement procedure and named FortMonroe5SP transfer; no general strategic executor."
+      ],
+      "acceptance_cases": [
+        "Union15 andCSA7 caps; no re-donation/recount of movedSP underbotpolicy.",
+        "Neutralrail barred normally, Armyreceipt exception separate.",
+        "Friendlyporttransfer cannot runenemyfortguns; B&O special usage."
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Blind general arrivals and return track",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "10.61-10.64",
+        "5.54",
+        "7.63"
+      ],
+      "required_contract": [
+        "Choose destination before identity, keep face down, reveal both sides after allplacements.",
+        "Handle separate eligible regular/cavalry pools and actualreturn timing; cavalryformation consumes realinfantry."
+      ],
+      "state_fields": [
+        "general_pools",
+        "face_down_arrivals",
+        "designated_first",
+        "general_return_track",
+        "cavalry_brigades"
+      ],
+      "observed_evidence": [
+        "state.py now provides audited-cohort configuration, destination-beforeblinddraw, face-downidentityredaction, simultaneousreveal, firstleaderlesscommander and realcavalrySPconversion for providedeligiblepools.",
+        "Actualturn-by-turn generalarrival/returncohort generation, derivedLOC/leaderlesspriorityset and fullphaseintegration remain external."
+      ],
+      "acceptance_cases": [
+        "No postreveal ratings-based destination choice.",
+        "MandatoryleaderlessArmy first and firstdesignatedcommander, nothighestP.",
+        "CSA cavalry returnthree turns; ordinaryreturnedgeneral nextturn."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "state.py now provides audited-cohort configuration, destination-beforeblinddraw, face-downidentityredaction, simultaneousreveal, firstleaderlesscommander and realcavalrySPconversion for providedeligiblepools.",
+        "remaining_scope": "Actualturn-by-turn generalarrival/returncohort generation, derivedLOC/leaderlesspriorityset and fullphaseintegration remain external."
+      }
+    },
+    {
+      "id": "E01",
+      "name": "All real event effects and choices",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "4.21-4.26",
+        "Actual Strategy card faces1-130"
+      ],
+      "required_contract": [
+        "Implement each condition, eligiblefaction/window, target choice/quantity, effect, removal/replacement and actualrules exceptions.",
+        "Unsupported relevant event/action must halt or be externallyadjudicated; never silently excluded frompolicy toforcecompletion."
+      ],
+      "state_fields": [
+        "event_registry",
+        "event_conditions",
+        "target_choices",
+        "effects",
+        "disposition"
+      ],
+      "observed_evidence": [
+        "events.py and event_coverage.json now identify27 completeeffectbuilders,5 partialbuilders and98 blockedcardidentities; eventeffect preparation/authorization tests are in current79-test suite.",
+        "An effectbuilder is not a completeexecutedcardaction. Event conditions/choices/normalphase authorization, movement/battle/SP/PC effects and atomicdrivercommit still require their contracts."
+      ],
+      "acceptance_cases": [
+        "EnemyOC doesnottrigger its event.",
+        "Blindrandomhand removal cannot inspecthumanidentities; actualSpecialdiscard trigger follows.",
+        "No extraSP viafixedquantity/eventsource transfer; flags andconsumableweapons conserved."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "events.py and event_coverage.json now identify27 completeeffectbuilders,5 partialbuilders and98 blockedcardidentities; eventeffect preparation/authorization tests are in current79-test suite.",
+        "remaining_scope": "An effectbuilder is not a completeexecutedcardaction. Event conditions/choices/normalphase authorization, movement/battle/SP/PC effects and atomicdrivercommit still require their contracts."
+      }
+    },
+    {
+      "id": "E02",
+      "name": "Special cards and mandatory timing",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "4.4",
+        "4.41-4.42",
+        "Actual cards14/81/82"
+      ],
+      "required_contract": [
+        "Derive EP/FI eligibility and mandatoryfirst/latehand rules from actualstate/hand; resolve requiredconsequences and reshuffle.",
+        "UnionRedRiver actualOCconsequence cannot be voluntarilydiscarded."
+      ],
+      "state_fields": [
+        "ep_qualified",
+        "ep_active",
+        "foreign_intervention",
+        "mandatory_event_ids",
+        "special_eligible",
+        "reshuffle_flag"
+      ],
+      "observed_evidence": [
+        "TurnDriver now derivesprovidedwhile-heldEPqualification and actualCSA_SW>=110FI condition, first/latehand gates, mandatoryOC/discardrestrictions and reshuffle. EP/FI/RedRiveractualeffect execution remains blocked whenunresolved."
+      ],
+      "acceptance_cases": [
+        "EP firsteligible ownround, medium/large battle prerequisite whileheld.",
+        "FI qualifiedEC atlegalchoice/latehand window, EPprecedence and noordinarydiscard.",
+        "RandomSpecialdiscard and laterdraw/deckreshuffle genuinecardzones."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    },
+    {
+      "id": "E03",
+      "name": "Campaign/concentration identity and action budgets",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "4.5",
+        "Actual Campaign cards83-88/99/121",
+        "6.15"
+      ],
+      "required_contract": [
+        "Spend actualevent once; resolve distinct legal activations completely, recomputing after responses.",
+        "Track actualSP/general/Army identities includingcancelledactivations and futurepickups."
+      ],
+      "state_fields": [
+        "campaign_remaining",
+        "used_component_ids",
+        "cancelled_components",
+        "naval_activations",
+        "concentration_path"
+      ],
+      "observed_evidence": [
+        "policy.py campaign_error validates supplied component IDs/counts.",
+        "Pass07 source-audited oneCampaignplay, not general eventresolver."
+      ],
+      "acceptance_cases": [
+        "Minor2/Major3 no componentreuse, cancellation staysused.",
+        "One ordinarynaval activation orspecialArmyshipmove consumingall.",
+        "Concentration actualsource/route/card exceptions and casualty rules."
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Capital displacement and replacement",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "3.41",
+        "11.2",
+        "12.6"
+      ],
+      "required_contract": [
+        "Remove capital onactualentry/winningbattle; immediateflightSW, officialreplacementstep and extraeligible-site penalty.",
+        "No voluntaryrelocation and noOCPC when capitalcapturedthisturn."
+      ],
+      "state_fields": [
+        "capital_space",
+        "capital_in_flight",
+        "captured_this_turn",
+        "replacement_choices",
+        "sw_transactions"
+      ],
+      "observed_evidence": [
+        "phases.py now passes thecapital segment only whenbothactualcapitals remainfriendly/unoccupied; missing/displaced/violatedcapitalexplicitlyblocks.",
+        "Actualflight/replacementchoice, extra-sitepenalties and source-awareentry/battle effects remainunimplemented; no relocationdecision is fabricated."
+      ],
+      "acceptance_cases": [
+        "Combatloss doesnotforceuncapturedcapitalflight.",
+        "Safelegal replacementwithallofficialrestrictions; nonpreferred legal site stillcharges actualpenalty."
+      ],
+      "bounded_acceptance": {
+        "accepted_scope": "phases.py now passes thecapital segment only whenbothactualcapitals remainfriendly/unoccupied; missing/displaced/violatedcapitalexplicitlyblocks.",
+        "remaining_scope": "Actualflight/replacementchoice, extra-sitepenalties and source-awareentry/battle effects remainunimplemented; no relocationdecision is fabricated.",
+        "review": "research/simulation_supply_phase_review.md"
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Sequential infantry PC and resource/fort effects",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "3.42step1",
+        "5.26",
+        "6.84",
+        "11.1",
+        "11.3",
+        "12.2",
+        "12.11"
+      ],
+      "required_contract": [
+        "Apply occupationconversion onlywith actualeligibleinfantry+LOC; sequentialconversions mayextendLOC.",
+        "Apply Armyconversion timing, resourceone-time destruction, coastalfort/weaponcontrol and immediateowedSW."
+      ],
+      "state_fields": [
+        "pc",
+        "destroyed_resources",
+        "fort_control",
+        "conversion_order",
+        "sw_transactions"
+      ],
+      "observed_evidence": [
+        "phases.py now performs dynamicinfantryPC fixedpoint aftermeaningfulcavalryenemyPCremovals, realone-time resource/fort SW, emptyassociatedcoastalfort flips andunknown-dependency atomicrollback. Actualmapcav\u2192inf andinfantrychain plusNashville5/Fisher1fixtures pass.",
+        "Fullphaseinterleavings, priorfortbattlecleanup, allresourceprofilemetadata and nextstate/Mississippi step remain external orseparatelyunaccepted. Broadcomplete-phaseclaim is not made."
+      ],
+      "acceptance_cases": [
+        "Cavalry doesnotplacePC/resource destroy; canremoveenemyPC atcorrectphase.",
+        "No repeatedresourceaward after recapture.",
+        "OrdinaryEC cannotcapturecoastalfort/resource except actualspecific exceptions."
+      ],
+      "bounded_acceptance": {
+        "accepted_scope": "phases.py now performs dynamicinfantryPC fixedpoint aftermeaningfulcavalryenemyPCremovals, realone-time resource/fort SW, emptyassociatedcoastalfort flips andunknown-dependency atomicrollback. Actualmapcav\u2192inf andinfantrychain plusNashville5/Fisher1fixtures pass.",
+        "remaining_scope": "Fullphaseinterleavings, priorfortbattlecleanup, allresourceprofilemetadata and nextstate/Mississippi step remain external orseparatelyunaccepted. Broadcomplete-phaseclaim is not made.",
+        "review": "research/simulation_supply_phase_review.md"
+      }
+    },
+    {
+      "id": "P04",
+      "name": "State control and full political steps",
+      "status": "blocked",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "3.42steps1-3",
+        "8.43",
+        "12.1",
+        "12.8-12.9"
+      ],
+      "required_contract": [
+        "Compute border/Confederate control with realtable/ports/resources andfirst-control history.",
+        "Order mandatorypoliticaleffects byactualstep, Mississippi once, Fallweariness/guilt and EPeffects."
+      ],
+      "state_fields": [
+        "state_control",
+        "first_border_control",
+        "state_counts",
+        "mississippi_bonus",
+        "political_step"
+      ],
+      "observed_evidence": [
+        "ExistingrestrictedSpringprovider modelsWV/KY thresholdonly and omitsgeneralfullstate/phasecases.",
+        "Newstate_control.py author moduleexists butisunderseparateindependentreview. Noacceptanceorstatuspromotion fromfileexistence inthissnapshot."
+      ],
+      "acceptance_cases": [
+        "BorderMO7/KY7/WV4 thresholds.",
+        "Confederatestates requireallresourcesdestroyed andrunnerportsclosed aswellasspacecount.",
+        "VAvalleyspaces weighted2; borderconvertedCSA laterUnion changesSW/history."
+      ]
+    },
+    {
+      "id": "W01",
+      "name": "Ordinary SW arithmetic component",
+      "status": "implemented",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "12.2-12.7",
+        "12.11"
+      ],
+      "required_contract": [
+        "Apply realbasegain/loss and directionbonus; nochange onzero; nofalseclamp.",
+        "This component doesnotcreateowedtransactions ordecidevictorytiming."
+      ],
+      "state_fields": [
+        "sw_value",
+        "sw_direction",
+        "base_delta"
+      ],
+      "observed_evidence": [
+        "src/phase_math.py StrategicWill/apply_gain/apply_loss and finiteordering probes."
+      ],
+      "acceptance_cases": [
+        "98minus +1 ->101plus;100plus -1 ->96minus.",
+        "DestroyedArmylargewin penaltybeforegain; exemptspecialadjustments bypassordinaryfortune."
+      ]
+    },
+    {
+      "id": "W02",
+      "name": "SW transaction ordering and actual checkpoints",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "3.42",
+        "12.4",
+        "17.21"
+      ],
+      "required_contract": [
+        "GenerateowedSW fromcurrentgameevents, chooseonlylegallyinterchangeableorders and carryknownlatermandatoryeffects torealcheckpoints.",
+        "Stopat actualterminalcheckpoint anddo notallowlaterphaseeffectto undoending."
+      ],
+      "state_fields": [
+        "owed_sw",
+        "step_group",
+        "mandatory_tail",
+        "victory_checkpoints"
+      ],
+      "observed_evidence": [
+        "Strictterminalclaimvalidation and supplied-positioncheckpoint predicates now exist; actualowedtransactions/fullpoliticalstep generators remain absent.",
+        "BoundedPC-step andFallweariness/guilt adapters nowapplyreal12.4 directionchanges andactual17.21 completed-step stop; state-control/Mississippi andallterminal integrations remainseparatepartial/blocked work."
+      ],
+      "acceptance_cases": [
+        "KnownFallweariness changesbestlegal same-step order.",
+        "CSA0 atendPCstep terminatesbeforelatersteps.",
+        "BothSW0samephase actualUnioncampaignprecedence; donotinventearlycheck."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    },
+    {
+      "id": "V01",
+      "name": "1861 terminal adjudication",
+      "status": "partial",
+      "required_for": [
+        "1861"
+      ],
+      "official_sections": [
+        "13.2",
+        "3.6",
+        "17.2 references"
+      ],
+      "required_contract": [
+        "Evaluate theactualFall1861 endpoint afterrequiredphases with strictthresholds and bordercontrol.",
+        "Neithercondition true islegaldraw; simultaneousscenario winconditions remainexplicitunresolvedbranch."
+      ],
+      "state_fields": [
+        "scenario",
+        "turn",
+        "terminal_phase",
+        "union_condition",
+        "confederate_condition",
+        "winner",
+        "draw_reason"
+      ],
+      "observed_evidence": [
+        "victory.py score_1861 and state.py validate_terminal implement supplied-position strict13.2 thresholds, actualturn3turn_endguard and simultaneous-conditionblock. Eight sourcevictorytests and independentboundaryassertions pass.",
+        "The actualprecedinggame, fullendphase and allrelevantboard-derivedcontrol conditions have not been executed orindependentlyaccepted."
+      ],
+      "acceptance_cases": [
+        "UnionMO+KY+WV orCSA_SW<80; CSAMO+KY orUSA_SW<85.",
+        "ExactCSA80/USA85 doesnotcrossstrictSWthreshold.",
+        "Bothtrue ->unresolved_ruling abortunlessverifiedsource/profile sensitivity, notinventedwinner."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "victory.py score_1861 and state.py validate_terminal implement supplied-position strict13.2 thresholds, actualturn3turn_endguard and simultaneous-conditionblock. Eight sourcevictorytests and independentboundaryassertions pass.",
+        "remaining_scope": "The actualprecedinggame, fullendphase and allrelevantboard-derivedcontrol conditions have not been executed orindependentlyaccepted."
+      }
+    },
+    {
+      "id": "V02",
+      "name": "Campaign automatic and final victory",
+      "status": "partial",
+      "required_for": [
+        "campaign"
+      ],
+      "official_sections": [
+        "17.1-17.3"
+      ],
+      "required_contract": [
+        "ApplyactualautomaticSW/resource/portconditions atspecifiedtime, includingFall1864 test.",
+        "AtSpring1865 adjudicate tenstates, originalUnion/Union-firstborder cancellation andfull25SW-equivalents."
+      ],
+      "state_fields": [
+        "turn",
+        "sw",
+        "resource_status",
+        "runner_status",
+        "controlled_states",
+        "first_border_control",
+        "winner"
+      ],
+      "observed_evidence": [
+        "victory.py supplies17.21/17.22 checkpoint predicates and17.3 arithmetic with positivefull25SW-equivalents; tests coverzero, strict2x, Fall1864 andcancellations. state.py strictlyacceptsonlyimplemented17.21Campaignterminalclaims.",
+        "Fullresource/port/statecontrol derivation, latergeneralarrivals, wholeCampaignflow andWorldState17.22/17.3 terminalintegration remain blocked."
+      ],
+      "acceptance_cases": [
+        "CSA_SW0; ratioCSA>2*USA (equalitynotwin); Fall1864USA49v50.",
+        "AllresourcesdestroyedANDallportsclosed.",
+        "Final9states+positiveSW25 yields10 beforecancellations; CSA-firstborderexcludedfromspecificdenial."
+      ],
+      "bounded_acceptance": {
+        "reviewed": "Independent core review plus source-author unit tests",
+        "accepted_scope": "victory.py supplies17.21/17.22 checkpoint predicates and17.3 arithmetic with positivefull25SW-equivalents; tests coverzero, strict2x, Fall1864 andcancellations. state.py strictlyacceptsonlyimplemented17.21Campaignterminalclaims.",
+        "remaining_scope": "Fullresource/port/statecontrol derivation, latergeneralarrivals, wholeCampaignflow andWorldState17.22/17.3 terminalintegration remain blocked."
+      }
+    },
+    {
+      "id": "Q01",
+      "name": "Faithful paperbot candidate generation",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "A House Divided main3-8",
+        "FORCE A-I",
+        "event selector routines"
+      ],
+      "required_contract": [
+        "Derivepriority/emergencycertificates, firsteligiblepurposes/targets, boundedformations/routes/packages and paymentfrompublicstate+ownhand.",
+        "Missingrelevanthigherprioritycandidate cannot be treatedasillegal justtopermit a supportedfallback."
+      ],
+      "state_fields": [
+        "public_view",
+        "own_hand",
+        "objective",
+        "dispatch",
+        "candidates",
+        "rejection_reasons"
+      ],
+      "observed_evidence": [
+        "runner.start_attempt now usesactualsetup/deal and forceddefaultinitiative whenCSAhasnoCampaign, thenstops at fulllegalcandidategeneration (orinitiativepolicy). It doesnotreuse restrictedmenutoemitgames."
+      ],
+      "acceptance_cases": [
+        "Everyselectedactionreproducespaperpurpose/target/formation/paymentrules.",
+        "Usefuleligibleeventbeforediscard; forcedrules overridevoluntarygates.",
+        "Unknownforcedresult notcertifiedwin; objectivecountsnormalplaysnotresponses/submoves."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    },
+    {
+      "id": "Q02",
+      "name": "Information boundary and purposeful opposing policies",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "A House Divided main2",
+        "Actual human rules hiddenhands"
+      ],
+      "required_contract": [
+        "Decisioninputs redactopponentidentities/deckorder/blindgeneralidentities untillegalreveal.",
+        "Comparebotversusbot anddistinctpurposefullegal opponents;labelpolicies asheuristics."
+      ],
+      "state_fields": [
+        "own_hand",
+        "opponent_card_count",
+        "public_history",
+        "private_rng",
+        "blind_pools",
+        "opponent_policy"
+      ],
+      "observed_evidence": [
+        "WorldState.public_view now redactsopponenthand, futuredeck/RNG/logs and nestedface-downgeneral/Army/cavalry/poolreferences. Independentpairedprivate-statechange keepspolicyviewidentical. Purposefulfullgameopponentpolicies remain unavailable."
+      ],
+      "acceptance_cases": [
+        "Samepublicposition/handcount withdifferenthiddenidentities givesidenticaldecision.",
+        "IndependentRNG streams; logprivatehands forreproduction butneverinputtheiridentities toopponentdecision.",
+        "Baselinebordercontrol, naval/resourcepressure, capitaldefense/adaptivecounterplay andCSA survival/SWpressure."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    },
+    {
+      "id": "Q03",
+      "name": "Replayable fullgame log and invariants",
+      "status": "partial",
+      "required_for": [
+        "1861",
+        "campaign"
+      ],
+      "official_sections": [
+        "All state transitions",
+        "Simulation evidence protocol"
+      ],
+      "required_contract": [
+        "Logsetup/seeds/version/hash/private-statezones, everyoffered/selected action, legalRNGroll, card payment, before/afterhash andreason.",
+        "Checkresource/card/general/Army/control invariants aftereachatomictransaction; deterministicreplaymustmatchterminalresult."
+      ],
+      "state_fields": [
+        "attempt_id",
+        "seed",
+        "source_hashes",
+        "action_log",
+        "rng_log",
+        "state_hashes",
+        "invariants",
+        "termination"
+      ],
+      "observed_evidence": [
+        "WorldState JSON/RNG roundtrip, atomictransaction rollback and runner hash-chainedjournal exist; 79integratedsimulationcomponenttests and17independentkerneltests pass. Currentseededrecords are incompleteattempts, with normalplays0, not games."
+      ],
+      "acceptance_cases": [
+        "NegativeSP, duplicatedcard/component, phantomresource orwrongturn advance ->engine_error.",
+        "Replayfromsavedfullstate includingRNG exactlymatchescontinuation.",
+        "Noexternalunknownchoice silentlysupplied withouttaggingadjudicator/authority."
+      ],
+      "bounded_acceptance": {
+        "status": "component evidence reviewed",
+        "limits": "Broad required_contract remains partially implemented; no complete-game promotion."
+      }
+    }
+  ],
+  "completion_gates": {
+    "infrastructure": [
+      "Whole startingposition matches officialsetup.",
+      "ActualStrategydeck/normalhands/phases and seededstate replay are executable and audited.",
+      "Unsupportedstate/choice/rule returns structured abort withcheckpoint instead of freepass orsilent approximation."
+    ],
+    "single_audited_complete_1861_scenario": [
+      "Startofficial1861 setup andactuallyexecute allrequiredSpring/Summer/Fall actions/phases untilactualearlytermination orFall1861terminalcheckpoint.",
+      "Everyencounteredrule andeveryrelevantcandidatepriority/response isimplemented orindependentlysource-adjudicated andexplicitlylogged.",
+      "Noomittedmandatorycard,effect,reinforcement,LOC/retreatloss orvictorycheckpoint.",
+      "Terminalresult isindependentlychecked fromfullstate andtrace, includingstrictthresholds anddraw/simultaneousconditions.",
+      "Externaladjudicationclassifiesrecord asadjudicatedgame, notunattendedsimulation."
+    ],
+    "unattended_complete_simulation": [
+      "Allencountereddependencies supported withoutmanualintervention.",
+      "Faithfulpaperbot candidategeneration; unimplementedrelevantoptionsdonotvanish.",
+      "Noengineerror,unsupportedrule,resource-limitstop orunresolvedruling masquerades aswin/loss/draw.",
+      "Deterministicreplayandterminalindependentaudit pass."
+    ],
+    "campaign": [
+      "Extendnormalyear/season/generals/card state throughSpring1865 oractualautomaticend.",
+      "IncludeFall1864USA<50, realresource/runnerending, finalstatecancellations andSW-equivalentstates."
+    ],
+    "win_rate_reporting": [
+      "Recordallattemptedseed IDs beforeoutcomes; do notpickseedsthatavoidunsupportedcards/actions.",
+      "Reportattempts,completed,wins,losses,legaldraws andeveryabortcategory for eachpolicy/faction/scenario/version.",
+      "Completed-game percentageswithabortsshownareconditional oncompletion andmustnotbeadvertisedasgeneralstrength.",
+      "Useindependentconfirmationseeds afterchanges; reportconfidenceintervals andactualsample size.",
+      "Bot-vs-bot orheuristic-opponentrates do notpredict humanchallenge.",
+      "Do notcountturns,CRTdiepairs,unitassertions,fixturecases orabortedstarts ascompletedgames."
+    ]
+  },
+  "termination_classification": [
+    {
+      "code": "victory",
+      "complete": true,
+      "meaning": "An actual official terminal win condition at its permitted checkpoint, with all prior mandatory effects resolved."
+    },
+    {
+      "code": "legal_draw",
+      "complete": true,
+      "meaning": "Scenario13.2 actual final endpoint with neither side condition true; not a timeout, engine failure or simultaneous-condition guess."
+    },
+    {
+      "code": "unsupported_required_rule",
+      "complete": false,
+      "meaning": "An encountered mandatory effect or relevant selectable action/response requires unimplemented rule logic. Save exact card/state/decision; do not discard or downgrade it silently."
+    },
+    {
+      "code": "unverified_map_or_legality",
+      "complete": false,
+      "meaning": "A route, crossing, LOC, battle participant or policy-relevant legality branch is unknown. Unknown must not be treated as false to select a convenient alternative."
+    },
+    {
+      "code": "unresolved_ruling",
+      "complete": false,
+      "meaning": "A material source ambiguity is reached without declared supported interpretation; e.g. both13.2 scenario win conditions. Sensitivity runs need separate profile labels."
+    },
+    {
+      "code": "policy_undefined",
+      "complete": false,
+      "meaning": "No prescribed meaningful action/payment/choice can be derived while real cards/options require action; not an invented pass."
+    },
+    {
+      "code": "engine_error",
+      "complete": false,
+      "meaning": "Invariant breach, illegal transition, inconsistent card/resource identity, replay mismatch or unexpected exception; retain failure and seed."
+    },
+    {
+      "code": "resource_limit",
+      "complete": false,
+      "meaning": "Time, memory or ply limit reached before official ending; classify truncated and preserve checkpoint."
+    }
+  ],
+  "baseline_result": {
+    "completed_games": 0,
+    "full_campaigns": 0,
+    "physical_playtests": 0,
+    "win_rates": null,
+    "reason": "Current accepted implementation has only component/fixture executors and externallegalcandidate ranking."
+  },
+  "next_acceptance_sequence": [
+    "Acceptwhole-state/carddriver againstsetup andofficialturnschedule.",
+    "Mergeverifiedmap withunresolvedcrossings preserved; implementderivedLOC/navalcontrol beforeassumingendpointsupply.",
+    "Executean honestseededattempt untilfirstactualunsupporteddecision; retainstructuredabort andnextrequiredcontract.",
+    "Integrategeneralaction/event/reinforcement/response/phaseexecutors; achieveoneindependentlyauditedcomplete1861scenario.",
+    "Runpilotseedmatrixandpurposefulopponents; onlythenexpandcampaignandpublishboundedwin-rateevidence."
+  ],
+  "status_counts": {
+    "implemented": 4,
+    "partial": 22,
+    "blocked": 7
+  },
+  "readiness": {
+    "all_critical_systems_accepted": false,
+    "may_run_until_first_blocker": true,
+    "unattended_fullgame_ready": false,
+    "published_win_rate_ready": false
+  },
+  "review_history": [
+    {
+      "audit_id": "simulation_coverage_audit_v1",
+      "status_counts": {
+        "implemented": 4,
+        "partial": 9,
+        "blocked": 20
+      },
+      "retained_manifest": "evidence/simulation/coverage_audit_baseline_manifest.json"
+    },
+    {
+      "audit_id": "simulation_coverage_audit_v2",
+      "status_counts": {
+        "implemented": 4,
+        "partial": 18,
+        "blocked": 11
+      },
+      "scope": "Tested boundedfoundation accepted; broadsystems remainpartial/blocked."
+    },
+    {
+      "audit_id": "simulation_coverage_audit_v3_supply_phase",
+      "status_counts": {
+        "implemented": 4,
+        "partial": 22,
+        "blocked": 7
+      },
+      "previous_manifest": "evidence/simulation/coverage_audit_pre_supply_manifest.json",
+      "scope": "Positive-onlysupply andboundedPC/attrition accepted; P04reviewpending, nofullgames"
+    }
+  ],
+  "runner_classification_mapping": {
+    "note": "Conceptualtaxonomy in termination_classification is more detailed than the current runner aggregate enum; preservehalt.subsystem and normalizeoutcomes beforecounting. This doesnotclaim unreachedbranches areimplemented.",
+    "victory": "completed_game withwinnerUSA/CSA andindependentacceptedfulltrace",
+    "legal_draw": "completed_game withwinnerNone andactual13.2draw; WorldState terminalwinnerDRAW needsnormalization",
+    "unsupported_required_rule": "unsupported_rule plusactualsubsystem",
+    "unverified_map_or_legality": "unsupported_rule plusmap/legalitysubsystem",
+    "policy_undefined": "unsupported_rule pluspolicysubsystem",
+    "unresolved_ruling": "source_ambiguity",
+    "engine_error": "engine_error orillegal_transition, withfailure retained",
+    "resource_limit": "truncated"
+  },
+  "acceptance_snapshot": {
+    "integrated_component_tests": 79,
+    "independent_kernel_tests": 17,
+    "complete_games": 0,
+    "full_campaigns": 0,
+    "physical_trials": 0,
+    "note": "Countsaretestmethods, not simulatedgames. Seventeenindependenttestsinclude16passingkernelboundariespluscorrected5.24excess-SPcontrol.",
+    "historic_kernel_basis": {
+      "receipt": "evidence/simulation/core_review_results.json",
+      "tests": 17,
+      "note": "Retainedhistoricalcore sourcehashes; newWorldState borderhistoryfields are notsilentlyrestamped."
+    },
+    "supply_phase_author_tests": 49,
+    "independent_supply_phase_tests": 17,
+    "scope": "Componentacceptanceonly; noactualcompletegame/turn asserted."
+  }
+}

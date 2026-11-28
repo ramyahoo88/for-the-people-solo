@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:38:56.626885+00:00",
+  "status": "design_proposal_only_not_adopted",
+  "baseline_choice": "USA_003",
+  "public_view_hash": "3c08f78fcda994a00d9364815e6d2c41b0c62b3a90154f71f0431758fa52bd90",
+  "public_force": "Beauregard3infManassas",
+  "counterstroke_route": [
+    "Manassas",
+    "Strasburg",
+    "Franklin, WV",
+    "Lewisburg",
+    "Charleston, WV"
+  ],
+  "edge_ids": [
+    "east:0021",
+    "east:0095",
+    "east:0098",
+    "east:0103"
+  ],
+  "ordinary_range": 8,
+  "required_ops": 2,
+  "counterstroke_condition": "If legally activated on an ordinary card. No opposing held identity or future card is known or assumed.",
+  "battle": {
+    "attacker_sp": 3,
+    "defender_sp": 1,
+    "drm": [
+      3,
+      0
+    ],
+    "capture_pairs": 36,
+    "attacker_alive_pairs": 36,
+    "formal_battle_wins": 21,
+    "reason": "No fort/general and7.33eliminated-defender occupation; CRTvictoryaloneisnottherequiredoutcome"
+  },
+  "positive_supply": {
+    "attacker": {
+      "status": "supplied",
+      "path": [
+        "Lewisburg",
+        "Franklin, WV",
+        "Staunton",
+        "Charlottesville",
+        "Gordonsville",
+        "Hanover",
+        "Richmond"
+      ],
+      "source": "Richmond",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Richmond",
+            "Drewys Bluff",
+            "Suffolk",
+            "Weldon",
+            "Goldsboro",
+            "Fayetteville, NC"
+          ],
+          "links": [
+            {
+              "from": "Richmond",
+              "to": "Drewys Bluff",
+              "source_record_id": "east:0117",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Drewys Bluff",
+              "to": "Suffolk",
+              "source_record_id": "east:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Suffolk",
+              "to": "Weldon",
+              "source_record_id": "east:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Weldon",
+              "to": "Goldsboro",
+              "source_record_id": "east:0050",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Goldsboro",
+              "to": "Fayetteville, NC",
+              "source_record_id": "east:0126",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Lewisburg",
+            "to": "Franklin, WV",
+            "source_record_id": "east:0098",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Franklin, WV",
+            "to": "Staunton",
+            "source_record_id": "east:0096",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Staunton",
+            "to": "Charlottesville",
+            "source_record_id": "east:0025",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Charlottesville",
+            "to": "Gordonsville",
+            "source_record_id": "east:0024",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Gordonsville",
+            "to": "Hanover",
+            "source_record_id": "east:0039",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Hanover",
+            "to": "Richmond",
+            "source_record_id": "east:0036",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "defender": {
+      "status": "supplied",
+      "path": [
+        "Charleston, WV"
+      ],
+      "source": "Charleston, WV",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [],
+        "excluded_spaces": [
+          "Lewisburg"
+        ],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "actual_own_reply_remaining": [
+    35
+  ],
+  "cases": [
+    {
+      "case": "actualUSA003publiccounterstroke",
+      "reject_under_proposal": true,
+      "scope": "actualbaseline",
+      "inputs": {}
+    },
+    {
+      "case": "twoSPgarrison",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "defender_sp": 2,
+        "capture_pairs": 9
+      }
+    },
+    {
+      "case": "actualfortprotects",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "defender_fort": true,
+        "capture_pairs": 18
+      }
+    },
+    {
+      "case": "regularDef1allowslegalprebattleattempt",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "defender_general": true,
+        "escape": true
+      }
+    },
+    {
+      "case": "threeSPzerooffenseonly30capturepairs",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "capture_pairs": 30
+      }
+    },
+    {
+      "case": "twoSPoffense3stillcertaincapture",
+      "reject_under_proposal": true,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "capture_pairs": 36
+      }
+    },
+    {
+      "case": "farwestshortestpath12exceedsCorps8",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "reachable": false
+      }
+    },
+    {
+      "case": "actualriverenemyfortprohibitscrossing",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "reachable": false
+      }
+    },
+    {
+      "case": "opponentpublichandempty",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "enemy_cards": 0
+      }
+    },
+    {
+      "case": "ownactuallegalEmptyHaversacksretained",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "actual_held_reply": true
+      }
+    },
+    {
+      "case": "sameEmptyHaversacksspentcannotprotect",
+      "reject_under_proposal": true,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "actual_held_reply": false
+      }
+    },
+    {
+      "case": "certifiedimmediatevictoryexception",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "mandatory_or_emergency": true
+      }
+    },
+    {
+      "case": "certifieddefeatpreventionexception",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "mandatory_or_emergency": true
+      }
+    },
+    {
+      "case": "legallymandatorymovementexception",
+      "reject_under_proposal": false,
+      "scope": "constructedcontrol",
+      "inputs": {
+        "mandatory_or_emergency": true
+      }
+    },
+    {
+      "case": "ordinaryfieldstillunsafealthoughlightfailed",
+      "reject_under_proposal": true,
+      "scope": "constructedcontrol",
+      "inputs": {}
+    }
+  ],
+  "controls_passed": 15,
+  "far_path_lower_bound": [
+    "Fayetteville, AR",
+    "Springfield, MO",
+    "Rolla",
+    "St. Louis",
+    "Salem/Vandalia",
+    "Vincennes",
+    "Bloomington, IN",
+    "Vernon",
+    "Cincinnati",
+    "Washington, OH",
+    "Jackson, OH",
+    "Parkersburg",
+    "Charleston, WV"
+  ],
+  "proposed_wording": "For an ordinary voluntary unfortified, general-free one-SP endpoint or planned drop, reject when a public enemy force can reach it before the next own normal play by one legal ordinary activation and the actual conditional battle produces surviving enemy occupation in all36CRT pairs, unless a legal before-battle escape or a retained actual own reply prevents that result. Keep mandatory and immediate-victory/defeat-prevention exceptions. Do not inspect the opposing hand.",
+  "administration_limit": "Apply narrowly to one-SP unfortified general-free endpoints/drops; a simple small-battle prefilter can avoid many new tallies. Unknown reachability is not a proved certain counterstroke. This experiment does not validate a full reachability enumerator or every exception assessment.",
+  "no_adopted_paper_fix": true,
+  "no_player_rules_changed": true,
+  "completed_games": 0,
+  "limits": [
+    "Constructedpolicycounterexample/controlcatalogue,notgamesorwinrates",
+    "Generalpresence/controlflagsarenarrowpreconditionsratherthanauniversalbattle-safetytheorem",
+    "Actualbaselinechoiceisretained; anyadoptednewbotpolicyneedsa separatelyversionedcomparison"
+  ],
+  "source_hashes": {
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "evidence/pass13/operator_pilot/USA_003.json": "2cdb2baa77800dddfa0a701fd173a0d49c40784e15cc203809c92d69196fea31"
+  }
+}

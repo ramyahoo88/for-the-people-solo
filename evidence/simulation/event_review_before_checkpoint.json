@@ -1,0 +1,27 @@
+{
+  "scope": "Independent32-face numeric/event-driver review; scripted eight-card Strategy segment, not whole turn/game/campaign or strategic policy sample",
+  "components_only": false,
+  "tests_run": 13,
+  "failures": 1,
+  "errors": 0,
+  "results": "test_01_source_face_bytes (__main__.EventReview.test_01_source_face_bytes) ... ok\ntest_02_all_fixed_sw_cards_both_fortune_directions (__main__.EventReview.test_02_all_fixed_sw_cards_both_fortune_directions) ... ok\ntest_03_both_sided120_exact_effect (__main__.EventReview.test_03_both_sided120_exact_effect) ... ok\ntest_04_food_shortage_zero_does_not_invent_fortune (__main__.EventReview.test_04_food_shortage_zero_does_not_invent_fortune) ... ok\ntest_05_blockade_caps_floor_and_each_choice_branch (__main__.EventReview.test_05_blockade_caps_floor_and_each_choice_branch) ... ok\ntest_06_amphibious_track_is_distinct_from_final_drm_cap (__main__.EventReview.test_06_amphibious_track_is_distinct_from_final_drm_cap) ... ok\ntest_07_partial_and_unknown_branches_abort_without_mutation (__main__.EventReview.test_07_partial_and_unknown_branches_abort_without_mutation) ... ok\ntest_08_116_roll_is_deferred_and_all_six_faces_use_strict_greater (__main__.EventReview.test_08_116_roll_is_deferred_and_all_six_faces_use_strict_greater) ... ok\ntest_09_actual_eight_card_segment_save_restore_and_full_ledger (__main__.EventReview.test_09_actual_eight_card_segment_save_restore_and_full_ledger) ... ok\ntest_10_mandatory_and_hidden_rng_boundaries (__main__.EventReview.test_10_mandatory_and_hidden_rng_boundaries) ... ok\ntest_11_post_die_failure_rolls_back_ledger_and_rng (__main__.EventReview.test_11_post_die_failure_rolls_back_ledger_and_rng) ... ok\ntest_12_campaign_terminal_and_1861_nonterminal_are_separate (__main__.EventReview.test_12_campaign_terminal_and_1861_nonterminal_are_separate) ... FAIL\ntest_13_all_prepared_identity_disposition_and_coverage (__main__.EventReview.test_13_all_prepared_identity_disposition_and_coverage) ... ok\n\n======================================================================\nFAIL: test_12_campaign_terminal_and_1861_nonterminal_are_separate (__main__.EventReview.test_12_campaign_terminal_and_1861_nonterminal_are_separate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/b132ae4dc0a2/for-the-people/evidence/simulation/event_review_assertions.py\", line 155, in test_12_campaign_terminal_and_1861_nonterminal_are_separate\n    self.assertTrue(s.game_over);self.assertEqual(s.phase,'game_over');self.assertIsNone(s.current_side)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 13 tests in 0.653s\n\nFAILED (failures=1)\n",
+  "fixed_sw_pairs": 30,
+  "visually_reviewed_card_faces": 32,
+  "source_hashes": {
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/event_adapter.py": "c2b320c43958f231a6d4f19da92ee7c6c2007850711d66c52f7c1d0d4d5b6bed",
+    "src/simulation/state.py": "eec756b02a43340bfa32580d70dec3d532831f0560bdfa384b7cdd76b52ee62b",
+    "src/simulation/turns.py": "825c9b6f57dcaa9a71bc6f7c8e7753f6f4e7ad44f8185771cf4b3abe1c29fccb",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a"
+  },
+  "full_games": 0,
+  "limits": [
+    "Only27complete builders/5partial branches;98cards blocked",
+    "Actual suppliedmodulefaces, no full2024physicaldeck equivalence claim",
+    "No all-card movement/battle/phase engine or win rates",
+    "Controlled hands/sequence, not bot-selected Strategy deal",
+    "Components mode excludes only originalZIP bytecheck; it does not repeat a visual audit"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Two externally source-stipulated last-card end-phase positions; paired input classification across48Dispatches and4conditions, not games or automatic phase/candidate generation",
+  "paired_decisions": 192,
+  "certified_terminal_cases": 48,
+  "before_terminal_rescues": 15,
+  "after_terminal_rescues": 48,
+  "all_contracts_pass": true
+}

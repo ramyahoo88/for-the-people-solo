@@ -1,0 +1,19 @@
+# Passes14–15: actual Summer arrivals and adaptive Major Campaign
+
+This continues the original seed1 operator-driven pilot. It adds no independent sample, completed game, win rate, physical playtest, browser result or public release.
+
+The current711-method run passes (605simulation/106legacy). New Campaign methods cover real outer-card authority, sequential own-public/ledger requests, used infantry/general/Army protection, cancelled activations, pickups/drops/losses, ordinary naval authority, actual Division movement and explicit stopping. Mixed authored groups overlap the full suite and are not extra games or independent methods. Reports retain initial fixture errors, true tracker fixes and the metadata-only ordinary Division citation replay mismatch.
+
+Summer actually executes18USA and13CSA infantry arrivals, real strategic movement, blind placements, simultaneous general reveal, actual five-card hands and CSA initiative. Independent308contracts cover those nine phase/deal/initiative records. The legal Louisiana arrival tie deviation is retained, rather than correcting the played board after the fact.
+
+Actual84EC is then accepted with three live decisions, each after the preceding move resolves. A Corps carries6infantry/Burnside/Buell from Washington, drops1atWheeling and finishes5atGrafton. Cairo's distinct1infantry moves by Ohio naval route to Parkersburg. Harpers Ferry's untouched2infantry move by Division to Washington. One real card pays once; no extra SP, hand draw, normal action, Dispatch or clock tick. Nine distinct infantry/two generals, three slots and one naval move are used. All three new occupations retain CSA PCs and no SW is awarded.
+
+The independent review passes40source-plan and61actual-transition contracts, including exact live-view/ledger bindings and isolated receipt/state replay. The actual moves are unopposed; the trace does not exercise interrupts, battles, failed guns or losses. The rejected-interception explanation correction remains beside its original. Two review replays of the same card remain verification repetitions, not samples.
+
+The actual position after24accepted records is Summer1861, CSA to act: USA35infantry, CSA27infantry+1cavalrySP, both103(+)SW. Washington has11infantry and six generals. There are nine paid normal plays total and one completed Spring turn. **Complete scenarios, Campaign games and automated games remain zero; win rates are unavailable.** CSA005 is planned only at this checkpoint.
+
+The per-slot file/stdin process has one real terminal handshake and one same-prefix restart smoke check. It is an operator research interface, not the shipped HTML, an autonomous planner or a physical playtest. Full priority/route/force construction and remaining material rules branches still block unattended games. The original proposed one-SP counterattack guard remains unadopted.
+
+Player rules,48Dispatches,130event policies, seven PDFs and the offline draw/reference/bookkeeping HTML are unchanged. The supported profile remains2024core/all130card identities on the supplied2014map/faces; full2024physical parity is unverified. Optional general capabilities/cavalry replacements/Railroad Logistics/Ops Queue are off. Special Army naval movement is still a declared gap.
+
+The previous saved Spring650-test evidence is preserved in baseline_v14. A fresh isolated package verification now PASSES: actual711unitmethods, full artifact/component/replay checks without commercial originals. Candidate SHA256fad58b0108f6ff3476ff404f79a087de55f7ad52fbd56450b27a154fae84bee3 has974validated manifestfiles. All139source/data/script/test/docs/player files match that tested candidate. Final archive adds later receipts/status/checkpoint only. This is the same implementation/runtime in a separate tree, not a second engine. Replays do not establish independent strategy or balance. Keep the original module immutable and the overnight automation disabled.

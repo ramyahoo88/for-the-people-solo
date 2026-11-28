@@ -1,0 +1,47 @@
+{
+  "record": 1,
+  "failure": "First current-source replay mismatch, preserved before correction",
+  "before_hash_matches": true,
+  "diffs": [
+    {
+      "path": "receipt/details/plan/route/rule_sections/length",
+      "current": 9,
+      "saved": 8
+    },
+    {
+      "path": "receipt/details/plan/route/rule_sections/5",
+      "current": "6.82",
+      "saved": "8.11"
+    },
+    {
+      "path": "receipt/details/plan/route/rule_sections/6",
+      "current": "8.11",
+      "saved": "8.12"
+    },
+    {
+      "path": "receipt/details/plan/route/rule_sections/7",
+      "current": "8.12",
+      "saved": "10.23"
+    },
+    {
+      "path": "state/logs/11/effect_details/plan/route/rule_sections/length",
+      "current": 9,
+      "saved": 8
+    },
+    {
+      "path": "state/logs/11/effect_details/plan/route/rule_sections/5",
+      "current": "6.82",
+      "saved": "8.11"
+    },
+    {
+      "path": "state/logs/11/effect_details/plan/route/rule_sections/6",
+      "current": "8.11",
+      "saved": "8.12"
+    },
+    {
+      "path": "state/logs/11/effect_details/plan/route/rule_sections/7",
+      "current": "8.12",
+      "saved": "10.23"
+    }
+  ]
+}

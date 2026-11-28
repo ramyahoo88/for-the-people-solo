@@ -1,0 +1,92 @@
+{
+  "conditional_capture_pairs": {
+    "largest": 6,
+    "cheapest": 6,
+    "middle": 36
+  },
+  "comparisons": [
+    {
+      "gate": 18,
+      "old_shortlist": [
+        "largest",
+        "cheapest"
+      ],
+      "new_shortlist": [
+        "largest",
+        "middle"
+      ],
+      "old_qualifying": [],
+      "new_qualifying": [
+        "middle"
+      ]
+    },
+    {
+      "gate": 24,
+      "old_shortlist": [
+        "largest",
+        "cheapest"
+      ],
+      "new_shortlist": [
+        "largest",
+        "middle"
+      ],
+      "old_qualifying": [],
+      "new_qualifying": [
+        "middle"
+      ]
+    },
+    {
+      "gate": 27,
+      "old_shortlist": [
+        "largest",
+        "cheapest"
+      ],
+      "new_shortlist": [
+        "largest",
+        "middle"
+      ],
+      "old_qualifying": [],
+      "new_qualifying": [
+        "middle"
+      ]
+    }
+  ]
+}
+{
+  "regression_capture_pairs": {
+    "largest": 6,
+    "cheapest": 24,
+    "high_rating": 0
+  },
+  "comparisons": [
+    {
+      "gate": 18,
+      "baseline_qualifying": [
+        "cheapest"
+      ],
+      "always_replace_qualifying": [],
+      "failure_only_qualifying": [
+        "cheapest"
+      ],
+      "failure_only_examined": 2
+    },
+    {
+      "gate": 24,
+      "baseline_qualifying": [
+        "cheapest"
+      ],
+      "always_replace_qualifying": [],
+      "failure_only_qualifying": [
+        "cheapest"
+      ],
+      "failure_only_examined": 2
+    },
+    {
+      "gate": 27,
+      "baseline_qualifying": [],
+      "always_replace_qualifying": [],
+      "failure_only_qualifying": [],
+      "failure_only_examined": 3
+    }
+  ]
+}

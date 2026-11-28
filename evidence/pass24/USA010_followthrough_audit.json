@@ -1,0 +1,479 @@
+{
+  "audit": "USA010 observed actual49 paid Fisher control follow-through",
+  "recorded_utc": "2026-11-25T21:02:52.579110+00:00",
+  "verdict": "Accepted in own-public/played-receipt/static-source scope.",
+  "scope": "Only authorized own-USA after047/before049/after049, own frozen USA010 choice, played USA010 receipt and static primary/source evidence. No private state, journal, RNG, other hand or opposing unplayed plan read. No game query or unit-test rerun.",
+  "input_sha256": {
+    "evidence/pass23/public_USA_after047.json": "1ee8e5154acfd4b375035f7fb7b8ce1bbfdcf17daa0389c1b6bf34b024fffdb1",
+    "evidence/pass24/public_USA_before049.json": "3344bc1f8550778a5bc5c25c0bfa5e8b1c676d065e757ed211eede7397ab33a9",
+    "evidence/pass24/public_USA_after049.json": "9a43ed3ed1b82975dbf504e4fec8d4989c3afffc8275129fb0ba41256256d941",
+    "evidence/pass24/USA010_actual_receipt.json": "d272d322d985e8fea142cb56947ba2ffba65d4f2e8e7cb60c23a6273735a2e9f",
+    "evidence/pass13/operator_pilot/USA_010.json": "80130f9b15811daf1385a37b9162ca72fd9873216f58e10e049d98a12ad395e9"
+  },
+  "source_sha256": {
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba"
+  },
+  "original56_face_sha256": "767e2fb69c9863d9542f5c489bd41c0c396d595eecc13f55a350605d12ddf724",
+  "all_frozen_pass23_consumer_hashes_unchanged": true,
+  "public_hashes": {
+    "after047": "762685790847a2df328c84f1a8f0d9acfa5f657505ce0edfa0b2d5743188e31a",
+    "before049": "55650ee2860841362574a27f69194e5295b03048477d78d6a3f69947551bf96c",
+    "after049": "3713a646701fe44dd58503884ae2abb45397ffccdde2c1210486b205f179c23b"
+  },
+  "public_hashes_independently_recomputed": true,
+  "before49_choice_hash_matches": true,
+  "intervening_public_Army48_delta": {
+    "source": "own-USA after047\u2192before049 only",
+    "Richmond_army": {
+      "side": "CSA",
+      "space": "Richmond",
+      "commander": "Smith",
+      "subordinates": [
+        "Stuart",
+        "Van Dorn",
+        "Pemberton",
+        "Beauregard"
+      ],
+      "cavalry": [
+        "Stuart"
+      ],
+      "elite": 0
+    },
+    "CSA_SW_after047": {
+      "value": 103,
+      "direction": "+"
+    },
+    "CSA_SW_before049": {
+      "value": 98,
+      "direction": "-"
+    },
+    "USA_normal_unchanged": 1,
+    "Fisher_occupation_PC_and_Washington_stack_unchanged": true,
+    "public_changes": [
+      {
+        "path": "/armies/Army of Northern Virginia",
+        "after": {
+          "side": "CSA",
+          "space": "Richmond",
+          "commander": "Smith",
+          "subordinates": [
+            "Stuart",
+            "Van Dorn",
+            "Pemberton",
+            "Beauregard"
+          ],
+          "cavalry": [
+            "Stuart"
+          ],
+          "elite": 0
+        }
+      },
+      {
+        "path": "/current_side",
+        "before": "CSA",
+        "after": "USA"
+      },
+      {
+        "path": "/dispatch_discards",
+        "before": [
+          "USA-09",
+          "USA-18",
+          "USA-08",
+          "USA-03",
+          "USA-14",
+          "USA-04",
+          "USA-12",
+          "USA-07",
+          "USA-16"
+        ],
+        "after": [
+          "USA-09",
+          "USA-18",
+          "USA-08",
+          "USA-03",
+          "USA-14",
+          "USA-04",
+          "USA-12",
+          "USA-07",
+          "USA-16",
+          "USA-02"
+        ]
+      },
+      {
+        "path": "/dispatch_draw_count",
+        "before": 14,
+        "after": 13
+      },
+      {
+        "path": "/face_up_dispatch/goal",
+        "before": "Open a legal river or coastal approach that improves supply or denies reinforcement.",
+        "after": "Exploit an exposed objective using the actual battle prospects."
+      },
+      {
+        "path": "/face_up_dispatch/id",
+        "before": "USA-02",
+        "after": "USA-23"
+      },
+      {
+        "path": "/face_up_dispatch/normal_attack_wins_required",
+        "before": 24,
+        "after": 18
+      },
+      {
+        "path": "/face_up_dispatch/purposes",
+        "before": [
+          "NAVAL",
+          "SUPPORT",
+          "MANEUVER",
+          "POLITICS",
+          "ATTACK"
+        ],
+        "after": [
+          "ATTACK",
+          "CAMPAIGN",
+          "MANEUVER",
+          "POLITICS",
+          "SUPPORT"
+        ]
+      },
+      {
+        "path": "/face_up_dispatch/risk",
+        "before": "steady",
+        "after": "press"
+      },
+      {
+        "path": "/face_up_dispatch/theatres",
+        "before": [
+          "EAST",
+          "CENTER",
+          "WEST"
+        ],
+        "after": [
+          "WEST",
+          "EAST",
+          "CENTER"
+        ]
+      },
+      {
+        "path": "/face_up_dispatch/title",
+        "before": "River Gates",
+        "after": "A Decisive Opening"
+      },
+      {
+        "path": "/normal_round/CSA",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "path": "/opponent_card_count",
+        "before": 5,
+        "after": 4
+      },
+      {
+        "path": "/spaces/Richmond/army",
+        "before": null,
+        "after": "Army of Northern Virginia"
+      },
+      {
+        "path": "/strategy_discard",
+        "before": [
+          58,
+          17,
+          66,
+          61,
+          64,
+          16,
+          35,
+          98,
+          84,
+          50,
+          101,
+          63,
+          13,
+          115,
+          107,
+          4,
+          27,
+          49,
+          1,
+          99,
+          93
+        ],
+        "after": [
+          58,
+          17,
+          66,
+          61,
+          64,
+          16,
+          35,
+          98,
+          84,
+          50,
+          101,
+          63,
+          13,
+          115,
+          107,
+          4,
+          27,
+          49,
+          1,
+          99,
+          93,
+          76
+        ]
+      },
+      {
+        "path": "/strategy_round",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "path": "/sw/CSA/direction",
+        "before": "+",
+        "after": "-"
+      },
+      {
+        "path": "/sw/CSA/value",
+        "before": 103,
+        "after": 98
+      }
+    ],
+    "limitation": "This separates the observed intervening public Army48 state; it is not a re-audit of its private decision or RNG."
+  },
+  "actual_payment": {
+    "card": 56,
+    "use": "OC",
+    "ops": 1,
+    "PC_targets": [
+      "Fort Fisher"
+    ],
+    "card_paid_once_and_discarded": true,
+    "Hunley_event_not_played": true,
+    "replacement_draw": false,
+    "removal": false
+  },
+  "positive_LOC_before_conversion": {
+    "side": "USA",
+    "space": "Fort Fisher",
+    "result": {
+      "status": "supplied",
+      "path": [
+        "Fort Fisher"
+      ],
+      "source": "Fort Fisher",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "coastal_sea_source",
+          "rule": "6.11/6.61/8.2",
+          "basis": "Sea-facing coastal fort;6.11/6.61/8.2 and published pp7-8 occupied-Pulaski LOC witness"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "coastal_gate_consequence": {
+    "guard": "Fort Fisher",
+    "associated_port": "Wilmington, NC",
+    "Fisher_control_before": "CSA",
+    "Fisher_control_after": "USA",
+    "sea_pressure_witness_after": [
+      "@sea",
+      "Fort Fisher",
+      "Wilmington, NC"
+    ],
+    "Union_naval_entrance_past_Fisher": "Permitted only after this actual PC change under6.13/6.82, subject to ordinary future move legality. No move executed.",
+    "Wilmington_Blockade_Runner_status_after": "Closed by10.52 because its associated fort is nowUSA-controlled, regardless of another-resource LOC.",
+    "Wilmington_PC_itself": "Unchanged implicitCSA",
+    "basis": "Source/public-state inference from inspected original map association, network,6.13/6.61/6.62.4/6.82/10.52 and static resolver guards; no live/future query."
+  },
+  "SW_transactions": [
+    {
+      "side": "USA",
+      "base": 1,
+      "cause": "capture Fort Fisher",
+      "before": {
+        "value": 103,
+        "direction": "+"
+      },
+      "after": {
+        "value": 104,
+        "direction": "+"
+      }
+    },
+    {
+      "side": "CSA",
+      "base": -1,
+      "cause": "capture Fort Fisher",
+      "before": {
+        "value": 98,
+        "direction": "-"
+      },
+      "after": {
+        "value": 97,
+        "direction": "-"
+      }
+    }
+  ],
+  "fortune_additions": {
+    "USA": 0,
+    "CSA": 0,
+    "reason": "USA staysplus andCSA staysminus under12.4; the prior Army48 direction change is not applied again."
+  },
+  "public_changes_actual49": [
+    {
+      "path": "/current_side",
+      "before": "USA",
+      "after": "CSA"
+    },
+    {
+      "path": "/normal_round/USA",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "path": "/objectives/USA/plays_remaining",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "path": "/objectives/USA/target",
+      "before": "Fort Fisher",
+      "after": null
+    },
+    {
+      "path": "/own_hand",
+      "before": [
+        56,
+        125,
+        124,
+        30
+      ],
+      "after": [
+        125,
+        124,
+        30
+      ]
+    },
+    {
+      "path": "/spaces/Fort Fisher/pc",
+      "before": null,
+      "after": "USA"
+    },
+    {
+      "path": "/strategy_discard",
+      "before": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76
+      ],
+      "after": [
+        58,
+        17,
+        66,
+        61,
+        64,
+        16,
+        35,
+        98,
+        84,
+        50,
+        101,
+        63,
+        13,
+        115,
+        107,
+        4,
+        27,
+        49,
+        1,
+        99,
+        93,
+        76,
+        56
+      ]
+    },
+    {
+      "path": "/strategy_round",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "path": "/sw/CSA/value",
+      "before": 98,
+      "after": 97
+    },
+    {
+      "path": "/sw/USA/value",
+      "before": 103,
+      "after": 104
+    }
+  ],
+  "unchanged": [
+    "all infantry/generals/cavalry andArmy positions/command",
+    "NorthCarolina andall other statecontrol",
+    "all otherPCs includingWilmington",
+    "all resources/destroyed_resources",
+    "blockade/amphibious tracks",
+    "fort/Army/cavalry return tracks andavailable fort inventory",
+    "opponent publiccardcount andStrategy drawcount",
+    "own face-up Dispatch",
+    "game_overFalse/resultNone/strategyphase"
+  ],
+  "objective_after": {
+    "target": null,
+    "plays_remaining": 0
+  },
+  "normal_round_before": {
+    "USA": 1,
+    "CSA": 2
+  },
+  "normal_round_after": {
+    "USA": 2,
+    "CSA": 2
+  },
+  "two_paid_Union_plays": {
+    "landing": "Previously audited actual47:93EC,USA normal0\u21921, occupation withoutPC/SW",
+    "control": "Actual49:56OC1,USA normal1\u21922, exactlyonePC andcaptureSW",
+    "not_an_extra_play": "Objective1\u21920/cleared is part of the paid49 normal, not another card/action."
+  },
+  "no_reinforcement_or_ending_credit": true
+}

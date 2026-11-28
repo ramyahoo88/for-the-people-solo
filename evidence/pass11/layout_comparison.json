@@ -1,0 +1,69 @@
+{
+  "previous_book_sha256": "7c972c959adc4ad772ce49e2631c23bf0456ca11892dbffb3b5a846cff561480",
+  "current_book_sha256": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+  "before_pages": 19,
+  "after_pages": 19,
+  "changed_pages": [
+    {
+      "page": 11,
+      "diff_bbox_pixels": [
+        73,
+        628,
+        844,
+        1098
+      ],
+      "image": "tmp/pass11_layout/book_11.png"
+    },
+    {
+      "page": 12,
+      "diff_bbox_pixels": [
+        73,
+        75,
+        844,
+        1100
+      ],
+      "image": "tmp/pass11_layout/book_12.png"
+    },
+    {
+      "page": 13,
+      "diff_bbox_pixels": [
+        73,
+        75,
+        845,
+        1083
+      ],
+      "image": "tmp/pass11_layout/book_13.png"
+    },
+    {
+      "page": 14,
+      "diff_bbox_pixels": [
+        72,
+        75,
+        845,
+        1091
+      ],
+      "image": "tmp/pass11_layout/book_14.png"
+    },
+    {
+      "page": 15,
+      "diff_bbox_pixels": [
+        72,
+        76,
+        844,
+        1091
+      ],
+      "image": "tmp/pass11_layout/book_15.png"
+    },
+    {
+      "page": 16,
+      "diff_bbox_pixels": [
+        73,
+        75,
+        844,
+        787
+      ],
+      "image": "tmp/pass11_layout/book_16.png"
+    }
+  ],
+  "current_packet_sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498"
+}

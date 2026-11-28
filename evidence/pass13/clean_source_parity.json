@@ -1,0 +1,7 @@
+{
+  "candidate_archive_sha256": "e69567e7f5a32c4ee765c1bf1711a7737638399cffefd7f34bf67ea9546b33a6",
+  "source_data_script_test_player_files_compared": 128,
+  "differences": [],
+  "passed": true,
+  "scope": "Current files versus clean-tested packaged candidate; later receipts/checkpoint/status text excluded from code parity"
+}

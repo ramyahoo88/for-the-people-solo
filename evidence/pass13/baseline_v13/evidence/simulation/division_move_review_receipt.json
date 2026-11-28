@@ -1,0 +1,22 @@
+{
+  "scope": "Eight independent constructed actualWorldState/source-map Division tests; not complete historical games, all legal moves or a general interception policy",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "results": "test_1864_rail_completion_changes_bonus_without_erasing_road (__main__.DivisionReview.test_1864_rail_completion_changes_bonus_without_erasing_road) ... ok\ntest_5_42_neutral_vs_friendly_border_and_original_Union_exception (__main__.DivisionReview.test_5_42_neutral_vs_friendly_border_and_original_Union_exception) ... ok\ntest_6_26_parallel_Cairo_Paducah_roads_check_the_actual_bar (__main__.DivisionReview.test_6_26_parallel_Cairo_Paducah_roads_check_the_actual_bar) ... ok\ntest_B_O_and_Northeast_Alabama_are_not_ordinary_Division_shortcuts (__main__.DivisionReview.test_B_O_and_Northeast_Alabama_are_not_ordinary_Division_shortcuts) ... ok\ntest_entire_friendly_rail_seven_not_eight_and_origin_must_be_friendly (__main__.DivisionReview.test_entire_friendly_rail_seven_not_eight_and_origin_must_be_friendly) ... ok\ntest_real_source_fort_support_and_unsupported_Army_elimination (__main__.DivisionReview.test_real_source_fort_support_and_unsupported_Army_elimination) ... ok\ntest_real_three_OC_moves_two_infantry_without_pickup_PC_or_general (__main__.DivisionReview.test_real_three_OC_moves_two_infantry_without_pickup_PC_or_general) ... ok\ntest_unknown_responses_and_actual_adjacent_interceptor_are_not_ignored (__main__.DivisionReview.test_unknown_responses_and_actual_adjacent_interceptor_are_not_ignored) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.762s\n\nOK\n",
+  "reviewed_source_sha256": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+  "source_hashes": {
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "tests/simulation/test_division_move.py": "a572f7dd30ed8de7e905400dc1812d3472881c5bdbd1570a458c4d1d8e923bdb",
+    "src/simulation/state.py": "425ca7d89ea945438ea726660fc80b5863c0d062d08ed39617a4304bb3623a88",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "evidence/simulation/division_move_review_assertions.py": "3fc268ef5073cc29b8745c886a9e6fc9a542d41c7bc78598985f6350d8788291"
+  },
+  "full_games": 0,
+  "physical_trials": 0
+}

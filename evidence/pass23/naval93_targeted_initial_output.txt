@@ -1,0 +1,19 @@
+test_actual_payment_side_and_other_event_boundaries (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_actual_payment_side_and_other_event_boundaries) ... ok
+test_one_optional_general_and_actual_source_force_guards (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_one_optional_general_and_actual_source_force_guards) ... ok
+test_operator_path_assault_pays_93_and_actual_two_dice_casualty (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_operator_path_assault_pays_93_and_actual_two_dice_casualty) ... FAIL
+test_real_battle_response_is_paid_and_missing_response_rolls_back (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_real_battle_response_is_paid_and_missing_response_rolls_back) ... ok
+test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) ... ok
+
+======================================================================
+FAIL: test_operator_path_assault_pays_93_and_actual_two_dice_casualty (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_operator_path_assault_pays_93_and_actual_two_dice_casualty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 99, in test_operator_path_assault_pays_93_and_actual_two_dice_casualty
+    self.assertEqual(state.dispatch_state, before_dispatch)
+AssertionError: {'USA[349 chars]te': [3, [4093569719, 1871132251, 1882461896, [15050 chars]one}} != {'USA[349 chars]te': (3, (4093569719, 1871132251, 1882461896, [15050 chars]one}}
+Diff is 61947 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.011s
+
+FAILED (failures=1)

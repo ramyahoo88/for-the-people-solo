@@ -1,0 +1,25 @@
+{
+  "scope": "Exact writer/independent-review validation bytes preserved before root full verification regenerates derived current receipts. Historical validation is not restamped; same outcomes may receive new current timestamps.",
+  "files": [
+    {
+      "source_at_freeze": "evidence/pass25/legacy84_current_receipt.json",
+      "frozen_copy": "evidence/pass25/metrics_frozen_validation/legacy84_current_receipt.json",
+      "sha256": "f96b015bf6790048dc7c6014e7a23e39aa1a9fff29794fe0f4fc98024acb9ff8"
+    },
+    {
+      "source_at_freeze": "evidence/pass25/legacy84_recheck.json",
+      "frozen_copy": "evidence/pass25/metrics_frozen_validation/legacy84_recheck.json",
+      "sha256": "52a014ffc6f1036f7f1b26aa205459a8c2c0406336c9f1720db00ba3d162f2a1"
+    },
+    {
+      "source_at_freeze": "evidence/pass25/legacy84_recheck_output.txt",
+      "frozen_copy": "evidence/pass25/metrics_frozen_validation/legacy84_recheck_output.txt",
+      "sha256": "c3be6624bd64b3d31449cf0c32a82ad5ec63016d8f934e0c3c636b8236172f6a"
+    },
+    {
+      "source_at_freeze": "evidence/pass13/operator_pilot/replay_current.json",
+      "frozen_copy": "evidence/pass25/metrics_frozen_validation/replay_current.json",
+      "sha256": "51b75e6f507e024b08ff33b002e9aff40ad6233becd3ccc145e1fe1e3de66cb5"
+    }
+  ]
+}

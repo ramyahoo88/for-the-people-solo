@@ -1,0 +1,9 @@
+{
+  "scope": "Malformed private Dispatch snapshot control, not game",
+  "injected": "Duplicate final draw-pile identity overwrites another real Dispatch",
+  "unique_dispatch_identities": 23,
+  "expected": 24,
+  "worldstate_restore_accepted": true,
+  "normal_reveal_accepted": "USA-17",
+  "strict_dispatch_snapshot_validation_present": false
+}

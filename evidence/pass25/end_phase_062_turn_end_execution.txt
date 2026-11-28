@@ -1,0 +1,25 @@
+{
+  "accepted": true,
+  "index": 62,
+  "turn": 3,
+  "phase": "game_over",
+  "receipt": {
+    "action_id": "end-of-turn-scoring",
+    "rule_sections": [
+      "3.6",
+      "13.2"
+    ],
+    "implemented": true,
+    "details": {
+      "turn": 3,
+      "terminal": true,
+      "result": {
+        "winner": "DRAW",
+        "rule": "13.2",
+        "checkpoint": "turn_end",
+        "reason": "Neither side meets its scenario victory conditions"
+      }
+    }
+  }
+}
+{"turn": 3, "phase": "game_over", "current_side": null, "normal_plays": 11, "accepted_operator_choices": 62, "complete_games": 0, "automated_games": 0, "game_over_flag": true}

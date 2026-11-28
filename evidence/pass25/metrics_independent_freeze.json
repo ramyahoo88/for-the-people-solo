@@ -1,0 +1,58 @@
+{
+  "status": "frozen_independent_reporting_only_metrics_postfix_audit",
+  "bounded_checks_confirmed": 32,
+  "actual_metrics": {
+    "complete_games": 1,
+    "completed_operator_scenarios": 1,
+    "automated_games": 0,
+    "full_campaigns": 0,
+    "new_games_from_replay": 0,
+    "normal_plays_current_turn": 11,
+    "normal_plays_total": 28
+  },
+  "partial_metrics": {
+    "14": {
+      "complete_games": 0,
+      "completed_operator_scenarios": 0,
+      "automated_games": 0,
+      "full_campaigns": 0,
+      "new_games_from_replay": 0,
+      "normal_plays_current_turn": 0,
+      "normal_plays_total": 8
+    },
+    "38": {
+      "complete_games": 0,
+      "completed_operator_scenarios": 0,
+      "automated_games": 0,
+      "full_campaigns": 0,
+      "new_games_from_replay": 0,
+      "normal_plays_current_turn": 0,
+      "normal_plays_total": 17
+    }
+  },
+  "approved_four_source_sha256": {
+    "scripts/run_operator_pilot.py": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+    "scripts/verify_pass13.py": "28a109a5b1123987b8769b93c4e729a4354f87bc7401eb2f9926a125cd965f1f",
+    "scripts/verify.py": "ba5e335a3e26ad4f2cf564ca9496437bd18aefcaaee078bca06a38c82bcdeaec",
+    "scripts/recheck_legacy84.py": "eb2616291ccfa0066f21577e85e3bdd52db86db2532f067d343d4d7ed8dc0a1d"
+  },
+  "writer_report_sha256": "1db565fa23cdc4a5c15a3bcd5c92677363cc6179d717144111c83bd1d1df6f8a",
+  "writer_frozen_metrics_after_sha256": "670272a439bd97900423cdd7ab879c771462e53fdf678f34eb6dd5237081be61",
+  "artifacts": {
+    "research/pass25_metrics_independent_review.md": "594cabe5af40dc658dca188fa921cb786369ffce7df8512c32bd1c5074998746",
+    "evidence/pass25/metrics_independent_review.py": "cd66c579777e623b51fde82a47fd427ca8ecf184db3c592d6dfec0c36b481043",
+    "evidence/pass25/metrics_independent_review.json": "82a79601a6e4276d670e6cf18bfe017566623e4005d68cf483b2024e1876cf0f",
+    "evidence/pass25/metrics_independent_capture.py": "0e3d3944dc377d5e03c3f76d71e4f031d36f3076e61e9e7a3c38aa04b9b8b120",
+    "evidence/pass25/metrics_independent_baseline.json": "8555444480e46cf949dcc0beb9f8acdd396c16fc57c05b5dbea85f7a1a724e38"
+  },
+  "whole_world_accepted_rows_public_policy_preserved": true,
+  "historical_Pass15_Pass23_not_restamped": true,
+  "exact_source_exceptions": 2,
+  "same61_metadata_validated_at_writer_freeze": true,
+  "root_full_verifier_may_refresh_replay_Pass25_derived_metadata": true,
+  "reviewer_game_phase_action_or_replay_execution": false,
+  "reviewer_full_unit_rerun": false,
+  "private_hand_deck_future_RNG_values_inspected": false,
+  "reviewer_production_source_or_shared_artifact_edits": false,
+  "new_scenario_or_sample_created": false
+}

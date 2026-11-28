@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "methods": 17,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "src/simulation/naval.py": "d03d1c574df21c2cb2171b3442b3478212687a4541b839010ce43413e223296d",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "data/simulation/naval_network.json": "efa26199e73de59c48b3e1900a1ed849bfd196ff6535e45353016b3767acfd0a",
+    "research/pass13_naval_review.py": "0c2dfca6d8abe964803ea7387092e1353f35e84075c351103f20e9eb188c57b3"
+  },
+  "scope": "Independent bounded source cases including24gun-face executions; no complete game, fullmapcertification or strength result"
+}

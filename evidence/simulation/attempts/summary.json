@@ -1,0 +1,60 @@
+{
+  "scope": "Two incomplete seeded setup/deal/initiative/Dispatch attempts, not completed games",
+  "scenario": "1861",
+  "seeds": [
+    1,
+    2
+  ],
+  "started_attempts": 2,
+  "completed_games": 0,
+  "incomplete_attempts": 2,
+  "completion_rate": 0.0,
+  "classifications": {
+    "unsupported_rule": 2
+  },
+  "union_wins": 0,
+  "confederate_wins": 0,
+  "draws": 0,
+  "union_win_rate": null,
+  "confederate_win_rate": null,
+  "draw_rate": null,
+  "denominator": "Completed independently accepted games only; unsupported attempts excluded",
+  "sampling_limit": "With incomplete attempts, any completed-game rates describe only the accepted subset; report all aborts and do not infer unconditional win rates",
+  "strength_established": false,
+  "halts": [
+    {
+      "seed": 1,
+      "halt": {
+        "message": "Actual paper-bot legal candidate generation is not implemented for the full board",
+        "subsystem": "legal_candidate_generation",
+        "details": {
+          "side": "USA",
+          "missing": [
+            "Full force/route/LOC eligibility",
+            "Public emergency and target enumeration",
+            "All relevant event/interrupt/Campaign effects",
+            "Full phase and terminal adjudication"
+          ],
+          "no_fallback": "No restricted menu, arbitrary discard, skipped event or invented pass"
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "halt": {
+        "message": "Actual paper-bot legal candidate generation is not implemented for the full board",
+        "subsystem": "legal_candidate_generation",
+        "details": {
+          "side": "USA",
+          "missing": [
+            "Full force/route/LOC eligibility",
+            "Public emergency and target enumeration",
+            "All relevant event/interrupt/Campaign effects",
+            "Full phase and terminal adjudication"
+          ],
+          "no_fallback": "No restricted menu, arbitrary discard, skipped event or invented pass"
+        }
+      }
+    }
+  ]
+}

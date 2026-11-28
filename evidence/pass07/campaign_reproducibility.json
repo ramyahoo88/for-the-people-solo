@@ -1,0 +1,8 @@
+{
+  "scope": "Repeated deterministic Campaign record, not independent game sample",
+  "byte_identical": true,
+  "trace_sha256": "09cd23b179640fae4f549c7be7b1757793a9194722e7db5091837fbc3cb314df",
+  "map_source_member": "images/FTP map-2014C BR.png",
+  "map_source_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "checks_passed": 27
+}

@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "scoped_groups": 8,
+  "complete_games": 0
+}

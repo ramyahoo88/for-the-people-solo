@@ -1,0 +1,1 @@
+{"checks_passed": 61, "actual_activations": 3, "actual_response_calls": 24, "exact_isolated_replay": true, "historical_normal_plays": 9, "completed_games": 0}

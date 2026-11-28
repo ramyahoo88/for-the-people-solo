@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "methods": 25,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "research/pass13_naval_review.py": "7c6b4382b6ffc193e6c3d044281a45545c849941ae93d6ef3e725802de63da85"
+  },
+  "new_unique_cases": {
+    "headwater_methods": 3,
+    "guard_destination_methods": 5,
+    "names": [
+      "test_682_all_eight_guarded_destinations_require_actual_fort_control",
+      "test_682_destination_gate_covers_strategic_and_retreat_without_blocking_legal_loc",
+      "test_682_initial_upriver_destination_denied_but_transit_to_guard_permitted",
+      "test_682_occupation_of_guard_does_not_substitute_for_its_pc_conversion",
+      "test_682_prepared_paid_naval_action_rejects_guarded_destination_before_payment",
+      "test_pressure_heads_do_not_create_two_new_naval_ports_or_navigation",
+      "test_primary_qa_pittsburgh_head_fort_and_louisville_cut_ohio_pressure",
+      "test_visually_sourced_lafayette_head_and_vincennes_bracket_terre_haute"
+    ]
+  },
+  "scope": "Independent bounded source cases including24gun-face executions;8new unique methods coverpressureheadwaterandguardeddestinationcorrections; no complete game, fullmapcertification or strength result"
+}
+test_682_all_eight_guarded_destinations_require_actual_fort_control (__main__.IndependentNavalContracts.test_682_all_eight_guarded_destinations_require_actual_fort_control) ... ok
+test_682_destination_gate_covers_strategic_and_retreat_without_blocking_legal_loc (__main__.IndependentNavalContracts.test_682_destination_gate_covers_strategic_and_retreat_without_blocking_legal_loc) ... ok
+test_682_initial_upriver_destination_denied_but_transit_to_guard_permitted (__main__.IndependentNavalContracts.test_682_initial_upriver_destination_denied_but_transit_to_guard_permitted) ... ok
+test_682_occupation_of_guard_does_not_substitute_for_its_pc_conversion (__main__.IndependentNavalContracts.test_682_occupation_of_guard_does_not_substitute_for_its_pc_conversion) ... ok
+test_682_prepared_paid_naval_action_rejects_guarded_destination_before_payment (__main__.IndependentNavalContracts.test_682_prepared_paid_naval_action_rejects_guarded_destination_before_payment) ... ok
+test_actual_port_inventory_is_exactly64 (__main__.IndependentNavalContracts.test_actual_port_inventory_is_exactly64) ... ok
+test_all_eight_coastal_guard_associations_and_physical_pc (__main__.IndependentNavalContracts.test_all_eight_coastal_guard_associations_and_physical_pc) ... ok
+test_army_with_unranked_cavalry_can_detach_an_eligible_regular_naval_general (__main__.IndependentNavalContracts.test_army_with_unranked_cavalry_can_detach_an_eligible_regular_naval_general) ... ok
+test_dover_route_uses_two_actual_rivers_via_ohio (__main__.IndependentNavalContracts.test_dover_route_uses_two_actual_rivers_via_ohio) ... ok
+test_navigation_choice_does_not_depend_on_opposing_hand_or_future_deck (__main__.IndependentNavalContracts.test_navigation_choice_does_not_depend_on_opposing_hand_or_future_deck) ... ok
+test_opening_river_denials_from_printed_page28 (__main__.IndependentNavalContracts.test_opening_river_denials_from_printed_page28) ... ok
+test_potomac_fort_requires_actual_guns_both_origin_and_destination (__main__.IndependentNavalContracts.test_potomac_fort_requires_actual_guns_both_origin_and_destination) ... ok
+test_pressure_heads_do_not_create_two_new_naval_ports_or_navigation (__main__.IndependentNavalContracts.test_pressure_heads_do_not_create_two_new_naval_ports_or_navigation) ... ok
+test_primary_qa_pittsburgh_head_fort_and_louisville_cut_ohio_pressure (__main__.IndependentNavalContracts.test_primary_qa_pittsburgh_head_fort_and_louisville_cut_ohio_pressure) ... ok
+test_printed_columbus_vicksburg_bracket_cuts_arkansas_and_yazoo (__main__.IndependentNavalContracts.test_printed_columbus_vicksburg_bracket_cuts_arkansas_and_yazoo) ... ok
+test_printed_dover_fort_cuts_both_rivers (__main__.IndependentNavalContracts.test_printed_dover_fort_cuts_both_rivers) ... ok
+test_printed_paducah_fort_cuts_tennessee_but_not_cumberland (__main__.IndependentNavalContracts.test_printed_paducah_fort_cuts_tennessee_but_not_cumberland) ... ok
+test_printed_port_hudson_variant_also_cuts_all_red_ports (__main__.IndependentNavalContracts.test_printed_port_hudson_variant_also_cuts_all_red_ports) ... ok
+test_printed_st_louis_vincennes_louisville_bracket (__main__.IndependentNavalContracts.test_printed_st_louis_vincennes_louisville_bracket) ... ok
+test_real_gun_faces_with_actual_torpedo_and_foote_bonuses (__main__.IndependentNavalContracts.test_real_gun_faces_with_actual_torpedo_and_foote_bonuses) ... ok
+test_severe_storms_is_paid_removed_and_uses_no_navigation_roll (__main__.IndependentNavalContracts.test_severe_storms_is_paid_removed_and_uses_no_navigation_roll) ... ok
+test_single_vicksburg_blocker_permits_csa_crossing_at_itself (__main__.IndependentNavalContracts.test_single_vicksburg_blocker_permits_csa_crossing_at_itself) ... ok
+test_unconverted_union_coastal_occupation_cannot_originate_naval_move (__main__.IndependentNavalContracts.test_unconverted_union_coastal_occupation_cannot_originate_naval_move) ... ok
+test_unknown_reaction_after_actual_gun_roll_rolls_back_rng_and_payment (__main__.IndependentNavalContracts.test_unknown_reaction_after_actual_gun_roll_rolls_back_rng_and_payment) ... ok
+test_visually_sourced_lafayette_head_and_vincennes_bracket_terre_haute (__main__.IndependentNavalContracts.test_visually_sourced_lafayette_head_and_vincennes_bracket_terre_haute) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.426s
+
+OK

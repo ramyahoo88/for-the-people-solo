@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:38:56.472486+00:00",
+  "status": "actual8normalplays6mandatorysegmentscompleteSpring1861only",
+  "final_state_hash": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01",
+  "last_CSA_play_checks": 19,
+  "endturn_global_checks": [
+    "eight real cards exactly in order",
+    "actual final physical infantry17USA15CSA",
+    "lower river remains denied Ohio supplied",
+    "one complete Spring turn zero complete1861scenarios"
+  ],
+  "phase_checks_passed": 82,
+  "phases": [
+    {
+      "index": 9,
+      "phase": "capital_relocation",
+      "checks_passed": 13,
+      "checks": [
+        "exact journal pre/post hash chain",
+        "exact public phase input hash",
+        "actual ordered official segment",
+        "no invented normal action",
+        "no phase card draw payment reshuffle",
+        "no random roll or concealed arrival",
+        "physical command counters resources unchanged",
+        "no early game result",
+        "no board mutation at immaterial segment",
+        "SW unchanged",
+        "state PC control stable",
+        "no capital flight or replacement required",
+        "actual state card and component invariants validate"
+      ],
+      "before_state": "acd417a59932f6f425ff49b4881bf4d575779a56ccfb5e335842319150b1fc63",
+      "after_state": "028850d681c769dc78f3883e3ab6b2103b23cc23a79cbf7606430d3f03c555ac"
+    },
+    {
+      "index": 10,
+      "phase": "political_pc",
+      "checks_passed": 13,
+      "checks": [
+        "exact journal pre/post hash chain",
+        "exact public phase input hash",
+        "actual ordered official segment",
+        "no invented normal action",
+        "no phase card draw payment reshuffle",
+        "no random roll or concealed arrival",
+        "physical command counters resources unchanged",
+        "no early game result",
+        "no board mutation at immaterial segment",
+        "SW unchanged",
+        "state PC control stable",
+        "all occupied supplied gains already paid no new conversion",
+        "actual state card and component invariants validate"
+      ],
+      "before_state": "028850d681c769dc78f3883e3ab6b2103b23cc23a79cbf7606430d3f03c555ac",
+      "after_state": "4da0ec53c323bfc7ee35826ed9e264937ce226bf4aa371cb1b04b9bb873b524d"
+    },
+    {
+      "index": 11,
+      "phase": "political_state",
+      "checks_passed": 15,
+      "checks": [
+        "exact journal pre/post hash chain",
+        "exact public phase input hash",
+        "actual ordered official segment",
+        "no invented normal action",
+        "no phase card draw payment reshuffle",
+        "no random roll or concealed arrival",
+        "physical command counters resources unchanged",
+        "no early game result",
+        "actual firstCSA WestVirginia control only",
+        "only empty Weston Wheeling gain PCs",
+        "enemy occupied Charleston marker retained per12.1.3",
+        "actual +5 with fortune givesCSA96minus to103plus",
+        "Columbus still denies full Mississippi one-time bonus",
+        "no SP lost to state control",
+        "actual state card and component invariants validate"
+      ],
+      "before_state": "4da0ec53c323bfc7ee35826ed9e264937ce226bf4aa371cb1b04b9bb873b524d",
+      "after_state": "f635ea731d4724e0032fffd8c95c2092de84742878c39ae24632871ba11c390b"
+    },
+    {
+      "index": 12,
+      "phase": "political_weariness",
+      "checks_passed": 13,
+      "checks": [
+        "exact journal pre/post hash chain",
+        "exact public phase input hash",
+        "actual ordered official segment",
+        "no invented normal action",
+        "no phase card draw payment reshuffle",
+        "no random roll or concealed arrival",
+        "physical command counters resources unchanged",
+        "no early game result",
+        "no board mutation at immaterial segment",
+        "SW unchanged",
+        "state PC control stable",
+        "Spring has no Fall weariness or guilt",
+        "actual state card and component invariants validate"
+      ],
+      "before_state": "f635ea731d4724e0032fffd8c95c2092de84742878c39ae24632871ba11c390b",
+      "after_state": "f532c0c7d13d4c642b39afbccd6ed4c2e709f1d69de8160f90cfb8a2c627c1dc"
+    },
+    {
+      "index": 13,
+      "phase": "attrition",
+      "checks_passed": 15,
+      "checks": [
+        "exact journal pre/post hash chain",
+        "exact public phase input hash",
+        "actual ordered official segment",
+        "no invented normal action",
+        "no phase card draw payment reshuffle",
+        "no random roll or concealed arrival",
+        "physical command counters resources unchanged",
+        "no early game result",
+        "only correct9.1 Manassas3to2 Washington5to4 losses",
+        "actual both sides one infantry removed",
+        "all other actual stacks at most2 after normal loss",
+        "actual positive Washington LOC prevents forage",
+        "Valley and coastal-forage ambiguity immaterial here",
+        "no SW or state change from attrition",
+        "actual state card and component invariants validate"
+      ],
+      "before_state": "f532c0c7d13d4c642b39afbccd6ed4c2e709f1d69de8160f90cfb8a2c627c1dc",
+      "after_state": "02dc7f08805d926ad53acd4fb8798a8812cf86e41d4f3a9b4e9210a3f16809d4"
+    },
+    {
+      "index": 14,
+      "phase": "turn_end",
+      "checks_passed": 13,
+      "checks": [
+        "exact journal pre/post hash chain",
+        "exact public phase input hash",
+        "actual ordered official segment",
+        "no invented normal action",
+        "no phase card draw payment reshuffle",
+        "no random roll or concealed arrival",
+        "physical command counters resources unchanged",
+        "no early game result",
+        "no board mutation at immaterial segment",
+        "SW unchanged",
+        "state PC control stable",
+        "actual next turn advances but no Summer reinforcements yet",
+        "actual state card and component invariants validate"
+      ],
+      "before_state": "02dc7f08805d926ad53acd4fb8798a8812cf86e41d4f3a9b4e9210a3f16809d4",
+      "after_state": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01"
+    }
+  ],
+  "final_public_position": {
+    "scenario": "1861",
+    "turn": 2,
+    "phase": "reinforcement_A_USA",
+    "infantry": {
+      "USA": 17,
+      "CSA": 15
+    },
+    "sw": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "WestVirginia": "CSA",
+    "WestVirginia_PC": {
+      "Wheeling": "CSA",
+      "Grafton": "CSA",
+      "Franklin, WV": "CSA",
+      "Parkersburg": "CSA",
+      "Weston": "CSA",
+      "Lewisburg": "CSA",
+      "Charleston, WV": "USA"
+    },
+    "hands": {
+      "USA": 0,
+      "CSA": 0
+    },
+    "StrategyDrawCount": 122,
+    "discard": [
+      58,
+      17,
+      66,
+      61,
+      64,
+      16,
+      35,
+      98
+    ]
+  },
+  "unique_actual_normal_plays": 8,
+  "unique_actual_mandatory_segments": 6,
+  "completed_game_turns": 1,
+  "completed_scenarios": 0,
+  "completed_campaigns": 0,
+  "automated_completed_games": 0,
+  "one_sp_guard_adopted": false,
+  "source_hashes": {
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "evidence/pass13/operator_pilot/private_after_014.json": "b359bdc3cba7460aa5dae979fd65863d384cd46ce2b3b2cc21d85b9056cac5e7"
+  },
+  "checker_correction": "Initial audit script used nonexistent abbreviated Winchester; corrected to exact map identity Winchester, VA. This was a checker KeyError, not a game-engine rule failure or new play.",
+  "limits": [
+    "Operators selected moves from own snapshots; this was not an unattended policy engine game",
+    "Eight actions and one Spring turn do not establish balance win rates or full1861/Campaign rules coverage",
+    "Module2014map with locally source-qualified routes; complete current physical2024parity still unproven",
+    "Original weak one-SP endpoint preserved; separate15-case guard proposal not adopted"
+  ]
+}

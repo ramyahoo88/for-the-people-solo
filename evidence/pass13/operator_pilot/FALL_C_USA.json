@@ -1,0 +1,12 @@
+{
+  "side": "USA",
+  "public_view_hash": "5ec88fc4025f545ce0216b231d088e7fa9c29205bf3cda573524eb883541b276",
+  "phase": "reinforcement_C_USA",
+  "phase_choices": {
+    "generals": {
+      "placements": []
+    }
+  },
+  "policy_reason": "The printed ordinary turn3USAcohort has0regular and0cavalry arrivals. Current own public general statuses contain no due returning general; every visible USAregular remains on map, and no cavalry/optional replacement cohort is added. Therefore announce exactly zero destinations. An empty placement list is the actual scheduled StepCchoice, not withholding an available arrival or applying an engine fallback. There is no identity to select, no free general placement, no cavalry-SPconversion and no future hand/general planning. All existing commanders and infantry remain unchanged.",
+  "source_checks": "Use only the fresh turn3reinforcement_C_USAown public wrapper and static printed turn3cohort/type counts plus official3.1.C/10.6and FORCE H. Current own hand is empty, no Strategydeal has occurred, and no due public return exists. The exact parser expects phase_choices.generals.placements as the complete ordered regular-then-cavalry list; its correct length here is0. No private state, journal, opposing view, future plan or random draw is consulted. Freeze this plan only; root performs the actual phase execution."
+}

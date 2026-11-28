@@ -1,0 +1,1 @@
+{"passed": true, "scope": "Current-engine exact replay of recorded operator choices; not a new sample or independent rules engine", "accepted_records_replayed": 50, "complete_games": 0, "automated_games": 0, "final_state_hash": "391fecbb38ae699c1f710a9ff4344bafaddea4e679f8b321792830326b584582"}

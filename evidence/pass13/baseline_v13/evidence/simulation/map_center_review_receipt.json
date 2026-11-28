@@ -1,0 +1,136 @@
+{
+  "scope": "Independent visual incident-edge audit of all100 owned central nodes/180pre-fixrecords with one false rail removed; pinned structural postfix checks, not a complete legal-action or river-pressure audit.",
+  "reviewed_map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "baseline_json_sha256": "3ab487bd46ef167c3886993a0c9294827cbc466a97a053baaf1daf9190ba309d",
+  "json_sha256": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+  "nodes": 100,
+  "prior_records": 180,
+  "current_records": 179,
+  "confirmed_findings": [
+    {
+      "id": "MC-01",
+      "kind": "false rail edge",
+      "edge": "Columbus, GA-Georgetown",
+      "prior_id": "center-090",
+      "status": "removed",
+      "source_crop": [
+        3480,
+        3010,
+        3930,
+        3450
+      ],
+      "impact": "Would grant a nonexistent ordinary/strategic rail shortcut and LOC connection."
+    }
+  ],
+  "visually_reviewed_owned_nodes": 100,
+  "land_special_coastal_records_reviewed_before_fix": 161,
+  "river_records_not_certified_as_complete_topology": 19,
+  "checks": [
+    {
+      "name": "Exact reviewed current hash",
+      "passed": true
+    },
+    {
+      "name": "All100 owned nodes retained",
+      "passed": true
+    },
+    {
+      "name": "179 postfixed records",
+      "passed": true
+    },
+    {
+      "name": "Only rejected false edge was removed",
+      "passed": true
+    },
+    {
+      "name": "No false ColumbusGA-Georgetown land connection",
+      "passed": true
+    },
+    {
+      "name": "Real Georgetown-Smithville rail retained",
+      "passed": true
+    },
+    {
+      "name": "All edge endpoints use real module names",
+      "passed": true
+    },
+    {
+      "name": "Both distinct Cairo-Paducah road arcs retained",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars McKenzie-Dover, TN",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Paducah-Dover, TN",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Dover, TN-Clarksville, TN",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Clarksville, TN-Nashville",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Bowling Green-Nashville",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Salem/Vandalia-Terre Haute",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Salem/Vandalia-Vincennes",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Alton-St. Louis",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Pittsburg Landing-Waynesboro",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Zanesville-Wheeling",
+      "passed": true
+    },
+    {
+      "name": "Directional endpoint bars Jackson, OH-Parkersburg",
+      "passed": true
+    },
+    {
+      "name": "Exactly the two restricted northeast-Alabama paths",
+      "passed": true
+    },
+    {
+      "name": "Actual special-path permissions preserved",
+      "passed": true
+    },
+    {
+      "name": "Dated Meridian-Demopolis road-to-rail timing",
+      "passed": true
+    },
+    {
+      "name": "Three coastal associations stay separate from land edges",
+      "passed": true
+    },
+    {
+      "name": "Incomplete graph remains explicitly declared",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "check_count": 24,
+  "limits": [
+    "Source is supplied2014 map; full2024 physical equivalence not certified",
+    "Finite human visual review can still miss an error",
+    "No complete naval-control pressure/ocean topology audit",
+    "Structural edge tests are not legal-action generation",
+    "No game/campaign/physical playtest/strength result"
+  ],
+  "full_games": 0
+}

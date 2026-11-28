@@ -1,0 +1,24 @@
+{
+  "rules_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+  "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+  "rules_sections": [
+    "3.31",
+    "3.3",
+    "4.23",
+    "4.4",
+    "4.41",
+    "4.42",
+    "6.86"
+  ],
+  "actual_faces_visually_checked": {
+    "14": "0ba4a0430e7c23326a99c9c41fd96540ebb6998ed9bdf0191b4d304ed67ebe9f",
+    "81": "cb84b638e72cc59aaf9135ae41b99511b2ccfdc0f78fabeb9df1785166425298",
+    "82": "d3d4dc7be9fb26582fec8049d090682816f2ca876d772dfa85afe8dd1bc819ee"
+  },
+  "historical_QA": "https://forthepeopleqa.wordpress.com/qa/",
+  "QA_checked_2026_11_25": "Confirms EP victory must occur while held; no RedRiver entry located. Historical2014latestlabel not used as currentedition authority.",
+  "reviewed_utc": "2026-11-25T11:51:36.322717+00:00",
+  "baseline_event_policy_sha256": "36356199032e5daf92c0b53d6894fc6d4312819bf0a6d6a8dc78a0846c3d2270",
+  "baseline_card82_guidance": "Confederate: play the event as soon as legal, except mandatory EP takes precedence. Union: delay while a legal operation can lower Confederate SW below the trigger, but at the required final slot play the event if still eligible; otherwise legal OC. Preserve EP as the last card if both are held.",
+  "baseline_SPECIAL_FI_selector": "Threshold and last/penultimate slot rule; CSA plays legal event early, Union legally delays to try lowering threshold. Forced discard can trigger. Normal OC/discard reshuffle cleanup remains."
+}

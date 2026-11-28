@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "scope": "Author source inspection and controlled naval component assertions; no completed games",
+  "test_command": "python3 -m unittest tests.simulation.test_naval tests.simulation.test_naval_actions -v",
+  "unit_methods": 50,
+  "pressure_route_methods": 33,
+  "paid_action_methods": 17,
+  "failures": 0,
+  "completed_games": 0,
+  "ports": 64,
+  "pressure_stations": 76,
+  "pressure_links": 76,
+  "opening_controlled_ports": 33,
+  "opening_denied_ports": 31,
+  "source_hashes": {
+    "src/simulation/naval.py": "d03d1c574df21c2cb2171b3442b3478212687a4541b839010ce43413e223296d",
+    "src/simulation/naval_actions.py": "69370b9009236f6fb54e0eb3abddfba21c615a0e531a2c0acec9477c302e6090",
+    "data/simulation/naval_network.json": "efa26199e73de59c48b3e1900a1ed849bfd196ff6535e45353016b3767acfd0a",
+    "tests/simulation/test_naval.py": "582b9ed2c19ac38eda0e96e341d7d96262f63938216bc02210deba8c88486f44",
+    "tests/simulation/test_naval_actions.py": "e066024970fdbbcf875464389bf56d84e141f1757e18462490f5c03a71b3c207"
+  },
+  "hash_scope_note": "The final naval.py hash includes a wording-only clarification of the existing unknown-route reason after the accepted50-method run. No predicate changed in that clarification; the parent integration suite is the next full snapshot run.",
+  "source_checks": [
+    "2014 bitmap water mouths and port locations visually read",
+    "2024 printed27/28 rendered and read;6.26/6.62/6.63 examples independently transcribed by this author",
+    "Actual provided Foote57,Porter58,Farragut59 faces visually read"
+  ],
+  "limits": [
+    "Single naval source transcription; independent audit pending",
+    "No completed game, full legal candidate menu or strength measurement",
+    "No invented ocean gateway at nonnavigable northern pressure roots",
+    "Second physical Dover fort pass remainsunknown",
+    "Farragut, Army-sized naval, Campaign naval, mixed cavalry/infantry, lastArmySP and occupiedunconvertedcoastalfort branches remainblocked"
+  ]
+}

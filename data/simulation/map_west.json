@@ -1,0 +1,3678 @@
+{
+  "region": "west",
+  "version": "0.1.0-draft-map-transcription",
+  "scope": "All60westernnodes and visually traced land/rail/river/coastal relations; structural source data, not a full legality or naval-pressure oracle",
+  "owned_states": [
+    "Arkansas",
+    "Florida",
+    "Louisiana",
+    "Mississippi",
+    "Missouri",
+    "Texas"
+  ],
+  "source": {
+    "module_map_member": "images/FTP map-2014C BR.png",
+    "map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "map_dimensions": [
+      6800,
+      5296
+    ],
+    "edition": "supplied2014map;2024core datedrail/portlists explicitly checked",
+    "module_spaces_sha256": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+  },
+  "nodes": [
+    {
+      "name": "Fayetteville, AR",
+      "state": "Arkansas",
+      "x": 864,
+      "y": 1777,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Clarksville, AR",
+      "state": "Arkansas",
+      "x": 1133,
+      "y": 2062,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Little Rock",
+      "state": "Arkansas",
+      "x": 1385,
+      "y": 2243,
+      "properties": {
+        "resource_value": 1,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "A",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Gaineville",
+      "state": "Arkansas",
+      "x": 1771,
+      "y": 1817,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": [
+        "Gaineville as printed; do not normalize to Gainesville automatically"
+      ]
+    },
+    {
+      "name": "Madison",
+      "state": "Arkansas",
+      "x": 1866,
+      "y": 2140,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Elizabeth",
+      "state": "Arkansas",
+      "x": 1623,
+      "y": 2200,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Arkansas Post",
+      "state": "Arkansas",
+      "x": 1577,
+      "y": 2469,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "A",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Washington, AR",
+      "state": "Arkansas",
+      "x": 1017,
+      "y": 2517,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Camden, AR",
+      "state": "Arkansas",
+      "x": 1279,
+      "y": 2663,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Tallahassee",
+      "state": "Florida",
+      "x": 3744,
+      "y": 3781,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Pensacola",
+      "state": "Florida",
+      "x": 2943,
+      "y": 3749,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": "East Gulf",
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": [
+        "10.52 lists this port, but Union-controlled Fort Pickens starts every scenario and prevents its ordinary blockade-runner availability."
+      ]
+    },
+    {
+      "name": "Monticello",
+      "state": "Florida",
+      "x": 4003,
+      "y": 3839,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Fort Pickens",
+      "state": "Florida",
+      "x": 3026,
+      "y": 3878,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "port_kind": "coastal_fort",
+        "river_code": null,
+        "associated_port": "Pensacola",
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Fort Gadson",
+      "state": "Florida",
+      "x": 3558,
+      "y": 4054,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "port_kind": "coastal_fort",
+        "river_code": null,
+        "associated_port": "Columbus, GA",
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": [
+        "Fort Gadson exact module spelling retained; official historical spelling may differ"
+      ]
+    },
+    {
+      "name": "Cedar Key",
+      "state": "Florida",
+      "x": 4150,
+      "y": 4235,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Live Oak",
+      "state": "Florida",
+      "x": 4229,
+      "y": 3903,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Fernandina",
+      "state": "Florida",
+      "x": 4619,
+      "y": 3757,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": "South Atlantic",
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "St. Augustine",
+      "state": "Florida",
+      "x": 4728,
+      "y": 4163,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Baldwin",
+      "state": "Florida",
+      "x": 4416,
+      "y": 3955,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "St. Marks",
+      "state": "Florida",
+      "x": 3821,
+      "y": 3919,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": "East Gulf",
+        "blockade_runner_requires_event": 117,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Jacksonville, FL",
+      "state": "Florida",
+      "x": 4625,
+      "y": 3919,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": "South Atlantic",
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Shreveport",
+      "state": "Louisiana",
+      "x": 979,
+      "y": 3058,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "R",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Monroe",
+      "state": "Louisiana",
+      "x": 1401,
+      "y": 3080,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Grand Ecore",
+      "state": "Louisiana",
+      "x": 1184,
+      "y": 3311,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "R",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Alexandria",
+      "state": "Louisiana",
+      "x": 1342,
+      "y": 3482,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "R",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Port Hudson",
+      "state": "Louisiana",
+      "x": 1634,
+      "y": 3670,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Baton Rouge",
+      "state": "Louisiana",
+      "x": 1776,
+      "y": 3844,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Springfield, LA",
+      "state": "Louisiana",
+      "x": 1940,
+      "y": 3688,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "New Orleans",
+      "state": "Louisiana",
+      "x": 2031,
+      "y": 3974,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river_and_coastal",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": "West Gulf",
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Forts St. Philip/Jackson",
+      "state": "Louisiana",
+      "x": 2230,
+      "y": 4160,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "port_kind": "coastal_fort",
+        "river_code": "M",
+        "associated_port": "New Orleans",
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Corinth",
+      "state": "Mississippi",
+      "x": 2475,
+      "y": 2207,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Panola",
+      "state": "Mississippi",
+      "x": 2098,
+      "y": 2361,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Oxford",
+      "state": "Mississippi",
+      "x": 2289,
+      "y": 2400,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Tupelo",
+      "state": "Mississippi",
+      "x": 2482,
+      "y": 2445,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Grenada",
+      "state": "Mississippi",
+      "x": 2128,
+      "y": 2556,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Artesia",
+      "state": "Mississippi",
+      "x": 2467,
+      "y": 2679,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Winona",
+      "state": "Mississippi",
+      "x": 2136,
+      "y": 2761,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Gainesville Jct",
+      "state": "Mississippi",
+      "x": 2427,
+      "y": 2914,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Canton City",
+      "state": "Mississippi",
+      "x": 2068,
+      "y": 2945,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Yazoo City",
+      "state": "Mississippi",
+      "x": 1894,
+      "y": 2901,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "Y",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Vicksburg",
+      "state": "Mississippi",
+      "x": 1799,
+      "y": 3087,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Jackson, MS",
+      "state": "Mississippi",
+      "x": 2020,
+      "y": 3150,
+      "properties": {
+        "resource_value": 4,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Forest",
+      "state": "Mississippi",
+      "x": 2246,
+      "y": 3146,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Meridian",
+      "state": "Mississippi",
+      "x": 2436,
+      "y": 3130,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Grand Gulf",
+      "state": "Mississippi",
+      "x": 1672,
+      "y": 3342,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Holmsville",
+      "state": "Mississippi",
+      "x": 1988,
+      "y": 3402,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": [
+        "Holmsville exact module/printed map spelling retained"
+      ]
+    },
+    {
+      "name": "Winchester, MS",
+      "state": "Mississippi",
+      "x": 2445,
+      "y": 3525,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Sabine City",
+      "state": "Texas",
+      "x": 868,
+      "y": 4045,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "coastal",
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": "West Gulf",
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Nacodoches",
+      "state": "Texas",
+      "x": 726,
+      "y": 3425,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": [
+        "Map print Nacogdoches; module exact node name retained"
+      ]
+    },
+    {
+      "name": "Marshall",
+      "state": "Texas",
+      "x": 714,
+      "y": 3056,
+      "properties": {
+        "resource_value": 1,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "St. Joseph",
+      "state": "Missouri",
+      "x": 716,
+      "y": 531,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Lexington, MO",
+      "state": "Missouri",
+      "x": 978,
+      "y": 692,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Kansas City",
+      "state": "Missouri",
+      "x": 735,
+      "y": 750,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Jefferson City",
+      "state": "Missouri",
+      "x": 1433,
+      "y": 905,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "St. Louis",
+      "state": "Missouri",
+      "x": 1974,
+      "y": 880,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Ironton",
+      "state": "Missouri",
+      "x": 1893,
+      "y": 1188,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Rolla",
+      "state": "Missouri",
+      "x": 1564,
+      "y": 1138,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Springfield, MO",
+      "state": "Missouri",
+      "x": 1048,
+      "y": 1331,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "Greenville, MO",
+      "state": "Missouri",
+      "x": 1976,
+      "y": 1444,
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": null,
+        "river_code": null,
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": false
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    },
+    {
+      "name": "New Madrid",
+      "state": "Missouri",
+      "x": 2158,
+      "y": 1819,
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "port_kind": "river",
+        "river_code": "M",
+        "associated_port": null,
+        "blockade_runner_zone": null,
+        "blockade_runner_requires_event": null,
+        "mississippi_bonus_list_12_8": true
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; ports/blocks crosschecked against2024 6.62.4/10.52/12.8",
+      "notes": []
+    }
+  ],
+  "edges": [
+    {
+      "a": "St. Joseph",
+      "b": "Lexington, MO",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "St. Joseph": false,
+        "Lexington, MO": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "St. Joseph",
+      "b": "Kansas City",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "St. Joseph": false,
+        "Kansas City": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Kansas City",
+      "b": "Lexington, MO",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Kansas City": false,
+        "Lexington, MO": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Kansas City",
+      "b": "Springfield, MO",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Kansas City": false,
+        "Springfield, MO": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Lexington, MO",
+      "b": "Jefferson City",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lexington, MO": false,
+        "Jefferson City": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jefferson City",
+      "b": "Rolla",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jefferson City": false,
+        "Rolla": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Rolla",
+      "b": "Springfield, MO",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Rolla": false,
+        "Springfield, MO": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Rolla",
+      "b": "Ironton",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Rolla": false,
+        "Ironton": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Ironton",
+      "b": "Greenville, MO",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Ironton": false,
+        "Greenville, MO": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Greenville, MO",
+      "b": "New Madrid",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greenville, MO": false,
+        "New Madrid": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Greenville, MO",
+      "b": "Gaineville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greenville, MO": false,
+        "Gaineville": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Springfield, MO",
+      "b": "Fayetteville, AR",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Springfield, MO": false,
+        "Fayetteville, AR": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "New Madrid",
+      "b": "Elizabeth",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "New Madrid": false,
+        "Elizabeth": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jefferson City",
+      "b": "St. Louis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jefferson City": false,
+        "St. Louis": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "St. Louis",
+      "b": "Rolla",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "St. Louis": false,
+        "Rolla": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "St. Louis",
+      "b": "Ironton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "St. Louis": false,
+        "Ironton": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "St. Louis",
+      "b": "Alton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "St. Louis": false,
+        "Alton": true
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "St. Louis",
+      "b": "Salem/Vandalia",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "St. Louis": true,
+        "Salem/Vandalia": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Ironton",
+      "b": "Cairo",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Ironton": false,
+        "Cairo": true
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Cairo endpoint blue bar verified; apply2024 6.24-6.26 directional entry rules, not an undirected ban."
+      ]
+    },
+    {
+      "a": "New Madrid",
+      "b": "Humboldt",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "New Madrid": true,
+        "Humboldt": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fayetteville, AR",
+      "b": "Clarksville, AR",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fayetteville, AR": false,
+        "Clarksville, AR": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Elizabeth",
+      "b": "Gaineville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Elizabeth": false,
+        "Gaineville": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Elizabeth",
+      "b": "Madison",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Elizabeth": false,
+        "Madison": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Elizabeth",
+      "b": "Arkansas Post",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Elizabeth": false,
+        "Arkansas Post": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Little Rock",
+      "b": "Camden, AR",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Little Rock": false,
+        "Camden, AR": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, AR",
+      "b": "Washington, AR",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, AR": false,
+        "Washington, AR": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Washington, AR",
+      "b": "Shreveport",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Washington, AR": false,
+        "Shreveport": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, AR",
+      "b": "Shreveport",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, AR": false,
+        "Shreveport": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, AR",
+      "b": "Monroe",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, AR": false,
+        "Monroe": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Clarksville, AR",
+      "b": "Little Rock",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Clarksville, AR": false,
+        "Little Rock": true
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Little Rock",
+      "b": "Elizabeth",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Little Rock": true,
+        "Elizabeth": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Madison",
+      "b": "Memphis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Madison": false,
+        "Memphis": true
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Corinth",
+      "b": "Grand Jct",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Corinth": false,
+        "Grand Jct": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Corinth",
+      "b": "Tuscumbia",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Corinth": false,
+        "Tuscumbia": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Corinth",
+      "b": "Tupelo",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Corinth": false,
+        "Tupelo": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Panola",
+      "b": "Memphis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Panola": false,
+        "Memphis": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Panola",
+      "b": "Grenada",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Panola": false,
+        "Grenada": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Oxford",
+      "b": "Grand Jct",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Oxford": false,
+        "Grand Jct": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Oxford",
+      "b": "Grenada",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Oxford": false,
+        "Grenada": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Grenada",
+      "b": "Winona",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grenada": false,
+        "Winona": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Winona",
+      "b": "Canton City",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Winona": false,
+        "Canton City": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Tupelo",
+      "b": "Artesia",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tupelo": false,
+        "Artesia": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Artesia",
+      "b": "Gainesville Jct",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Artesia": false,
+        "Gainesville Jct": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gainesville Jct",
+      "b": "Meridian",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gainesville Jct": false,
+        "Meridian": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Meridian",
+      "b": "Forest",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Meridian": false,
+        "Forest": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Forest",
+      "b": "Jackson, MS",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Forest": false,
+        "Jackson, MS": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jackson, MS",
+      "b": "Vicksburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jackson, MS": false,
+        "Vicksburg": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jackson, MS",
+      "b": "Canton City",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jackson, MS": false,
+        "Canton City": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jackson, MS",
+      "b": "Holmsville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jackson, MS": false,
+        "Holmsville": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Holmsville",
+      "b": "Springfield, LA",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Holmsville": false,
+        "Springfield, LA": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Meridian",
+      "b": "Winchester, MS",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Meridian": false,
+        "Winchester, MS": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Winchester, MS",
+      "b": "Mobile",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Winchester, MS": false,
+        "Mobile": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Corinth",
+      "b": "Lexington, TN",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Corinth": false,
+        "Lexington, TN": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Corinth",
+      "b": "Pittsburg Landing",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Corinth": false,
+        "Pittsburg Landing": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Corinth",
+      "b": "Oxford",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Corinth": false,
+        "Oxford": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Oxford",
+      "b": "Tupelo",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Oxford": false,
+        "Tupelo": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Winona",
+      "b": "Artesia",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Winona": false,
+        "Artesia": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Canton City",
+      "b": "Yazoo City",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Canton City": false,
+        "Yazoo City": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Canton City",
+      "b": "Gainesville Jct",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Canton City": false,
+        "Gainesville Jct": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jackson, MS",
+      "b": "Grand Gulf",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jackson, MS": false,
+        "Grand Gulf": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Grand Gulf",
+      "b": "Holmsville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grand Gulf": false,
+        "Holmsville": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Holmsville",
+      "b": "Winchester, MS",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Holmsville": false,
+        "Winchester, MS": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Meridian",
+      "b": "Demopolis",
+      "modes": [
+        "road",
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Meridian": false,
+        "Demopolis": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1,
+        "rail": 10
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "2024 5.93: road at start; rail completes automatically beginning Spring1864 regardless of control."
+      ]
+    },
+    {
+      "a": "Shreveport",
+      "b": "Marshall",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Shreveport": false,
+        "Marshall": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Shreveport",
+      "b": "Monroe",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Shreveport": false,
+        "Monroe": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Monroe",
+      "b": "Grand Ecore",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Monroe": false,
+        "Grand Ecore": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Port Hudson",
+      "b": "Springfield, LA",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Port Hudson": false,
+        "Springfield, LA": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Springfield, LA",
+      "b": "Baton Rouge",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Springfield, LA": false,
+        "Baton Rouge": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Baton Rouge",
+      "b": "New Orleans",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Baton Rouge": false,
+        "New Orleans": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Marshall",
+      "b": "Nacodoches",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Marshall": false,
+        "Nacodoches": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Nacodoches",
+      "b": "Sabine City",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Nacodoches": false,
+        "Sabine City": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Monroe",
+      "b": "Vicksburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Monroe": false,
+        "Vicksburg": true
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Springfield, LA",
+      "b": "New Orleans",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Springfield, LA": false,
+        "New Orleans": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Pensacola",
+      "b": "Pollard",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pensacola": false,
+        "Pollard": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Tallahassee",
+      "b": "Monticello",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tallahassee": false,
+        "Monticello": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Tallahassee",
+      "b": "St. Marks",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tallahassee": false,
+        "St. Marks": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Monticello",
+      "b": "Live Oak",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Monticello": false,
+        "Live Oak": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Live Oak",
+      "b": "Lantin",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Live Oak": false,
+        "Lantin": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Live Oak",
+      "b": "Baldwin",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Live Oak": false,
+        "Baldwin": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Baldwin",
+      "b": "Fernandina",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Baldwin": false,
+        "Fernandina": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Baldwin",
+      "b": "Jacksonville, FL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Baldwin": false,
+        "Jacksonville, FL": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Baldwin",
+      "b": "Cedar Key",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Baldwin": false,
+        "Cedar Key": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "rail": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Baldwin",
+      "b": "St. Augustine",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Baldwin": false,
+        "St. Augustine": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Jacksonville, FL",
+      "b": "St. Augustine",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jacksonville, FL": false,
+        "St. Augustine": false
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "road": 1
+      },
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Alton",
+      "b": "St. Louis",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Alton": null,
+        "St. Louis": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Alton",
+        "to": "St. Louis"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "St. Louis",
+      "b": "Cairo",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "St. Louis": null,
+        "Cairo": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "St. Louis",
+        "to": "Cairo"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Columbus, KY",
+      "b": "New Madrid",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Columbus, KY": null,
+        "New Madrid": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Columbus, KY",
+        "to": "New Madrid"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "New Madrid",
+      "b": "Memphis",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "New Madrid": null,
+        "Memphis": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "New Madrid",
+        "to": "Memphis"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Memphis",
+      "b": "Vicksburg",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Memphis": null,
+        "Vicksburg": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Memphis",
+        "to": "Vicksburg"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Vicksburg",
+      "b": "Grand Gulf",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Vicksburg": null,
+        "Grand Gulf": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Vicksburg",
+        "to": "Grand Gulf"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Grand Gulf",
+      "b": "Port Hudson",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Grand Gulf": null,
+        "Port Hudson": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Grand Gulf",
+        "to": "Port Hudson"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Port Hudson",
+      "b": "Baton Rouge",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Port Hudson": null,
+        "Baton Rouge": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Port Hudson",
+        "to": "Baton Rouge"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Baton Rouge",
+      "b": "New Orleans",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Baton Rouge": null,
+        "New Orleans": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Baton Rouge",
+        "to": "New Orleans"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Little Rock",
+      "b": "Arkansas Post",
+      "modes": [
+        "river"
+      ],
+      "river": "Arkansas",
+      "river_segments": [
+        "Arkansas"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Little Rock": null,
+        "Arkansas Post": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Little Rock",
+        "to": "Arkansas Post"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Yazoo City",
+      "b": "Vicksburg",
+      "modes": [
+        "river"
+      ],
+      "river": "Yazoo/Mississippi",
+      "river_segments": [
+        "Yazoo",
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Yazoo City": null,
+        "Vicksburg": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Shreveport",
+      "b": "Grand Ecore",
+      "modes": [
+        "river"
+      ],
+      "river": "Red",
+      "river_segments": [
+        "Red"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Shreveport": null,
+        "Grand Ecore": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Shreveport",
+        "to": "Grand Ecore"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Grand Ecore",
+      "b": "Alexandria",
+      "modes": [
+        "river"
+      ],
+      "river": "Red",
+      "river_segments": [
+        "Red"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Grand Ecore": null,
+        "Alexandria": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "Grand Ecore",
+        "to": "Alexandria"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Alexandria",
+      "b": "Port Hudson",
+      "modes": [
+        "river"
+      ],
+      "river": "Red/Mississippi",
+      "river_segments": [
+        "Red",
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Alexandria": null,
+        "Port Hudson": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Alexandria",
+      "b": "Grand Gulf",
+      "modes": [
+        "river"
+      ],
+      "river": "Red/Mississippi",
+      "river_segments": [
+        "Red",
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Alexandria": null,
+        "Grand Gulf": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Arkansas Post",
+      "b": "Memphis",
+      "modes": [
+        "river"
+      ],
+      "river": "Arkansas/Mississippi",
+      "river_segments": [
+        "Arkansas",
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Arkansas Post": null,
+        "Memphis": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Arkansas Post",
+      "b": "Vicksburg",
+      "modes": [
+        "river"
+      ],
+      "river": "Arkansas/Mississippi",
+      "river_segments": [
+        "Arkansas",
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Arkansas Post": null,
+        "Vicksburg": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Yazoo City",
+      "b": "Memphis",
+      "modes": [
+        "river"
+      ],
+      "river": "Yazoo/Mississippi",
+      "river_segments": [
+        "Yazoo",
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Yazoo City": null,
+        "Memphis": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Arkansas Post",
+      "b": "Yazoo City",
+      "modes": [
+        "river"
+      ],
+      "river": "Arkansas/Mississippi/Yazoo",
+      "river_segments": [
+        "Arkansas",
+        "Mississippi",
+        "Yazoo"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Arkansas Post": null,
+        "Yazoo City": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": null,
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer."
+      ]
+    },
+    {
+      "a": "Fort Pickens",
+      "b": "Pensacola",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Pickens": null,
+        "Pensacola": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "coastal": 1
+      },
+      "source": "2014map associated fort label and2024 6.62.4",
+      "reviewed": true,
+      "notes": [
+        "Fort/associated-port relation only: not an ordinary land connection or automatic naval entry permission."
+      ]
+    },
+    {
+      "a": "Fort Gadson",
+      "b": "Columbus, GA",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Gadson": null,
+        "Columbus, GA": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "coastal": 1
+      },
+      "source": "2014map associated fort label and2024 6.62.4",
+      "reviewed": true,
+      "notes": [
+        "Fort/associated-port relation only: not an ordinary land connection or automatic naval entry permission."
+      ]
+    },
+    {
+      "a": "Forts St. Philip/Jackson",
+      "b": "New Orleans",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Forts St. Philip/Jackson": null,
+        "New Orleans": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "coastal": 1
+      },
+      "source": "2014map associated fort label and2024 6.62.4",
+      "reviewed": true,
+      "notes": [
+        "Fort/associated-port relation only: not an ordinary land connection or automatic naval entry permission."
+      ]
+    },
+    {
+      "a": "New Orleans",
+      "b": "Forts St. Philip/Jackson",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "river_segments": [
+        "Mississippi"
+      ],
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "New Orleans": null,
+        "Forts St. Philip/Jackson": null
+      },
+      "available_from_turn": 1,
+      "mode_available_from_turn": {
+        "river": 1
+      },
+      "source": "2014map visual navigable blue water and port symbols",
+      "reviewed": true,
+      "downstream_direction": {
+        "from": "New Orleans",
+        "to": "Forts St. Philip/Jackson"
+      },
+      "pressure_topology_verified": false,
+      "notes": [
+        "A navigable port-to-port water route, not permission for land movement. Directional naval-control/LOC legality remains a separate required layer.",
+        "Confederate-controlled coastal fort blocks passage;6.13 exceptions/event conditions apply."
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "W-NAVAL-PRESSURE",
+      "scope": "all western river edges",
+      "detail": "Navigable routes are visually transcribed, but full directed naval pressure/denial topology, tributary junction propagation, fort/ironclad effects and LOC exceptions remain unimplemented; these edges cannot certify6.6 legality."
+    },
+    {
+      "id": "W-COASTAL-SEA",
+      "scope": "all coastal ports/forts",
+      "detail": "Global ocean movement connectivity is not represented as a clique. Coastal associated-port records are relationships, not ordinary movement permissions. A separate6.1 sea movement layer is required."
+    },
+    {
+      "id": "W-DIRECTIONAL-CROSSING",
+      "scope": "land edges with endpoint blue bars",
+      "detail": "Per-endpoint bars recorded.6.24-6.26 exceptions, including Cairo, must be applied directionally by the rules engine before traversal."
+    },
+    {
+      "id": "W-EDITION",
+      "scope": "all nodes/edges",
+      "detail": "2014 supplied map visually inspected; full physical2024 map/card printing parity remains unverified."
+    },
+    {
+      "id": "W-SECOND-REVIEW",
+      "scope": "all60nodes andwesternedge records",
+      "detail": "This is one source transcription, not yet independently verified edge-by-edge by a second reader."
+    }
+  ],
+  "complete_legal_map": false,
+  "counts": {
+    "nodes": 60,
+    "edge_records": 107,
+    "edge_records_by_mode": {
+      "road": 47,
+      "rail": 38,
+      "river": 20,
+      "coastal": 3
+    },
+    "node_properties_unknown": 0,
+    "unknown_blue_bar_records": 23,
+    "crossregion_edge_records": 23
+  }
+}

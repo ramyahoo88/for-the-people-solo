@@ -1,0 +1,21 @@
+{
+  "scope": "Independent source-derived kernel boundaries and synthetic transaction tests; no complete game, full operation or full legal generator",
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "results": "test_1861_thresholds_draw_and_simultaneous_conditions (__main__.IndependentKernelContracts.test_1861_thresholds_draw_and_simultaneous_conditions) ... ok\ntest_actual_nested_response_payment_and_printed_draw (__main__.IndependentKernelContracts.test_actual_nested_response_payment_and_printed_draw) ... ok\ntest_actual_reinforcement_schedule (__main__.IndependentKernelContracts.test_actual_reinforcement_schedule) ... ok\ntest_army_location_may_hold_excess_infantry (__main__.IndependentKernelContracts.test_army_location_may_hold_excess_infantry) ... ok\ntest_army_space_links_must_agree (__main__.IndependentKernelContracts.test_army_space_links_must_agree) ... ok\ntest_campaign_checkpoints_and_strict_thresholds (__main__.IndependentKernelContracts.test_campaign_checkpoints_and_strict_thresholds) ... ok\ntest_effect_failure_rolls_back_rng_sp_sw_card_and_log (__main__.IndependentKernelContracts.test_effect_failure_rolls_back_rng_sp_sw_card_and_log) ... ok\ntest_final_campaign_positive_sw_equivalents_and_cancellations (__main__.IndependentKernelContracts.test_final_campaign_positive_sw_equivalents_and_cancellations) ... ok\ntest_official_full_initial_sp_and_piece_vector (__main__.IndependentKernelContracts.test_official_full_initial_sp_and_piece_vector) ... ok\ntest_public_views_ignore_hidden_hand_and_future_randomness (__main__.IndependentKernelContracts.test_public_views_ignore_hidden_hand_and_future_randomness) ... ok\ntest_qualified_forced_special_does_not_silently_discard (__main__.IndependentKernelContracts.test_qualified_forced_special_does_not_silently_discard) ... ok\ntest_real_turn_deal_counts_and_conservation (__main__.IndependentKernelContracts.test_real_turn_deal_counts_and_conservation) ... ok\ntest_saved_full_state_preserves_rng_next_card (__main__.IndependentKernelContracts.test_saved_full_state_preserves_rng_next_card) ... ok\ntest_stable_zero_sp_army_is_rejected (__main__.IndependentKernelContracts.test_stable_zero_sp_army_is_rejected) ... ok\ntest_structural_graph_is_not_legal_route_certification (__main__.IndependentKernelContracts.test_structural_graph_is_not_legal_route_certification) ... ok\ntest_unimplemented_action_does_not_spend_real_card (__main__.IndependentKernelContracts.test_unimplemented_action_does_not_spend_real_card) ... ok\ntest_unscored_terminal_claim_is_rejected_and_phase_atomic (__main__.IndependentKernelContracts.test_unscored_terminal_claim_is_rejected_and_phase_atomic) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.297s\n\nOK\n",
+  "source_sha256": {
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "evidence/simulation/core_review_assertions.py": "425e0a44b2ed893e921c86b7f113332267c1411c4c3391c0b0489c1823cd735c"
+  },
+  "sources": [
+    "Official2024 2/3/4/5.21/10/13.2/17.21/17.3",
+    "PrintedCRT and fullmovement not exercised here"
+  ],
+  "completed_games": 0,
+  "full_campaigns": 0,
+  "physical_trials": 0
+}

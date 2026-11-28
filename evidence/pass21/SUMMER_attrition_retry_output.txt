@@ -1,0 +1,439 @@
+{
+  "accepted": true,
+  "index": 37,
+  "turn": 2,
+  "phase": "turn_end",
+  "receipt": {
+    "action_id": "attrition-with-physical-casualties",
+    "rule_sections": [
+      "9.1",
+      "9.2",
+      "5.54",
+      "5.29",
+      "5.34",
+      "8.42"
+    ],
+    "implemented": true,
+    "details": {
+      "losses": [
+        {
+          "side": "CSA",
+          "space": "Charleston, WV",
+          "initial_sp": 5,
+          "normal_loss": 1,
+          "after_normal": 4,
+          "forage_loss": 0,
+          "final_sp": 4,
+          "loss_choices": [
+            {
+              "side": "CSA",
+              "space": "Charleston, WV",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "ordinary LOC"
+        },
+        {
+          "side": "USA",
+          "space": "Grafton",
+          "initial_sp": 5,
+          "normal_loss": 1,
+          "after_normal": 4,
+          "forage_loss": 0,
+          "final_sp": 4,
+          "loss_choices": [
+            {
+              "side": "USA",
+              "space": "Grafton",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "ordinary LOC"
+        },
+        {
+          "side": "USA",
+          "space": "Urbana",
+          "initial_sp": 4,
+          "normal_loss": 1,
+          "after_normal": 3,
+          "forage_loss": 0,
+          "final_sp": 3,
+          "loss_choices": [
+            {
+              "side": "USA",
+              "space": "Urbana",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "ordinary LOC"
+        },
+        {
+          "side": "USA",
+          "space": "Washington, DC",
+          "initial_sp": 5,
+          "normal_loss": 1,
+          "after_normal": 4,
+          "forage_loss": 0,
+          "final_sp": 4,
+          "loss_choices": [
+            {
+              "side": "USA",
+              "space": "Washington, DC",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "ordinary LOC"
+        },
+        {
+          "side": "USA",
+          "space": "Winchester, VA",
+          "initial_sp": 5,
+          "normal_loss": 1,
+          "after_normal": 4,
+          "forage_loss": 0,
+          "final_sp": 4,
+          "loss_choices": [
+            {
+              "side": "USA",
+              "space": "Winchester, VA",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "ordinary LOC"
+        },
+        {
+          "side": "USA",
+          "space": "Zanesville",
+          "initial_sp": 3,
+          "normal_loss": 1,
+          "after_normal": 2,
+          "forage_loss": 0,
+          "final_sp": 2,
+          "loss_choices": [
+            {
+              "side": "USA",
+              "space": "Zanesville",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "immaterial: new strength at most2"
+        }
+      ],
+      "supply_checks": [
+        {
+          "side": "CSA",
+          "space": "Charleston, WV",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Charleston, WV",
+              "Lewisburg",
+              "Franklin, WV",
+              "Staunton",
+              "Charlottesville",
+              "Gordonsville",
+              "Hanover",
+              "Richmond"
+            ],
+            "source": "Richmond",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.11"
+              ],
+              "source_evidence": {
+                "type": "paired_confederate_resource",
+                "paired_source_path": [
+                  "Richmond",
+                  "Drewys Bluff",
+                  "Suffolk",
+                  "Weldon",
+                  "Goldsboro",
+                  "Fayetteville, NC"
+                ],
+                "links": [
+                  {
+                    "from": "Richmond",
+                    "to": "Drewys Bluff",
+                    "source_record_id": "east:0117",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Drewys Bluff",
+                    "to": "Suffolk",
+                    "source_record_id": "east:0119",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Suffolk",
+                    "to": "Weldon",
+                    "source_record_id": "east:0045",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Weldon",
+                    "to": "Goldsboro",
+                    "source_record_id": "east:0050",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Goldsboro",
+                    "to": "Fayetteville, NC",
+                    "source_record_id": "east:0126",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  }
+                ]
+              },
+              "links": [
+                {
+                  "from": "Charleston, WV",
+                  "to": "Lewisburg",
+                  "source_record_id": "east:0103",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Lewisburg",
+                  "to": "Franklin, WV",
+                  "source_record_id": "east:0098",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Franklin, WV",
+                  "to": "Staunton",
+                  "source_record_id": "east:0096",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Staunton",
+                  "to": "Charlottesville",
+                  "source_record_id": "east:0025",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Charlottesville",
+                  "to": "Gordonsville",
+                  "source_record_id": "east:0024",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Gordonsville",
+                  "to": "Hanover",
+                  "source_record_id": "east:0039",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Hanover",
+                  "to": "Richmond",
+                  "source_record_id": "east:0036",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        },
+        {
+          "side": "USA",
+          "space": "Grafton",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Grafton",
+              "Parkersburg"
+            ],
+            "source": "Parkersburg",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "naval_controlled_port",
+                "rule": "8.2"
+              },
+              "links": [
+                {
+                  "from": "Grafton",
+                  "to": "Parkersburg",
+                  "source_record_id": "east:0020",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        },
+        {
+          "side": "USA",
+          "space": "Urbana",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Urbana",
+              "La Fayette"
+            ],
+            "source": "La Fayette",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "north_edge_union_rail",
+                "rule": "8.2"
+              },
+              "links": [
+                {
+                  "from": "Urbana",
+                  "to": "La Fayette",
+                  "source_record_id": "center:0007",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        },
+        {
+          "side": "USA",
+          "space": "Washington, DC",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Washington, DC"
+            ],
+            "source": "Washington, DC",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "naval_controlled_port",
+                "rule": "8.2"
+              },
+              "links": [],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        },
+        {
+          "side": "USA",
+          "space": "Winchester, VA",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Winchester, VA",
+              "Harpers Ferry",
+              "Chambersburg",
+              "Harrisburg"
+            ],
+            "source": "Harrisburg",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "north_edge_union_rail",
+                "rule": "8.2"
+              },
+              "links": [
+                {
+                  "from": "Winchester, VA",
+                  "to": "Harpers Ferry",
+                  "source_record_id": "east:0091",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Harpers Ferry",
+                  "to": "Chambersburg",
+                  "source_record_id": "east:0081",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Chambersburg",
+                  "to": "Harrisburg",
+                  "source_record_id": "east:0004",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        }
+      ],
+      "valley_space": null,
+      "valley_used": false,
+      "coastal_forage_exempt": null
+    }
+  }
+}
+{"turn": 2, "phase": "turn_end", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 37, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

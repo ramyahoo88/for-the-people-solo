@@ -1,0 +1,8 @@
+{
+  "path": "/tmp/tmp32le136m/helper.html",
+  "bytes": 236391,
+  "sha256": "0a64fad2aeb5d32b7d4e6602956b59925f106e7fac359247467bb9ddeec95728",
+  "source_sha256": "4f06504aae3f9f7f03604e659304c86bafb5cc4d4db74727827ef093fe48bf18",
+  "dispatch_count": 48,
+  "event_count": 130
+}

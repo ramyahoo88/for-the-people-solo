@@ -1,0 +1,148 @@
+{
+  "scope": "Visual source graph; not legal-action generation or naval pressure/LOC enforcement",
+  "source_map": "Supplied 2014 module map; full2024 physical map parity unverified",
+  "regions_loaded": [
+    "center",
+    "east",
+    "west"
+  ],
+  "expected_nodes": 244,
+  "nodes_recorded": 244,
+  "missing_nodes": [],
+  "unreviewed_nodes": [],
+  "edge_records": 432,
+  "distinct_endpoint_pairs": 391,
+  "multiple_records_per_pair": 37,
+  "mode_record_counts": {
+    "rail": 244,
+    "road": 136,
+    "coastal": 9,
+    "river": 42,
+    "special_path": 2
+  },
+  "unknown_node_properties": {},
+  "land_records_with_unknown_endpoint_bars": 0,
+  "issues": [
+    {
+      "kind": "source_unresolved",
+      "region": "east",
+      "detail": {
+        "id": "2024-physical-parity",
+        "severity": "blocking_full_fidelity",
+        "detail": "All edges are hand-read from supplied2014 map artwork; full2024 physical-map equivalence remains unverified."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "east",
+      "detail": {
+        "id": "naval-pressure-network",
+        "severity": "blocking_full_fidelity",
+        "detail": "Riverine movement links are not a complete directional Union naval-pressure/origin graph. Do not derive pressure from this edge list alone."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "east",
+      "detail": {
+        "id": "special-rule-enforcement",
+        "severity": "blocking_full_fidelity",
+        "detail": "Per-endpoint blue bars, B&O restrictions, dated rail and coastal associations require actual rules handlers; structural paths are not legal-move certificates."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "center",
+      "detail": {
+        "kind": "pressure_topology",
+        "detail": "River junction positions and directional naval pressure require a separate topology; river-port reachability edges are not legal naval-control permissions."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "center",
+      "detail": {
+        "kind": "special_crossings",
+        "detail": "Cairo-Paducah has two separate road arcs; retain route_variant and endpoint blue bars. Actual directional exceptions in6.24-6.26 are not implemented in this data."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "center",
+      "detail": {
+        "kind": "cross_region_audit",
+        "detail": "Cross-region duplicate/conflicting edges require independent merge audit; node ownership does not certify all omitted cross-region routes."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "center",
+      "detail": {
+        "kind": "graph_fidelity",
+        "detail": "Source-grounded transcription is not yet independently audited or asserted complete; all simulation admission must remain fail-closed."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "center",
+      "detail": {
+        "kind": "river_branches",
+        "detail": "Cumberland/Ohio and Wabash/Ohio junction semantics require virtual pressure junctions or equivalent rule-aware river topology. This file does not add speculative bypass edges. River reachability records alone are not complete naval legality."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "west",
+      "detail": {
+        "id": "W-NAVAL-PRESSURE",
+        "scope": "all western river edges",
+        "detail": "Navigable routes are visually transcribed, but full directed naval pressure/denial topology, tributary junction propagation, fort/ironclad effects and LOC exceptions remain unimplemented; these edges cannot certify6.6 legality."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "west",
+      "detail": {
+        "id": "W-COASTAL-SEA",
+        "scope": "all coastal ports/forts",
+        "detail": "Global ocean movement connectivity is not represented as a clique. Coastal associated-port records are relationships, not ordinary movement permissions. A separate6.1 sea movement layer is required."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "west",
+      "detail": {
+        "id": "W-DIRECTIONAL-CROSSING",
+        "scope": "land edges with endpoint blue bars",
+        "detail": "Per-endpoint bars recorded.6.24-6.26 exceptions, including Cairo, must be applied directionally by the rules engine before traversal."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "west",
+      "detail": {
+        "id": "W-EDITION",
+        "scope": "all nodes/edges",
+        "detail": "2014 supplied map visually inspected; full physical2024 map/card printing parity remains unverified."
+      }
+    },
+    {
+      "kind": "source_unresolved",
+      "region": "west",
+      "detail": {
+        "id": "W-SECOND-REVIEW",
+        "scope": "all60nodes andwesternedge records",
+        "detail": "This is one source transcription, not yet independently verified edge-by-edge by a second reader."
+      }
+    }
+  ],
+  "structural_node_inventory_complete": true,
+  "full_game_ready": false,
+  "remaining_rule_handlers": [
+    "Directional crossing restrictions",
+    "Naval pressure topology",
+    "Force/card/PC movement legality",
+    "Interception and retreat connectivity",
+    "LOC resolver"
+  ]
+}

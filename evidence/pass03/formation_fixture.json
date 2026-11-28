@@ -1,0 +1,176 @@
+{
+  "id": "Nashville-middle-army-01",
+  "status": "Exploratory constructed counterexample, not an official scenario or statistical holdout",
+  "rules_profile": "2024 core rules with supplied module printed general ratings; no optional rules",
+  "objective": "Dislodge Polk and occupy Nashville with infantry; immediate Army-only PC conversion is not required",
+  "time": "A later game turn when all named leaders may legally coexist; McDowell Army predates Grant/Sherman joining",
+  "formations": [
+    {
+      "id": "largest",
+      "name": "Banks Corps",
+      "origin": "Bowling Green KY",
+      "sp": 6,
+      "strategy": 3,
+      "offense": 0,
+      "final_a_drm": 0,
+      "army": false,
+      "route": [
+        "Bowling Green KY",
+        "Nashville TN"
+      ]
+    },
+    {
+      "id": "cheapest",
+      "name": "Burnside Corps",
+      "origin": "Franklin TN",
+      "sp": 3,
+      "strategy": 2,
+      "offense": 0,
+      "final_a_drm": 0,
+      "army": false,
+      "route": [
+        "Franklin TN",
+        "Nashville TN"
+      ]
+    },
+    {
+      "id": "middle",
+      "name": "McDowell Army with Grant and Sherman",
+      "origin": "Clarksville TN",
+      "sp": 5,
+      "strategy": 3,
+      "offense": 1,
+      "subordinate_offenses": [
+        3,
+        3
+      ],
+      "final_a_drm": 7,
+      "army": true,
+      "route": [
+        "Clarksville TN",
+        "Nashville TN"
+      ]
+    }
+  ],
+  "defender": {
+    "commander": "Polk",
+    "sp": 3,
+    "final_d_drm": 0,
+    "army": false,
+    "fort": false,
+    "space": "Nashville TN",
+    "resource": true
+  },
+  "hand": [
+    12,
+    39,
+    83
+  ],
+  "held_three_oc": 12,
+  "no_legal_interceptor_on_routes": true,
+  "explicit_reaction_profile": "Defender stays; no response event played. Bot does not inspect opponent hand. Counts are conditional on specified battle.",
+  "supply": {
+    "Union": "All three origins are friendly controlled and in supply. Dover is Union PC+fort+1 infantry; the Cumberland/Ohio river LOC to Union Cairo has no hostile fort or ironclad. Franklin-Dover land road and BowlingGreen-Clarksville rail feed this chain. At battle each attacker has an alternate LOC through another friendly adjacent origin (Clarksville or Franklin) rather than relying on the space it just left, satisfying8.3.",
+    "CSA": "Nashville-Murfreesboro-Tullahoma-Chattanooga-MissionaryRidge-Dalton-Kingston-Atlanta friendly-controlled LOC; Confederate fort+1 infantry at Chattanooga denies Union naval control at the Tennessee crossing. Atlanta remains an unspent ultimate resource."
+  },
+  "no_elites_or_cavalry": true,
+  "other_conditions": "No other army/companion in an origin; organizational limits met; capitals safe; no forced event; none of these moves empties a source Army or strands a general. Garrison SPs at the two distant forts remain separate and do not enter packages.",
+  "source_general_faces": {
+    "Banks": {
+      "name": "Banks",
+      "side": "USA",
+      "cavalry": false,
+      "strategy": 3,
+      "political": 5,
+      "offense": 0,
+      "defense": 0,
+      "sprite_member": "images/Banks.png",
+      "sprite_sha256": "6f103eb79669e5a34eb56a38c1bee37ef6088bf4a335b0411af3119d6dfc590d",
+      "strategy_political_source": "Static XML marks Strategy/Rank",
+      "battle_rating_source": "Manual visual transcription of rendered source sprite",
+      "module_conditional_commands": false,
+      "current_edition_verified": false
+    },
+    "Burnside": {
+      "name": "Burnside",
+      "side": "USA",
+      "cavalry": false,
+      "strategy": 2,
+      "political": 6,
+      "offense": 0,
+      "defense": 1,
+      "sprite_member": "images/Burnside.png",
+      "sprite_sha256": "5e984343d1b82777b4b193df39783944d28d55f3ee9cc74eecc80046b845d0e7",
+      "strategy_political_source": "Static XML marks Strategy/Rank",
+      "battle_rating_source": "Manual visual transcription of rendered source sprite",
+      "module_conditional_commands": false,
+      "current_edition_verified": false
+    },
+    "Grant": {
+      "name": "Grant",
+      "side": "USA",
+      "cavalry": false,
+      "strategy": 1,
+      "political": 8,
+      "offense": 3,
+      "defense": 3,
+      "sprite_member": "images/Grant.png",
+      "sprite_sha256": "c5b54565e36a2efd62502fc5ef435fa9b34a6f707c9256e0c17d242030d26fa9",
+      "strategy_political_source": "Static XML marks Strategy/Rank",
+      "battle_rating_source": "Manual visual transcription of rendered source sprite",
+      "module_conditional_commands": false,
+      "current_edition_verified": false
+    },
+    "McDowell": {
+      "name": "McDowell",
+      "side": "USA",
+      "cavalry": false,
+      "strategy": 3,
+      "political": 6,
+      "offense": 1,
+      "defense": 1,
+      "sprite_member": "images/McDowell.png",
+      "sprite_sha256": "6ea1eb85fe7b2f276d2f65f88e9910a498b95e8375b624e76a5bedc4f0fdbdbf",
+      "strategy_political_source": "Static XML marks Strategy/Rank",
+      "battle_rating_source": "Manual visual transcription of rendered source sprite",
+      "module_conditional_commands": false,
+      "current_edition_verified": false
+    },
+    "Sherman": {
+      "name": "Sherman",
+      "side": "USA",
+      "cavalry": false,
+      "strategy": 1,
+      "political": 5,
+      "offense": 3,
+      "defense": 3,
+      "sprite_member": "images/Sherman.png",
+      "sprite_sha256": "e38d545e3ef2b9c0f9c53ea2e3c528725d38934cf0fb626781622e9c95cfd81c",
+      "strategy_political_source": "Static XML marks Strategy/Rank",
+      "battle_rating_source": "Manual visual transcription of rendered source sprite",
+      "module_conditional_commands": false,
+      "current_edition_verified": false
+    },
+    "Polk": {
+      "name": "Polk",
+      "side": "CSA",
+      "cavalry": false,
+      "strategy": 3,
+      "political": 5,
+      "offense": 0,
+      "defense": 0,
+      "sprite_member": "images/Polk.png",
+      "sprite_sha256": "20cdb09bb30faf047b1de8b2e95937b427378b19efb4a34765ac7d3cd7bafaab",
+      "strategy_political_source": "Static XML marks Strategy/Rank",
+      "battle_rating_source": "Manual visual transcription of rendered source sprite",
+      "module_conditional_commands": false,
+      "current_edition_verified": false
+    }
+  },
+  "sources": {
+    "map_member": "images/FTP map-2014C BR.png",
+    "map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "movement_sources": "Actual supplied map inspected; BG-Clarksville-Nashville also in published Army conversion example; human rules5.14,5.22,5.23,5.33,7.43,7.44,7.53,8.1-8.3",
+    "exploration_note": "Initial hand calculations and exact component queries found6/36,6/36,36/36 before this formal fixture was saved; no fresh confirmation/statistical claim."
+  }
+}

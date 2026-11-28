@@ -1,0 +1,58 @@
+{
+  "checked_date_utc": "2026-11-25",
+  "scope": "Primary-source edition compatibility research only; no physical 2024 map/card parity certification",
+  "profile": "GMT2024-core-130-actual-cardfaces",
+  "inputs_read": ["research/rules_audit.md", "research/module_inventory.md", "data/rules_profile.json", "docs/DESIGN_SPECIFICATION.md", "output/For_the_People_Bot_Rules.pdf"],
+  "confirmed_new_mechanical_map_or_card_differences": [],
+  "confirmed_additional_component_correction": {
+    "component": "Schofield leader counter",
+    "correction": "Name spelling",
+    "rating_or_ability_change_stated": false,
+    "publisher_page": "https://www.gmtgames.com/p-1122-2024-replacement-countersheet.aspx",
+    "primary_manifest_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/GMT_2024_ErrataCounters_manifest.pdf",
+    "manifest_sha256": "83ecc1b6c01eea34680d4b20cdd2c1863371ffd913e26ab47f458aab9336d1d8",
+    "http_last_modified_utc": "2024-10-23T20:12:56Z",
+    "pdf_created_local_label": "2024-10-15 08:11:34 CDT",
+    "temporary_local_asset": "/tmp/pass10_edition-counter_manifest.pdf",
+    "public_source_asset_added": false,
+    "verification": "Fetched directly using urllib.request; pdftotext -layout and pdfinfo. Search-service PDF parser returned inaccessible."
+  },
+  "rules": {
+    "url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
+    "edition": "2024",
+    "pages": 48,
+    "local_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "fresh_remote_sha256_matches": true,
+    "http_last_modified_utc": "2024-09-13T15:12:53Z",
+    "bytes": 5598100,
+    "same_local_hash_files": ["research/rules_2024.pdf", "research/official_rules_2024.pdf"],
+    "core_permission_boundary": "Optional 5.67 off does not turn off McClellan 6.15a naval capability",
+    "optional_sections": ["Cavalry replacement counters p20", "5.67", "19", "20"]
+  },
+  "current_product": {
+    "url": "https://www.gmtgames.com/p-1161-for-the-people-25th-anniversary-edition-2nd-printing.aspx",
+    "observed_title": "For the People 25th Anniversary Edition, 2nd Printing",
+    "observed_status": "Not there yet",
+    "cards_listed": 130,
+    "linked_manifest_edition": 2006,
+    "full_2024_card_text_parity_established": false,
+    "full_2024_map_topology_parity_established": false
+  },
+  "historical_primary": {
+    "url": "https://www.gmtgames.com/nnfp/ftp2_main2006.html",
+    "explicit_update_date": "2006-02-26",
+    "scope": "2000-to-2006 card changes; historical optional 111-130 wording does not silently change the explicit current all-130 profile"
+  },
+  "unretrieved_primary_leads": [
+    "https://www.gmtgames.com/p-853-for-the-people-4th-printing-25th-anniversary-edition.aspx",
+    "https://www.gmtgames.com/p-1001-for-the-people-4th-printing-mounted-map-and-3-box.aspx",
+    "http://members.tripod.com/~MarkHerman/ftphome.html"
+  ],
+  "unchanged_known_card_boundaries": [39, 40, 42, 69, 71, 102, 114],
+  "limits": [
+    "Failure to locate additional primary errata does not prove none exists",
+    "No complete 2024 physical English card-face set or map-edge errata list obtained",
+    "Existing 2014-to-2024 rule concordance still applies independently of component artwork",
+    "No games, simulations or rules-engine tests run in this research pass"
+  ]
+}

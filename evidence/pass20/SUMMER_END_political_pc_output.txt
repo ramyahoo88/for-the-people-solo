@@ -1,0 +1,177 @@
+{
+  "accepted": true,
+  "index": 34,
+  "turn": 2,
+  "phase": "political_state",
+  "receipt": {
+    "action_id": "political-occupation-conversion",
+    "rule_sections": [
+      "3.42.1",
+      "11.1",
+      "5.53",
+      "6.84",
+      "12.2",
+      "12.4",
+      "12.11"
+    ],
+    "implemented": true,
+    "details": {
+      "conversions": [
+        {
+          "space": "Charleston, WV",
+          "side": "CSA"
+        }
+      ],
+      "resources_destroyed": [],
+      "coastal_captures": [],
+      "cavalry_pc_removals": [],
+      "sw_transactions": [],
+      "supply_checks": [
+        {
+          "side": "CSA",
+          "space": "Charleston, WV",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Charleston, WV",
+              "Lewisburg",
+              "Franklin, WV",
+              "Staunton",
+              "Charlottesville",
+              "Gordonsville",
+              "Hanover",
+              "Richmond"
+            ],
+            "source": "Richmond",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.11"
+              ],
+              "source_evidence": {
+                "type": "paired_confederate_resource",
+                "paired_source_path": [
+                  "Richmond",
+                  "Drewys Bluff",
+                  "Suffolk",
+                  "Weldon",
+                  "Goldsboro",
+                  "Fayetteville, NC"
+                ],
+                "links": [
+                  {
+                    "from": "Richmond",
+                    "to": "Drewys Bluff",
+                    "source_record_id": "east:0117",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Drewys Bluff",
+                    "to": "Suffolk",
+                    "source_record_id": "east:0119",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Suffolk",
+                    "to": "Weldon",
+                    "source_record_id": "east:0045",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Weldon",
+                    "to": "Goldsboro",
+                    "source_record_id": "east:0050",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Goldsboro",
+                    "to": "Fayetteville, NC",
+                    "source_record_id": "east:0126",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  }
+                ]
+              },
+              "links": [
+                {
+                  "from": "Charleston, WV",
+                  "to": "Lewisburg",
+                  "source_record_id": "east:0103",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Lewisburg",
+                  "to": "Franklin, WV",
+                  "source_record_id": "east:0098",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Franklin, WV",
+                  "to": "Staunton",
+                  "source_record_id": "east:0096",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Staunton",
+                  "to": "Charlottesville",
+                  "source_record_id": "east:0025",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Charlottesville",
+                  "to": "Gordonsville",
+                  "source_record_id": "east:0024",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Gordonsville",
+                  "to": "Hanover",
+                  "source_record_id": "east:0039",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Hanover",
+                  "to": "Richmond",
+                  "source_record_id": "east:0036",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        }
+      ],
+      "not_resolved_here": [
+        "state control and Mississippi step2",
+        "capital replacement choices"
+      ]
+    }
+  }
+}
+{"turn": 2, "phase": "political_state", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 34, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

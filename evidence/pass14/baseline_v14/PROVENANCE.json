@@ -1,0 +1,20 @@
+{
+  "library_version": 14,
+  "file_id": "file_00000000a9cc81f58aac01729891e24b",
+  "zip_sha256": "c0c14e681e9cb6aeed77d9b75ea6254b4b01647d275032236267286518cae507",
+  "reason": "Retain exact saved Spring milestone before live Summer continuation",
+  "files": [
+    "CHECKPOINT.json",
+    "CONTINUATION.md",
+    "SIMULATION_STATUS.md",
+    "README.md",
+    "evidence/SNAPSHOT_VERIFICATION.json",
+    "evidence/pass13/current_verification.json",
+    "evidence/pass13/release_claims_review.json",
+    "evidence/pass13/operator_pilot/journal.json",
+    "evidence/pass13/operator_pilot/private_state.json",
+    "evidence/pass13/operator_pilot/replay_current.json",
+    "evidence/unit_test_output.txt",
+    "evidence/pass13/current_verification_output.txt"
+  ]
+}

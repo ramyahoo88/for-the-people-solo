@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks_run": 23,
+  "checks_passed": 23,
+  "checks_failed": 0,
+  "error": null,
+  "new_historical_actions": 0,
+  "completed_games": 0
+}

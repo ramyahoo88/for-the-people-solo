@@ -1,0 +1,66 @@
+{
+  "status": "RETRACTED preliminary fixture insufficient prospect",
+  "original_plan": {
+    "scope": "One selected Union activation with a legal human Confederate interception, battle and forced stop; not a turn/game",
+    "development_status": "Exploratory fixed branch: preliminary CRT queries informed the constructed inputs and dice; frozen here before script execution, not an untouched confirmation sample",
+    "dispatch": "USA-07",
+    "union_hand": [
+      15,
+      12,
+      68
+    ],
+    "opponent_public_card_count": 2,
+    "union_army": {
+      "space": "Clarksville TN",
+      "commander": "Grant",
+      "subordinate": "Sherman",
+      "infantry": 6,
+      "cavalry": 0,
+      "elite": 0
+    },
+    "confederate_interceptor": {
+      "space": "Murfreesboro TN",
+      "general": "J. Johnston",
+      "infantry": 4,
+      "cavalry": 0,
+      "elite": 0
+    },
+    "target": {
+      "space": "Nashville TN",
+      "control": "CSA",
+      "infantry_before_interception": 0,
+      "fort": false,
+      "unspent_resource_value": 5
+    },
+    "fixed_dice": {
+      "interception": 1,
+      "attacker_battle": 1,
+      "defender_battle": 1
+    },
+    "final_battle_drms": {
+      "attacker": 6,
+      "defender": 4
+    },
+    "retreat": "Murfreesboro TN",
+    "public_source_stipulations": [
+      "Union controls Clarksville and Dover; a supplied Union fort and one infantry at Dover plus an unobstructed Cumberland/Ohio route to Cairo supply Clarksville",
+      "Union controls Bowling Green and Franklin; Murfreesboro is the only legal friendly-controlled supplied defender retreat destination",
+      "Murfreesboro-Tullahoma-Chattanooga-Missionary Ridge-Dalton-Kingston-Atlanta is CSA controlled, free of Union SP, with a CSA fort and one infantry at Chattanooga; Atlanta is an unspent CSA resource",
+      "Both battle forces have a legal LOC at battle; the attacker traces through Clarksville; the defender does not trace through that attacker-origin space",
+      "No other interception/mandatory event, capital, elite, cavalry, optional general ability or event modifier applies; all unnamed forces are irrelevant to this activation",
+      "This is a constructed legal local position; a complete history from campaign setup has not been reconstructed"
+    ],
+    "initial_sw": {
+      "USA": [
+        100,
+        "+"
+      ],
+      "CSA": [
+        100,
+        "-"
+      ]
+    }
+  },
+  "mistake": "Preliminary27/36 query omitted protected resource flag; actual resource/capital forecast is15/36 and fails actualpress18. Originalscript correctly stopped on assertion instead of selecting illegalpolicyattack.",
+  "handling": "Final fixture adds actual existing Thomas subordinate and one existing Unionelite marker. No bonusSP iscreated; newmodifiers/casualtywindows explicitlyresolved."
+}

@@ -1,0 +1,12 @@
+test01_independent_setup_then_normal_sequence_and_no_strategy_resource (__main__.ControllerReview.test01_independent_setup_then_normal_sequence_and_no_strategy_resource) ... ok
+test02_real_normal_events_decrement_only_actors_clock_once (__main__.ControllerReview.test02_real_normal_events_decrement_only_actors_clock_once) ... ok
+test03_active_campaign_response_and_reinforcement_never_flip (__main__.ControllerReview.test03_active_campaign_response_and_reinforcement_never_flip) ... ok
+test04_private_restore_reentry_and_hidden_order_boundary (__main__.ControllerReview.test04_private_restore_reentry_and_hidden_order_boundary) ... ok
+test05_seeded_attempts_halt_before_missing_choices_and_never_get_rates (__main__.ControllerReview.test05_seeded_attempts_halt_before_missing_choices_and_never_get_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.843s
+
+OK
+
+{"tests_run": 5, "passed": true, "source_epoch_unchanged": true}

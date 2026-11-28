@@ -1,0 +1,93 @@
+{
+  "choice_number": 7,
+  "public_view_hash": "6bfae3cc3418dabd2ce3e8eed08428a86c7b5f53f19360b77bd99824d2f82d63",
+  "kind": "move",
+  "side": "CSA",
+  "card_number": 115,
+  "use": "OC",
+  "purpose": "RAID",
+  "target": "Charleston, WV",
+  "payload": {
+    "kind": "CORPS",
+    "commander": "Smith",
+    "infantry": 6,
+    "cavalry": [],
+    "companions": ["Beauregard"],
+    "steps": [
+      { "action": "move", "destination": "Culpepper", "edge_id": "east:0022", "mode": "rail" },
+      { "action": "move", "destination": "Gordonsville", "edge_id": "east:0023", "mode": "rail" },
+      { "action": "move", "destination": "Charlottesville", "edge_id": "east:0024", "mode": "rail" },
+      { "action": "move", "destination": "Lynchburg", "edge_id": "east:0026", "mode": "rail" },
+      { "action": "move", "destination": "Wytheville", "edge_id": "east:0027", "mode": "rail" },
+      { "action": "move", "destination": "Lewisburg", "edge_id": "east:0104", "mode": "road" },
+      { "action": "move", "destination": "Charleston, WV", "edge_id": "east:0103", "mode": "road" }
+    ]
+  },
+  "objective": "Charleston, WV",
+  "objective_achieved": false,
+  "execution_status": "PLANNED ONLY; no move, card, battle, casualty, PC or SW has been resolved. Freeze this file and notes for acceptance.",
+  "objective_reassessment": {
+    "previous_target": "Manassas",
+    "status": "Achieved: the current own public view has J. Johnston at Manassas, so clear the runner's residual Manassas/one-play note before priorities. Do not spend another card following the completed delivery.",
+    "new_target": "Charleston, WV",
+    "clock": "Begin this named objective as play 1 of at most two normal plays. The movement and battle are conditional, and the desired political denial has not yet occurred; do not mark achieved in advance. Reassess actual result and opposing action before any follow-through."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "No held compulsory card or certain automatic victory/defeat precedes normal policy. Richmond retains one infantry, Stuart's cavalry SP and its fort; the prior capital defense is not undone.",
+      "Manassas delivery is achieved and cleared. No CSA Army exists to save, and no new public automatic-loss or essential-connection crisis overrides the Dispatch.",
+      "Three own cards and two opposing cards remain, so the expiring-gain trigger does not yet apply. The existing public Union WV PC concentration is nevertheless a normal tier-3 political objective.",
+      "Current CSA-11 is press, orders RAID first, and requires eighteen favorable conditional outcomes. Prefer a legal infantry operation leaving political control that matters at the check. A supplied infantry occupation of Charleston can later flip one of the four actual Union WV PC, preventing Union's four-space takeover if held and properly converted."
+    ],
+    "targets_considered_in_tie_order": [
+      {
+        "space": "Wheeling",
+        "tier": 3,
+        "assessment": "Descending name order starts here, but the short route through Grafton requires a rejected attack against its five infantry. A distinct northern alternative via Frederick-Gettysburg-Harrisburg-Lewistown-Johnstown-Pittsburgh-Wheeling requires another rejected battle against Pittsburgh's two infantry after the Frederick fight. Wheeling also lacks a current friendly endpoint LOC. No unknown retreat or future card is assumed to cure these failures."
+      },
+      {
+        "space": "Parkersburg",
+        "tier": 3,
+        "assessment": "The Grafton route has the same rejected five-SP battle. A distinct southern route could fight at Charleston then Parkersburg within eight points, but would end without a current LOC: Charleston's USA PC would still block it, Grafton has five enemy infantry, and the Ohio route is hostile. The extra endpoint is not an essential capital/Army supply connection justifying temporary OOS when the Charleston occupation already achieves the required political denial. Do not grant free entry conversion or future political-phase supply now."
+      },
+      {
+        "space": "Charleston, WV",
+        "tier": 3,
+        "assessment": "Selected useful supplied political-denial occupation. The direct four-point route through Strasburg-Franklin-Lewisburg fails the credible-interception screen at Franklin: Grafton's five-SP Corps can actually intercept on its defense-1 roll, with the +2 interception DRM, and the resulting battle fails the press gate. The seven-point southern alternative avoids that legal interceptor and reaches the one-SP target with an actual friendly land LOC."
+      }
+    ],
+    "formation_and_package": "The largest available lawful infantry formation is the Manassas Corps. Carry six infantry, the real Corps cap, with Smith active and Beauregard as its single additional general. Smith and the other eligible regulars have offense 1 and Strategy 2; descending general-name tie selects Smith. His political 6 permits accompanying Beauregard political 5; Bragg/J. Johnston political 8 cannot accompany him from the activation origin. No cavalry is locally available. Two inactive generals remain with one infantry, the literal minimum; the field package is six. An attack forbids a light package.",
+    "cheaper_mode_check": "A general-free Division from Manassas is a genuine alternative. The held two OC allow at most two infantry. Its short route has the same disqualifying Grafton interception at Franklin, and the safe southern route takes seven points, beyond the Division's five with road segments disallowing a rail bonus. Spending a real three-OC card for three infantry does not cure that range/interception failure. Distant Center/West infantry cannot complete this target within their real mode allowance.",
+    "cavalry_check": "Cavalry can remove enemy PC at the actual political timing, so it is not categorically unable to affect this objective. The printed RAID procedure first prefers the qualifying infantry operation found here. Stuart also performs the existing capital defense; no unsupported cavalry-only PC placement or automatic resource destruction is claimed.",
+    "route_safety": "Five rail steps followed by two road steps cost seven of eight ordinary Corps movement points; no rail bonus is claimed. There is no legal enemy ordinary interceptor adjacent to any entry on this selected route. Pope at Winchester is not adjacent to Culpepper or the later southern entries; the Grafton Corps is adjacent to Franklin/Weston, neither of which is entered. The Charleston defender has no general or cavalry and no legal discretionary prebattle retreat of its own. Resolve any actual eligible held response before continuing and recompute if it changes the plan.",
+    "departure_guard_and_risk": "Leave Manassas with one infantry plus J. Johnston and Bragg, which satisfies two generals with one SP. In their political-8 tie choose J. Johnston for any actual inactive defense. Manassas is not the capital and has no printed eight-SP soft floor; the old finite reinforcement target is not a permanent guard. This legally exposes that small source garrison to a possible future battle and is not described as secure. Richmond's infantry, cavalry and fort are retained. No Army is emptied or sacrificed.",
+    "endpoint_screen": "The surviving Corps ends with a real LOC through friendly Lewisburg-Wytheville-Lynchburg, not a promised future conversion. It is not subject to a neighboring automatic overrun, and its ordinary later attrition cannot eliminate an Army because no Army is moved or created. Enemy forces can still make future battle decisions; safety is not a guaranteed defense against them.",
+    "stop_and_political_timing": "Stop at Charleston after the target battle and its real resolution. Do not exploit remaining movement for a second unrelated target. Corps entry does not flip PC. Only the actual later legal PC placement or Political Control Phase may convert the occupied space, and an intervening enemy action can prevent the political result. No immediate state-control or SW award is attached to this plan.",
+    "payment": "Smith's Strategy 2 requires two OC. Actual held #115 is the only two-OC card; #49 and #27 have three. Lowest affordable ordinary OC pays the already selected action; the optional own event does not override that rule and is not a critical held response. Use #115 as ordinary OC only; no coastal event or response fires. No real Campaign or future hand is assumed."
+  },
+  "conditional_battle_proof": {
+    "target": "Charleston, WV",
+    "attacker": { "infantry": 6, "general": "Smith", "offense": 1, "companion": "Beauregard", "companion_DRM": 0, "supplied": true },
+    "defender": { "infantry": 1, "generals": [], "fort": false, "supplied": true, "resource_or_capital_protected": false },
+    "size": "medium: seven total SP",
+    "final_attacker_DRM": 5,
+    "attacker_DRM_basis": "Smith offense 1 plus 6:1 force-ratio DRM 4; no Army subordinate, cavalry, elite, interception, fort, naval or out-of-supply modifier.",
+    "final_defender_DRM": 0,
+    "six_attacker_die_printed_results": ["2", "2*", "2*", "2*", "3*", "3*"],
+    "six_defender_die_printed_results": ["1", "1", "1", "1", "1", "1"],
+    "joint_occupation_and_survival": "All 36 ordinary die pairs formally favor the attacker. The defender loses its actual one infantry; the attacker loses exactly one and retains five. Thus 36/36 surviving occupations, conditional on this actual battle occurring with these inputs, exceeds the press requirement 18/36.",
+    "leader_casualty": "The attacking force is at least 3:1, so 7.72 exempts attacker GENERAL casualty rolls even when its modified battle die reaches ten. Its one SP casualty still applies. No defending general exists.",
+    "limitations": "This is a conditional CRT tally, not a 36/36 complete-operation probability. Actual held interrupts, movement changes or other rule effects must resolve at their real windows. Recompute if any input changes.",
+    "rejected_unchanged_battles": "Against Grafton's five supplied infantry and defense-1 Corps, a six-SP ordinary Corps with offense 1 has no ratio DRM and final A1/D1: eleven formal surviving wins in 36, below eighteen. A successful Grafton interception adds two to D, worsening it. The northern Pittsburgh alternative is already out of supply after traversing unconverted Union spaces: the remaining five-SP Corps has A1 against the two infantry's final D2, including the actual OOS bonus. It has nine formal wins and twelve surviving occupations in 36, including occupation when the general-free defender wins but dies under 7.33; twelve is still below eighteen. Even omitting the OOS bonus would leave only twelve occupations. Other eligible regular Corps commanders have the same offense 1 and no lawful companion DRM; no failure-only package can invent an Army or extra SP to repair these comparisons."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash 6bfae3cc3418dabd2ce3e8eed08428a86c7b5f53f19360b77bd99824d2f82d63; turn 2, strategy, current_side CSA; own_hand [49,27,115], opposing count two; current CSA-11. Residual Manassas delivery is reassessed as achieved.",
+    "source_stats": "Current public Smith Strategy 2/P6/A1/D1 and Beauregard Strategy 2/P5/A1/D1; J. Johnston/Bragg P8. Current source seven infantry, four regular generals, no cavalry or Army. Current target one Union infantry, USA PC, no general/fort/Army/cavalry.",
+    "rules": "2024 5.14, 5.32 and 5.34 for activation, one legal Corps companion and organizational floor; 5.42/5.91 for the Division comparator and mixed-route limits; 5.81-5.83 for actual credible interception; 7.31-7.34, 7.44, 7.53 and 7.10 for the conditional CRT/occupation; 7.72 for general-casualty exemption; 8.1-8.3 for actual supply; 11.1/11.3/12.1 for later PC and state control. No optional general capability is used.",
+    "route_evidence": "All seven exact current connections appear in factual data/simulation/map_east.json. The orchestrator supplied only static canonical IDs east:0022,0023,0024,0026,0027,0104,0103 and the already-public Smith/Beauregard ratings; no outcome or hidden hand accompanied them.",
+    "endpoint_LOC": ["Charleston, WV", "Lewisburg", "Wytheville", "Lynchburg"],
+    "LOC_check": "The space occupied by the force may have enemy PC; every subsequent space in this actual road/rail LOC is CSA controlled, free of enemy SPs, and reaches the connected intact Confederate resource network. No Union-controlled Ohio crossing is used.",
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md objective clearing, normal tier-3 target ranking, RAID infantry preference, press threshold, payment; docs/FORCE_PROCEDURE.md bounded targets/formations, largest legal field package, actual companion order, alternate safe route, source floor, supplied endpoint and stopping; docs/BATTLE_AID.md conditional joint outcome procedure.",
+    "information_boundary": "No opposing hand identity, private arrival or battle record, journal, RNG, future deck or intended enemy play is read. All forecasts use only the current own public view and permitted factual/rule sources."
+  }
+}

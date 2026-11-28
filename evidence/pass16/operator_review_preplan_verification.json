@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-25T18:12:05.881338+00:00",
+  "status": "frozen_bounded_pre_review_only_actual25notexecuted",
+  "checks_passed": 31,
+  "source_prestate_hash": "08787441a2e4ae9a56987a1020a78905d6a74062a58283b5a6f420f2a76ca151",
+  "corrected_planned_card": 50,
+  "actual_payment_or_movement_certified": false,
+  "original_Johnston_proposal_retained": true,
+  "frozen_Pass13_14_15_modified": false,
+  "completed_games": 0,
+  "hashes": {
+    "research/pass16_operator_review.md": "f0972e93b636c066b463a68ce83fc28d35db1e662bcc21562270980bae95c1a8",
+    "evidence/pass16/operator_review_CSA005_preplan.py": "defecebb4da2ffbf6428f02cd8df6e907511fb3bdbd001bf6fcf86aaf3dabf6a",
+    "evidence/pass16/operator_review_CSA005_preplan.json": "270250c59442b6409d754f03557d45f6e45dd9ba0b6263acaeaf99614ca69545"
+  },
+  "limits": [
+    "Nopaymentmovementresponseorbattleexecutedbythisreview",
+    "CounterfactualCRTpairsonly; actualinterceptioneventsorcontrolchangesmayalterboththreatanddefense",
+    "Defense0pairsforthisspecifiedbattleisnotpermanentcapitalinvulnerability",
+    "Manualplanned-choicecorrectionbeforeexecutionisnotperfectoriginaloperatorreasoningorawinratesample"
+  ]
+}

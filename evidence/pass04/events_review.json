@@ -1,0 +1,957 @@
+{
+  "reviewed_utc": "2026-11-25T08:49:32.750128+00:00",
+  "scope": "Independent static semantic review of130policy rows vs130module XML texts; nine new visual faces and2024p15, no event engine or game execution",
+  "input_hashes": {
+    "data/event_policy.json": "dfd416d43c22172848dfec9df5256c2c108cf735a681650704dabec410ccd3bf",
+    "research/module_card_text_internal.json": "9f9c95fedd5ea9e8414d79d3860b6308d0a7130eee1c525052d5b4f07615f557",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/event_cards_manifest.txt": "4c40be70035fe6a8682cd567e5f82ee95058616f95e4dfe5e50d3199e3f7ddbf"
+  },
+  "new_visual_faces": [
+    3,
+    69,
+    71,
+    75,
+    78,
+    100,
+    101,
+    107,
+    123
+  ],
+  "rules_pages_visually_checked": [
+    15
+  ],
+  "rows": [
+    {
+      "number": 1,
+      "title": "Empty Haversacks",
+      "window": "normal_or_enemy_activation",
+      "selector": "ENEMY_LOSS_OR_CANCEL",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 2,
+      "title": "Copperheads",
+      "window": "normal",
+      "selector": "PC_ENEMY_SW",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 3,
+      "title": "Forward to Richmond",
+      "window": "normal_and_forced_next_union_round",
+      "selector": "FORCED_RICHMOND",
+      "review": "E01: absent explicit Union nonempty-hand prerequisite, official4.65"
+    },
+    {
+      "number": 4,
+      "title": "Costly Mistake",
+      "window": "normal",
+      "selector": "ENEMY_ARMY_ROSTER",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 5,
+      "title": "Dysentery",
+      "window": "normal",
+      "selector": "ENEMY_LOSS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 6,
+      "title": "Ambush",
+      "window": "normal",
+      "selector": "DETACHED_ENEMY_CAVALRY",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 7,
+      "title": "Mud March",
+      "window": "enemy_land_move_before_limit_exceeded",
+      "selector": "REACTION_STOP",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 8,
+      "title": "3 Cigars",
+      "window": "enemy_land_entry",
+      "selector": "REACTION_INTERCEPT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 9,
+      "title": "Clara Barton",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "Partial fixed-quantity interpretation remains unresolved; conservative policy recorded"
+    },
+    {
+      "number": 10,
+      "title": "Military Hospital Reorganization / Dorothea Dix",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 11,
+      "title": "Nathaniel Lyon",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 12,
+      "title": "Cabinet Intrigue",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 13,
+      "title": "Missouri Guerrilla Raids",
+      "window": "normal",
+      "selector": "PC_DENIAL",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 14,
+      "title": "Red River Campaign",
+      "window": "normal_forced_oc_union",
+      "selector": "RED_RIVER",
+      "review": "Union forcedOC and non-discard/removal exception present"
+    },
+    {
+      "number": 15,
+      "title": "Mosby's Raiders",
+      "window": "normal",
+      "selector": "PC_DENIAL",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 16,
+      "title": "Grierson's Raid",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 17,
+      "title": "CSA Purchasing Agents",
+      "window": "normal",
+      "selector": "REINFORCE_PORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 18,
+      "title": "Confederate Inflation",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 19,
+      "title": "Belmont",
+      "window": "normal",
+      "selector": "SMALL_CORPS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 20,
+      "title": "Union Arms Production Delayed",
+      "window": "normal",
+      "selector": "ENEMY_LOSS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 21,
+      "title": "Confederate Overseas Agent",
+      "window": "normal",
+      "selector": "REINFORCE_PORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 22,
+      "title": "Chief of Ordnance / Josiah Gorgas",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 23,
+      "title": "Bermuda Blockade Surge",
+      "window": "normal",
+      "selector": "REINFORCE_PORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 24,
+      "title": "Pre-War Treachery",
+      "window": "normal",
+      "selector": "FORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 25,
+      "title": "Confederate Railroad Degradation",
+      "window": "normal",
+      "selector": "RANDOM_HAND",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 26,
+      "title": "Cotton is King",
+      "window": "normal",
+      "selector": "COTTON_BRANCH",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 27,
+      "title": "Choctaw Indians / Declare for the Confederacy",
+      "window": "normal",
+      "selector": "RANDOM_HAND",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 28,
+      "title": "Franz Sigel",
+      "window": "normal_union_or_battle_start_csa",
+      "selector": "REINFORCE_OR_BATTLE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 29,
+      "title": "Crittenden Compromise",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 30,
+      "title": "Glory Hallelujah",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 31,
+      "title": "Contraband of War",
+      "window": "normal",
+      "selector": "ENEMY_LOSS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 32,
+      "title": "Dixie Land",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 33,
+      "title": "Orphan Brigade",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 34,
+      "title": "Elite Units",
+      "window": "normal",
+      "selector": "ELITE_ARMY",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 35,
+      "title": "Elite Units",
+      "window": "normal",
+      "selector": "ELITE_ARMY",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 36,
+      "title": "Elite Units",
+      "window": "normal",
+      "selector": "ELITE_ARMY",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 37,
+      "title": "Confederate Scientist",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 38,
+      "title": "Increased Gunpowder Production / George W. Rains",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 39,
+      "title": "Draft Riots in New York",
+      "window": "normal",
+      "selector": "OWN_LOSS",
+      "review": "Geographic casualty preference actualface takes priority over historicalQA"
+    },
+    {
+      "number": 40,
+      "title": "Emergency Call for Volunteers",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "XML cap typo corrected by actualface guard"
+    },
+    {
+      "number": 41,
+      "title": "Tennessee Confederate / Gov. Isham Harris",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 42,
+      "title": "Kentucky Anarchy",
+      "window": "normal",
+      "selector": "PC_DENIAL",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 43,
+      "title": "KANSAS Admitted to Union",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 44,
+      "title": "Western Virginia",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 45,
+      "title": "Food Shortage",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 46,
+      "title": "Pro Union Secessionist in Tennessee",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 47,
+      "title": "CSA Recognizes KY",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 48,
+      "title": "Brazil Recognizes the Confederacy",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 49,
+      "title": "Commerce Raider / CSS Alabama",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 50,
+      "title": "Commerce Raider / CSS Sumter",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 51,
+      "title": "Confederate Torpedoes",
+      "window": "normal",
+      "selector": "NAVAL_DEFENSE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 52,
+      "title": "Trent Affair",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 53,
+      "title": "CSS Arkansas",
+      "window": "normal",
+      "selector": "IRONCLAD",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 54,
+      "title": "CSS Virginia",
+      "window": "normal",
+      "selector": "IRONCLAD",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 55,
+      "title": "CSS Tennessee",
+      "window": "normal",
+      "selector": "IRONCLAD",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 56,
+      "title": "CSS Hunley",
+      "window": "normal",
+      "selector": "NAVAL_DEFENSE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 57,
+      "title": "Admiral Foote",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 58,
+      "title": "Admiral Porter",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 59,
+      "title": "Farragut",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 60,
+      "title": "USS Monitor",
+      "window": "normal",
+      "selector": "ENEMY_IRONCLAD",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 61,
+      "title": "Ship Island / Key West",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 62,
+      "title": "Financial Crisis / Salmon Chase / Secretary of the Treasury",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 63,
+      "title": "Beaufort / Port Royal Captured",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 64,
+      "title": "USS Kearsage Sinks CSS Alabama",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 65,
+      "title": "Union 90-Day Enlistments Expire",
+      "window": "normal",
+      "selector": "OWN_LOSS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 66,
+      "title": "Wilson's Creek",
+      "window": "normal",
+      "selector": "SMALL_CORPS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 67,
+      "title": "J.B. EADS / Riverine Ironclads",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 68,
+      "title": "Lincoln Declares Southern Blockade",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 69,
+      "title": "The Naval Program / Gideon Welles / Secretary of the Navy",
+      "window": "normal",
+      "selector": "NAVAL_PROGRAM",
+      "review": "E02: XML lacks assault alternative; actualface/policy correct"
+    },
+    {
+      "number": 70,
+      "title": "Ironclad Building Program / Gustavus Fox / Assistant Secretary of the Navy",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 71,
+      "title": "The Anaconda Plan / General Scott / General-in-Chief of the Army",
+      "window": "normal",
+      "selector": "NAVAL_PROGRAM",
+      "review": "Previously known same XML omission; face/policy correct"
+    },
+    {
+      "number": 72,
+      "title": "John Ericsson's Monitor Fleet",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 73,
+      "title": "Ball's Bluff",
+      "window": "normal",
+      "selector": "ENEMY_LOSS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 74,
+      "title": "Political Crisis",
+      "window": "normal",
+      "selector": "COMMAND_CHANGE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 75,
+      "title": "Western Concentration Block",
+      "window": "normal",
+      "selector": "CONCENTRATION_OR_COMMAND",
+      "review": "E03: optional commanding-general casualty reminder"
+    },
+    {
+      "number": 76,
+      "title": "Great Sioux Uprising",
+      "window": "normal",
+      "selector": "COMMAND_CHANGE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 77,
+      "title": "STOP THE WAR!",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 78,
+      "title": "Personal Advisor",
+      "window": "normal",
+      "selector": "COMMAND_CHANGE",
+      "review": "E04: wording question retained; no confirmed enemy-removal permission"
+    },
+    {
+      "number": 79,
+      "title": "Indian Allies",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 80,
+      "title": "Southern Religious Revival",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 81,
+      "title": "Emancipation Proclamation",
+      "window": "first_eligible_own_strategy_round_or_final_oc",
+      "selector": "SPECIAL_EP",
+      "review": "Held-time victory, first opportunity, lastOC and forced-discard/reshuffle guidance present"
+    },
+    {
+      "number": 82,
+      "title": "Foreign Intervention",
+      "window": "normal_or_final_special_slot",
+      "selector": "SPECIAL_FI",
+      "review": "Threshold/final-slot/EP precedence and forced-discard guidance present"
+    },
+    {
+      "number": 83,
+      "title": "MAJOR CAMPAIGN",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 84,
+      "title": "MAJOR CAMPAIGN",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 85,
+      "title": "Minor Campaign",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 86,
+      "title": "Minor Campaign",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 87,
+      "title": "Minor Campaign",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 88,
+      "title": "Minor Campaign",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 89,
+      "title": "Quaker Guns",
+      "window": "enemy_eligible_general_activation",
+      "selector": "REACTION_STOP",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 90,
+      "title": "Lincoln Suspends the writ of Habeas Corpus",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 91,
+      "title": "Jefferson Davis Issues Letters of Marque",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 92,
+      "title": "Baltimore Revolts",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 93,
+      "title": "Strategy Board",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 94,
+      "title": "Strategy Board",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 95,
+      "title": "Strategy Board",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 96,
+      "title": "Strategy Board",
+      "window": "normal",
+      "selector": "NAVAL_MOVE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 97,
+      "title": "Davis Tours the South",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 98,
+      "title": "Cape Hatteras Operations",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 99,
+      "title": "Minor Campaign",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 100,
+      "title": "Shiloh / Strategic Concentration",
+      "window": "normal",
+      "selector": "CONCENTRATION",
+      "review": "E03: optional commanding-general casualty reminder"
+    },
+    {
+      "number": 101,
+      "title": "Chickamauga / Strategic Concentration",
+      "window": "normal",
+      "selector": "CONCENTRATION",
+      "review": "Correct explicit commanding-general casualty reminder"
+    },
+    {
+      "number": 102,
+      "title": "First Manassas / Operational Concentration",
+      "window": "normal_or_enemy_land_entry",
+      "selector": "CONCENTRATION_OR_INTERCEPT",
+      "review": "Actualface one/two intercept supersedes compressed list; transfer limits present"
+    },
+    {
+      "number": 103,
+      "title": "Seven Days / Chattanooga / Operational Concentration",
+      "window": "normal_or_enemy_land_entry",
+      "selector": "CONCENTRATION_OR_INTERCEPT",
+      "review": "Transfer receiving geography and no-transfer exception recognized"
+    },
+    {
+      "number": 104,
+      "title": "Big Bethel",
+      "window": "normal",
+      "selector": "SMALL_CORPS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 105,
+      "title": "Detached Cavalry",
+      "window": "normal_or_battle_start",
+      "selector": "BATTLE_OR_PC",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 106,
+      "title": "British Clydeside Shipyards / New Blockade Runners Built",
+      "window": "normal",
+      "selector": "REINFORCE_PORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 107,
+      "title": "Guerrilla Raids Delay Supply",
+      "window": "enemy_eligible_general_activation",
+      "selector": "REACTION_STOP",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 108,
+      "title": "Richmond Bread Riots",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 109,
+      "title": "Fortified Lines",
+      "window": "normal",
+      "selector": "FORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 110,
+      "title": "The Gettysburg Address",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 111,
+      "title": "Wilson's Raid",
+      "window": "normal",
+      "selector": "SPECIAL_RAID",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 112,
+      "title": "Severe Storms at Sea",
+      "window": "enemy_naval_move_initiated_by_3oc",
+      "selector": "REACTION_NAVAL_STOP",
+      "review": "3OC-only naval cancellation; eventnaval excluded"
+    },
+    {
+      "number": 113,
+      "title": "Washington Defenses",
+      "window": "normal",
+      "selector": "FORT",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 114,
+      "title": "Frederick Douglas",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "Edition-specificDC/capital wording remains explicit"
+    },
+    {
+      "number": 115,
+      "title": "Galveston",
+      "window": "normal",
+      "selector": "COASTAL_RETAKE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 116,
+      "title": "Confederate River Flotilla",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 117,
+      "title": "Clandestine Blockade Runner Port",
+      "window": "normal",
+      "selector": "ST_MARKS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 118,
+      "title": "Mexican Supply Pipeline",
+      "window": "normal",
+      "selector": "REINFORCE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 119,
+      "title": "War in the West / Valverde / Glorieta Pass",
+      "window": "normal",
+      "selector": "RANDOM_HAND",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 120,
+      "title": "Horace Greely Editorial",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 121,
+      "title": "Minor Campaign",
+      "window": "normal",
+      "selector": "CAMPAIGN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 122,
+      "title": "Crisis in the West",
+      "window": "normal",
+      "selector": "FORCED_RELOCATION",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 123,
+      "title": "Quantrill's Raiders",
+      "window": "normal",
+      "selector": "PC_GAIN",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 124,
+      "title": "Confederate Desertions",
+      "window": "normal_union_only",
+      "selector": "ENEMY_LOSS",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 125,
+      "title": "Confederate Locomotive Shortage",
+      "window": "normal",
+      "selector": "RANDOM_HAND",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 126,
+      "title": "Valley Devastation",
+      "window": "normal",
+      "selector": "SHENANDOAH",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 127,
+      "title": "Brooklyn Navy Yard Conversions",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 128,
+      "title": "Union Naval Supply Shortage",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 129,
+      "title": "USS Cairo Hits Mine and Sinks",
+      "window": "normal",
+      "selector": "NONE",
+      "review": "No new contradiction found in declared timing/side/target guidance under actual-card/global legality guards; effect not executed"
+    },
+    {
+      "number": 130,
+      "title": "Union Siege Guns (BATTLE CARD)",
+      "window": "battle_start_with_confederate_fort",
+      "selector": "REACTION_SIEGE",
+      "review": "Actualbattle/fortDRM suppression and one replacementdraw; no freeactivation"
+    }
+  ],
+  "effects_executed": 0,
+  "full_campaigns": 0,
+  "snapshot_provenance": {
+    "baseline_source": "Durable v4 projectZIP, for-the-people/data/event_policy.json",
+    "baseline_sha256": "7b4fc961013a94d12a2816f83cfa24fa4493e17da5421877de26da8e8f88c0a3",
+    "first_review_close_live_sha256": "dfd416d43c22172848dfec9df5256c2c108cf735a681650704dabec410ccd3bf",
+    "note": "The initial all130 static review began from baseline7b4fc9. Root corrections were being applied when the close-time hash was recorded; dfd416 is an intermediate live-file hash, not a frozen130row baseline. No frozen-snapshot all130 execution or confirmation claim is made. Original baseline bytes remain in v4 ZIP.",
+    "postfix_reviewed_cards": [
+      3,
+      53,
+      54,
+      55,
+      75,
+      100
+    ],
+    "postfix_reviewed_selector": "FORCED_RICHMOND",
+    "postfix_live_sha256": "36356199032e5daf92c0b53d6894fc6d4312819bf0a6d6a8dc78a0846c3d2270",
+    "postfix_reviewed_utc": "2026-11-25T08:52:01.205874+00:00",
+    "postfix_status": "Card3 publichand/within4/nondefault gates present. Introduced supplied-only gate rejected and removed.53\u201355 explicitly distinguish riverinepassage fromlandcrossing.75/100 casualty reminder correct.",
+    "postfix_validation_limit": "Targeted independent semantic review and content assertions; no event-engine simulation"
+  }
+}

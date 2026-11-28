@@ -1,0 +1,29 @@
+test_all_rolls_accounted_for_and_survivors_bounded (test_combat.CombatExamples.test_all_rolls_accounted_for_and_survivors_bounded) ... ok
+test_damage_cap_can_leave_raw_winner_dead_and_defender_in_place (test_combat.CombatExamples.test_damage_cap_can_leave_raw_winner_dead_and_defender_in_place) ... ok
+test_defender_dies_land_and_naval_diverge (test_combat.CombatExamples.test_defender_dies_land_and_naval_diverge) ... ok
+test_defender_general_stops_empty_space_continuation (test_combat.CombatExamples.test_defender_general_stops_empty_space_continuation) ... ok
+test_division_or_cavalry_cannot_continue_after_battle (test_combat.CombatExamples.test_division_or_cavalry_cannot_continue_after_battle) ... ok
+test_exactly_two_to_one_not_enough_for_losing_empty_defender_case (test_combat.CombatExamples.test_exactly_two_to_one_not_enough_for_losing_empty_defender_case) ... ok
+test_high_drm_saturates_row_ten (test_combat.CombatExamples.test_high_drm_saturates_row_ten) ... ok
+test_invalid_inputs_rejected (test_combat.CombatExamples.test_invalid_inputs_rejected) ... ok
+test_land_fort_inference_is_explicit_and_sensitivity_available (test_combat.CombatExamples.test_land_fort_inference_is_explicit_and_sensitivity_available) ... ok
+test_mutual_elimination_no_star_keeps_both_one (test_combat.CombatExamples.test_mutual_elimination_no_star_keeps_both_one) ... ok
+test_mutual_elimination_protected_cancels_star (test_combat.CombatExamples.test_mutual_elimination_protected_cancels_star) ... ok
+test_mutual_elimination_star_keeps_only_winner_one (test_combat.CombatExamples.test_mutual_elimination_star_keeps_only_winner_one) ... ok
+test_non_crt_encounters_rejected (test_combat.CombatExamples.test_non_crt_encounters_rejected) ... ok
+test_p34_example_one_ordinary_space (test_combat.CombatExamples.test_p34_example_one_ordinary_space) ... ok
+test_p34_example_two_resource_cancels_star (test_combat.CombatExamples.test_p34_example_two_resource_cancels_star) ... ok
+test_printed_tables_are_monotone_and_protection_never_helps_attacker (test_combat.CombatExamples.test_printed_tables_are_monotone_and_protection_never_helps_attacker) ... ok
+test_raw_result_not_capped_losses_decides_winner (test_combat.CombatExamples.test_raw_result_not_capped_losses_decides_winner) ... ok
+test_resource_can_be_captured_despite_low_raw_win_chance (test_combat.CombatExamples.test_resource_can_be_captured_despite_low_raw_win_chance) ... ok
+test_section18_one_one_no_star_ungarrisoned_fort (test_combat.CombatExamples.test_section18_one_one_no_star_ungarrisoned_fort) ... ok
+test_section18_one_one_star_one_sp_cannot_take_fort (test_combat.CombatExamples.test_section18_one_one_star_one_sp_cannot_take_fort) ... ok
+test_section18_two_sp_ungarrisoned_fort_always_capture (test_combat.CombatExamples.test_section18_two_sp_ungarrisoned_fort_always_capture) ... ok
+test_section18_zero_zero_ungarrisoned_fort (test_combat.CombatExamples.test_section18_zero_zero_ungarrisoned_fort) ... ok
+test_size_boundaries (test_combat.CombatExamples.test_size_boundaries) ... ok
+test_two_to_one_is_not_a_win_probability (test_combat.CombatExamples.test_two_to_one_is_not_a_win_probability) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.245s
+
+OK

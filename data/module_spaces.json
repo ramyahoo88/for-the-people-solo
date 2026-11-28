@@ -1,0 +1,4037 @@
+{
+  "spaces": [
+    {
+      "name": "Tuscumbia",
+      "state": "Alabama",
+      "x": 2738,
+      "y": 2253,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Tuscumbia",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Decatur, AL",
+      "state": "Alabama",
+      "x": 2970,
+      "y": 2299,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Decatur, AL",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Steven",
+      "state": "Alabama",
+      "x": 3232,
+      "y": 2275,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Steven",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jacksonville, AL",
+      "state": "Alabama",
+      "x": 3271,
+      "y": 2547,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Jacksonville, AL",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Talladega",
+      "state": "Alabama",
+      "x": 3188,
+      "y": 2770,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Talladega",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Opelika",
+      "state": "Alabama",
+      "x": 3390,
+      "y": 3010,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Opelika",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Montgomery",
+      "state": "Alabama",
+      "x": 3175,
+      "y": 3098,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Montgomery",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Union Springs",
+      "state": "Alabama",
+      "x": 3388,
+      "y": 3218,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Union Springs",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Selma",
+      "state": "Alabama",
+      "x": 2990,
+      "y": 3064,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Selma",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 2,
+      "edges": null
+    },
+    {
+      "name": "Marion, AL",
+      "state": "Alabama",
+      "x": 2791,
+      "y": 3031,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Marion, AL",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Demopolis",
+      "state": "Alabama",
+      "x": 2641,
+      "y": 3099,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Demopolis",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Greenville, AL",
+      "state": "Alabama",
+      "x": 3068,
+      "y": 3310,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Greenville, AL",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Pollard",
+      "state": "Alabama",
+      "x": 2888,
+      "y": 3502,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Pollard",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Mobile",
+      "state": "Alabama",
+      "x": 2687,
+      "y": 3711,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Mobile",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fort Morgan",
+      "state": "Alabama",
+      "x": 2692,
+      "y": 3859,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Morgan",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fayetteville, AR",
+      "state": "Arkansas",
+      "x": 864,
+      "y": 1777,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fayetteville, AR",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Clarksville, AR",
+      "state": "Arkansas",
+      "x": 1133,
+      "y": 2062,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Clarksville, AR",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Little Rock",
+      "state": "Arkansas",
+      "x": 1385,
+      "y": 2243,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Little Rock",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 1,
+      "edges": null
+    },
+    {
+      "name": "Gaineville",
+      "state": "Arkansas",
+      "x": 1771,
+      "y": 1817,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Gaineville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Madison",
+      "state": "Arkansas",
+      "x": 1866,
+      "y": 2140,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Madison",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Elizabeth",
+      "state": "Arkansas",
+      "x": 1623,
+      "y": 2200,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Elizabeth",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Arkansas Post",
+      "state": "Arkansas",
+      "x": 1577,
+      "y": 2469,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Arkansas Post",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Washington, AR",
+      "state": "Arkansas",
+      "x": 1017,
+      "y": 2517,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Washington, AR",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Camden, AR",
+      "state": "Arkansas",
+      "x": 1279,
+      "y": 2663,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Camden, AR",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Tallahassee",
+      "state": "Florida",
+      "x": 3744,
+      "y": 3781,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Tallahassee",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Pensacola",
+      "state": "Florida",
+      "x": 2943,
+      "y": 3749,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Pensacola",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Monticello",
+      "state": "Florida",
+      "x": 4003,
+      "y": 3839,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Monticello",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fort Pickens",
+      "state": "Florida",
+      "x": 3026,
+      "y": 3878,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Pickens",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fort Gadson",
+      "state": "Florida",
+      "x": 3558,
+      "y": 4054,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Gadson",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Cedar Key",
+      "state": "Florida",
+      "x": 4150,
+      "y": 4235,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Cedar Key",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Live Oak",
+      "state": "Florida",
+      "x": 4229,
+      "y": 3903,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Live Oak",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fernandina",
+      "state": "Florida",
+      "x": 4619,
+      "y": 3757,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fernandina",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "St. Augustine",
+      "state": "Florida",
+      "x": 4728,
+      "y": 4163,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "St. Augustine",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Baldwin",
+      "state": "Florida",
+      "x": 4416,
+      "y": 3955,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Baldwin",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "St. Marks",
+      "state": "Florida",
+      "x": 3821,
+      "y": 3919,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "St. Marks",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jacksonville, FL",
+      "state": "Florida",
+      "x": 4625,
+      "y": 3919,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Jacksonville, FL",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Dalton",
+      "state": "Georgia",
+      "x": 3625,
+      "y": 2327,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Dalton",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Kingston, GA",
+      "state": "Georgia",
+      "x": 3577,
+      "y": 2493,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Kingston, GA",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Atlanta",
+      "state": "Georgia",
+      "x": 3729,
+      "y": 2617,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Atlanta",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 5,
+      "edges": null
+    },
+    {
+      "name": "Union Pt.",
+      "state": "Georgia",
+      "x": 3911,
+      "y": 2642,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Union Pt.",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Camack",
+      "state": "Georgia",
+      "x": 4077,
+      "y": 2673,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Camack",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Warrenton",
+      "state": "Georgia",
+      "x": 4237,
+      "y": 2728,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Warrenton",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Newnan",
+      "state": "Georgia",
+      "x": 3610,
+      "y": 2856,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Newnan",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Barnesville",
+      "state": "Georgia",
+      "x": 3813,
+      "y": 2813,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Barnesville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Milledgeville",
+      "state": "Georgia",
+      "x": 4133,
+      "y": 2943,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Milledgeville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Macon",
+      "state": "Georgia",
+      "x": 3963,
+      "y": 2997,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Macon",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 2,
+      "edges": null
+    },
+    {
+      "name": "Columbus, GA",
+      "state": "Georgia",
+      "x": 3596,
+      "y": 3073,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Columbus, GA",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 3,
+      "edges": null
+    },
+    {
+      "name": "Smithville",
+      "state": "Georgia",
+      "x": 3822,
+      "y": 3183,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Smithville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Georgetown",
+      "state": "Georgia",
+      "x": 3627,
+      "y": 3363,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Georgetown",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Hawkinsville",
+      "state": "Georgia",
+      "x": 4047,
+      "y": 3197,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Hawkinsville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Albany",
+      "state": "Georgia",
+      "x": 3839,
+      "y": 3387,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Albany",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Thomasville",
+      "state": "Georgia",
+      "x": 3861,
+      "y": 3577,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Thomasville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lantin",
+      "state": "Georgia",
+      "x": 4169,
+      "y": 3580,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Lantin",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Tebeauville",
+      "state": "Georgia",
+      "x": 4438,
+      "y": 3560,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Tebeauville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Brunswick",
+      "state": "Georgia",
+      "x": 4656,
+      "y": 3516,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Brunswick",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Screvern",
+      "state": "Georgia",
+      "x": 4487,
+      "y": 3412,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Screvern",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Walthourville",
+      "state": "Georgia",
+      "x": 4580,
+      "y": 3267,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Walthourville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Savannah",
+      "state": "Georgia",
+      "x": 4735,
+      "y": 3191,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Savannah",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fort Pulaski",
+      "state": "Georgia",
+      "x": 4861,
+      "y": 3270,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Pulaski",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Millen",
+      "state": "Georgia",
+      "x": 4510,
+      "y": 3009,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Millen",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Tennille",
+      "state": "Georgia",
+      "x": 4304,
+      "y": 2975,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Tennille",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Augusta",
+      "state": "Georgia",
+      "x": 4428,
+      "y": 2705,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Augusta",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 4,
+      "edges": null
+    },
+    {
+      "name": "Shreveport",
+      "state": "Louisiana",
+      "x": 979,
+      "y": 3058,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Shreveport",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Monroe",
+      "state": "Louisiana",
+      "x": 1401,
+      "y": 3080,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Monroe",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Grand Ecore",
+      "state": "Louisiana",
+      "x": 1184,
+      "y": 3311,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Grand Ecore",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Alexandria",
+      "state": "Louisiana",
+      "x": 1342,
+      "y": 3482,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Alexandria",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Port Hudson",
+      "state": "Louisiana",
+      "x": 1634,
+      "y": 3670,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Port Hudson",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Baton Rouge",
+      "state": "Louisiana",
+      "x": 1776,
+      "y": 3844,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Baton Rouge",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Springfield, LA",
+      "state": "Louisiana",
+      "x": 1940,
+      "y": 3688,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Springfield, LA",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "New Orleans",
+      "state": "Louisiana",
+      "x": 2031,
+      "y": 3974,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "New Orleans",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Forts St. Philip/Jackson",
+      "state": "Louisiana",
+      "x": 2230,
+      "y": 4160,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Forts St. Philip/Jackson",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Corinth",
+      "state": "Mississippi",
+      "x": 2475,
+      "y": 2207,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Corinth",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Panola",
+      "state": "Mississippi",
+      "x": 2098,
+      "y": 2361,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Panola",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Oxford",
+      "state": "Mississippi",
+      "x": 2289,
+      "y": 2400,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Oxford",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Tupelo",
+      "state": "Mississippi",
+      "x": 2482,
+      "y": 2445,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Tupelo",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Grenada",
+      "state": "Mississippi",
+      "x": 2128,
+      "y": 2556,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Grenada",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Artesia",
+      "state": "Mississippi",
+      "x": 2467,
+      "y": 2679,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Artesia",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Winona",
+      "state": "Mississippi",
+      "x": 2136,
+      "y": 2761,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Winona",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Gainesville Jct",
+      "state": "Mississippi",
+      "x": 2427,
+      "y": 2914,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Gainesville Jct",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Canton City",
+      "state": "Mississippi",
+      "x": 2068,
+      "y": 2945,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Canton City",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Yazoo City",
+      "state": "Mississippi",
+      "x": 1894,
+      "y": 2901,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Yazoo City",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Vicksburg",
+      "state": "Mississippi",
+      "x": 1799,
+      "y": 3087,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Vicksburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jackson, MS",
+      "state": "Mississippi",
+      "x": 2020,
+      "y": 3150,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Jackson, MS",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 4,
+      "edges": null
+    },
+    {
+      "name": "Forest",
+      "state": "Mississippi",
+      "x": 2246,
+      "y": 3146,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Forest",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Meridian",
+      "state": "Mississippi",
+      "x": 2436,
+      "y": 3130,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Meridian",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Grand Gulf",
+      "state": "Mississippi",
+      "x": 1672,
+      "y": 3342,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Grand Gulf",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Holmsville",
+      "state": "Mississippi",
+      "x": 1988,
+      "y": 3402,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Holmsville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Winchester, MS",
+      "state": "Mississippi",
+      "x": 2445,
+      "y": 3525,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Winchester, MS",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Morgantown",
+      "state": "North Carolina",
+      "x": 4577,
+      "y": 1916,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Morgantown",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Charlotte",
+      "state": "North Carolina",
+      "x": 4789,
+      "y": 2080,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Charlotte",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Salisbury",
+      "state": "North Carolina",
+      "x": 4925,
+      "y": 1921,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Salisbury",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Greensboro",
+      "state": "North Carolina",
+      "x": 5033,
+      "y": 1759,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Greensboro",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Hillsborough",
+      "state": "North Carolina",
+      "x": 5221,
+      "y": 1807,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Hillsborough",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Melvers",
+      "state": "North Carolina",
+      "x": 5165,
+      "y": 1968,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Melvers",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Old Hundred",
+      "state": "North Carolina",
+      "x": 5163,
+      "y": 2152,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Old Hundred",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Raleigh",
+      "state": "North Carolina",
+      "x": 5441,
+      "y": 1881,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Raleigh",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fayetteville, NC",
+      "state": "North Carolina",
+      "x": 5388,
+      "y": 2119,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fayetteville, NC",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 3,
+      "edges": null
+    },
+    {
+      "name": "Weldon",
+      "state": "North Carolina",
+      "x": 5692,
+      "y": 1790,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Weldon",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Goldsboro",
+      "state": "North Carolina",
+      "x": 5663,
+      "y": 1977,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Goldboro",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Strickland Depot",
+      "state": "North Carolina",
+      "x": 5660,
+      "y": 2213,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Strickland Depot",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lumberton",
+      "state": "North Carolina",
+      "x": 5444,
+      "y": 2333,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Lumberton",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Wilmington, NC",
+      "state": "North Carolina",
+      "x": 5653,
+      "y": 2455,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Wilmington, NC",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fort Fisher",
+      "state": "North Carolina",
+      "x": 5742,
+      "y": 2578,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Fisher",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "New Bern",
+      "state": "North Carolina",
+      "x": 5898,
+      "y": 2105,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "New Bern",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Morehead City",
+      "state": "North Carolina",
+      "x": 6032,
+      "y": 2274,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Morehead City",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Greenville, SC",
+      "state": "South Carolina",
+      "x": 4239,
+      "y": 2292,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Greenville, SC",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Spartanburg",
+      "state": "South Carolina",
+      "x": 4409,
+      "y": 2206,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Spartanburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Alston",
+      "state": "South Carolina",
+      "x": 4478,
+      "y": 2435,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Alston",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Chester",
+      "state": "South Carolina",
+      "x": 4617,
+      "y": 2230,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Chester",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Columbia, SC",
+      "state": "South Carolina",
+      "x": 4750,
+      "y": 2524,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Columbia, SC",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Camden, SC",
+      "state": "South Carolina",
+      "x": 4819,
+      "y": 2320,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Camden, SC",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Florence",
+      "state": "South Carolina",
+      "x": 5048,
+      "y": 2411,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Florence",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Marion, SC",
+      "state": "South Carolina",
+      "x": 5275,
+      "y": 2500,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Marion, SC",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Kingston, SC",
+      "state": "South Carolina",
+      "x": 5058,
+      "y": 2636,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Kingston, SC",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Branchville",
+      "state": "South Carolina",
+      "x": 4763,
+      "y": 2790,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Branchville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Charleston, SC",
+      "state": "South Carolina",
+      "x": 5061,
+      "y": 2954,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Charleston, SC",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 3,
+      "edges": null
+    },
+    {
+      "name": "Fort Sumter",
+      "state": "South Carolina",
+      "x": 5189,
+      "y": 3030,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Sumter",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Memphis",
+      "state": "Tennessee",
+      "x": 2067,
+      "y": 2082,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Memphis",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 5,
+      "edges": null
+    },
+    {
+      "name": "Humboldt",
+      "state": "Tennessee",
+      "x": 2323,
+      "y": 1831,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Humboldt",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Grand Jct",
+      "state": "Tennessee",
+      "x": 2290,
+      "y": 2134,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Grand Jct",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "McKenzie",
+      "state": "Tennessee",
+      "x": 2511,
+      "y": 1765,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "McKenzie",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lexington, TN",
+      "state": "Tennessee",
+      "x": 2463,
+      "y": 1952,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Lexington, TN",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Pittsburg Landing",
+      "state": "Tennessee",
+      "x": 2612,
+      "y": 2056,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Pittsburg Landing",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Dover, TN",
+      "state": "Tennessee",
+      "x": 2697,
+      "y": 1692,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Dover, TN",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Clarksville, TN",
+      "state": "Tennessee",
+      "x": 2871,
+      "y": 1636,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Clarksville, TN",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Waynesboro",
+      "state": "Tennessee",
+      "x": 2772,
+      "y": 2080,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Waynesboro",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Columbia, TN",
+      "state": "Tennessee",
+      "x": 2928,
+      "y": 2083,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Columbia, TN",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Franklin, TN",
+      "state": "Tennessee",
+      "x": 2930,
+      "y": 1904,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Franklin, TN",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Nashville",
+      "state": "Tennessee",
+      "x": 3047,
+      "y": 1755,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Nashville",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 5,
+      "edges": null
+    },
+    {
+      "name": "Murfreesboro",
+      "state": "Tennessee",
+      "x": 3199,
+      "y": 1861,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Murfreesboro",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Shelbyville",
+      "state": "Tennessee",
+      "x": 3083,
+      "y": 2040,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Shelbyville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Tullahoma",
+      "state": "Tennessee",
+      "x": 3242,
+      "y": 2038,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Tullahoma",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "McMinnville",
+      "state": "Tennessee",
+      "x": 3378,
+      "y": 1908,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "McMinnville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Crossville",
+      "state": "Tennessee",
+      "x": 3523,
+      "y": 1785,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Crossville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Clinton",
+      "state": "Tennessee",
+      "x": 3685,
+      "y": 1698,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Clinton",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Chattanooga",
+      "state": "Tennessee",
+      "x": 3401,
+      "y": 2163,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Chattanooga",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Missionary Ridge",
+      "state": "Tennessee",
+      "x": 3577,
+      "y": 2176,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Missionary Ridge",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Cleveland, TN",
+      "state": "Tennessee",
+      "x": 3695,
+      "y": 1997,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Cleveland, TN",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Knoxville",
+      "state": "Tennessee",
+      "x": 3878,
+      "y": 1837,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Knoxville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Rodgersville",
+      "state": "Tennessee",
+      "x": 4143,
+      "y": 1693,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Rodgersville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Sabine City",
+      "state": "Texas",
+      "x": 868,
+      "y": 4045,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Sabine City",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Nacodoches",
+      "state": "Texas",
+      "x": 726,
+      "y": 3425,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Nacodoches",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Marshall",
+      "state": "Texas",
+      "x": 714,
+      "y": 3056,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Marshall",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 1,
+      "edges": null
+    },
+    {
+      "name": "Staunton",
+      "state": "Virginia",
+      "x": 5245,
+      "y": 1043,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Staunton",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Strasburg",
+      "state": "Virginia",
+      "x": 5360,
+      "y": 892,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Strasburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Winchester, VA",
+      "state": "Virginia",
+      "x": 5525,
+      "y": 742,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Winchester, VA",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Harpers Ferry",
+      "state": "Virginia",
+      "x": 5687,
+      "y": 581,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Harpers Ferry",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Manassas",
+      "state": "Virginia",
+      "x": 5739,
+      "y": 844,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Manassas",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Culpepper",
+      "state": "Virginia",
+      "x": 5501,
+      "y": 965,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Culpepper",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Wilderness",
+      "state": "Virginia",
+      "x": 5644,
+      "y": 994,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Wilderness",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fredericksburg",
+      "state": "Virginia",
+      "x": 5786,
+      "y": 1045,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fredericksburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Acquia Creek",
+      "state": "Virginia",
+      "x": 5947,
+      "y": 1012,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Acquia Creek",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Saltville",
+      "state": "Virginia",
+      "x": 4490,
+      "y": 1480,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Saltville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Wytheville",
+      "state": "Virginia",
+      "x": 4860,
+      "y": 1382,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Wytheville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lynchburg",
+      "state": "Virginia",
+      "x": 5142,
+      "y": 1329,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Lynchburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Charlottesville",
+      "state": "Virginia",
+      "x": 5316,
+      "y": 1201,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Charlottesville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Gordonsville",
+      "state": "Virginia",
+      "x": 5499,
+      "y": 1136,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Gordonsville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Appomattox Court House",
+      "state": "Virginia",
+      "x": 5324,
+      "y": 1406,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Appomattox Court House",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Danville",
+      "state": "Virginia",
+      "x": 5189,
+      "y": 1576,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Danville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Burkeville",
+      "state": "Virginia",
+      "x": 5495,
+      "y": 1493,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Burkeville",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Clarksville, VA",
+      "state": "Virginia",
+      "x": 5388,
+      "y": 1641,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Clarksville, VA",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Hickford Jct",
+      "state": "Virginia",
+      "x": 5721,
+      "y": 1620,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Hickford Jct",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Petersburg",
+      "state": "Virginia",
+      "x": 5775,
+      "y": 1473,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Petersburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Amelia C.H.",
+      "state": "Virginia",
+      "x": 5582,
+      "y": 1350,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Amelia C.H.",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Hanover",
+      "state": "Virginia",
+      "x": 5783,
+      "y": 1189,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Hanover",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Williamsburg",
+      "state": "Virginia",
+      "x": 5948,
+      "y": 1267,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Williamsburg",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Drewys Bluff",
+      "state": "Virginia",
+      "x": 5961,
+      "y": 1441,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Drewys Bluff",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Richmond",
+      "state": "Virginia",
+      "x": 5785,
+      "y": 1334,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Richmond",
+          "prototype": "Empty Space CSA Resource"
+        }
+      ],
+      "confederate_resource_value_module": 12,
+      "edges": null
+    },
+    {
+      "name": "Urbanna",
+      "state": "Virginia",
+      "x": 6130,
+      "y": 1194,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Urbanna",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Fort Monroe",
+      "state": "Virginia",
+      "x": 6162,
+      "y": 1336,
+      "source": "Main Map RegionGrid",
+      "kind": "coastal_fort",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Fort Monroe",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Suffolk",
+      "state": "Virginia",
+      "x": 6112,
+      "y": 1511,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Suffolk",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Norfolk",
+      "state": "Virginia",
+      "x": 6272,
+      "y": 1507,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "CSA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Norfolk",
+          "prototype": "Empty Space CSA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Columbus, KY",
+      "state": "Kentucky",
+      "x": 2344,
+      "y": 1590,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Columbus, KY",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Paducah",
+      "state": "Kentucky",
+      "x": 2520,
+      "y": 1488,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Paducah",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Bowling Green",
+      "state": "Kentucky",
+      "x": 3060,
+      "y": 1435,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Bowling Green",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lebanon",
+      "state": "Kentucky",
+      "x": 3255,
+      "y": 1252,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Lebanon",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Louisville",
+      "state": "Kentucky",
+      "x": 3347,
+      "y": 1022,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Louisville",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Frankfort",
+      "state": "Kentucky",
+      "x": 3572,
+      "y": 1037,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Frankfort",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lexington, KY",
+      "state": "Kentucky",
+      "x": 3751,
+      "y": 1124,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Lexington, KY",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Falmouth",
+      "state": "Kentucky",
+      "x": 3726,
+      "y": 907,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Falmouth",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Somerset",
+      "state": "Kentucky",
+      "x": 3645,
+      "y": 1423,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Somerset",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "St. Joseph",
+      "state": "Missouri",
+      "x": 716,
+      "y": 531,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "St. Joseph",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lexington, MO",
+      "state": "Missouri",
+      "x": 978,
+      "y": 692,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Lexington, MO",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Kansas City",
+      "state": "Missouri",
+      "x": 735,
+      "y": 750,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Kansas City",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jefferson City",
+      "state": "Missouri",
+      "x": 1433,
+      "y": 905,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Jefferson City",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "St. Louis",
+      "state": "Missouri",
+      "x": 1974,
+      "y": 880,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "St. Louis",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Ironton",
+      "state": "Missouri",
+      "x": 1893,
+      "y": 1188,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Ironton",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Rolla",
+      "state": "Missouri",
+      "x": 1564,
+      "y": 1138,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Rolla",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Springfield, MO",
+      "state": "Missouri",
+      "x": 1048,
+      "y": 1331,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Springfield, MO",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Greenville, MO",
+      "state": "Missouri",
+      "x": 1976,
+      "y": 1444,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Greenville, MO",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "New Madrid",
+      "state": "Missouri",
+      "x": 2158,
+      "y": 1819,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "New Madrid",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Wheeling",
+      "state": "West Virginia",
+      "x": 4850,
+      "y": 292,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Wheeling",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Grafton",
+      "state": "West Virginia",
+      "x": 4999,
+      "y": 623,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Grafton",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Franklin, WV",
+      "state": "West Virginia",
+      "x": 5160,
+      "y": 794,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Franklin, WV",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Parkersburg",
+      "state": "West Virginia",
+      "x": 4584,
+      "y": 635,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Parkersburg",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Weston",
+      "state": "West Virginia",
+      "x": 4730,
+      "y": 790,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Weston",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lewisburg",
+      "state": "West Virginia",
+      "x": 4812,
+      "y": 1027,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Lewisburg",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Charleston, WV",
+      "state": "West Virginia",
+      "x": 4534,
+      "y": 991,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": null,
+      "module_empty_space_markers": [
+        {
+          "entry": "Charleston, WV",
+          "prototype": "Empty Space Border"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Washington, DC",
+      "state": "DC",
+      "x": 5903,
+      "y": 786,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Washington, DC",
+          "prototype": "Empty Space USA DC"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Wilmington, DE",
+      "state": "Delaware",
+      "x": 6355,
+      "y": 531,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Wilmington, DE",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Dover, DE",
+      "state": "Delaware",
+      "x": 6361,
+      "y": 706,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Dover",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Milford, DE",
+      "state": "Delaware",
+      "x": 6388,
+      "y": 846,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Milford, DE",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Peoria",
+      "state": "Illinois",
+      "x": 2020,
+      "y": 152,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Peoria",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Bloomington, IL",
+      "state": "Illinois",
+      "x": 2341,
+      "y": 194,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Bloomington, IL",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Urbana",
+      "state": "Illinois",
+      "x": 2609,
+      "y": 309,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Urbana",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Decatur, IL",
+      "state": "Illinois",
+      "x": 2411,
+      "y": 460,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Decatur, IL",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Springfield, IL",
+      "state": "Illinois",
+      "x": 2180,
+      "y": 456,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Springfield",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jacksonville, IL",
+      "state": "Illinois",
+      "x": 1988,
+      "y": 483,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Jacksonville, IL",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Alton",
+      "state": "Illinois",
+      "x": 1925,
+      "y": 703,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Alton",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Pana",
+      "state": "Illinois",
+      "x": 2382,
+      "y": 728,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Pana",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Salem/Vandalia",
+      "state": "Illinois",
+      "x": 2374,
+      "y": 968,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Salem/Vandalia",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jonesborough",
+      "state": "Illinois",
+      "x": 2375,
+      "y": 1199,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Jonesborough",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Cairo",
+      "state": "Illinois",
+      "x": 2328,
+      "y": 1385,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Cairo",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "La Fayette",
+      "state": "Indiana",
+      "x": 2963,
+      "y": 207,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "La Fayette",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Terre Haute",
+      "state": "Indiana",
+      "x": 2835,
+      "y": 551,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Terre Haute",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Greencastle",
+      "state": "Indiana",
+      "x": 3045,
+      "y": 517,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Greencastle",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Indianapolis",
+      "state": "Indiana",
+      "x": 3220,
+      "y": 469,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Indianapolis",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Vernon",
+      "state": "Indiana",
+      "x": 3432,
+      "y": 694,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Vernon",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Bloomington, IN",
+      "state": "Indiana",
+      "x": 3125,
+      "y": 780,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Bloomington, IN",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Vincennes",
+      "state": "Indiana",
+      "x": 2801,
+      "y": 838,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Vincennes",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Evansville",
+      "state": "Indiana",
+      "x": 2742,
+      "y": 1139,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Evansville",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Frederick",
+      "state": "Maryland",
+      "x": 5866,
+      "y": 624,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Frederick",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Baltimore",
+      "state": "Maryland",
+      "x": 6036,
+      "y": 619,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Baltimore",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Annapolis",
+      "state": "Maryland",
+      "x": 6056,
+      "y": 781,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Annapolis",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Trenton",
+      "state": "New Jersey",
+      "x": 6581,
+      "y": 305,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Trenton",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Camden, NJ",
+      "state": "New Jersey",
+      "x": 6561,
+      "y": 514,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Camden, NJ",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Atlantic City",
+      "state": "New Jersey",
+      "x": 6634,
+      "y": 687,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Atlantic City",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Sidney",
+      "state": "Ohio",
+      "x": 3929,
+      "y": 278,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Sidney",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Dayton",
+      "state": "Ohio",
+      "x": 3730,
+      "y": 479,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Dayton",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Cincinnati",
+      "state": "Ohio",
+      "x": 3721,
+      "y": 693,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Cincinnati",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Washington, OH",
+      "state": "Ohio",
+      "x": 4027,
+      "y": 643,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Washington, OH",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Jackson, OH",
+      "state": "Ohio",
+      "x": 4286,
+      "y": 704,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Jackson, OH",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Columbus, OH",
+      "state": "Ohio",
+      "x": 4141,
+      "y": 380,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Columbus",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Zanesville",
+      "state": "Ohio",
+      "x": 4466,
+      "y": 371,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Zanesville",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Coshocton",
+      "state": "Ohio",
+      "x": 4445,
+      "y": 151,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Coshocton",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Pittsburgh",
+      "state": "Pennsylvania",
+      "x": 5043,
+      "y": 220,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Pittsburgh",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Uniontown",
+      "state": "Pennsylvania",
+      "x": 5054,
+      "y": 394,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Uniontown",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Johnstown",
+      "state": "Pennsylvania",
+      "x": 5336,
+      "y": 224,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Johnstown",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Lewistown",
+      "state": "Pennsylvania",
+      "x": 5609,
+      "y": 201,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Lewistown",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Chambersburg",
+      "state": "Pennsylvania",
+      "x": 5719,
+      "y": 394,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Chambersburg",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Gettysburg",
+      "state": "Pennsylvania",
+      "x": 5913,
+      "y": 424,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Gettysburg",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Harrisburg",
+      "state": "Pennsylvania",
+      "x": 5945,
+      "y": 266,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Harrisburg",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "York",
+      "state": "Pennsylvania",
+      "x": 6119,
+      "y": 407,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "York",
+          "prototype": "Empty Space USA"
+        }
+      ],
+      "edges": null
+    },
+    {
+      "name": "Philadelphia",
+      "state": "Pennsylvania",
+      "x": 6422,
+      "y": 373,
+      "source": "Main Map RegionGrid",
+      "kind": "space",
+      "initial_home_side": "USA",
+      "module_empty_space_markers": [
+        {
+          "entry": "Philadelphia",
+          "prototype": "Empty Space USA Resource"
+        }
+      ],
+      "edges": null
+    }
+  ],
+  "state_control_boxes": [
+    {
+      "name": "Alabama",
+      "state": "Alabama",
+      "x": 2893,
+      "y": 2584,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Arkansas",
+      "state": "Arkansas",
+      "x": 1446,
+      "y": 1803,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Florida",
+      "state": "Florida",
+      "x": 3352,
+      "y": 3811,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Georgia",
+      "state": "Georgia",
+      "x": 4217,
+      "y": 3248,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Louisiana",
+      "state": "Louisiana",
+      "x": 1280,
+      "y": 3721,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Mississippi",
+      "state": "Mississippi",
+      "x": 2257,
+      "y": 3626,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "North Carolina",
+      "state": "North Carolina",
+      "x": 6169,
+      "y": 2036,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "South Carolina",
+      "state": "South Carolina",
+      "x": 5280,
+      "y": 2723,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Tennessee",
+      "state": "Tennessee",
+      "x": 3372,
+      "y": 1767,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Texas",
+      "state": "Texas",
+      "x": 861,
+      "y": 3761,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Virginia",
+      "state": "Virginia",
+      "x": 5009,
+      "y": 1465,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Kentucky",
+      "state": "Kentucky",
+      "x": 4026,
+      "y": 1303,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "Missouri",
+      "state": "Missouri",
+      "x": 1511,
+      "y": 1508,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    },
+    {
+      "name": "West Virginia",
+      "state": "West Virginia",
+      "x": 4553,
+      "y": 1259,
+      "source": "Main Map RegionGrid",
+      "kind": "state_control_box"
+    }
+  ],
+  "graph_complete": false,
+  "edge_count": null
+}

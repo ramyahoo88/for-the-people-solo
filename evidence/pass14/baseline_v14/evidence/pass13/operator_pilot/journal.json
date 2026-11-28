@@ -1,0 +1,2544 @@
+{
+  "schema": 1,
+  "seed": 1,
+  "kind": "operator-driven paper-bot pilot",
+  "complete_games": 0,
+  "automated_games": 0,
+  "source_hashes_at_start": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/battle.py": "34e4918ac60906faea1396de629edefc79f0560c6e39d04e5282a33b884b3d4c",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/naval.py": "4762fd0dcf42f715b9983817a3638b3ba25522389988dafa1cdd8faad9aa3487",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "7f3f9440769548d3ee55d546992a8ae183ab3c3c73d13c2e2611c4ddcbdf77f5",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "8f06997b567c43b27b1546840f9a861250d51f28caf51ecee49e1e8280f394f9",
+    "src/simulation/services.py": "89fc70b476b26d748ce026c4b504bff89fe07d2d738d5d03b0680192db6fbbf1",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392"
+  },
+  "limits": [
+    "Operator decisions require independent paper-policy and source review",
+    "Executable rules support is partial; unsupported choices stop without fallback",
+    "Manual public decisions are not a full autonomous planner or a win-rate study"
+  ],
+  "records": [
+    {
+      "index": 1,
+      "choice_file": "USA_001.json",
+      "choice": {
+        "public_view_hash": "ff4dbf8182f2a341188d3c419d751f7ea3ec13937eb6d1de2ecd97a857bf5d72",
+        "kind": "naval",
+        "side": "USA",
+        "card_number": 58,
+        "use": "EC",
+        "purpose": "NAVAL",
+        "target": "Forts St. Philip/Jackson",
+        "objective": "Forts St. Philip/Jackson",
+        "payload": {
+          "origin": "St. Louis",
+          "destination": "Forts St. Philip/Jackson",
+          "infantry": 2,
+          "general": "Fremont",
+          "cavalry": null,
+          "path": [
+            "St. Louis",
+            "Cairo",
+            "Columbus, KY",
+            "New Madrid",
+            "Memphis",
+            "Vicksburg",
+            "Grand Gulf",
+            "Port Hudson",
+            "Baton Rouge",
+            "New Orleans",
+            "Forts St. Philip/Jackson"
+          ]
+        },
+        "policy_reason": {
+          "priority": "No held compulsory play, certified automatic victory, certain immediate capital/automatic-defeat threat, threatened Army or expiring gain precedes the Dispatch. Current purpose order is NAVAL, SUPPORT, MANEUVER, POLITICS, ATTACK; there is no live objective. NAVAL has a useful legal held event and therefore precedes later purposes.",
+          "objective_effect": "Obtain a surviving infantry foothold at the western coastal river gate, then acquire its political control with an actual later legal PC play or the Political Control Phase. The official initial-configuration note says control of this fort opens the Mississippi/Yazoo/Arkansas/Red network except the Dover-controlled Tennessee/Cumberland system. It also opens a concrete approach to New Orleans and its blockade-running port. No immediate state threshold, resource destruction or Mississippi bonus is claimed.",
+          "bounded_targets": [
+            {
+              "target": "Memphis",
+              "tier": 4,
+              "assessment": "West resource 5. The strongest immediately accessible naval formation is St. Louis's 2 infantry with Fremont; Cairo's 1 infantry is the initial alternative and Cincinnati's 1 infantry is the failure-only rescue. Washington's 3 infantry cannot reach this inland target from sea past the hostile coastal fort. At 2 versus Polk's 1, Porter +2 and 2:1 +2 give final 4/0 in a protected Small battle. Printed small casualties give only 6/36 formal wins with surviving occupation; 6.42 prevents occupation after a formal amphibious loss even if Polk's SP dies. The 1-infantry alternatives yield only 5/36 surviving occupation. All fail the steady 24/36 gate; do not assume Polk retreats. A Columbus Running the Guns roll would additionally precede arrival."
+            },
+            {
+              "target": "Little Rock",
+              "tier": 4,
+              "assessment": "West resource 1. The same initial accessible formations and one failure-only rescue apply. The single defending infantry has no general, but the resource still cancels asterisks and the amphibious-loss exception still applies. Strongest 2-infantry final 4/0 plan yields only 6/36 surviving occupation; 1-infantry plans yield 5/36. Reject under the 24/36 gate, without assuming an enemy retreat or inventing a sea bypass of Forts St. Philip/Jackson."
+            },
+            {
+              "target": "Forts St. Philip/Jackson",
+              "tier": 4,
+              "assessment": "West river gate, currently an ungarrisoned hostile coastal fort. First formation: 3 infantry detached from Washington, no general, direct Potomac/sea approach; its field package has 36/36 surviving occupation conditional on the stated battle. Second formation: St. Louis's 2 infantry plus Fremont, by Mississippi; its field package also has 36/36 surviving occupation conditional on reaching battle. One-infantry light packages have only 6/36 surviving capture and fail; no third formation assessment is triggered because both initial field packages qualify. Of the acceptable field packages, St. Louis exposes 2 rather than 3 infantry and wins that earlier material tie despite moving one general and requiring Running the Guns. The higher gun-success preference applies only when all preceding material fields match; it cannot replace this with Washington merely to avoid the roll."
+            }
+          ],
+          "payment": "Card 58 is actually held, and its actual Admiral Porter event explicitly permits this naval move. No held ordinary OC is 3; none can pay ordinary naval movement. Spend 58 once as EC and discard it normally. Do not use its 2 OC in addition to its event, draw a replacement or reveal another Dispatch.",
+          "force": "Carry all 2 St. Louis infantry with its only general Fremont, within 6.12's 3-SP/one-general cap. Taking Fremont avoids illegally leaving him with no infantry and no fort. St. Louis has no capital/essential-gate soft guard in this position. No Army marker, cavalry, second general, pickup or drop accompanies the move. Washington retains its full 5-infantry Army because it is not the selected source.",
+          "stopping": "If Running the Guns fails, remain at St. Louis and the paid activation ends. If it succeeds, finish the actual fort battle and stop at the destination with survivors; no land movement or conversion follows a naval activation. Keep the one-space objective only for its remaining one normal play if political control is still outstanding. An assault win alone does not flip PC; assess the next actual public position before selecting the next card."
+        },
+        "source_checks": {
+          "information_boundary": "Only the current public_USA_current.json wrapper, own hand [35,66,64,58], public opponent count 4, player policy documents, static public map/card/event data and the official 2024 rules were used. No opponent hand, private state, deck order, seed, old attempt or fixture was read.",
+          "actual_card": "Visually inspected immutable supplied module member images/058.png: Union may make a naval move with up to three SPs plus one general; +2 if an amphibious assault occurs; +2 to Running the Guns. This is an event move, not ordinary activation of Fremont's strategy-3 rating.",
+          "route": "Use actual Mississippi river connectivity from St. Louis to the named destination. Ordinary enemy infantry and PC in transit do not stop Union riverine movement under 6.22. Pass only the one non-coastal Confederate fort at Columbus, KY. No public ironclad or torpedo is on this route; Dover and Richmond are off route. Stop upon entering the hostile coastal fort; do not pass it. No second gun roll or land/sea teleport is included. A distinct legal route from this same St. Louis force cannot avoid the lower-Mississippi access restriction. The alternative Washington formation was assessed separately.",
+          "running_the_guns": "Rule 6.31: ordinary success 4-6; Porter adds +2, no torpedo subtraction. Raw rolls 2-6 pass, 1 fails: 5/6 access chance. This is not a certified automatic complete-operation success. No automatic victory is claimed across this die-dependent route.",
+          "battle": "If it arrives unchanged, 2 USA infantry/Fremont versus nominal 0 CSA SP, no defending general, Small ordinary coastal-fort battle. Origin St. Louis is supplied. Ungarrisoned-fort ratio is +4 under 6.81; Porter assault +2 cancels fort amphibious +2 under 6.41, giving final attacker 4, defender 0. Under 6.81/18, a 2-SP amphibious assault on this ungarrisoned fort wins with survivors in 36/36 ordinary CRT pairs. The fort can still inflict 1 actual casualty under 7.81; do not waive rolls, damage or general-casualty procedures. One-SP light final 4/0 keeps a surviving infantry only on defender die 1, hence 6/36. These counts are conditional on no legal response changing the inputs.",
+          "interception_safety": "The actual destination coastal-fort space has no public adjacent road/rail enemy general force eligible to intercept there; the New Orleans association is river/coastal, not a land adjacency. Do not treat every river transit port as a fought landing. No adjacent enemy can perform a legal land overrun of the coastal-fort endpoint next normal activation. Do not assume the opponent holds, or lacks, a response event.",
+          "loc_and_control": "Rules 1.2 and the official p7 Fort Pulaski example distinguish surviving occupation from control after an amphibious assault. The destination can trace its sea LOC outward to a friendly Union coastal port, with the occupied force's own space exempt from intermediate friendly-control requirements under 8.1; the hostile fort is the endpoint, not an intervening fort to be passed. Validate the actual supplied endpoint and later 11.3A PC placement after battle. If this interpretation fails actual legality, do not silently grant LOC/PC or free conversion: return the specific blocker for a revised actual choice. Held 35/64/66 can pay a later legal one-OC PC if the expected surviving occupation and LOC hold. No current SW gain or pressure change is booked until real political control changes.",
+          "public_emergency_review": "Both SW values are 100. CSA Manassas 3 cannot cross directly into fortified Washington under 6.25/6.63, and no public enemy force supplies a certain next-activation capital capture. Washington's 5-SP Army and LOC are intact. Harpers Ferry is a 2-SP garrison, not a threatened Army or essential immediate capital connection. No expiring state threshold exists at normal round 0 with four cards each.",
+          "references": [
+            "docs/DESIGN_SPECIFICATION.md sections 3-6",
+            "docs/FORCE_PROCEDURE.md sections B-F",
+            "data/event_policy.json card 58",
+            "data/simulation/map_west.json and map_center.json Mississippi routes",
+            "research/rules_2024_layout.txt rules 1.2, 5.34, 5.81, 6.11-6.14, 6.21-6.23, 6.31-6.42, 6.6 initial-configuration note, 6.81-6.87, 7.10, 7.81, 8.1-8.2, 11.1/11.3, 12.11 and 18; official Fort Pulaski occupation example p7"
+          ]
+        }
+      },
+      "before_state": "34c8ef828e77298d05b483caa000b8e396c550500145530f2dc9189ae8d605d1",
+      "after_state": "00a9e5324c3eb1a25d873f1bce2c1ce7af0c6afb2b7bd8d52c1ee1ed9929679d",
+      "receipt": {
+        "action_id": "naval-St. Louis-Forts St. Philip/Jackson",
+        "rule_sections": [
+          "4.1A",
+          "5.34",
+          "5.36",
+          "6.11-6.16",
+          "6.2",
+          "6.3",
+          "6.4",
+          "6.5",
+          "6.7",
+          "6.81",
+          "8.12",
+          "12.11"
+        ],
+        "implemented": true,
+        "details": {
+          "plan": {
+            "side": "USA",
+            "card_number": 58,
+            "use": "EC",
+            "origin": "St. Louis",
+            "destination": "Forts St. Philip/Jackson",
+            "infantry": 2,
+            "general": "Fremont",
+            "cavalry": null,
+            "route": {
+              "status": "allowed",
+              "path": [
+                "St. Louis",
+                "Cairo",
+                "Columbus, KY",
+                "New Madrid",
+                "Memphis",
+                "Vicksburg",
+                "Grand Gulf",
+                "Port Hudson",
+                "Baton Rouge",
+                "New Orleans",
+                "Forts St. Philip/Jackson"
+              ],
+              "stations": [
+                "St. Louis",
+                "Cairo",
+                "Columbus, KY",
+                "New Madrid",
+                "Memphis",
+                "@yazoo_north",
+                "@arkansas_mouth",
+                "@yazoo_south",
+                "Vicksburg",
+                "Grand Gulf",
+                "@red_mouth",
+                "Port Hudson",
+                "Baton Rouge",
+                "New Orleans",
+                "Forts St. Philip/Jackson"
+              ],
+              "running_guns": [
+                "Columbus, KY"
+              ],
+              "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+              "rule_sections": [
+                "6.11",
+                "6.22",
+                "6.23",
+                "6.3",
+                "6.5",
+                "8.11",
+                "8.12",
+                "10.23"
+              ]
+            },
+            "requested_path": [
+              "St. Louis",
+              "Cairo",
+              "Columbus, KY",
+              "New Madrid",
+              "Memphis",
+              "Vicksburg",
+              "Grand Gulf",
+              "Port Hudson",
+              "Baton Rouge",
+              "New Orleans",
+              "Forts St. Philip/Jackson"
+            ],
+            "pre_state_hash": "1d65f0ba69568c0c1366b1f2dfa2de02ff0ec8cbd29b9b32f9cc4d0ec5b32a7a",
+            "reserved_state_hash": "1b7bcd9db54104ec48251fe1d3baa059d1dea14d80fa3d06929df70144e16d42",
+            "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+            "guns_bonus": 2,
+            "assault_bonus": 2
+          },
+          "endpoint": "Forts St. Philip/Jackson",
+          "formation": {
+            "side": "USA",
+            "kind": "CORPS",
+            "space": "Forts St. Philip/Jackson",
+            "infantry": 1,
+            "generals": [
+              "Fremont"
+            ],
+            "cavalry": [],
+            "army": null,
+            "commander": "Fremont",
+            "elite": 0
+          },
+          "stopped": "completed",
+          "responses": [
+            {
+              "implemented": true,
+              "source_sections": [
+                "4.25",
+                "5.81-5.83",
+                "7.2",
+                "7.6"
+              ],
+              "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+              "decisions": []
+            },
+            {
+              "implemented": true,
+              "source_sections": [
+                "4.25",
+                "5.81-5.83",
+                "7.2",
+                "7.6"
+              ],
+              "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+              "battle_context": {
+                "intercepted": false
+              },
+              "decisions": []
+            },
+            {
+              "implemented": true,
+              "source_sections": [
+                "4.25",
+                "5.81-5.83",
+                "7.2",
+                "7.6"
+              ],
+              "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+              "battle_context": {
+                "intercepted": false,
+                "responses": []
+              },
+              "decisions": []
+            }
+          ],
+          "rolls": [
+            {
+              "purpose": "running_guns",
+              "space": "Columbus, KY",
+              "die": 4,
+              "modifier": 2,
+              "succeeded": true
+            }
+          ],
+          "entries": [
+            {
+              "kind": "amphibious_battle",
+              "details": {
+                "source_sections": [
+                  "7.3",
+                  "7.4",
+                  "7.5",
+                  "7.6",
+                  "7.7",
+                  "7.8",
+                  "12.3",
+                  "12.7",
+                  "6.32",
+                  "6.41",
+                  "6.42",
+                  "6.7",
+                  "6.81",
+                  "8.12"
+                ],
+                "inputs": {
+                  "attacker_sp": 2,
+                  "defender_sp": 0,
+                  "attacker_drm": 4,
+                  "defender_drm": 0,
+                  "resource_or_capital": false,
+                  "defender_fort": true,
+                  "defender_general": false,
+                  "naval": true,
+                  "attacker_force": "corps",
+                  "land_fort_mutual_elimination_profile": "fort_survives"
+                },
+                "drm": {
+                  "USA": {
+                    "parts": {
+                      "commander": 0,
+                      "subordinates": 0,
+                      "elite": 0,
+                      "ratio": 4,
+                      "fort": 0,
+                      "interception": 0,
+                      "opponent_out_of_supply": 0,
+                      "event": 0,
+                      "amphibious": 0
+                    },
+                    "total": 4,
+                    "subordinates": [],
+                    "commander": "Fremont"
+                  },
+                  "CSA": {
+                    "parts": {
+                      "commander": 0,
+                      "subordinates": 0,
+                      "elite": 0,
+                      "ratio": 0,
+                      "fort": 0,
+                      "interception": 0,
+                      "opponent_out_of_supply": 0,
+                      "event": 0,
+                      "amphibious": 0
+                    },
+                    "total": 0,
+                    "subordinates": [],
+                    "commander": null
+                  },
+                  "amphibious_category": {
+                    "attacker": 2,
+                    "defender": 2,
+                    "net_capped": 0
+                  }
+                },
+                "supply_evidence": {
+                  "USA": {
+                    "actual_query_space": "St. Louis",
+                    "battle_approach": "St. Louis",
+                    "result": {
+                      "status": "supplied",
+                      "path": [
+                        "St. Louis"
+                      ],
+                      "source": "St. Louis",
+                      "reason": "Actual positive LOC witness under8.1/8.2",
+                      "evidence": {
+                        "rule_sections": [
+                          "8.1",
+                          "8.2",
+                          "8.12"
+                        ],
+                        "source_evidence": {
+                          "type": "naval_controlled_port",
+                          "rule": "8.2"
+                        },
+                        "links": [],
+                        "excluded_spaces": [],
+                        "coastal_OOS_immunity_used_as_LOC": false
+                      }
+                    }
+                  },
+                  "CSA": {
+                    "actual_loc": "not inferred",
+                    "battle_oos_effects_exempt": true,
+                    "rule": "8.3",
+                    "reason": "SPs in coastal fort"
+                  }
+                },
+                "rolls": [
+                  {
+                    "purpose": "battle",
+                    "attacker_die": 4,
+                    "defender_die": 4
+                  }
+                ],
+                "outcome": {
+                  "attacker_die": 4,
+                  "defender_die": 4,
+                  "attacker_modified": 8,
+                  "defender_modified": 4,
+                  "raw_crt_against_attacker": 1,
+                  "raw_crt_against_defender": 1,
+                  "asterisk_printed": true,
+                  "asterisk_effective": true,
+                  "battle_winner": "attacker",
+                  "attacker_sp_before_retreat": 1,
+                  "defender_sp_before_retreat": 0,
+                  "occupation": "attacker",
+                  "may_continue_before_other_checks": false,
+                  "mutual_elimination_rescue": false,
+                  "possible_general_casualty_window": false
+                },
+                "casualties": {
+                  "USA": {
+                    "infantry_losses": 1,
+                    "cavalry_losses": [],
+                    "general_casualty": null
+                  },
+                  "CSA": {
+                    "infantry_losses": 0,
+                    "cavalry_losses": [],
+                    "general_casualty": null
+                  }
+                },
+                "retreats": {},
+                "sw_transactions": [],
+                "winner": "USA",
+                "occupation": "attacker",
+                "continue_allowed": false,
+                "operation_capture_dependencies": [
+                  "actual counter-fort removal/return and12.11SW",
+                  "actual11.22capital consequences at the correct battle-win condition",
+                  "later separate Army/OC/phase PC conversion; occupation does not flip PC"
+                ]
+              }
+            }
+          ],
+          "sw_transactions": [],
+          "source_faces": [
+            58
+          ],
+          "scope": "One actual paid normal naval move with explicit responses/battle; no complete-game claim"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "7e19a1d4e3c9ae213ee9a606c8fd6130c5130d9c1e09e6ad0463528beb31dd3f",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "89fc70b476b26d748ce026c4b504bff89fe07d2d738d5d03b0680192db6fbbf1",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 2,
+      "choice_file": "CSA_001.json",
+      "choice": {
+        "choice_number": 1,
+        "public_view_hash": "3d5c902f8cef6aa3465bc2412cedb7187646321ceb66a42ce635615fe1ef56b9",
+        "kind": "event",
+        "side": "CSA",
+        "card_number": 17,
+        "use": "EC",
+        "purpose": "SUPPORT",
+        "target": "New Orleans",
+        "payload": {
+          "choices": {
+            "placements": [
+              {
+                "space": "New Orleans",
+                "infantry": 1
+              },
+              {
+                "space": "Mobile",
+                "infantry": 1
+              },
+              {
+                "space": "Savannah",
+                "infantry": 1
+              }
+            ]
+          }
+        },
+        "objective_commit": {
+          "target": "New Orleans",
+          "selected_on_normal_play": 1,
+          "maximum_normal_plays": 2,
+          "completion": "Place the event's infantry in the threatened open port. The support objective is achieved by this play; clear it after resolution rather than invent a second activation."
+        },
+        "policy_reason": {
+          "priority_checks": [
+            "No held mandatory card or currently certain automatic victory/defeat requires an earlier normal play.",
+            "No Confederate Army exists to save. Richmond remains garrisoned and fortified; no public Union force can certainly capture it before the next Confederate decision.",
+            "The opponent has three cards, so this is not the expiring-gain priority.",
+            "There is no active objective. Current Dispatch CSA-09 orders COMMAND before SUPPORT.",
+            "COMMAND has no useful legal play: no friendly stack has the five supplied SPs needed to create an Army, and there is no Army to relieve or known required command transfer.",
+            "SUPPORT can use a real eligible reinforcement event. New Orleans is an open useful port under an immediate public threat from Fremont's force in its associated coastal fort. Its additional infantry requires a subsequent enemy battle rather than allowing an unopposed landing."
+          ],
+          "targets_considered": [
+            {
+              "space": "New Orleans",
+              "reason": "Threatened open blockade-runner port; reinforce first under the event's REINFORCE_PORT selector."
+            },
+            {
+              "space": "Mobile",
+              "reason": "Useful existing Center infantry force and open port; the event raises it from one to two infantry."
+            },
+            {
+              "space": "Savannah",
+              "reason": "Useful open Center port. For the remaining otherwise equivalent open-port placement, Center precedes West/East and descending printed name order favors Savannah."
+            }
+          ],
+          "payment": "Spend held #17 as its own Confederate event. It is the only eligible reinforcement event in this actual hand. #16, #98 and #61 remain in hand; none is a Confederate response event.",
+          "bounded_workload": "Exactly three placement targets. No speculative future card, future general, hidden opposing hand or RNG is used.",
+          "movement_package": "Not applicable: the printed event places three actual infantry, one per eligible port. No existing SP or general moves and no free activation or PC conversion is included."
+        },
+        "source_checks": {
+          "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json; phase strategy, current_side CSA, own_hand [17,16,98,61], opponent_card_count 3.",
+          "card_face": "Supplied module image images/017.png, inspected at tmp/pass13_board_faces/017.png. Confederate receives three SPs in open Blockade Runner Ports, no more than one SP per port; several ports in one blockade zone are permitted.",
+          "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3, 4, 5 SUPPORT, 6; data/event_policy.json #17 and REINFORCE_PORT/REINFORCE selectors.",
+          "army_creation": "2024 rule 5.21: at least one general and five or more in-supply SPs. Largest public CSA stack is Manassas with three infantry.",
+          "open_port_rule": "2024 rule 10.52: Confederate-controlled port, Confederate-controlled associated coastal fort if any, and LOC to another resource space. The public view still has CSA political control at Forts St. Philip/Jackson (home CSA, pc null), despite the Union occupying force; no premature PC conversion is assumed.",
+          "port_control": {
+            "New Orleans": "CSA home space, no Union SP or Union PC in the port. Associated Forts St. Philip/Jackson has no Union PC yet.",
+            "Mobile": "CSA home space, one CSA infantry, no Union PC/SP; associated Fort Morgan is CSA controlled.",
+            "Savannah": "CSA home space, no Union PC/SP; associated Fort Pulaski is CSA controlled."
+          },
+          "friendly_land_LOCs": [
+            [
+              "New Orleans",
+              "Springfield, LA",
+              "Holmsville",
+              "Jackson, MS"
+            ],
+            [
+              "Mobile",
+              "Winchester, MS",
+              "Holmsville",
+              "Jackson, MS"
+            ],
+            [
+              "Savannah",
+              "Charleston, SC"
+            ]
+          ],
+          "LOC_evidence": "Named road/rail connections from data/simulation/map_west.json, map_center.json and map_east.json. Every listed space is presently CSA controlled and free of Union SPs; Jackson, MS and Charleston, SC are unspent resource spaces in the current public view.",
+          "safety": "No voluntary movement, enemy interception, Corps/Army capacity, departure guard, battle gate or gun-running roll applies to placement. All three ports remain politically legal at this actual card window. The placement does not promise survival or prevent a later Union conversion of the coastal fort."
+        }
+      },
+      "before_state": "4578a457f270a52e99b866233538244bd1a7e66b105207df7d064d5a058bed20",
+      "after_state": "d35a71780e54a0f3b07fa58ba80e533a3c6678ebd1550e88812d8eede2145777",
+      "receipt": {
+        "action_id": "normal-board-event-17",
+        "rule_sections": [
+          "4.21",
+          "4.24",
+          "4.27",
+          "Strategy card 17"
+        ],
+        "implemented": true,
+        "details": {
+          "card": 17,
+          "side": "CSA",
+          "scope": "Explicit board-event branch; not legal action generation or a complete game",
+          "infantry_added": [
+            {
+              "side": "CSA",
+              "space": "New Orleans",
+              "amount": 1,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "side": "CSA",
+              "space": "Mobile",
+              "amount": 1,
+              "before": 1,
+              "after": 2
+            },
+            {
+              "side": "CSA",
+              "space": "Savannah",
+              "amount": 1,
+              "before": 0,
+              "after": 1
+            }
+          ],
+          "lost_unavailable_infantry": 0,
+          "source_face_sha256": "25f8ece05136ef551692d39613c3ee8a36d1b8284b7b550aa019cb9ea15e542f",
+          "card_disposition": "discard"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "7e19a1d4e3c9ae213ee9a606c8fd6130c5130d9c1e09e6ad0463528beb31dd3f",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "b3cb986b2273ffaed090e43fd0d64b9f361b18ddcb67bca2430a970e0c625694",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 3,
+      "choice_file": "USA_002.json",
+      "choice": {
+        "public_view_hash": "ed6285608f846f304b875d544d5961d666ce64f547709d7f93386b8c924ed8eb",
+        "kind": "politics",
+        "side": "USA",
+        "card_number": 66,
+        "use": "OC",
+        "purpose": "POLITICS",
+        "target": "Forts St. Philip/Jackson",
+        "objective": "Forts St. Philip/Jackson",
+        "payload": {
+          "targets": [
+            "Forts St. Philip/Jackson"
+          ]
+        },
+        "policy_reason": {
+          "priority": "Follow through on the live Forts St. Philip/Jackson objective, which has exactly one normal play remaining. The actual Porter move left Fremont and 1 USA infantry occupying the hostile-controlled fort. A useful, payable and safe one-PC operation now achieves the outstanding political-control effect, so specification 3.6 places it before reading the new Dispatch's SECURE, COMMAND, FORT, SUPPORT, MANEUVER purposes. This is the explicit follow-through priority, not a claim that POLITICS is printed on USA-08.",
+          "overrides_checked": "Own hand is [35,66,64], with no compulsory Special Event. Neither side has a certified automatic victory in the public position; Washington's 5-infantry Army, fort and LOC remain intact. Manassas cannot directly cross into fortified Washington. A hypothetical battle through another route is not a certain capital capture. No threatened Army, essential-link crisis or expiring end-turn rescue overrides follow-through. Three opposing cards remain, so the expiring-gain shortcut does not apply.",
+          "target_bound": "Exactly one target is assessed: the existing objective. The actual supplied infantry permits the needed OC PC placement in this coastal-fort space under 11.3A. No new theatre shortlist, formation candidate, package, movement route or CRT assessment is needed for this nonmovement action.",
+          "payment": "All three ordinary held cards are 1 OC; no held response requires preservation. Card 66 Wilson's Creek is an own/both-side event with no current event target for this active fort-control objective and no garrison-rescue requirement. Use it for the one-OC function before otherwise useful own events: card 35 can place an elite marker in the existing Army lacking one, and card 64 has a current SW-direction benefit while Union SW is on its minus side. Do not fire the Wilson's Creek event, move a Corps, or combine any other function with this PC placement.",
+          "effect_and_stop": "Place the USA PC marker at the occupied fort and stop. This achieves the objective and it must be cleared after this normal play; do not refresh its two-play clock. Apply the actual coastal-fort capture effect now, along with the resulting public control/port/naval-pressure consequences. There is no additional infantry, naval movement, event effect or free activation."
+        },
+        "source_checks": {
+          "public_inputs": "Read only the fresh own public_USA_current.json wrapper and previously authorized public policy/component/rules sources. Current side USA, turn1 strategy phase, rounds USA1/CSA1, own hand [35,66,64], opponent hand count3, face-up Dispatch USA-08 Protect the Republic with EAST/CENTER/WEST and cautious27. Opponent's public played card17 and resulting infantry at New Orleans/Mobile/Savannah are public facts; no opponent hand identity or future draw is used.",
+          "actual_placement": "2024 11.3A allows an OC PC marker in a space with friendly in-supply infantry; the fort has 1 USA infantry, Fremont and no enemy SP. USA capital has not been captured this turn. The 11.3D prohibition on certain event PC placements does not prohibit this OC. The existing direct sea LOC outward from the occupied endpoint to a friendly Union coastal port follows the 8.1 own-space exception already independently checked for the preceding landing; no hostile intermediate coastal fort is passed.",
+          "control_not_occupation": "The public fort PC is still null in a CSA home space, meaning implicit CSA control under 1.2. Prior amphibious occupation alone did not capture political control. This paid placement now changes it. No benefit is backdated to the Porter landing.",
+          "known_sw_effect": "Under 12.11 a captured Confederate coastal fort gives USA +1 SW and CSA -1 SW. Current directions USA minus and CSA plus invoke 12.4: expected USA100(-) to103(+), CSA100(+) to96(-), subject to the real executor's complete actual effects. No battle SW, resource destruction or state-control value applies.",
+          "river_and_port_effect": "The 6.6 initial-configuration note says capture of either Columbus KY or Fort Phillip/Jackson opens the western Mississippi/Yazoo/Arkansas/Red region, while Dover continues to deny the Tennessee/Cumberland system. New Orleans's associated coastal fort is now USA-controlled, closing that blockade-running port under 10.52 even while its public CSA infantry remains there. Sabine City still supplies another West Gulf port, so this is not complete West Gulf closure. Columbus and Dover still remain Confederate forts, so no full-Mississippi reinforcement reduction or 12.8 one-time bonus is claimed.",
+          "safety": "The PC operation moves no force, leaves Washington and every current formation unchanged, and does not expose a new endpoint or require a die roll. The occupied isolated coastal-fort destination has no ordinary enemy land approach for an immediate overrun. Apply actual future legal responses if they arise; do not infer an unseen opposing card.",
+          "references": [
+            "docs/DESIGN_SPECIFICATION.md sections 3.6, 4, 5 POLITICS and 6",
+            "data/module_cards.json cards 35,64,66",
+            "data/event_policy.json cards 35,64,66",
+            "research/rules_2024_layout.txt rules 1.2, 6.6 initial-configuration note, 6.82, 8.1-8.2, 10.52, 11.3, 12.4, 12.8 and 12.11"
+          ]
+        }
+      },
+      "before_state": "b1c1da3961909218d142873e71713d8006e65e2562826f1bcff4a3a13d18fdef",
+      "after_state": "4a406c77ebcec16559efce068f0199face33fa0c6479224ffaa16216c2838b92",
+      "receipt": {
+        "action_id": "normal-oc-political-placement",
+        "rule_sections": [
+          "4.1F",
+          "11.3A-C",
+          "8.1",
+          "6.7",
+          "6.84",
+          "12.2",
+          "12.4",
+          "12.11",
+          "17.21"
+        ],
+        "implemented": true,
+        "details": {
+          "adapter": "explicit_normal_oc_pc_v1",
+          "targets": [
+            "Forts St. Philip/Jackson"
+          ],
+          "ops": 1,
+          "conversions": [
+            {
+              "space": "Forts St. Philip/Jackson",
+              "side": "USA",
+              "eligibility": "own_supplied_infantry_11.3A",
+              "before_control": "CSA",
+              "after_control": "USA"
+            }
+          ],
+          "resources_destroyed": [],
+          "coastal_captures": [
+            "Forts St. Philip/Jackson"
+          ],
+          "weapons_removed": [],
+          "sw_transactions": [
+            {
+              "side": "USA",
+              "base": 1,
+              "cause": "capture Forts St. Philip/Jackson",
+              "before": {
+                "value": 100,
+                "direction": "-"
+              },
+              "after": {
+                "value": 103,
+                "direction": "+"
+              }
+            },
+            {
+              "side": "CSA",
+              "base": -1,
+              "cause": "capture Forts St. Philip/Jackson",
+              "before": {
+                "value": 100,
+                "direction": "+"
+              },
+              "after": {
+                "value": 96,
+                "direction": "-"
+              }
+            }
+          ],
+          "supply_checks": [
+            {
+              "side": "USA",
+              "space": "Forts St. Philip/Jackson",
+              "result": {
+                "status": "supplied",
+                "path": [
+                  "Forts St. Philip/Jackson"
+                ],
+                "source": "Forts St. Philip/Jackson",
+                "reason": "Actual positive LOC witness under8.1/8.2",
+                "evidence": {
+                  "rule_sections": [
+                    "8.1",
+                    "8.2",
+                    "8.12"
+                  ],
+                  "source_evidence": {
+                    "type": "coastal_sea_source",
+                    "rule": "6.11/6.61/8.2",
+                    "basis": "Sea-facing coastal fort;6.11/6.61/8.2 and published pp7-8 occupied-Pulaski LOC witness"
+                  },
+                  "links": [],
+                  "excluded_spaces": [],
+                  "coastal_OOS_immunity_used_as_LOC": false
+                }
+              }
+            }
+          ],
+          "terminal_result": null,
+          "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "7e19a1d4e3c9ae213ee9a606c8fd6130c5130d9c1e09e6ad0463528beb31dd3f",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "b3cb986b2273ffaed090e43fd0d64b9f361b18ddcb67bca2430a970e0c625694",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 4,
+      "choice_file": "CSA_002.json",
+      "choice": {
+        "choice_number": 2,
+        "public_view_hash": "03dd412944a5e846e2585a5eadee3bc7ed62515406019bef0b7311befef66ca7",
+        "kind": "fort",
+        "side": "CSA",
+        "card_number": 61,
+        "use": "OC",
+        "purpose": "FORT",
+        "target": "New Orleans",
+        "payload": {
+          "space": "New Orleans"
+        },
+        "objective": "New Orleans",
+        "objective_achieved": true,
+        "policy_reason": {
+          "priority_checks": [
+            "The current view is a Confederate normal Strategy round, with three ordinary cards and two opposing cards remaining.",
+            "There is no held mandatory play, certain immediate victory/defeat, threatened friendly Army or active two-play objective. Richmond still has its infantry and fort; no earlier emergency presently requires another function.",
+            "Dispatch CSA-18 starts with SECURE, then FORT. SECURE has no current capital/Army/essential-connection emergency to repair.",
+            "FORT has a concrete useful legal placement at New Orleans. The Union now politically controls its associated coastal fort and has Fremont with one infantry there. Naval access to New Orleans is therefore actually open to the Union.",
+            "A fort at the garrisoned New Orleans port changes the current defense and reinforces a Mississippi river gate. It supplies the actual fort combat benefit and forces a later Union operation to respect the non-coastal fort and Running the Guns rules. This is a current public threat, not a speculative inland fort."
+          ],
+          "targets_considered": [
+            {
+              "space": "New Orleans",
+              "tier": 4,
+              "reason": "Reachable Mississippi river gate with a legal public Union approach from the newly controlled coastal fort; West is the Dispatch's first theatre."
+            }
+          ],
+          "payment": "A Confederate fort costs 3 OC. Held #61 is the only 3-OC card in [16,98,61], so it is the lowest actual affordable payment. It is an enemy event and does not fire when spent as OC. Neither 2-OC card can perform this function; no critical held Confederate response is sacrificed.",
+          "force_and_safety": "Place one available fort counter. New Orleans already has one CSA infantry and a friendly land LOC. No SP or general moves, no garrison is stripped, no attack or interception is initiated, and no PC conversion or extra activation is included.",
+          "objective_clock": "The selected objective is the fort placement at New Orleans. That counter placement completes the objective deterministically; clear it after successful resolution. This does not certify that the port is safe against all future attacks."
+        },
+        "source_checks": {
+          "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json, hash 03dd412944a5e846e2585a5eadee3bc7ed62515406019bef0b7311befef66ca7. Current side CSA; own hand [16,98,61]; opposing count 2; no active objective.",
+          "New_Orleans": "CSA home-controlled, one CSA infantry, no Union infantry, no fort counter. Forts St. Philip/Jackson now has USA PC and Fremont with one Union infantry. Three Confederate fort counters are available.",
+          "supply": [
+            "New Orleans",
+            "Springfield, LA",
+            "Holmsville",
+            "Jackson, MS"
+          ],
+          "supply_check": "The listed road/rail connections appear in data/simulation/map_west.json. All listed spaces remain CSA controlled and free of Union SPs; Jackson, MS is an unspent resource supply source.",
+          "rules": [
+            "2024 6.86: Confederate fort construction uses a 3 OC, requires a supplied friendly-controlled space without a fort or enemy SPs, and available counter capacity.",
+            "2024 6.82: USA political control of the associated coastal fort permits Union naval movement into its port.",
+            "2024 6.87: a garrisoned fort gives the actual land defense DRM; forts also give the Amphibious DRM.",
+            "2024 6.14/6.3: movement past a Confederate non-coastal fort uses the actual Running the Guns procedure."
+          ],
+          "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3-6, especially FORT and actual OC thrift; docs/FORCE_PROCEDURE.md preserves actual legal placement and resources.",
+          "card_identity": "data/module_cards.json: #61 Ship Island / Key West is an ordinary USA-side event with 3 OC; #16 and #98 each have 2 OC. Their enemy events do not resolve on a Confederate OC play."
+        }
+      },
+      "before_state": "daf4c3f769fbf101b02d95a8ea862f4dab642346ad514a3a6852d6d5f04aa9ac",
+      "after_state": "58cf461073d7b34946b44bc111aaa9a96bbcb59269f5c8fc8e783671f8966336",
+      "receipt": {
+        "action_id": "build-fort-New Orleans",
+        "rule_sections": [
+          "4.1E",
+          "6.86"
+        ],
+        "implemented": true,
+        "details": {
+          "side": "CSA",
+          "space": "New Orleans",
+          "supply_checks": [
+            {
+              "side": "CSA",
+              "space": "New Orleans",
+              "result": {
+                "status": "supplied",
+                "path": [
+                  "New Orleans",
+                  "Springfield, LA",
+                  "Holmsville",
+                  "Jackson, MS"
+                ],
+                "source": "Jackson, MS",
+                "reason": "Actual positive LOC witness under8.1/8.2",
+                "evidence": {
+                  "rule_sections": [
+                    "8.1",
+                    "8.2",
+                    "8.11"
+                  ],
+                  "source_evidence": {
+                    "type": "paired_confederate_resource",
+                    "paired_source_path": [
+                      "Jackson, MS",
+                      "Holmsville",
+                      "Winchester, MS",
+                      "Mobile"
+                    ],
+                    "links": [
+                      {
+                        "from": "Jackson, MS",
+                        "to": "Holmsville",
+                        "source_record_id": "west:0048",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Holmsville",
+                        "to": "Winchester, MS",
+                        "source_record_id": "west:0061",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      },
+                      {
+                        "from": "Winchester, MS",
+                        "to": "Mobile",
+                        "source_record_id": "center:0111",
+                        "mode": "land",
+                        "rule": "8.1/8.11/8.12",
+                        "reason": "Friendly/neutral unoccupied path space"
+                      }
+                    ]
+                  },
+                  "links": [
+                    {
+                      "from": "New Orleans",
+                      "to": "Springfield, LA",
+                      "source_record_id": "west:0072",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    },
+                    {
+                      "from": "Springfield, LA",
+                      "to": "Holmsville",
+                      "source_record_id": "west:0049",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    },
+                    {
+                      "from": "Holmsville",
+                      "to": "Jackson, MS",
+                      "source_record_id": "west:0048",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    }
+                  ],
+                  "excluded_spaces": [],
+                  "coastal_OOS_immunity_used_as_LOC": false
+                }
+              }
+            }
+          ],
+          "forts_remaining": 2
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "1d1bb7f910a2e9cb3cec239837cf7b573fefc7fcea8ac5ecaa810b2f293d25bc",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "7e19a1d4e3c9ae213ee9a606c8fd6130c5130d9c1e09e6ad0463528beb31dd3f",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "b3cb986b2273ffaed090e43fd0d64b9f361b18ddcb67bca2430a970e0c625694",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 5,
+      "command": "play",
+      "choice_file": "USA_003.json",
+      "choice": {
+        "public_view_hash": "3c08f78fcda994a00d9364815e6d2c41b0c62b3a90154f71f0431758fa52bd90",
+        "kind": "move",
+        "side": "USA",
+        "card_number": 64,
+        "use": "OC",
+        "purpose": "MANEUVER",
+        "target": "Charleston, WV",
+        "objective": "Charleston, WV",
+        "payload": {
+          "kind": "DIVISION",
+          "origin": "Cincinnati",
+          "commander": null,
+          "infantry": 1,
+          "cavalry": [],
+          "companions": [],
+          "steps": [
+            {
+              "action": "move",
+              "destination": "Washington, OH",
+              "edge_id": "center:0033",
+              "mode": "rail"
+            },
+            {
+              "action": "move",
+              "destination": "Jackson, OH",
+              "edge_id": "center:0035",
+              "mode": "rail"
+            },
+            {
+              "action": "move",
+              "destination": "Parkersburg",
+              "edge_id": "center:0116",
+              "mode": "rail"
+            },
+            {
+              "action": "move",
+              "destination": "Charleston, WV",
+              "edge_id": "east:0102",
+              "mode": "road"
+            }
+          ]
+        },
+        "policy_reason": {
+          "priority": "No compulsory play, certified automatic win, certain immediate capital/automatic-defeat threat, threatened Army/essential connection, or active objective applies. There are two held cards and two opposing cards; the special expiring-gain condition of at most one opposing card is absent. Dispatch USA-03 orders CAMPAIGN, MANEUVER, ATTACK, SUPPORT, POLITICS. No actual held Campaign exists, so consider MANEUVER first and take its useful legal play before later purposes.",
+          "higher_target_filter": "Both held cards are 1 OC. Every current USA regular general has strategy3, so no Army/Corps general can be activated. No cavalry exists, and ordinary naval movement requires an unheld3OC or actual naval event. The available ordinary force is a one-infantry Division. Under5.42 it cannot enter hostile-controlled spaces in the original CSA states or in still-neutral Border States. Consequently the undestroyed Confederate resources, fortified New Orleans, hostile New Madrid and hostile river/coastal gates are not payable eligible maneuver targets. Existing occupied Forts PJ is already USA-controlled and has no outstanding control gain; its sea LOC remains intact despite the New Orleans fort. No Border State threshold can be completed with the two available1OC plays from the public control totals. No claimed cut to a named enemy essential LOC or resource approach is invented for the selected occupation.",
+          "bounded_targets": [
+            {
+              "target": "Charleston, WV",
+              "tier": 6,
+              "theatre": "EAST",
+              "assessment": "A useful new neutral-state occupation with a positive actual Ohio-drainage LOC, enabling later political control of one West Virginia space. It is not a finished four-space threshold. Among the currently equal useful new-control targets in EAST, the printed ascending target-name tie selects Charleston before Franklin,WV and Grafton. No fixed point score, new river-gate effect or unheld future event is assigned to this space."
+            },
+            {
+              "target": "Franklin, WV",
+              "tier": 6,
+              "theatre": "EAST",
+              "assessment": "Next eligible named neutral new-control target in the same tier/theatre; one occupation and a later supplied PC can yield one state-control space, just as for the selected target. It loses the earlier ascending target-name tie. No detailed formation/CRT search is spent on this lower-ranked target after the first target qualifies."
+            },
+            {
+              "target": "Grafton",
+              "tier": 6,
+              "theatre": "EAST",
+              "assessment": "Third neutral new-control target in the same tier/theatre. Its rail junction is not called an emergency or an immediately restored essential route: current Harpers Ferry already has its eastern LOC, and unconverted intervening WV rail spaces cannot be treated as an already completed friendly strategic-movement chain. It loses the earlier target-name tie. Its shorter possible route does not create a higher target tier or displace the already selected target under the target-priority sequence."
+            }
+          ],
+          "formations": "For selected Charleston,WV every payable ordinary Division carries at most1infantry. The initial largest eligible formation tie therefore selects Cincinnati by printed name before Columbus,OH and Pittsburgh; no battle leader rating distinguishes these general-free forces. The cheapest eligible alternative is Columbus,OH, also1infantry on1OC. Cincinnati reaches the target in4actual movement points; Columbus,OH needs5 via Cincinnati and the same remaining route. The selected plan wins the completed-plan movement-cost tie. No failure-only third formation is triggered because no battle occurs on either current route.",
+          "package": "Use the field package of all1Cincinnati infantry, capped by the actual1OC Division allowance. No general is left unsupported there, no capital guard applies and no current objective essential-gate guard is lost. A nominal one-infantry light package is identical in size, and cannot be certified safe under the wider one-enemy-activation test: public Confederate generals can reach the eventual endpoint. Do not relabel this as a safe light package. The one-SP field package is checked once under the actual common endpoint rules; the policy does not require pretending a larger payable Division exists.",
+          "payment": "Spend actual card64 as1OC. Neither held card is a critical response. Card64's event guide prefers a useful low-cost OC absent an immediate victory, direction benefit or emergency SW recovery; USA is currently103 on its plus side. Preserve the otherwise useful card35 Elite Units event for the real Army lacking an elite marker, unless a higher-priority use arises next. Card64's SW event does not fire when used as OC.",
+          "stopping": "Move only the recorded infantry along the four-step route, make no pickups or drops, and stop at Charleston,WV on arrival. No PC marker is placed by entry and no Army conversion is available to a Division. The selected objective is political control of this one space, so it remains outstanding for at most one further normal play: remaining card35 can pay a later legal1OC PC if the actual next public position still makes that useful and safe. The Political Control Phase is another actual conversion opportunity if the force still has its LOC. Do not promise a state-control threshold or an unchanged future position. Reassess after any actual response; no unit or movement allowance is restored."
+        },
+        "source_checks": {
+          "public_boundary": "Used the current own public_USA_current.json, actual own hand[35,64], opponent card count2, public completed plays58/17/66/61, static map/component/event sources, player policy documents and actual2024 rules. A pure MapGraph query supplied source_record_id values for the specified connections. No private state, opponent hand, future random values or game fixtures were read.",
+          "division_legality": "Rules5.41-5.42 permit one infantry on an actual1OC, with no accompanying general, through friendly Ohio and neutral West Virginia. The neutral WV spaces contain no enemy PC, SP or fort. This is not naval movement and not a general-led Corps. Four movement points are within the ordinary five-point Division allowance. No rail bonus is claimed because the route enters neutral WV and ends over a road. The B&O Grafton-Harpers Ferry connection is not used for ordinary movement.",
+          "actual_route_ids": "MapGraph source_record_ids: center:0033 Cincinnati-Washington,OH rail; center:0035 Washington,OH-Jackson,OH rail; center:0116 Jackson,OH-Parkersburg rail; east:0102 Parkersburg-Charleston,WV road. The duplicated east:0138 record describes the same physical JacksonOH-Parkersburg rail; it is not a second movement or an extra route. Union entry across Parkersburg's blue bar is allowed because no Confederate fort is present. No adjacency is inferred from proximity.",
+          "positive_loc": "The end space is an Ohio-drainage river port with Union naval control in this public configuration. The Confederate New Orleans and Columbus forts deny the lower Mississippi between them, and Dover denies the Tennessee/Cumberland; none denies the Ohio and CharlestonWV drainage north of those barriers. Under8.2 any port where the Union has naval control is an ultimate supply source. Independently, the occupied endpoint can trace the friendly/neutral path back through Parkersburg, JacksonOH and WashingtonOH to Cincinnati. Do not rely on8.3's limited battle-supply treatment for Division moves as an exemption from the bot's endpoint LOC requirement.",
+          "interception_and_battle": "No current road/rail-adjacent enemy general force can intercept any of the four actual entries. The visible enemy generals are in Winchester, Manassas, Nashville, Memphis and FayettevilleAR, with no such adjacency. Therefore no ordinary CRT battle is planned on this activation and no18/36 tally is being claimed. A legal actual response that changes this requires a fresh calculation and stopping decision.",
+          "endpoint_risk": "The endpoint is supplied and contains no Army/general to strand. No adjacent enemy can make a10:1 overrun of its one infantry, and no compulsory attrition will eliminate an Army there. This is not a promise of security against a later normal activation: Beauregard's3infantry can legally approach through Manassas-Strasburg-FranklinWV-Lewisburg-CharlestonWV, and JJohnston has a similar four-space approach from Winchester. In particular, if the opponent can pay for and chooses Beauregard's unchanged3-SP approach, ordinary supplied final3/0 (offense1 plus3:1 ratio2) against this unfortified general-free1SP produces surviving enemy occupation in36/36 pairs, including7.33's eliminated-defender branch. No unseen payable card or enemy decision is assumed. The light-package public threat screen therefore fails. The written common field-package test specifies adjacent automatic overrun and Army attrition as its trivial-sacrifice exclusions; neither is present. This exposes a material policy limitation for one-OC field Divisions, and is not represented as a protected one-SP foothold.",
+          "no_resource_bonus": "Movement grants no PC, SW, reinforcement, elite marker, Army marker or supply exception. At most one future WV control space is enabled; the official threshold is4 and the current state is neutral. All future phase changes need their actual checks.",
+          "audit_continuity": "Earlier reviews corrected an actual target-shortlist theatre error and rejected combat-input error in USA001. Those are procedure corrections, not evidence that the original walk was perfect. This decision applies the printed EAST/CENTER/WEST labels and at-most-three target ceiling to its current public facts without using the outcome of any unplayed choice.",
+          "executor_requirement": "This is an ordinary Division move. If the current action schema or response executor lacks DIVISION support, halt this exact choice for faithful implementation and replay; do not replace it with an inferior supported event or falsely execute it as a Corps with a general.",
+          "references": [
+            "docs/DESIGN_SPECIFICATION.md sections3-6",
+            "docs/FORCE_PROCEDURE.md sectionsB-F",
+            "data/event_policy.json cards35 and64",
+            "data/simulation/map_east.json and map_center.json",
+            "src/simulation/graph.py pure MapGraph source-ID query",
+            "research/rules_2024_layout.txt rules5.41-5.44,5.81,5.9,6.24,6.6,8.1-8.3,11.1,11.3 and12.1.4"
+          ]
+        }
+      },
+      "before_state": "b58a85dabc331d9b4228e146813227fb24127bb37ca5a3592e6086047de4a0ab",
+      "after_state": "ff7787731f0e6f1c8b7e1efaa36661ad361cb2db7bd67492f013dacbf9a1eeff",
+      "receipt": {
+        "action_id": "land-division-Cincinnati-Charleston, WV",
+        "rule_sections": [
+          "4.1A",
+          "4.25",
+          "5.11-5.15",
+          "5.29",
+          "5.34",
+          "5.41-5.44",
+          "5.7-5.9",
+          "6.24-6.26",
+          "6.81",
+          "11.22",
+          "12.7"
+        ],
+        "implemented": true,
+        "details": {
+          "plan": {
+            "side": "USA",
+            "card_number": 64,
+            "origin": "Cincinnati",
+            "infantry": 1,
+            "steps": [
+              {
+                "action": "move",
+                "destination": "Washington, OH",
+                "edge_id": "center:0033",
+                "mode": "rail",
+                "pickup_infantry": 0,
+                "drop_infantry": 0,
+                "pickup_cavalry": [],
+                "drop_cavalry": [],
+                "pickup_generals": [],
+                "drop_generals": []
+              },
+              {
+                "action": "move",
+                "destination": "Jackson, OH",
+                "edge_id": "center:0035",
+                "mode": "rail",
+                "pickup_infantry": 0,
+                "drop_infantry": 0,
+                "pickup_cavalry": [],
+                "drop_cavalry": [],
+                "pickup_generals": [],
+                "drop_generals": []
+              },
+              {
+                "action": "move",
+                "destination": "Parkersburg",
+                "edge_id": "center:0116",
+                "mode": "rail",
+                "pickup_infantry": 0,
+                "drop_infantry": 0,
+                "pickup_cavalry": [],
+                "drop_cavalry": [],
+                "pickup_generals": [],
+                "drop_generals": []
+              },
+              {
+                "action": "move",
+                "destination": "Charleston, WV",
+                "edge_id": "east:0102",
+                "mode": "road",
+                "pickup_infantry": 0,
+                "drop_infantry": 0,
+                "pickup_cavalry": [],
+                "drop_cavalry": [],
+                "pickup_generals": [],
+                "drop_generals": []
+              }
+            ],
+            "movement_allowance": 5,
+            "rail_bonus": false,
+            "pre_state_hash": "a8b99f08670b3c02a749779eb8302d4bbd4b292bff1b3be357d9f10de684d76e",
+            "reserved_state_hash": "c69cb2b4531e9eae0db365ea6e03f67caebc1f22d0081239a3bbe8de8d74fa5a",
+            "graph_hash": "0e131f05e567c3ac852c2acd889b5cf0e6c6d434e018d0a137e9d4a7e56ca31d",
+            "activation_use": "OC",
+            "kind": "DIVISION"
+          },
+          "endpoint": "Charleston, WV",
+          "formation": {
+            "kind": "DIVISION",
+            "side": "USA",
+            "space": "Charleston, WV",
+            "infantry": 1,
+            "generals": [],
+            "cavalry": [],
+            "army": null,
+            "commander": null,
+            "elite": 0
+          },
+          "movement_spent": 4,
+          "movement_allowance": 5,
+          "stopped": null,
+          "steps_executed": [
+            {
+              "index": 0,
+              "action": "move",
+              "space": "Washington, OH",
+              "movement_spent": 1
+            },
+            {
+              "index": 1,
+              "action": "move",
+              "space": "Jackson, OH",
+              "movement_spent": 2
+            },
+            {
+              "index": 2,
+              "action": "move",
+              "space": "Parkersburg",
+              "movement_spent": 3
+            },
+            {
+              "index": 3,
+              "action": "move",
+              "space": "Charleston, WV",
+              "movement_spent": 4
+            }
+          ],
+          "entries": [
+            {
+              "kind": "response",
+              "window": "activation",
+              "from": "Cincinnati",
+              "to": "Cincinnati",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "before_expenditure",
+              "from": "Cincinnati",
+              "to": "Washington, OH",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "entry",
+              "from": "Cincinnati",
+              "to": "Washington, OH",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "battle_context": {
+                  "intercepted": false
+                },
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "before_expenditure",
+              "from": "Washington, OH",
+              "to": "Jackson, OH",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "entry",
+              "from": "Washington, OH",
+              "to": "Jackson, OH",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "battle_context": {
+                  "intercepted": false
+                },
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "before_expenditure",
+              "from": "Jackson, OH",
+              "to": "Parkersburg",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "entry",
+              "from": "Jackson, OH",
+              "to": "Parkersburg",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "battle_context": {
+                  "intercepted": false
+                },
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "before_expenditure",
+              "from": "Parkersburg",
+              "to": "Charleston, WV",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "decisions": []
+              }
+            },
+            {
+              "kind": "response",
+              "window": "entry",
+              "from": "Parkersburg",
+              "to": "Charleston, WV",
+              "details": {
+                "implemented": true,
+                "source_sections": [
+                  "4.25",
+                  "5.81-5.83",
+                  "7.2",
+                  "7.6"
+                ],
+                "policy_convention": "Public reachable unopposed threats; acceptable defense enemycapture<=36-ownDispatchthreshold",
+                "battle_context": {
+                  "intercepted": false
+                },
+                "decisions": []
+              }
+            }
+          ],
+          "sw_transactions": [],
+          "crossing_checks": [],
+          "scope": "Actual ordinary land Division with shared responses and battle; not a complete game"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "d6d64b65ba45a205a7151eee5c98048d003417214eb93038edc9d4e3119ddc03",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 6,
+      "command": "play",
+      "choice_file": "CSA_003.json",
+      "choice": {
+        "choice_number": 3,
+        "public_view_hash": "28f0ddaff2911ea05d8025be1f1865c87862997adf6e3f452a0141e3fc70592e",
+        "kind": "politics",
+        "side": "CSA",
+        "card_number": 16,
+        "use": "OC",
+        "purpose": "POLITICS",
+        "target": "West Virginia",
+        "payload": {
+          "targets": [
+            "Franklin, WV",
+            "Grafton"
+          ]
+        },
+        "objective": "West Virginia",
+        "objective_achieved": false,
+        "policy_reason": {
+          "priority_checks": [
+            "No actual mandatory play, certain immediate victory/defeat, threatened friendly Army or essential-connection crisis currently precedes the political opportunity.",
+            "Two Confederate cards and one opposing card remain. The paper procedure's expiring-gain priority therefore applies before Dispatch COMMAND/SUPPORT.",
+            "West Virginia's threshold of four PC spaces is reachable by the two actual remaining 2-OC cards. Missouri and Kentucky require seven controlled spaces and begin with only one CSA PC each, so four actual remaining OC placements cannot complete either threshold.",
+            "Start the named West Virginia objective with this first of at most two normal plays. Place two legal PC now; the held second 2-OC card can supply two further legal PC on the next normal round if the objective remains reachable after the Union's intervening choice. This is an expiring opportunity, not a claim that the unseen opposing card cannot disrupt it."
+          ],
+          "targets_considered": [
+            {
+              "space": "Franklin, WV",
+              "reason": "Eligible neutral border-state space; advances the reachable state threshold and a friendly connection from Virginia. First ascending-name choice within the current East objective."
+            },
+            {
+              "space": "Grafton",
+              "reason": "Still eligible after Franklin placement; advances the same threshold and connects to the newly placed Franklin PC. Next ascending-name candidate."
+            },
+            {
+              "space": "Lewisburg",
+              "reason": "An additional presently eligible state-threshold candidate; not placed this card because two OC permit only two placements."
+            }
+          ],
+          "sequential_legality": "Franklin, WV initially has no PC, SP or fort. Place its CSA PC. Recheck Grafton: it also remains without PC, SP or fort, so place the second CSA PC. No enemy marker is overwritten. The Union infantry in Charleston, WV is untouched.",
+          "payment": "Both actual held cards #16 and #98 are ordinary enemy events worth 2 OC. Neither can be a Confederate event or critical Confederate response. Ascending Dispatch card-number tie selects #16. Spend exactly one card for two PC placements and retain actual #98 for the objective's last possible normal play.",
+          "objective_clock": "West Virginia starts on normal Confederate play 3. This selection play counts as play 1; at most one further normal play remains. Do not declare it achieved until the actual legal threshold is completed. Clear it sooner if intervening public changes make it unreachable or an emergency supersedes it.",
+          "safety_and_resources": "No force movement, general relocation, combat, free infantry, resource destruction or immediate SW award is included. State control and any applicable SW wait for the actual political-control checkpoint."
+        },
+        "source_checks": {
+          "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json, hash 28f0ddaff2911ea05d8025be1f1865c87862997adf6e3f452a0141e3fc70592e; phase strategy; current_side CSA; own_hand [16,98]; opposing count 1; no active objective.",
+          "neutral_spaces": "Franklin, WV, Grafton and Lewisburg have home_side null, pc null, zero infantry, no generals, no Army and no fort in the current own public view. West Virginia is uncontrolled.",
+          "rules": [
+            "2024 11.3: an OC places PC markers equal to its value, including in a still-neutral Border State space with no PC, enemy SP or fort. Adjacency is not required for that permission.",
+            "2024 12.1.4: West Virginia requires four spaces and is worth five SW; Kentucky and Missouri each require seven spaces.",
+            "2024 12.1.3: first Border State control is resolved at the actual political-control timing, with its stated enemy-PC exceptions."
+          ],
+          "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3 priority 5, 4 target tiers and two-play objective, 5 POLITICS, and 6 OC thrift; docs/FORCE_PROCEDURE.md A objective clock.",
+          "map": "data/simulation/map_east.json confirms the ordinary road connections Strasburg/Staunton to Franklin, WV and Franklin, WV to Grafton/Lewisburg. B&O is not used for any movement or claimed ordinary route.",
+          "card_identity": "data/module_cards.json and data/event_policy.json: #16 Grierson's Raid and #98 Cape Hatteras Operations are ordinary USA-side 2-OC cards. Their events do not fire on this Confederate OC play."
+        }
+      },
+      "before_state": "f7f37eeb3a28eed3be7fc50b43bc0da56260bbaf47a5cde33a9d5f6c0a39a131",
+      "after_state": "b669656e0b0703cd1525fde3e0467537e0253f83502645580368df2d8c793967",
+      "receipt": {
+        "action_id": "normal-oc-political-placement",
+        "rule_sections": [
+          "4.1F",
+          "11.3A-C",
+          "8.1",
+          "6.7",
+          "6.84",
+          "12.2",
+          "12.4",
+          "12.11",
+          "17.21"
+        ],
+        "implemented": true,
+        "details": {
+          "adapter": "explicit_normal_oc_pc_v1",
+          "targets": [
+            "Franklin, WV",
+            "Grafton"
+          ],
+          "ops": 2,
+          "conversions": [
+            {
+              "space": "Franklin, WV",
+              "side": "CSA",
+              "eligibility": "neutral_border_11.3A",
+              "before_control": null,
+              "after_control": "CSA"
+            },
+            {
+              "space": "Grafton",
+              "side": "CSA",
+              "eligibility": "neutral_border_11.3A",
+              "before_control": null,
+              "after_control": "CSA"
+            }
+          ],
+          "resources_destroyed": [],
+          "coastal_captures": [],
+          "weapons_removed": [],
+          "sw_transactions": [],
+          "supply_checks": [],
+          "terminal_result": null,
+          "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "d6d64b65ba45a205a7151eee5c98048d003417214eb93038edc9d4e3119ddc03",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 7,
+      "command": "play",
+      "choice_file": "USA_004.json",
+      "choice": {
+        "public_view_hash": "6c97cc7d589992f5b27a4d9b4a914a1bb00dc7f56e433d60ab7fc3fee0886e1f",
+        "kind": "politics",
+        "side": "USA",
+        "card_number": 35,
+        "use": "OC",
+        "purpose": "POLITICS",
+        "target": "Charleston, WV",
+        "objective": "Charleston, WV",
+        "payload": {
+          "targets": [
+            "Charleston, WV"
+          ]
+        },
+        "policy_reason": {
+          "priority": "Finish the live Charleston,WV political-control objective on its final permitted normal play. No compulsory play, certified immediate win, immediate automatic-defeat/capital crisis or threatened Army/essential-link crisis overrides it. With one own and one opposing card remaining, inspect expiring political gains first; no legal guaranteed state-threshold rescue or harmful enemy-PC removal is available from this actual1OC hand. Follow-through under specification3.6 therefore selects the useful legal PC at supplied occupied Charleston before the new Dispatch's EVENT, POLITICS, NAVAL, SUPPORT, ATTACK purposes.",
+          "public_wv_review": "The public board has CSA PC at Franklin,WV and Grafton, both without enemy or friendly infantry, and1USA infantry at still-neutral Charleston,WV. Other WV spaces remain neutral. The official threshold is4. An ordinary1OC PC cannot flip either hostile marker without friendly supplied infantry there, and a Division from Charleston cannot enter hostile-controlled spaces in still-neutral WV under5.42. One additional empty neutral-space PC or one additional1SP occupation cannot guarantee withholding the two spaces a potentially payable opposing2+OC could add; the last opposing card identity is unknown. Do not certify either a forced Confederate threshold or a guaranteed Union prevention.",
+          "candidate_comparison": "The existing objective's occupied-space PC is legal and completes an actual control gain. Franklin/Grafton hostile-PC removal is filtered as ineligible under the current occupation and Division restrictions. A new neutral-space PC elsewhere would expose an empty marker to12.1.3's first-control cleanup while leaving the selected occupied-space objective unfinished; it does not prove threshold prevention. Moving or fortifying cannot be combined with this PC function. The potential Elite Units event on card35 is useful for the Army of the Potomac but does not outrank the live useful objective under the printed turn priority.",
+          "payment": "Spend the only actual held card35 as1OC for exactly one PC marker. Its Elite Units event does not fire, no marker is placed on the Army, and no replacement Strategy card is drawn. No response reservation, second ordinary action or extra Dispatch reveal is created.",
+          "stop_and_objective": "Place USA PC at Charleston,WV, stop, and clear the achieved objective. This is the second and final normal play of its commitment; do not refresh it. No force moves. There is no immediate state-control award, SW effect, additional protected space or guarantee that the last enemy play cannot change the board."
+        },
+        "source_checks": {
+          "information_boundary": "Used only the freshly updated own public_USA_current.json, the actual last own card35, public opponent count1 and public plays/board, plus previously read public policy and official rules. No CSA choice file, private target plan, hand identity or future random value is used. CSA's two public WV PCs are sufficient to assess the visible threat without guessing the next card.",
+          "actual_position": "Turn1 strategy, current sideUSA, completed normal rounds USA3/CSA3. USA103(+), CSA96(-). The face-up USA-14 Long War orders EVENT/POLITICS/NAVAL/SUPPORT/ATTACK, CENTER/WEST/EAST, descending name ties, steady24. Live objective Charleston,WV has1normal play remaining. No tie requiring the new theatre/name order remains after the objective priority.",
+          "pc_legality": "11.3A allows an OC PC in a space containing supplied friendly infantry; Charleston has1USA infantry and no enemy PC, SP or fort. The USA capital is not displaced, and one1OC permits exactly one placement. The space is a neutral Border State space rather than an original enemy state. No event-only PC permission or restriction is substituted for this OC.",
+          "positive_loc": "Charleston,WV retains actual Union naval control on the Ohio drainage and is an8.2 port supply source. The two new enemy PCs at inland Franklin/Grafton do not introduce a fort or ironclad on that naval path. An independent land/rail path also remains Charleston-Parkersburg-JacksonOH-WashingtonOH-Cincinnati through neutral/friendly spaces; neither new enemy PC lies on it. The lower-Mississippi New Orleans/Columbus forts and Dover do not deny this Ohio route. This is a positive LOC claim, not reliance on8.3 Division battle-supply treatment.",
+          "phase_limits": "Political control is not state control. At the later actual Political Control Phase, in-supply infantry would also place PC under11.1 if still present, but this paid play secures it now rather than assuming the intervening enemy decision is harmless. If the Confederacy later first controls WV,12.1.3 removes opposing PCs except in spaces containing opposing SPs or forts; the current occupied Charleston PC therefore has the printed retention condition if its infantry survives. No future control/retention is assumed regardless of casualties, removal events or movement.",
+          "emergency_limit": "Both capitals and the Union Army remain intact; Manassas's direct crossing into fortified Washington remains prohibited. The exposed Charleston1SP is the same recorded baseline weakness as USA003. This action does not retroactively strengthen it or adopt a new safety rule. A possible enemy battle or state gain is not an automatic game defeat. Because an opposing card remains, project no unknown final enemy play as a certain compulsory effect.",
+          "effects": "Immediate effect is only the USA PC placement and spending/discarding card35. No resource, fort, capital, Army or battle SW change occurs. No state threshold is achieved by this single USA marker. Actual following enemy play and end-turn checks remain unresolved.",
+          "references": [
+            "docs/DESIGN_SPECIFICATION.md sections3.3-3.6,4,5 POLITICS and6",
+            "data/module_cards.json card35 and data/event_policy.json card35",
+            "research/rules_2024_layout.txt rules5.42,6.6,8.1-8.3,11.1,11.3 and12.1.3-12.1.4"
+          ]
+        }
+      },
+      "before_state": "e340763e392d06245531961f1449749878c59032d4c8affa02e923ff03c3c8fe",
+      "after_state": "322ef46a1d0dc20985f14f29b6c30f76f91f586f0f07e0ddc3d6d9f6942749af",
+      "receipt": {
+        "action_id": "normal-oc-political-placement",
+        "rule_sections": [
+          "4.1F",
+          "11.3A-C",
+          "8.1",
+          "6.7",
+          "6.84",
+          "12.2",
+          "12.4",
+          "12.11",
+          "17.21"
+        ],
+        "implemented": true,
+        "details": {
+          "adapter": "explicit_normal_oc_pc_v1",
+          "targets": [
+            "Charleston, WV"
+          ],
+          "ops": 1,
+          "conversions": [
+            {
+              "space": "Charleston, WV",
+              "side": "USA",
+              "eligibility": "neutral_border_11.3A",
+              "before_control": null,
+              "after_control": "USA"
+            }
+          ],
+          "resources_destroyed": [],
+          "coastal_captures": [],
+          "weapons_removed": [],
+          "sw_transactions": [],
+          "supply_checks": [],
+          "terminal_result": null,
+          "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 8,
+      "command": "play",
+      "choice_file": "CSA_004.json",
+      "choice": {
+        "choice_number": 4,
+        "public_view_hash": "5ed603c775fa8f3228e3c8f19b7ae9b04a25aef70e70f2e7fa0177b5f68963c7",
+        "kind": "politics",
+        "side": "CSA",
+        "card_number": 98,
+        "use": "OC",
+        "purpose": "POLITICS",
+        "target": "West Virginia",
+        "payload": {
+          "targets": [
+            "Lewisburg",
+            "Parkersburg"
+          ]
+        },
+        "objective": "West Virginia",
+        "objective_achieved": true,
+        "policy_reason": {
+          "priority_checks": [
+            "This is the final Confederate Spring card; the Union has no Strategy cards. The public hand is exactly [98]. No mandatory held event, automatic win/rescue, threatened friendly Army or current capital emergency requires a higher-priority function.",
+            "Projecting the known approaching end-turn effects does not reveal an otherwise certain Confederate automatic defeat requiring a rescue. Do not invent a premature victory checkpoint or optional opposing event.",
+            "Finish the expiring gain before the newly revealed RAID/MANEUVER Dispatch. The live West Virginia objective has one normal play left, and the state already contains CSA PC in Franklin, WV and Grafton.",
+            "Two legal placements bring the CSA total to the actual threshold of four. Charleston, WV contains one Union infantry and USA PC and remains untouched. No enemy normal card remains to reverse these two placements before the actual political phase."
+          ],
+          "targets_considered": [
+            {
+              "space": "Lewisburg",
+              "reason": "Neutral, empty and unfortified. Advances the active West Virginia threshold and connects to CSA Franklin, WV. First ascending eligible place name."
+            },
+            {
+              "space": "Parkersburg",
+              "reason": "Neutral, empty and unfortified after the first placement. Connects to CSA Grafton and is the next ascending eligible name."
+            }
+          ],
+          "sequential_legality": "Place CSA PC in Lewisburg, recheck the board, then place CSA PC in Parkersburg. Each is still a neutral Border State space with no enemy SP, PC or fort. The new count is exactly four CSA PC: Franklin, WV; Grafton; Lewisburg; Parkersburg.",
+          "payment": "Use the sole actual held ordinary card #98 for its 2 OC. Its USA blockade event does not fire. Two OC pay exactly two PC placements; no extra card, operation or event is added.",
+          "objective_clock": "This is play 2 of the existing two-play commitment. The placements deterministically complete the selected four-PC threshold objective, so objective_achieved is true and the commitment clears. Actual West Virginia state control, any PC sweep and SW are resolved only by the official Political Control Phase, not by this card action.",
+          "safety_and_resources": "No movement, combat, leader transfer, free resource, immediate state-control assignment or immediate SW award is included. Charleston's enemy-held PC is not removed by this card."
+        },
+        "source_checks": {
+          "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json, hash 5ed603c775fa8f3228e3c8f19b7ae9b04a25aef70e70f2e7fa0177b5f68963c7; phase strategy; current_side CSA; own_hand [98]; opposing count 0; objective West Virginia with plays_remaining 1.",
+          "state_counts_before": {
+            "CSA_PC": 2,
+            "USA_PC": 1,
+            "required_CSA_PC": 4
+          },
+          "placement_checks": "Lewisburg and Parkersburg each have home_side null, pc null, zero infantry, no generals, no Army and no fort. Their eligibility is independently checked at each placement.",
+          "rules": [
+            "2024 11.3: OC value equals the number of PC markers placed; an otherwise neutral Border State space without PC, enemy SP or fort is eligible.",
+            "2024 12.1.4: the West Virginia threshold is four spaces.",
+            "2024 12.1.3 and the official Political Control Phase sequence: actual first state-control determination, PC consequences and SW occur at their prescribed checkpoint."
+          ],
+          "paper_policy": "docs/DESIGN_SPECIFICATION.md section 3 priorities 3 and 5, section 4 active objective/ascending ties, section 5 POLITICS, section 6 real card payment; docs/FORCE_PROCEDURE.md A two-play objective limit.",
+          "card_identity": "data/module_cards.json and data/event_policy.json: #98 Cape Hatteras Operations is an ordinary USA-side 2-OC card; its event is not eligible for CSA."
+        }
+      },
+      "before_state": "da9e9562a3ee7a9f0297c906ef2ddb78d061417bb2cde4554181e8fc5fc16403",
+      "after_state": "acd417a59932f6f425ff49b4881bf4d575779a56ccfb5e335842319150b1fc63",
+      "receipt": {
+        "action_id": "normal-oc-political-placement",
+        "rule_sections": [
+          "4.1F",
+          "11.3A-C",
+          "8.1",
+          "6.7",
+          "6.84",
+          "12.2",
+          "12.4",
+          "12.11",
+          "17.21"
+        ],
+        "implemented": true,
+        "details": {
+          "adapter": "explicit_normal_oc_pc_v1",
+          "targets": [
+            "Lewisburg",
+            "Parkersburg"
+          ],
+          "ops": 2,
+          "conversions": [
+            {
+              "space": "Lewisburg",
+              "side": "CSA",
+              "eligibility": "neutral_border_11.3A",
+              "before_control": null,
+              "after_control": "CSA"
+            },
+            {
+              "space": "Parkersburg",
+              "side": "CSA",
+              "eligibility": "neutral_border_11.3A",
+              "before_control": null,
+              "after_control": "CSA"
+            }
+          ],
+          "resources_destroyed": [],
+          "coastal_captures": [],
+          "weapons_removed": [],
+          "sw_transactions": [],
+          "supply_checks": [],
+          "terminal_result": null,
+          "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 9,
+      "command": "phase",
+      "choice_file": "SPRING_capital_relocation.json",
+      "choice": {
+        "side": "CSA",
+        "public_view_hash": "1e26a246b49f1ad31284ac5c2b399ea23eb7f5e3b7c0305d45aeefe9b8b8f74a",
+        "phase": "capital_relocation",
+        "phase_choices": {},
+        "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+      },
+      "before_state": "acd417a59932f6f425ff49b4881bf4d575779a56ccfb5e335842319150b1fc63",
+      "after_state": "028850d681c769dc78f3883e3ab6b2103b23cc23a79cbf7606430d3f03c555ac",
+      "receipt": {
+        "action_id": "national-capital-replacement",
+        "rule_sections": [
+          "3.41",
+          "11.23",
+          "12.4",
+          "12.6"
+        ],
+        "implemented": true,
+        "details": {
+          "placements": [],
+          "sw_transactions": [],
+          "supply_checks": []
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 10,
+      "command": "phase",
+      "choice_file": "SPRING_political_pc.json",
+      "choice": {
+        "side": "CSA",
+        "public_view_hash": "2e6a08140c81acf52b62c685a858eb1f028e5210cd446836813f08b0772508e1",
+        "phase": "political_pc",
+        "phase_choices": {},
+        "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+      },
+      "before_state": "028850d681c769dc78f3883e3ab6b2103b23cc23a79cbf7606430d3f03c555ac",
+      "after_state": "4da0ec53c323bfc7ee35826ed9e264937ce226bf4aa371cb1b04b9bb873b524d",
+      "receipt": {
+        "action_id": "political-occupation-conversion",
+        "rule_sections": [
+          "3.42.1",
+          "11.1",
+          "5.53",
+          "6.84",
+          "12.2",
+          "12.4",
+          "12.11"
+        ],
+        "implemented": true,
+        "details": {
+          "conversions": [],
+          "resources_destroyed": [],
+          "coastal_captures": [],
+          "cavalry_pc_removals": [],
+          "sw_transactions": [],
+          "supply_checks": [],
+          "not_resolved_here": [
+            "state control and Mississippi step2",
+            "capital replacement choices"
+          ]
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 11,
+      "command": "phase",
+      "choice_file": "SPRING_political_state.json",
+      "choice": {
+        "side": "CSA",
+        "public_view_hash": "2438c207d3babfc66a9d0629b8ca60055254d4a49cc53c2f0ce84a392b4c6b6c",
+        "phase": "political_state",
+        "phase_choices": {},
+        "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+      },
+      "before_state": "4da0ec53c323bfc7ee35826ed9e264937ce226bf4aa371cb1b04b9bb873b524d",
+      "after_state": "f635ea731d4724e0032fffd8c95c2092de84742878c39ae24632871ba11c390b",
+      "receipt": {
+        "action_id": "state-control-and-Mississippi",
+        "rule_sections": [
+          "3.42.2",
+          "8.43",
+          "12.1.1-12.1.4",
+          "12.4",
+          "12.8"
+        ],
+        "implemented": true,
+        "details": {
+          "state_changes": [
+            {
+              "state": "West Virginia",
+              "before": null,
+              "after": "CSA",
+              "first": "CSA"
+            }
+          ],
+          "border_pc_changes": [
+            {
+              "space": "Weston",
+              "before": null,
+              "after": "CSA"
+            },
+            {
+              "space": "Wheeling",
+              "before": null,
+              "after": "CSA"
+            }
+          ],
+          "conditions": [],
+          "mississippi": {
+            "status": "denied",
+            "witness": "Columbus, KY",
+            "source": "12.8 actualfort/ironclad"
+          },
+          "sw_transactions": {
+            "USA": [],
+            "CSA": [
+              {
+                "cause": "first control West Virginia",
+                "base": 5,
+                "before": {
+                  "value": 96,
+                  "direction": "-"
+                },
+                "after": {
+                  "value": 103,
+                  "direction": "+"
+                }
+              }
+            ]
+          },
+          "known_later_weariness_tail": {
+            "USA": [],
+            "CSA": []
+          },
+          "ordering_policy": "legal same-step groupedorders throughactualknownFalltail; notextraSW"
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 12,
+      "command": "phase",
+      "choice_file": "SPRING_political_weariness.json",
+      "choice": {
+        "side": "CSA",
+        "public_view_hash": "90aaebcaa270f7cd6e3db4b7e9b8707c7ae16c2f9527ca830a1ed586e2f893ba",
+        "phase": "political_weariness",
+        "phase_choices": {},
+        "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+      },
+      "before_state": "f635ea731d4724e0032fffd8c95c2092de84742878c39ae24632871ba11c390b",
+      "after_state": "f532c0c7d13d4c642b39afbccd6ed4c2e709f1d69de8160f90cfb8a2c627c1dc",
+      "receipt": {
+        "action_id": "Fall-weariness-and-guilt",
+        "rule_sections": [
+          "3.42.3",
+          "12.9",
+          "12.4"
+        ],
+        "implemented": true,
+        "details": {
+          "transactions": []
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 13,
+      "command": "phase",
+      "choice_file": "SPRING_attrition.json",
+      "choice": {
+        "side": "CSA",
+        "public_view_hash": "254e77e2c4e93ab559830e21a1525a785fe6706291dc0d009d2f348728ae8138",
+        "phase": "attrition",
+        "phase_choices": {},
+        "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+      },
+      "before_state": "f532c0c7d13d4c642b39afbccd6ed4c2e709f1d69de8160f90cfb8a2c627c1dc",
+      "after_state": "02dc7f08805d926ad53acd4fb8798a8812cf86e41d4f3a9b4e9210a3f16809d4",
+      "receipt": {
+        "action_id": "attrition-with-physical-casualties",
+        "rule_sections": [
+          "9.1",
+          "9.2",
+          "5.54",
+          "5.29",
+          "5.34",
+          "8.42"
+        ],
+        "implemented": true,
+        "details": {
+          "losses": [
+            {
+              "side": "CSA",
+              "space": "Manassas",
+              "initial_sp": 3,
+              "normal_loss": 1,
+              "after_normal": 2,
+              "forage_loss": 0,
+              "final_sp": 2,
+              "loss_choices": [
+                {
+                  "side": "CSA",
+                  "space": "Manassas",
+                  "infantry_losses": 1,
+                  "cavalry_losses": [],
+                  "cause": "normal attrition9.1",
+                  "sw_transactions": []
+                }
+              ],
+              "supply": "immaterial: new strength at most2"
+            },
+            {
+              "side": "USA",
+              "space": "Washington, DC",
+              "initial_sp": 5,
+              "normal_loss": 1,
+              "after_normal": 4,
+              "forage_loss": 0,
+              "final_sp": 4,
+              "loss_choices": [
+                {
+                  "side": "USA",
+                  "space": "Washington, DC",
+                  "infantry_losses": 1,
+                  "cavalry_losses": [],
+                  "cause": "normal attrition9.1",
+                  "sw_transactions": []
+                }
+              ],
+              "supply": "ordinary LOC"
+            }
+          ],
+          "supply_checks": [
+            {
+              "side": "USA",
+              "space": "Washington, DC",
+              "result": {
+                "status": "supplied",
+                "path": [
+                  "Washington, DC"
+                ],
+                "source": "Washington, DC",
+                "reason": "Actual positive LOC witness under8.1/8.2",
+                "evidence": {
+                  "rule_sections": [
+                    "8.1",
+                    "8.2",
+                    "8.12"
+                  ],
+                  "source_evidence": {
+                    "type": "naval_controlled_port",
+                    "rule": "8.2"
+                  },
+                  "links": [],
+                  "excluded_spaces": [],
+                  "coastal_OOS_immunity_used_as_LOC": false
+                }
+              }
+            }
+          ],
+          "valley_space": null,
+          "valley_used": false,
+          "coastal_forage_exempt": null
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    },
+    {
+      "index": 14,
+      "command": "phase",
+      "choice_file": "SPRING_turn_end.json",
+      "choice": {
+        "side": "CSA",
+        "public_view_hash": "15ce240763a74e6f003a9e2275ae7411eb9b0009b8e8b09c8e80a5782f9ae850",
+        "phase": "turn_end",
+        "phase_choices": {},
+        "reason": "Mandatory official Spring end-turn bookkeeping. No capital moved; no material discretionary casualty or Valley exemption choice in this exact position. This is phase execution, not an additional bot action."
+      },
+      "before_state": "02dc7f08805d926ad53acd4fb8798a8812cf86e41d4f3a9b4e9210a3f16809d4",
+      "after_state": "0ec028119c5a8f248c0fbf636fdacc7353b5ea5be251ed74b8bd62e71cb89d01",
+      "receipt": {
+        "action_id": "1861-turn-continues",
+        "rule_sections": [
+          "3.6",
+          "13.2"
+        ],
+        "implemented": true,
+        "details": {
+          "turn": 1
+        }
+      },
+      "source_hashes": {
+        "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+        "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+        "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+        "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+        "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+        "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+        "data/simulation/rules_coverage.json": "29a2fc32481fd0979190bc701a97b9de36a8a22456ff273205ed5348d65a2a79",
+        "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+        "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+        "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+        "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+        "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+        "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+        "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+        "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+        "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+        "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+        "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+        "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+        "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+        "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+        "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+        "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+        "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+        "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+        "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+        "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+        "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+        "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+        "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+        "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+        "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+        "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+        "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+        "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+        "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+        "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+        "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+        "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+        "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+        "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+        "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+        "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+        "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+      }
+    }
+  ]
+}

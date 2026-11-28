@@ -1,0 +1,41 @@
+{
+  "choice_number": 4,
+  "public_view_hash": "5ed603c775fa8f3228e3c8f19b7ae9b04a25aef70e70f2e7fa0177b5f68963c7",
+  "kind": "politics",
+  "side": "CSA",
+  "card_number": 98,
+  "use": "OC",
+  "purpose": "POLITICS",
+  "target": "West Virginia",
+  "payload": { "targets": ["Lewisburg", "Parkersburg"] },
+  "objective": "West Virginia",
+  "objective_achieved": true,
+  "policy_reason": {
+    "priority_checks": [
+      "This is the final Confederate Spring card; the Union has no Strategy cards. The public hand is exactly [98]. No mandatory held event, automatic win/rescue, threatened friendly Army or current capital emergency requires a higher-priority function.",
+      "Projecting the known approaching end-turn effects does not reveal an otherwise certain Confederate automatic defeat requiring a rescue. Do not invent a premature victory checkpoint or optional opposing event.",
+      "Finish the expiring gain before the newly revealed RAID/MANEUVER Dispatch. The live West Virginia objective has one normal play left, and the state already contains CSA PC in Franklin, WV and Grafton.",
+      "Two legal placements bring the CSA total to the actual threshold of four. Charleston, WV contains one Union infantry and USA PC and remains untouched. No enemy normal card remains to reverse these two placements before the actual political phase."
+    ],
+    "targets_considered": [
+      { "space": "Lewisburg", "reason": "Neutral, empty and unfortified. Advances the active West Virginia threshold and connects to CSA Franklin, WV. First ascending eligible place name." },
+      { "space": "Parkersburg", "reason": "Neutral, empty and unfortified after the first placement. Connects to CSA Grafton and is the next ascending eligible name." }
+    ],
+    "sequential_legality": "Place CSA PC in Lewisburg, recheck the board, then place CSA PC in Parkersburg. Each is still a neutral Border State space with no enemy SP, PC or fort. The new count is exactly four CSA PC: Franklin, WV; Grafton; Lewisburg; Parkersburg.",
+    "payment": "Use the sole actual held ordinary card #98 for its 2 OC. Its USA blockade event does not fire. Two OC pay exactly two PC placements; no extra card, operation or event is added.",
+    "objective_clock": "This is play 2 of the existing two-play commitment. The placements deterministically complete the selected four-PC threshold objective, so objective_achieved is true and the commitment clears. Actual West Virginia state control, any PC sweep and SW are resolved only by the official Political Control Phase, not by this card action.",
+    "safety_and_resources": "No movement, combat, leader transfer, free resource, immediate state-control assignment or immediate SW award is included. Charleston's enemy-held PC is not removed by this card."
+  },
+  "source_checks": {
+    "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json, hash 5ed603c775fa8f3228e3c8f19b7ae9b04a25aef70e70f2e7fa0177b5f68963c7; phase strategy; current_side CSA; own_hand [98]; opposing count 0; objective West Virginia with plays_remaining 1.",
+    "state_counts_before": { "CSA_PC": 2, "USA_PC": 1, "required_CSA_PC": 4 },
+    "placement_checks": "Lewisburg and Parkersburg each have home_side null, pc null, zero infantry, no generals, no Army and no fort. Their eligibility is independently checked at each placement.",
+    "rules": [
+      "2024 11.3: OC value equals the number of PC markers placed; an otherwise neutral Border State space without PC, enemy SP or fort is eligible.",
+      "2024 12.1.4: the West Virginia threshold is four spaces.",
+      "2024 12.1.3 and the official Political Control Phase sequence: actual first state-control determination, PC consequences and SW occur at their prescribed checkpoint."
+    ],
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md section 3 priorities 3 and 5, section 4 active objective/ascending ties, section 5 POLITICS, section 6 real card payment; docs/FORCE_PROCEDURE.md A two-play objective limit.",
+    "card_identity": "data/module_cards.json and data/event_policy.json: #98 Cape Hatteras Operations is an ordinary USA-side 2-OC card; its event is not eligible for CSA."
+  }
+}

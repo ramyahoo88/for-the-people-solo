@@ -1,0 +1,94 @@
+{
+  "accepted": true,
+  "index": 13,
+  "turn": 1,
+  "phase": "turn_end",
+  "receipt": {
+    "action_id": "attrition-with-physical-casualties",
+    "rule_sections": [
+      "9.1",
+      "9.2",
+      "5.54",
+      "5.29",
+      "5.34",
+      "8.42"
+    ],
+    "implemented": true,
+    "details": {
+      "losses": [
+        {
+          "side": "CSA",
+          "space": "Manassas",
+          "initial_sp": 3,
+          "normal_loss": 1,
+          "after_normal": 2,
+          "forage_loss": 0,
+          "final_sp": 2,
+          "loss_choices": [
+            {
+              "side": "CSA",
+              "space": "Manassas",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "immaterial: new strength at most2"
+        },
+        {
+          "side": "USA",
+          "space": "Washington, DC",
+          "initial_sp": 5,
+          "normal_loss": 1,
+          "after_normal": 4,
+          "forage_loss": 0,
+          "final_sp": 4,
+          "loss_choices": [
+            {
+              "side": "USA",
+              "space": "Washington, DC",
+              "infantry_losses": 1,
+              "cavalry_losses": [],
+              "cause": "normal attrition9.1",
+              "sw_transactions": []
+            }
+          ],
+          "supply": "ordinary LOC"
+        }
+      ],
+      "supply_checks": [
+        {
+          "side": "USA",
+          "space": "Washington, DC",
+          "result": {
+            "status": "supplied",
+            "path": [
+              "Washington, DC"
+            ],
+            "source": "Washington, DC",
+            "reason": "Actual positive LOC witness under8.1/8.2",
+            "evidence": {
+              "rule_sections": [
+                "8.1",
+                "8.2",
+                "8.12"
+              ],
+              "source_evidence": {
+                "type": "naval_controlled_port",
+                "rule": "8.2"
+              },
+              "links": [],
+              "excluded_spaces": [],
+              "coastal_OOS_immunity_used_as_LOC": false
+            }
+          }
+        }
+      ],
+      "valley_space": null,
+      "valley_used": false,
+      "coastal_forage_exempt": null
+    }
+  }
+}
+{"turn": 1, "phase": "turn_end", "current_side": null, "normal_plays": 8, "accepted_operator_choices": 13, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

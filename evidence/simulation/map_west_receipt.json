@@ -1,0 +1,34 @@
+{
+  "scope": "Western map structural transcription checks only, not independent visual verification or full legality",
+  "checks": {
+    "all60exactownednodes": true,
+    "all107edge_records": true,
+    "edge_endpoints_no_self_or_duplicate": true,
+    "all_ownednodes_have_incident_record": true,
+    "required_node_properties_resolved": true,
+    "dated_rail_preserves_initial_road": true,
+    "cairo_bar_is_endpoint_specific": true,
+    "naval_pressure_not_certified": true,
+    "completelegalmap_not_claimed": true,
+    "west_ownership_excludes_DC": true
+  },
+  "passed": 10,
+  "failed": 0,
+  "counts": {
+    "nodes": 60,
+    "edge_records": 107,
+    "edge_records_by_mode": {
+      "road": 47,
+      "rail": 38,
+      "river": 20,
+      "coastal": 3
+    },
+    "node_properties_unknown": 0,
+    "unknown_blue_bar_records": 23,
+    "crossregion_edge_records": 23
+  },
+  "map_sha256": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+  "source_module_spaces_sha256": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+  "full_games": 0,
+  "commercial_source_rechecked": false
+}

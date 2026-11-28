@@ -1,0 +1,249 @@
+{
+  "reviewed_utc": "2026-11-25T14:41:54.981611+00:00",
+  "scope": "Final release-claims/provenance review only; no test-suite rerun, simulation or new game scope",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "unit_count_scope",
+      "passed": true,
+      "details": {
+        "all": 297,
+        "simulation": 191,
+        "legacy": 106
+      }
+    },
+    {
+      "name": "no_games_or_rates",
+      "passed": true,
+      "details": {
+        "scope": "Two incomplete seeded setup/deal/initiative/Dispatch attempts, not completed games",
+        "scenario": "1861",
+        "seeds": [
+          1,
+          2
+        ],
+        "started_attempts": 2,
+        "completed_games": 0,
+        "incomplete_attempts": 2,
+        "completion_rate": 0.0,
+        "classifications": {
+          "unsupported_rule": 2
+        },
+        "union_wins": 0,
+        "confederate_wins": 0,
+        "draws": 0,
+        "union_win_rate": null,
+        "confederate_win_rate": null,
+        "draw_rate": null,
+        "denominator": "Completed independently accepted games only; unsupported attempts excluded",
+        "sampling_limit": "With incomplete attempts, any completed-game rates describe only the accepted subset; report all aborts and do not infer unconditional win rates",
+        "strength_established": false,
+        "halts": [
+          {
+            "seed": 1,
+            "halt": {
+              "message": "Actual paper-bot legal candidate generation is not implemented for the full board",
+              "subsystem": "legal_candidate_generation",
+              "details": {
+                "side": "USA",
+                "missing": [
+                  "Full force/route/LOC eligibility",
+                  "Public emergency and target enumeration",
+                  "All relevant event/interrupt/Campaign effects",
+                  "Full phase and terminal adjudication"
+                ],
+                "no_fallback": "No restricted menu, arbitrary discard, skipped event or invented pass"
+              }
+            }
+          },
+          {
+            "seed": 2,
+            "halt": {
+              "message": "Actual paper-bot legal candidate generation is not implemented for the full board",
+              "subsystem": "legal_candidate_generation",
+              "details": {
+                "side": "USA",
+                "missing": [
+                  "Full force/route/LOC eligibility",
+                  "Public emergency and target enumeration",
+                  "All relevant event/interrupt/Campaign effects",
+                  "Full phase and terminal adjudication"
+                ],
+                "no_fallback": "No restricted menu, arbitrary discard, skipped event or invented pass"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete_seed_1",
+      "passed": true,
+      "details": {
+        "classification": "unsupported_rule",
+        "normal_plays": 0,
+        "halt": "legal_candidate_generation"
+      }
+    },
+    {
+      "name": "incomplete_seed_2",
+      "passed": true,
+      "details": {
+        "classification": "unsupported_rule",
+        "normal_plays": 0,
+        "halt": "legal_candidate_generation"
+      }
+    },
+    {
+      "name": "one_unique_scripted_kernel_not_game",
+      "passed": true,
+      "details": {
+        "kernel_turns": 1,
+        "normal_plays": 8,
+        "phases": 6,
+        "discards": 7,
+        "events": [
+          64
+        ]
+      }
+    },
+    {
+      "name": "kernel_ledger_and_next_block",
+      "passed": true,
+      "details": {
+        "infantry": {
+          "USA": 18,
+          "CSA": 12
+        },
+        "sw": {
+          "USA": {
+            "value": 103,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "draw_discard_removed": [
+          122,
+          8,
+          0
+        ],
+        "next": {
+          "message": "Required phase handler is not implemented",
+          "subsystem": "phase_driver",
+          "details": {
+            "phase": "reinforcement_A_USA",
+            "turn": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "study_is_planned_not_run",
+      "passed": true,
+      "details": {
+        "status": "planned_not_run",
+        "planned_debug_seeds": 20,
+        "planned_confirmation_seeds": 200
+      }
+    },
+    {
+      "name": "event_builder_scope",
+      "passed": true,
+      "details": {
+        "effect_builder_complete": 27,
+        "partial_effect_builder": 5,
+        "blocked": 98
+      }
+    },
+    {
+      "name": "selected_current_source_bindings",
+      "passed": true,
+      "details": {
+        "evidence/simulation/verification.json": [],
+        "evidence/pass12/clean_rebuild.json": [],
+        "evidence/simulation/attempts/1861_seed_1.json": [],
+        "evidence/simulation/attempts/1861_seed_2.json": [],
+        "evidence/simulation/turn_integration.json": []
+      }
+    },
+    {
+      "name": "seven_pdfs_unchanged_from_pass11",
+      "passed": true,
+      "details": {
+        "For_the_People_Battle_Aid.pdf": true,
+        "For_the_People_Bot_Rules.pdf": true,
+        "For_the_People_Confederate_Dispatches.pdf": true,
+        "For_the_People_Event_Guide.pdf": true,
+        "For_the_People_Print_and_Play.pdf": true,
+        "For_the_People_Quick_Reference.pdf": true,
+        "For_the_People_Union_Dispatches.pdf": true
+      }
+    },
+    {
+      "name": "helper_unchanged_from_pass11",
+      "passed": true,
+      "details": "0a64fad2aeb5d32b7d4e6602956b59925f106e7fac359247467bb9ddeec95728"
+    },
+    {
+      "name": "clean_candidate_and_scope",
+      "passed": true,
+      "details": {
+        "candidate": "9454e8a407eb706586a3b3b19fc205abbc5f26c048a2042e34b06e0a69a6094e",
+        "entries": 535,
+        "limits": [
+          "Final archive also includes this later receipt; candidate code and player artifacts remain unchanged",
+          "Not a different machine/runtime or second implementation",
+          "No browser/physical/strength result"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint_metadata_scoped",
+      "passed": true,
+      "details": {
+        "updated": "2026-11-25T14:37:57.620784+00:00",
+        "clean": "passed",
+        "historical": {
+          "historical_pass09_unchanged_pages_pixel_identical_to_frozen_review": 29,
+          "historical_pass09_layout_final_checks": 27
+        }
+      }
+    },
+    {
+      "name": "original_module_unchanged",
+      "passed": true,
+      "details": "a0ce1251e7858f48f68e2274ddb1a508a2557f77540681946d64e21fc3455224"
+    }
+  ],
+  "check_count": 14,
+  "reviewed_sha256": {
+    "README.md": "0fed84cd89208128d28823aeee65ef2ebfad31f1ba9a6f3ef374226a4e4937bc",
+    "SIMULATION_STATUS.md": "9693bb6f580db20378cbd782c29380037682affd709647ba814733fe088e32f2",
+    "CHECKPOINT.json": "71d6b0af372d3f77febfbef05dca20f75bcef77227c4fa138aa727e9b1a1c549",
+    "evidence/pass12/REPORT.md": "971fba24602dfff97bc545f8a1fc0249d8deb9d6ef8776ae399e804f6ddfed05",
+    "evidence/SNAPSHOT_VERIFICATION.json": "b78e9b0a920950ddcff097e49a3e83acf68b41a15ce7846fae981071823cd592",
+    "evidence/simulation/verification.json": "6b40d9540b2fcffb80f144991e6e81577e7628c1d7123840b80262ab58cfcb06",
+    "evidence/pass12/clean_rebuild.json": "132d6b36234ce94f20a89ad296e08b8b4e6017110de5392e8a51b0dfb906b730",
+    "evidence/simulation/attempts/summary.json": "06505566f11abf99d5e33256cc7d61c2b414ca8dee4f995f8d686ba326b2264c",
+    "evidence/simulation/attempts/1861_seed_1.json": "c1a5e560b90138330dbc759decf343c2cd813aaa34137740675fb3b5ba4b1e7b",
+    "evidence/simulation/attempts/1861_seed_2.json": "579b9743d0435af6bbee20e07aa1a462b61692084bf6405d33b90aed91c837ce",
+    "evidence/simulation/turn_integration.json": "1231e21973c1f909257c0b6c6b1225c77961defec08e8d24db6fa869b6ddfb28",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "tests/simulation/test_turn_integration.py": "b81d406eeb4e6d587691d6cff8d20404993ef772a0f4fe2db2a1ff2a510137dc",
+    "evidence/unit_test_output.txt": "0602b3cf5449151ea0273dbce481393aaf7ff0c34f5e2166fe537610ff035215"
+  },
+  "confirmed_unqualified_false_current_claims": [],
+  "resolved_metadata_notes": [
+    "FreshCHECKPOINT already marks clean candidate passed and old29/27pageclaims with historical_pass09 prefixes."
+  ],
+  "checker_correction": "Firstinspection used relativePath parent for originalupload; corrected toabsoluteprojectparent. No product or simulation defect.",
+  "limits": [
+    "FinalZIP adds thisreview/finalmetadata after the testedcandidate; finalbytehashwilldiffer.",
+    "Historicalreports retain original scopes; currentreleasecounts297=106+191.",
+    "Completegames0,fullcampaigns0,winratesnull,physical0,browserunverified; no new strength/sourceartparityclaim."
+  ]
+}

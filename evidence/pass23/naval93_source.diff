@@ -1,0 +1,34 @@
+--- evidence/pass23/naval93_actions_before.py	2026-11-25 14:35:23.504915037 -0600
++++ src/simulation/naval_actions.py	2026-11-25 14:36:06.781280384 -0600
+@@ -1,7 +1,7 @@
+ """Paid normal naval movements with actual routes, guns, responses and battle.
+ 
+-Ordinary Union3OC, Confederate1SPanyOC, Foote/PorterEC and one already-paid
+-ordinary Campaign naval activation are supported.
++Ordinary Union3OC, Confederate1SPanyOC, Foote/PorterEC, Strategy Board93EC
++and one already-paid ordinary Campaign naval activation are supported.
+ Every response/interception/battle choice remains an explicit live dependency.
+ Army-sized6.15 moves and Farragut's different printed exceptions have
+ separate unresolved integration gates rather than invented ordinary moves.
+@@ -123,10 +123,10 @@
+         raise ValueError("Naval activation is an actual OC or supported EC")
+     bonus = 0
+     if use == "EC" and not _campaign:
+-        if side != "USA" or card_number not in {57, 58}:
++        if side != "USA" or card_number not in {57, 58, 93}:
+             raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+                                subsystem="naval_event", details={"card": card_number})
+-        bonus = 2
++        bonus = 2 if card_number in {57, 58} else 0
+     elif use == "OC" and side == "USA" and CARDS[card_number]["ops"] != 3:
+         raise ValueError("Ordinary Union naval movement costs a real3OC")
+     if side == "USA" and card_number == 14:
+@@ -184,7 +184,7 @@
+                        origin: str, destination: str, infantry: int, *,
+                        general: str | None = None, cavalry: str | None = None,
+                        use: str = "OC", path=None) -> NavalPlan:
+-    """Prepare an ordinary paid normal naval OC or actual Foote/Porter EC."""
++    """Prepare an ordinary naval OC, Foote/Porter EC or Strategy Board93 EC."""
+     return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+                               infantry, general=general, cavalry=cavalry, use=use, path=path)
+ 

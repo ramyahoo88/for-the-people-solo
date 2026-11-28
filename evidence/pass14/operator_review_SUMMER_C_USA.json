@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:16.744810+00:00",
+  "accepted_actual_index": 19,
+  "choice": "SUMMER_C_USA",
+  "checks_passed": 32,
+  "checks": [
+    "exactactual beforeafter journal hashes",
+    "exactown public snapshot hash",
+    "nootherhand orfutureRNG inactorinput",
+    "actual Summer Unionblindphase toCSAblindphase",
+    "noStrategydeal/cardpayment/normalaction",
+    "no battleorblockade dice",
+    "explicit7regular announceddestinations beforedraw",
+    "actual printed7future regularcohort no cavalry",
+    "noactualdue returningUniongenerals",
+    "firstregularneed isactualArmy missing subordinate",
+    "subsequent largestpublicsuppliedforce remainsDC15",
+    "actual arrival destination supplycontrolSPproof",
+    "exactall7capacitychecks existing1newtotals2through8",
+    "eightgenerals validArmydensity GlessequalSPplus3",
+    "publicreceipt tokens noidentity andno leaderlesscommandshortcut",
+    "actual7hiddenarrivals allregularDC unrevealed",
+    "no hidden identity inprecommittedchoice",
+    "USAview excludesall7arrivingidentitynames",
+    "USAview retainsknowncommander onlyDCspace",
+    "USApublicplacements allanonymous tokens",
+    "CSAview excludesall7arrivingidentitynames",
+    "CSAview retainsknowncommander onlyDCspace",
+    "CSApublicplacements allanonymous tokens",
+    "exactseven alreadyconsumed randomidentityselections",
+    "normalUSAcohort exhausted CSAcohortnotconfiguredyet",
+    "actualcohortidentities unique andnoothergeneralschanged",
+    "onlyprivateblindroster changes physicalinfantryunchanged",
+    "no freecommandchange promotion ornewsubordinatesbeforereveal",
+    "noCavalrySP conversionbeforereveal",
+    "noSWPCfortresourcecapital/strategicbudgetchange",
+    "actualboarddeckcomponentinvariants",
+    "simultaneousreveal genuinelystillpending no gamecomplete"
+  ],
+  "public_view_hash": "50d08c725ed11efd770d7c9abce0fd423e076731d6c0077201497f65db385d72",
+  "before_state": "845307a6db2a551780ebdf0d381c464cd9b79846cb279ce4ad844de47c1a056a",
+  "after_state": "fc30e9fb2bcb7ff908a87cec465fd50200d769f633cb1d232172d13e6ae3e581",
+  "positive_LOC": {
+    "status": "supplied",
+    "path": [
+      "Washington, DC"
+    ],
+    "source": "Washington, DC",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.12"
+      ],
+      "source_evidence": {
+        "type": "naval_controlled_port",
+        "rule": "8.2"
+      },
+      "links": [],
+      "excluded_spaces": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "public_placements": [
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 1,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 2,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 3,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 4,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 5,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 6,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 7,
+      "first_for_leaderless_army": false
+    }
+  ],
+  "physical_result": {
+    "USA_infantry": 35,
+    "CSA_infantry": 28,
+    "DC_infantry": 15,
+    "DC_existing_visible_regular": 1,
+    "DC_unrevealed_regular": 7,
+    "commander_unchanged": "McDowell"
+  },
+  "hidden_identity_names_written": false,
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "evidence/pass13/operator_pilot/private_after_018.json": "0f1fa5bb9b8abd3554bc48ef3f57b591b38445154f991c50567a227a8d9c857a",
+    "evidence/pass13/operator_pilot/private_after_019.json": "b46cd33c80326ee6eb420ade1862023a219fdccdfd6d6b2f2647fb7a1c12fb61"
+  },
+  "limits": [
+    "Sevenarrivalsareoneactualmandatoryphase,notsevenactionsorgames",
+    "Concentratingallarrivalsfollowscurrentoriginalpolicy,notproofoptimalcommanddistribution",
+    "Identityprivacyacceptedonlyuntilactualsimultaneousreveal; privateauditneverfeedsactor",
+    "Exactdrawreconstructionoccurredafteracceptedfullyprecommitteddestinationsequence"
+  ]
+}

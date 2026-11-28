@@ -1,0 +1,114 @@
+{
+  "choice_number": 5,
+  "public_view_hash": "fc46d02c5f66d8397521b6335cc4ada1eedbf24cf5429788fb953f7a663965cb",
+  "kind": "move",
+  "side": "CSA",
+  "card_number": 50,
+  "use": "OC",
+  "purpose": "SECURE",
+  "target": "Richmond",
+  "payload": {
+    "kind": "CAVALRY",
+    "commander": "Stuart",
+    "infantry": 0,
+    "cavalry": [
+      "Stuart"
+    ],
+    "companions": [],
+    "steps": [
+      {
+        "action": "move",
+        "destination": "Culpepper",
+        "edge_id": "east:0022",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Gordonsville",
+        "edge_id": "east:0023",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Hanover",
+        "edge_id": "east:0039",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Richmond",
+        "edge_id": "east:0036",
+        "mode": "rail"
+      }
+    ]
+  },
+  "objective": "Richmond",
+  "objective_achieved": false,
+  "execution_status": "PLANNED ONLY; neither this corrected choice nor the preserved original has been executed. Actor files freeze after this pre-execution correction.",
+  "review_correction": {
+    "original": "CSA_005_before_stuart_review.json preserves the complete original #63 OC J. Johnston plan.",
+    "issue": "The original assessment omitted an eligible independent cavalry formation when identifying the cheapest alternative for the Richmond defense task.",
+    "correction": "Use independent Stuart with his actual one-SP cavalry brigade. This is the corrected cheapest formation candidate under the existing bounded procedure, selected before any execution, dice, enemy response or new public board change.",
+    "unchanged_input": "Same current own public view and hash; no new enemy hand, future play or hidden outcome is used."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "No actual held compulsory play or certain automatic victory/defeat precedes the capital defense. Five own cards and four opposing cards remain, so the expiring-gain priority does not apply.",
+      "The completed public Campaign placed Buell/Burnside and five infantry at Grafton. Their Corps can reach Richmond by Grafton-Franklin, WV-Strasburg-Culpepper-Gordonsville-Hanover-Richmond in six moves; a one-SP pickup round trip can raise it to the six-SP Corps maximum in eight. This is a possible capital threat using public ordinary capabilities, not a guaranteed loss or assumed enemy card.",
+      "Richmond has one infantry and a fort but no general. SECURE is also current CSA-20's first purpose. Supplying a legal defense-2 leader improves the current capital defense before lower purposes."
+    ],
+    "target_candidates": [
+      {
+        "space": "Richmond",
+        "tier": 2,
+        "reason": "Current capital, legally reachable by the newly established public Grafton Corps."
+      }
+    ],
+    "formation_candidates": [
+      {
+        "origin": "Manassas",
+        "formation": "Largest infantry Corps: Beauregard with five infantry and Stuart, six total SP",
+        "assessment": "Can reach Richmond, but removes six of Manassas's eight SP and reopens the direct Washington Army continuation condition. Its light package is ineligible because a public enemy force can reach the destination before the next normal play."
+      },
+      {
+        "origin": "Manassas",
+        "formation": "Independent Stuart cavalry brigade, one SP, payable by one OC",
+        "assessment": "Selected cheapest eligible alternative. Richmond's existing infantry already supplies the required infantry presence; the task is defensive command support at a friendly occupied capital, which cavalry can accomplish. Stuart is its sole general after arrival, so 7.44 permits his defense-2 rating alongside that infantry."
+      }
+    ],
+    "package_and_route": "Move only the actual indivisible Stuart cavalry brigade, no infantry, companions, pickup, drop or conversion. Four ordinary rail edges reach Richmond within the cavalry allowance of ten; no rail bonus is needed or claimed. Stop after arrival.",
+    "actual_departure_guard": "Manassas is not the national capital, and no printed soft guard requires eight SP there. It retains seven infantry and its three regular generals, satisfying literal general support and all applicable guards. The earlier eight-SP reinforcement need was a finite response to the then 15-SP Washington Army, not a permanent source floor.",
+    "current_barrier": "The actual Washington Army now has eleven infantry. Even adding Frederick's one infantry on its direct ordinary approach yields twelve, below twice Manassas's retained seven. Its ordinary battle win there therefore cannot continue under 5.73. No unseen concentration or Campaign is assumed away or certified harmless.",
+    "interception_tradeoff": "The cost is real: Manassas loses Stuart's -2 ordinary interception roll modifier. With inactive Bragg defense 0, the current 2/6 interception option becomes 0/6. The paper source guards, safety screen and current Dispatch contain no rule requiring retention of this option when the legal independent cavalry move completes the higher-priority capital defense. Do not invent an eight-SP or cavalry-preservation guard to reject the cheaper eligible candidate. No Army loses a required cavalry package because no CSA Army exists.",
+    "plan_comparison": "Compared with the original J. Johnston plan, this delivers the same two total SP and sole-general defense 2 to Richmond, exposes one moving SP and relocates one general, while requiring four rather than five movement points and one rather than two OC. It also leaves the Winchester infantry and J. Johnston in place. Both plans have a supplied endpoint and no expected route battle. Under FORCE F the shorter, cheaper qualifying plan is selected.",
+    "response_and_safety": "No selected entry contains Union SPs or admits a legal current ordinary enemy interceptor. Grafton is adjacent to Franklin, WV, not this route; Washington is adjacent to Manassas, which is the departure rather than an entered space. No battle or gun-running occurs. Resolve any actual legal held response at its real window and reassess the remainder if interrupted.",
+    "defensive_forecast": "Richmond ends with its existing one infantry plus Stuart's one cavalry SP, a CSA fort and Stuart as sole general. Use actual defense 2 under 7.44 and the actual fort benefit; do not add a second cavalry companion rating. A Grafton inland thrust is out of supply at Richmond unless actual intervening control changes; Richmond has a separate southern LOC avoiding its Hanover entry. This is an improved defense, not a certificate against unknown events.",
+    "payment": "Spend actual held #50 for one OC. Stuart's Strategy rating is 1. Lowest affordable OC precedes enemy-event preference, so #50 is selected before the held two-OC cards. The operational capital defense also precedes its optional Commerce Raider event under its event guide. #63, #115, #27 and #49 remain in hand; no critical held response is spent.",
+    "objective_clock": "The named objective is delivery of this defensive cavalry brigade to Richmond. objective_achieved remains false because movement can be interrupted. Clear the objective only if the actual receipt completes delivery; otherwise retain at most one further normal play if still useful. No free action or future activation is included."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, unchanged hash fc46d02c5f66d8397521b6335cc4ada1eedbf24cf5429788fb953f7a663965cb; current_side CSA, strategy, own_hand [49,27,63,115,50], opposing count four, current CSA-20, no active objective.",
+    "public_forces": "Manassas: seven CSA infantry, Stuart cavalry SP1, Beauregard, Bragg and Smith; no Army or fort. Richmond: one CSA infantry, no general, CSA fort. Washington: eleven infantry and the public Army; Frederick one infantry. Winchester remains J. Johnston plus one infantry.",
+    "rules": [
+      "2024 7.44: only the commanding general's rating applies to a non-Army; a cavalry general's rating may be used if he is the sole general in the space.",
+      "2024 5.5 and 5.14: independent cavalry activates using its real Strategy rating, moves as its indivisible brigade, and gains no infantry PC permission.",
+      "2024 5.81: ordinary interception requires eligible road/rail adjacency, and cavalry applies the actual -2 die-roll modifier.",
+      "2024 5.34: stationary general support; Manassas retains three regular generals with seven infantry.",
+      "2024 5.73: ordinary post-battle continuation requires at least twice the prebattle defending SP, as well as the actual win/allowance conditions.",
+      "2024 11.22: actual enemy capital entry/battle victory governs government flight; the forecast requires no fictional free Corps PC conversion."
+    ],
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md SECURE and actual OC thrift; docs/FORCE_PROCEDURE.md B source guards, C bounded eligible formations, D independent cavalry package, and F legal supplied endpoint and final plan comparison. No cavalry-only occupation or resource destruction is claimed.",
+    "route": "Exact factual East-map route Manassas-Culpepper-Gordonsville-Hanover-Richmond, all four rail edges currently eligible and friendly. Static canonical IDs supplied by the orchestrator are east:0022, east:0023, east:0039, east:0036. No hidden game data is present in these source edge records.",
+    "endpoint_LOC": [
+      "Richmond",
+      "Petersburg",
+      "Hickford Jct",
+      "Weldon",
+      "Goldsboro",
+      "Fayetteville, NC"
+    ],
+    "supply_check": "The factual map and current public board give this friendly southern road/rail LOC, avoiding Hanover and enemy forces, to the intact connected Confederate resource network.",
+    "conservation": "No infantry moves or is created. Stuart's same one-SP brigade changes location only. Manassas eight total SP becomes seven; Richmond one total SP becomes two. CSA total SP, infantry total and general count are conserved.",
+    "information_boundary": "No opponent hand, future intended play, private state, journal, old game attempt, future deck order or RNG is read. The preserved original is this actor's own unexecuted proposed choice."
+  }
+}

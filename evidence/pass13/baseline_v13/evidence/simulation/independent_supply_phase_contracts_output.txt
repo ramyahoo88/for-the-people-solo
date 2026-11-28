@@ -1,0 +1,23 @@
+test_actual_infantry_chain_reaches_fixed_point (__main__.IndependentSupplyPhaseContracts.test_actual_infantry_chain_reaches_fixed_point) ... ok
+test_actual_supply_witness_and_private_identity_independence (__main__.IndependentSupplyPhaseContracts.test_actual_supply_witness_and_private_identity_independence) ... ok
+test_cavalry_loss_consequence_blocks_instead_of_assuming_a_choice (__main__.IndependentSupplyPhaseContracts.test_cavalry_loss_consequence_blocks_instead_of_assuming_a_choice) ... ok
+test_cavalry_removal_opens_dependent_infantry_conversion (__main__.IndependentSupplyPhaseContracts.test_cavalry_removal_opens_dependent_infantry_conversion) ... ok
+test_controlled_dual_river_coastal_new_orleans_has_actual_sea_source (__main__.IndependentSupplyPhaseContracts.test_controlled_dual_river_coastal_new_orleans_has_actual_sea_source) ... ok
+test_declared_resource_cannot_be_overridden_to_zero (__main__.IndependentSupplyPhaseContracts.test_declared_resource_cannot_be_overridden_to_zero) ... ok
+test_fall_guilt_and_weariness_use_real_direction_and_checkpoint (__main__.IndependentSupplyPhaseContracts.test_fall_guilt_and_weariness_use_real_direction_and_checkpoint) ... ok
+test_material_confederate_monroe_forage_ruling_is_explicit (__main__.IndependentSupplyPhaseContracts.test_material_confederate_monroe_forage_ruling_is_explicit) ... ok
+test_material_unknown_attrition_rolls_back_previous_losses (__main__.IndependentSupplyPhaseContracts.test_material_unknown_attrition_rolls_back_previous_losses) ... ok
+test_missing_guard_edge_does_not_make_mobile_unguarded (__main__.IndependentSupplyPhaseContracts.test_missing_guard_edge_does_not_make_mobile_unguarded) ... ok
+test_missing_port_classification_cannot_create_free_sea_source (__main__.IndependentSupplyPhaseContracts.test_missing_port_classification_cannot_create_free_sea_source) ... ok
+test_official_isolated_washington_seven_loses_two_then_one (__main__.IndependentSupplyPhaseContracts.test_official_isolated_washington_seven_loses_two_then_one) ... ok
+test_pc_checkpoint_stops_before_later_steps (__main__.IndependentSupplyPhaseContracts.test_pc_checkpoint_stops_before_later_steps) ... ok
+test_real_nashville_and_fisher_sw_apply_once (__main__.IndependentSupplyPhaseContracts.test_real_nashville_and_fisher_sw_apply_once) ... ok
+test_three_sp_unknown_loc_is_immaterial_not_false_supply (__main__.IndependentSupplyPhaseContracts.test_three_sp_unknown_loc_is_immaterial_not_false_supply) ... ok
+test_unknown_pc_dependency_rolls_back_certain_fort_sw (__main__.IndependentSupplyPhaseContracts.test_unknown_pc_dependency_rolls_back_certain_fort_sw) ... ok
+test_unregistered_step_two_cannot_be_skipped (__main__.IndependentSupplyPhaseContracts.test_unregistered_step_two_cannot_be_skipped) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.519s
+
+OK
+

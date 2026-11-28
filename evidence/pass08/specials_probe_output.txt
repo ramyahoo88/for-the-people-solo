@@ -1,0 +1,20 @@
+{
+  "scope": "32 bounded timing contracts,2RedRiverfactioncontracts,4conditionalEP\u2192FIeligibilitychecks and2lawfulDispatch-scopecomparisons; not turns/games or complete card-effect execution",
+  "timing_contracts": 34,
+  "recomputed_eligibility_cases": 4,
+  "dispatch_scope_comparisons": 2,
+  "source_hashes": {
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "scripts/pass08_specials_probe.py": "3927c68bc98bfc65e985556d46b2f36d1d54978d27f50bc17d904174481a268f"
+  },
+  "limits": [
+    "Legalboard/fortcounter/LOC supplied externally",
+    "Negative proposals deliberately exercise contract guards",
+    "Special qualification/current SW supplied/recomputed externally",
+    "No initiative generator, forced-discard/deckshuffle effect engine or resource effect engine",
+    "No full campaign, physicaltest or strength claim"
+  ]
+}

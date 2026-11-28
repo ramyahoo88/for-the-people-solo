@@ -1,0 +1,25 @@
+{
+  "audit_id": "simulation_coverage_audit_v2",
+  "refreshed_utc": "2026-11-25T13:32:26.274313+00:00",
+  "status_counts": {
+    "implemented": 4,
+    "partial": 18,
+    "blocked": 11
+  },
+  "systems": 33,
+  "bounded_component_tests": 79,
+  "independent_kernel_tests": 17,
+  "full_game_ready": false,
+  "completed_games": 0,
+  "full_campaigns": 0,
+  "source_sha256": {
+    "src/simulation/state.py": "eec756b02a43340bfa32580d70dec3d532831f0560bdfa384b7cdd76b52ee62b",
+    "src/simulation/turns.py": "825c9b6f57dcaa9a71bc6f7c8e7753f6f4e7ad44f8185771cf4b3abe1c29fccb",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "research/simulation_core_review.md": "d500765175be773926db8cbffb990daaba6d219537af6f93cf4e7059516d049e",
+    "evidence/simulation/core_review_assertions.py": "425e0a44b2ed893e921c86b7f113332267c1411c4c3391c0b0489c1823cd735c"
+  },
+  "inventory_sha256": "d7a4c501397d806d5541d1b95543bb48c2b0c8fcb1f43c994f4e95e8fe20bd28",
+  "scope": "Updates component evidence and partial implementation, not complete-game readiness or performance"
+}

@@ -1,0 +1,32 @@
+{
+  "imported_at": "2026-11-28T10:15:29.356714-06:00",
+  "source_archive": "For_the_People_A_House_Divided_Development.zip",
+  "source_snapshot_version": 21,
+  "source_archive_bytes": 10171613,
+  "source_archive_sha256": "5e25fbd6c2557d485ba98e6dbc197615293f5d6186457976befd638fe3661605",
+  "source_archive_files": 1486,
+  "source_archive_manifest_entries": 1485,
+  "original_unchanged_manifest_files": 1484,
+  "changed_original_files": [
+    "README.md",
+    "PACKAGE_MANIFEST.json"
+  ],
+  "reason": "README corrects the stale pre-reconciliation completion sentence and adds usable download/reference links; the root manifest is regenerated for the repository import. No game code, data, tests or player output changes.",
+  "original_versions_preserved_at": {
+    "README.md": "evidence/github_import_20261128/original_README.md",
+    "PACKAGE_MANIFEST.json": "evidence/github_import_20261128/original_PACKAGE_MANIFEST.json"
+  },
+  "verified_material_files_unchanged": 142,
+  "new_game_simulations": 0,
+  "new_full_unit_runs": 0,
+  "retained_validation": {
+    "unit_methods_root": 720,
+    "unit_methods_isolated": 720,
+    "exact_replay_records": 62,
+    "completed_operator_1861_scenarios": 1,
+    "result": "DRAW",
+    "automated_games": 0,
+    "full_campaigns": 0
+  },
+  "commercial_original_module_and_artwork": "Remain separate, unchanged; not part of this imported project snapshot."
+}

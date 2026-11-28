@@ -1,0 +1,14 @@
+test_actual_dice_sp_transaction_and_no_immediate_capture (__main__.NavalReview.test_actual_dice_sp_transaction_and_no_immediate_capture) ... ok
+test_candidate_order_does_not_change_target_or_payment (__main__.NavalReview.test_candidate_order_does_not_change_target_or_payment) ... ok
+test_one_oc_cannot_pay_for_the_same_naval_move (__main__.NavalReview.test_one_oc_cannot_pay_for_the_same_naval_move) ... ok
+test_reproduction_matches_completed_receipt (__main__.NavalReview.test_reproduction_matches_completed_receipt) ... ok
+test_second_play_pays_one_real_card_and_changes_only_fort_control (__main__.NavalReview.test_second_play_pays_one_real_card_and_changes_only_fort_control) ... ok
+test_seed_uses_actual_shuffled_prefix_and_paid_round_history (__main__.NavalReview.test_seed_uses_actual_shuffled_prefix_and_paid_round_history) ... ok
+test_source_crt_range_requires_one_loss_and_one_survivor (__main__.NavalReview.test_source_crt_range_requires_one_loss_and_one_survivor) ... ok
+test_sw_change_uses_real_fort_transaction_and_each_direction (__main__.NavalReview.test_sw_change_uses_real_fort_transaction_and_each_direction) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK
+

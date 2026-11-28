@@ -1,0 +1,105 @@
+{
+  "choice_number": 9,
+  "public_view_hash": "779ed90460c0926303a8b08cec18d3ea0da12d2c9a13d4c6afd81b55e9ff669c",
+  "kind": "fort",
+  "side": "CSA",
+  "card_number": 49,
+  "use": "OC",
+  "purpose": "FORT",
+  "target": "Manassas",
+  "payload": {
+    "space": "Manassas"
+  },
+  "objective": "Manassas",
+  "objective_achieved": true,
+  "execution_status": "PLANNED ONLY; no execution, payment, SW, PC, fort placement or phase resolution has occurred. Freeze this corrected choice and notes for acceptance.",
+  "review_correction": {
+    "preserved_original": "CSA_009_before_priority_review.json preserves the entire prior unexecuted #49 EC proposal.",
+    "error": "The prior proposal incorrectly extended expiring-gain priority to a generic direct-SW event. It does not improve Charleston's already guaranteed political hold or cause an automatic/current-turn scenario result.",
+    "corrected_rule": "Use the unchanged printed priority sequence. With no required expiring-gain action, current CSA-04 reaches a useful legal FORT before EVENT. Select that earlier purpose instead of inventing a reason to reject the acknowledged fort.",
+    "state_boundary": "The same current public view still has both SW at103(+), own hand[49], opponent0, no unresolved Special. No event, dice or outcome from the earlier proposal occurred."
+  },
+  "objective_reassessment": {
+    "previous_target": "West Virginia",
+    "status": "Its political result remains pending at the official phase, but no further card action is required to secure it: Charleston's five supplied infantry and their LOC remain intact, with no opposing normal card. Do not claim state/SW awarded already or spend OC for a redundant forced conversion.",
+    "priority_effect": "Neither the fort nor the alternative event changes that holding condition. Thus the passive guaranteed hold does not promote the generic SW event over the Dispatch. Keep the board condition while following the next useful printed purpose.",
+    "new_target": "Manassas",
+    "completion": "This new one-play objective is the actual fort-counter placement. objective_achieved is true only for that deterministic printed placement after acceptance; it makes no claim of perpetual safety or premature WV control."
+  },
+  "policy_reason": {
+    "priority_checks": [
+      "No held mandatory event, immediate automatic victory/rescue, threatened CSA Army or known compulsory end-phase defeat requires an earlier function. The explicit last-card projection is below.",
+      "Charleston occupation conversion is already compelled with the current unchanged supplied garrison and opponent zero cards. No political threshold can be newly completed by the sole three-OC card: KY and MO each start at one CSA PC and require seven. A direct Charleston OC flip adds no approaching check result.",
+      "Current CSA-04 orders SECURE, SUPPORT, FORT, MANEUVER, EVENT. There is no new SECURE crisis and no unmet concrete reinforcement/command deficit needed for the established supplied hold. Existing command deliveries are complete; no useful earlier support action is required merely to repeat them.",
+      "FORT has the already acknowledged useful legal Manassas placement. It therefore precedes the useful but later #49 EVENT. The absence of an enemy card before this phase does not make the current public frontline fort speculative or illegal."
+    ],
+    "target_and_benefit": "Manassas is friendly, supplied, garrisoned and currently unfortified. It holds one infantry with J. Johnston and Bragg, facing the public five-infantry Washington Army and Pope's five-infantry force at Winchester. A fort adds its real +2 defensive modifier to this actual exposed frontline force and changes the real fort result handling. It does not promise that one infantry will defeat those forces.",
+    "eligibility_checks": [
+      "CSA political control: home CSA, pc null; no Union infantry or fort present.",
+      "Valid current LOC through friendly Fredericksburg-Hanover-Richmond and the intact connected Confederate resource network.",
+      "No existing fort at Manassas; two actual CSA fort counters are available and the six-counter limit is respected.",
+      "The held ordinary card #49 has exactly the required three OC under 6.86."
+    ],
+    "alternatives": [
+      "Richmond and New Orleans already have forts; do not add a second counter there.",
+      "Charleston, WV still has USA PC despite CSA occupation, so an ordinary fort cannot be built there before an actual separate control change. No free conversion is inserted.",
+      "A speculative inland fort or repeated command delivery does not displace this actual frontline defense. The current East-first Dispatch also favors this legal eastern site.",
+      "#49 EC would legally reduce Union SW by two, including the ordinary direction arithmetic, but it is later in the current purpose list and supplies no earlier qualifying expiring-gain action. It is not played in addition to the fort."
+    ],
+    "payment": "Spend the sole actual held #49 as its three OC. Its CSS Alabama event does not fire. There is no other held payment or response to reserve, no Army appointment/SW cost, and no extra card or normal play.",
+    "force_and_safety": "Place one permanent fort counter only. No infantry, cavalry, general, Army, capital or PC moves. Manassas retains its one infantry/two regular generals and the legal political-8 defensive tie choice; Charleston and Richmond remain untouched. No voluntary battle threshold, interception, pickup/drop or departure guard exception is invoked.",
+    "known_risk": "The fort improves a real current defense but does not certify success against the nearby public Union forces or every future event. The ordinary fort permission does not impose a fictional minimum chance of defensive victory."
+  },
+  "expected_immediate_if_accepted": {
+    "Manassas_fort": "CSA",
+    "available_CSA_forts_after": 1,
+    "infantry_and_general_changes": "none",
+    "USA_SW": {
+      "value": 103,
+      "direction": "+"
+    },
+    "CSA_SW": {
+      "value": 103,
+      "direction": "+"
+    },
+    "CSS_Alabama_event": "not played; no Union SW loss",
+    "card_window": "This consumes the fifth actual Summer CSA card. Both hands are then empty; advance to the real Political Control Phase, with no extra activation or pass card."
+  },
+  "known_compulsory_phase_projection": {
+    "occupation": "Charleston's five supplied infantry compel its USA PC to flip to CSA during the prescribed occupation step. Existing Union occupied spaces already have their USA PC; Winchester is resource value zero, so no new resource destruction is owed.",
+    "WV_control": "After that conversion CSA has Franklin, Weston, Lewisburg and Charleston (four); USA has Wheeling, Grafton and Parkersburg (three). Retain the existing CSA WV flag. No repeated first-control +5 or state-change SW is awarded.",
+    "other_SW": "No new resource loss, capital flight, Army removal or fort capture occurs from this construction or the retained board. Actual CSA river forts prevent the one-time Union full-Mississippi bonus. Summer has no Fall War Weariness or War Guilt, and the actual ordinary #4 discard left no Special unresolved.",
+    "attrition": "Apply normal attrition after political control. Charleston five becomes four, with both generals supported; its forced PC conversion has already happened. Manassas one infantry still supports two generals, now with a fort; Richmond has two total SP. No CSA Army exists to be lost through compulsory attrition. Resolve all other actual stacks by the real table.",
+    "end_SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "checkpoint": "No known compulsory effect produces an automatic defeat or victory. The 1861 scenario ends after Fall turn3, not Summer turn2. Do not use the original unexecuted event's projected98 value."
+  },
+  "source_checks": {
+    "public_input": "Only current public_CSA_current.json, hash779ed90460c0926303a8b08cec18d3ea0da12d2c9a13d4c6afd81b55e9ff669c. CSA strategy turn2, own_hand[49], opponent0, both SW103(+), current CSA-04; two available CSA forts; no pending Special or resolving card.",
+    "card": "Actual held #49 is an ordinary three-OC card; its viewed CSS Alabama event is optional and is not invoked on an OC play.",
+    "fort_rules": "Official2024 6.86 supplied friendly-control/available-counter/three-OC restrictions; 6.87 actual fort defense. A fort alone does not cancel CRT asterisks under7.10.",
+    "Manassas_LOC": [
+      "Manassas",
+      "Fredericksburg",
+      "Hanover",
+      "Richmond"
+    ],
+    "Charleston_LOC": [
+      "Charleston, WV",
+      "Lewisburg",
+      "Wytheville",
+      "Lynchburg"
+    ],
+    "map_and_control": "Permitted factual map_east.json and the current own public board show the listed friendly road/rail paths to the connected intact CSA resource network. No future PC flip is used to manufacture current supply.",
+    "paper_policy": "Unchanged docs/DESIGN_SPECIFICATION.md priority3.5 scope and first useful Dispatch purpose, FORT and actual OC spending; docs/FORCE_PROCEDURE.md actual supplied legal counter placement. The pre-review corrects interpretation, adding no guard or game resource.",
+    "phase_rules": "2024 3.32/3.42/3.5/3.6,11.1,12.1.3-12.1.4,12.8,12.9,9.1-9.2,13.2. No private state, opposing hand, future plan, deck order or RNG was read."
+  }
+}

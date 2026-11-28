@@ -1,0 +1,17 @@
+{
+  "kind": "fort",
+  "side": "CSA",
+  "card_number": 130,
+  "use": "OC",
+  "purpose": "FORT",
+  "target": "Memphis",
+  "payload": {"space": "Memphis"},
+  "public_view_hash": "587cfd00225b0abc2c53a67e974fd97d6d47ac789159341c832eaca0805445d8",
+  "notes": [
+    "Fresh CSA-10 orders SECURE, FORT, ATTACK. Richmond's supplied12-SP Army supplies the present capital defense and no new Army/capital emergency requires another SECURE play. A useful actual FORT target therefore precedes the unexecuted Fort Monroe attack candidate.",
+    "Memphis is a friendly supplied unspent5-value resource with Polk and one infantry, no fort, and a real current naval exposure. Public Fremont with one Union infantry at Forts St Philip/Jackson can navigate upriver through New Orleans, Baton Rouge, Port Hudson, Grand Gulf and Vicksburg to Memphis. The existing New Orleans fort requires its real Running the Guns procedure; no successful roll or guaranteed arrival is assumed. Primary6.22 permits Union riverine movement through spaces denied naval control.",
+    "For this actual one-SP/O0 attacker against Memphis's one-SP/PolkD0 defender, the unfortified protected small CRT has3/36 formal wins with a surviving occupying attacker, conditional on reaching battle. A fort supplies the real+2 defense, making the one-SP attack unable to occupy. The counter also creates a current Mississippi river gate. This is a concrete defense of an unspent resource within the present1861 turn, with no credit for a future reinforcement phase.",
+    "Nashville was inspected first by Center theatre. Its A JohnstonD1 and resource asterisk cancellation already prevent the examined normal3-SP/O1 amphibious package from formally winning. Primary6.42 requires retreat after an amphibious formal loss even when the defender dies, so a land-style eliminated-defender occupation cannot justify that fort. Correct that preliminary uncommitted Nashville idea and use Memphis, the next useful resource/gate target. No Nashville action or Monroe movement was executed or frozen.",
+    "Spend actual enemy-event130 as a3OC to build the one available CSA fort under6.86. Memphis remains occupied by its existing one infantry and Polk. Union Siege Guns' event, fort suppression and replacement draw do not fire for this CSA OC use. No movement, general relocation, extra SP, SW award or additional card function is included. Own78 and103 remain; the normal1861 endpoint and Fall effects keep their actual timing."
+  ]
+}

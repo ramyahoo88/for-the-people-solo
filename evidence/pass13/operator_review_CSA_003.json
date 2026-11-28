@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:38:55.866742+00:00",
+  "accepted_actual_play": "CSA_003",
+  "checks_passed": 27,
+  "checks": [
+    "exact full before and after journal hashes",
+    "exact actual own public input",
+    "no other hand or future random state in actor view",
+    "actual held ordinary OC only",
+    "exactly one own real card discarded",
+    "other hand unchanged",
+    "no Strategy draw removal or reshuffle",
+    "actual battle and blind-general RNG unchanged",
+    "one normal paid play and actual alternation",
+    "no SP loss or invented reinforcement",
+    "generals cavalry Armies unchanged",
+    "no SW or track reward",
+    "fort counters resources and capitals unchanged",
+    "no state control or first-control checkpoint early",
+    "no ordinary enemy event effect",
+    "actual two OC16 only enemy event not fired",
+    "both actual held cards worth two OC for CSA",
+    "actual ordered pair matches full OC allowance",
+    "two neutral Border spaces legal independently no adjacency permission needed",
+    "exact only two PC changes",
+    "Union infantry and its neutral PC endpoint untouched",
+    "public expiring gain priority actually triggered",
+    "West Virginia four-space threshold is two paid plays reachable",
+    "other Border thresholds cannot finish with four actual OC",
+    "ascending eligible name and actual payment tie",
+    "objective inclusive selection leaves one play",
+    "still actual incomplete Campaign"
+  ],
+  "public_view_hash": "28f0ddaff2911ea05d8025be1f1865c87862997adf6e3f452a0141e3fc70592e",
+  "details": {
+    "policy_limit": "Conditional two-play threshold opportunity; public opponent count1 does not guarantee no three-OC counterplay. No opposing identity is used in selection certification."
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "evidence/pass13/operator_pilot/CSA_003.json": "c6808a802f88b76b06850a3b4b7760c798d6a0ffddc46ac09ee0382aa42d4444",
+    "evidence/pass13/operator_pilot/private_after_005.json": "8e1078fb0b5e7a6b5baf11cf279d5b8a5bc4d21546e9a37bb4df8710e9c01036",
+    "evidence/pass13/operator_pilot/private_after_006.json": "80ed411a55138132b80e79cb9ddf64cc75af13b2e5d0798a612c7223df51f8b1"
+  },
+  "limits": [
+    "One actual paid operator decision; no complete game or win rate",
+    "Private retrospective accounting only; hidden replay facts not sent to actors"
+  ]
+}

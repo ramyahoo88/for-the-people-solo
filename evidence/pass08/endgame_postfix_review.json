@@ -1,0 +1,25 @@
+{
+  "reviewed_utc": "2026-11-25T11:53:41.252523+00:00",
+  "method": "Manual semantic postfix review of root amended priority/checklists; executable paired probe is separately retained",
+  "verdict": "Correction matches limited caller-certificate contract; productionpolicy source unchanged",
+  "conditions_reviewed": [
+    "Adds known compulsory checkpoint loss before another bot decision",
+    "Names last-held-card/public-opponent-empty case",
+    "Projects all known mandatory effects rather than just own point gain",
+    "Preserves actual step/end-turn checkpoints",
+    "Keeps unknown intervening choices uncertain",
+    "Uses actual held legal rescue rather than invented card/resource",
+    "Quick reference and helper checklist align without adding board automation"
+  ],
+  "source_hashes": {
+    "docs/DESIGN_SPECIFICATION.md": "53b3a932139ee2aaa5dc58bce45ca11e487a85573c636e943dd75d23a91e34f8",
+    "docs/QUICK_REFERENCE.md": "fe3b97d3037d369c339a473c468c5463fe15241e5acb883751e74c93452dff2d",
+    "src/helper.template.html": "c8d1e787781aa2c43d90da43606ea2c2fd32a46d7a0f8e16771a1275231e17a4",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566"
+  },
+  "limits": [
+    "Not complete phase generation or victory engine",
+    "Mainpolicy code does not derive certificate automatically",
+    "Not strategic-strength/campaign/physical test"
+  ]
+}

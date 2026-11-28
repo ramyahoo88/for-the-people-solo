@@ -1,0 +1,437 @@
+{
+  "source_hashes": {
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "input_hashes": {
+    "evidence/pass13/operator_pilot/private_after_036.json": "e0608f42ad95e016357cb745206bcceadf97b8e942d20f5dbe4bdc5eac8d5ced",
+    "evidence/pass13/operator_pilot/private_after_037.json": "348266852c888706df581aa80281a9312881c8596018f32ab521e5c3a834466f",
+    "evidence/pass13/operator_pilot/private_after_038.json": "42c4539f535163d9f186a5000757c220a28fbe6a8df1ddb8a315b4212cd9b0d6",
+    "evidence/pass13/operator_pilot/halt_037.json": "e07d95f287f0a7de083cdd5b54710497706164d2c185f82c4d05c515cf8d7c3f",
+    "evidence/pass13/operator_pilot/SUMMER_END_attrition.json": "ca956ae40ec6f08856e2030ab6fc39846aa5cd5a02c066fabe204c0b8b4cb8ad",
+    "evidence/pass21/independent_actual_rows37_38.json": "c8b5fa5339b26d928fa9fa02e841079fe70f81f8217fb873c53ddd9f23c9d25e",
+    "evidence/pass21/battle_before.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797"
+  },
+  "independent_positive_land_paths": {
+    "Grafton": [
+      "Grafton",
+      "Wheeling",
+      "Pittsburgh"
+    ],
+    "Urbana": [
+      "Urbana",
+      "La Fayette",
+      "Greencastle",
+      "Indianapolis",
+      "Dayton",
+      "Columbus, OH",
+      "Coshocton",
+      "Pittsburgh"
+    ],
+    "Washington, DC": [
+      "Washington, DC",
+      "Baltimore",
+      "York",
+      "Harrisburg"
+    ],
+    "Winchester, VA": [
+      "Winchester, VA",
+      "Harpers Ferry",
+      "Chambersburg",
+      "Harrisburg"
+    ],
+    "Charleston, WV": [
+      "Charleston, WV",
+      "Lewisburg",
+      "Franklin, WV",
+      "Strasburg",
+      "Manassas",
+      "Wilderness",
+      "Hanover",
+      "Richmond"
+    ],
+    "CSA_paired_source": [
+      "Richmond",
+      "Petersburg",
+      "Hickford Jct",
+      "Weldon",
+      "Raleigh",
+      "Fayetteville, NC"
+    ]
+  },
+  "actual_attrition_losses": [
+    {
+      "side": "CSA",
+      "space": "Charleston, WV",
+      "before": 5,
+      "after": 4
+    },
+    {
+      "side": "USA",
+      "space": "Grafton",
+      "before": 5,
+      "after": 4
+    },
+    {
+      "side": "USA",
+      "space": "Urbana",
+      "before": 4,
+      "after": 3
+    },
+    {
+      "side": "USA",
+      "space": "Washington, DC",
+      "before": 5,
+      "after": 4
+    },
+    {
+      "side": "USA",
+      "space": "Winchester, VA",
+      "before": 5,
+      "after": 4
+    },
+    {
+      "side": "USA",
+      "space": "Zanesville",
+      "before": 3,
+      "after": 2
+    }
+  ],
+  "actual37_after_hash": "df0bd5fd65211542eae182a674d13a8db72f4142285b1dad38e1e81aaf7cec9f",
+  "actual38_after_hash": "b020fe5396283b934d25dd475b340b4762b410b6111b4b2859b2da01ae103f43",
+  "old_failure_atomic": true,
+  "constructed_guard_fixtures_not_historical_games": true,
+  "created_utc": "2026-11-25T19:37:41.883846+00:00",
+  "passed": true,
+  "checks_run": 47,
+  "checks_passed": 47,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "Bind current minimal fix source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Immutable036 is exact recorded halted attrition state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Halted exact choice is preserved on successful37resumption",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Recorded error is irrelevant tied Grafton battle command",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preserved before source has exact pre-fix hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Old whole-phase clone reproduces actual commander blocker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Old failed phase leaves full supplied input exactly unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Fixed exact Grafton loss needs no combat command and changes only one actual infantry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Genuine combat highestP tie still requires actual owner choice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual explicit combat tie choice still names whole source force",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual Richmond cavalry fixture is one infantry plus realStuartSP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Physical cavalry loss allocation remains required before mutation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Cannot remove more realSP than present; input remains intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explicit cavalry allocation removes realinfantry and linked brigade/general",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Ordinary cavalry loss invents no killed-general replacementSP orSW",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual excess-general chooser remains material and phase is atomic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Enemy actual excess choice removes exactly one legal regular after SP loss",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Army excess removal protects realcommander and highestnoncommander",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual lastArmySP still removes marker and returns realgeneral/marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LastArmySP still charges real10USA SW and no bonusSP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent positive landLOC for material forage screen Grafton",
+      "passed": true,
+      "detail": [
+        "Grafton",
+        "Wheeling",
+        "Pittsburgh"
+      ]
+    },
+    {
+      "name": "Independent positive landLOC for material forage screen Urbana",
+      "passed": true,
+      "detail": [
+        "Urbana",
+        "La Fayette",
+        "Greencastle",
+        "Indianapolis",
+        "Dayton",
+        "Columbus, OH",
+        "Coshocton",
+        "Pittsburgh"
+      ]
+    },
+    {
+      "name": "Independent positive landLOC for material forage screen Washington, DC",
+      "passed": true,
+      "detail": [
+        "Washington, DC",
+        "Baltimore",
+        "York",
+        "Harrisburg"
+      ]
+    },
+    {
+      "name": "Independent positive landLOC for material forage screen Winchester, VA",
+      "passed": true,
+      "detail": [
+        "Winchester, VA",
+        "Harpers Ferry",
+        "Chambersburg",
+        "Harrisburg"
+      ]
+    },
+    {
+      "name": "Independent Charleston landLOC and realRichmond/Fayetteville resourcepair",
+      "passed": true,
+      "detail": {
+        "Grafton": [
+          "Grafton",
+          "Wheeling",
+          "Pittsburgh"
+        ],
+        "Urbana": [
+          "Urbana",
+          "La Fayette",
+          "Greencastle",
+          "Indianapolis",
+          "Dayton",
+          "Columbus, OH",
+          "Coshocton",
+          "Pittsburgh"
+        ],
+        "Washington, DC": [
+          "Washington, DC",
+          "Baltimore",
+          "York",
+          "Harrisburg"
+        ],
+        "Winchester, VA": [
+          "Winchester, VA",
+          "Harpers Ferry",
+          "Chambersburg",
+          "Harrisburg"
+        ],
+        "Charleston, WV": [
+          "Charleston, WV",
+          "Lewisburg",
+          "Franklin, WV",
+          "Strasburg",
+          "Manassas",
+          "Wilderness",
+          "Hanover",
+          "Richmond"
+        ],
+        "CSA_paired_source": [
+          "Richmond",
+          "Petersburg",
+          "Hickford Jct",
+          "Weldon",
+          "Raleigh",
+          "Fayetteville, NC"
+        ]
+      }
+    },
+    {
+      "name": "Entire036 board independently has only the six3to6SPattrition stacks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual9.1 normal loss exactlyone at Charleston, WV",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual9.1 normal loss exactlyone at Grafton",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual9.1 normal loss exactlyone at Urbana",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual9.1 normal loss exactlyone at Washington, DC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual9.1 normal loss exactlyone at Winchester, VA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual9.1 normal loss exactlyone at Zanesville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual37 whole nonlog state is exactly sixinfantry losses plusphaseadvance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual037 afterhash binds recorded37 receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual37 receipt has only six literal9.1 losses and no forage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Zanesville3to2needs no material9.2query; five other proofspositive",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No Valley/coastal exemption used and Valley notallCSAcontrolled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Attrition retains all realgenerals/Armies/cavalry/PC/SW/cards/RNG",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Attrition actualtotals becomeUSA28/CSA24infantry withStuart retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Only one actualphase37completionlog is appended",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual38 only advances Summer2toFall3 and correctskipAphase",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual38 hashes and receipt say1861continues rather than completedgame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Both actualhandsremainempty; no arrivals/draw/normal action grantedbyturnend",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Only one actualphase38completionlog is appended",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Exact same-phase replay receipt and entire state at 37",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Exact same-phase replay receipt and entire state at 38",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All source/immutable evidence inputs remain unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "error": null,
+  "isolated_phase_chain_replays": 1,
+  "checker_sha256": "3fadb9ff157735f87b577181be24c09aa57c71a45c7e6930f18fe0e69b18a735",
+  "author_overlap": {
+    "military.py": "Reviewer authored military source; not used for attrition-loss expectations",
+    "battle.py/apply_force_loss": "Different battle_engine author; new helper fix independently reviewed"
+  },
+  "new_historical_actions": 0,
+  "completed_games": 0,
+  "limits": [
+    "Bounded nonbattle allocation/actualSummer attrition and turn-end audit",
+    "Same recorded phases replayed on a clone; no new sample or game",
+    "No broad full-suite rerun or full-game strength evidence",
+    "Constructed safeguards are local component fixtures, not whole legal game histories"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "manifest_url": "https://s3-us-west-2.amazonaws.com/gmtwebsiteassets/nnfp/2006FtPcards.pdf",
+  "publisher_page": "https://www.gmtgames.com/p-1161-for-the-people-25th-anniversary-edition-2nd-printing.aspx",
+  "manifest_sha256": "490f10f80ae22e9b9f7ce9f2301f8c3f4bea2a0998c9b4e84e5d65be8305961c",
+  "module_cards_sha256": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+  "manifest_edition_label": "2006 Edition Card List (as linked by current GMT product page)",
+  "rows_checked": 130,
+  "fields_checked_per_row": [
+    "ops",
+    "event_side"
+  ],
+  "matching_rows": 130,
+  "differences": [],
+  "not_checked": [
+    "Exact event text",
+    "Current printing errata",
+    "Artwork",
+    "Removal conditions",
+    "Timing"
+  ]
+}

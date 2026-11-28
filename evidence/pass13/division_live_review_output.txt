@@ -1,0 +1,96 @@
+test_actual_cincinnati_charleston_four_edge_action_preserves_whole_starting_board (__main__.IndependentLiveDivision.test_actual_cincinnati_charleston_four_edge_action_preserves_whole_starting_board) ... ok
+test_actual_empty_haversacks_cancels_division_at_activation (__main__.IndependentLiveDivision.test_actual_empty_haversacks_cancels_division_at_activation) ... ok
+test_actual_state_control_changes_enemy_pc_entry_eligibility (__main__.IndependentLiveDivision.test_actual_state_control_changes_enemy_pc_entry_eligibility) ... ok
+test_arrival_at_friendly_army_does_not_cap_the_whole_space_at_fifteen (__main__.IndependentLiveDivision.test_arrival_at_friendly_army_does_not_cap_the_whole_space_at_fifteen) ... ok
+test_division_drops_exact_infantry_without_pickups_or_pc (__main__.IndependentLiveDivision.test_division_drops_exact_infantry_without_pickups_or_pc) ... ok
+test_empty_fort_land_entry_removes_counter_and_can_continue_without_crt (__main__.IndependentLiveDivision.test_empty_fort_land_entry_removes_counter_and_can_continue_without_crt) ... ok
+test_enemy_fort_entry_bar_forbids_union_crossing_before_empty_fort_shortcut (__main__.IndependentLiveDivision.test_enemy_fort_entry_bar_forbids_union_crossing_before_empty_fort_shortcut) ... ok
+test_friendly_rail_division_has_seven_not_ten_or_unlimited_mp (__main__.IndependentLiveDivision.test_friendly_rail_division_has_seven_not_ten_or_unlimited_mp) ... ok
+test_last_sp_army_detachment_pays_real_sw_and_returns_real_marker_generals (__main__.IndependentLiveDivision.test_last_sp_army_detachment_pays_real_sw_and_returns_real_marker_generals) ... ok
+test_missing_response_does_not_spend_real_oc_or_move_division (__main__.IndependentLiveDivision.test_missing_response_does_not_spend_real_oc_or_move_division) ... ok
+test_neutral_border_enemy_pc_is_not_a_friendly_state (__main__.IndependentLiveDivision.test_neutral_border_enemy_pc_is_not_a_friendly_state) ... ok
+test_neutral_rail_space_cannot_create_the_two_mp_bonus (__main__.IndependentLiveDivision.test_neutral_rail_space_cannot_create_the_two_mp_bonus) ... ok
+test_pickup_and_pc_instructions_are_rejected_before_payment (__main__.IndependentLiveDivision.test_pickup_and_pc_instructions_are_rejected_before_payment) ... ok
+test_preexisting_enemy_garrison_cannot_be_sixth_rail_entry (__main__.IndependentLiveDivision.test_preexisting_enemy_garrison_cannot_be_sixth_rail_entry) ... ok
+test_real_ops_cap_does_not_create_sp_and_three_oc_can_move_one (__main__.IndependentLiveDivision.test_real_ops_cap_does_not_create_sp_and_three_oc_can_move_one) ... ok
+test_real_shared_interception_moves_whole_corps_and_division_battle_ends (__main__.IndependentLiveDivision.test_real_shared_interception_moves_whole_corps_and_division_battle_ends) ... ok
+test_seventh_friendly_rail_entry_retains_real_interception_and_immediate_battle (__main__.IndependentLiveDivision.test_seventh_friendly_rail_entry_retains_real_interception_and_immediate_battle) ... ok
+test_sixth_friendly_rail_entry_retains_real_interception_and_immediate_battle (__main__.IndependentLiveDivision.test_sixth_friendly_rail_entry_retains_real_interception_and_immediate_battle) ... ok
+test_source_general_needs_actual_remaining_support_or_fort (__main__.IndependentLiveDivision.test_source_general_needs_actual_remaining_support_or_fort) ... ok
+test_unknown_after_real_successful_interception_rolls_back_cards_board_logs_rng (__main__.IndependentLiveDivision.test_unknown_after_real_successful_interception_rolls_back_cards_board_logs_rng) ... ok
+test_winning_two_to_one_division_still_stops_after_first_battle (__main__.IndependentLiveDivision.test_winning_two_to_one_division_still_stops_after_first_battle) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.489s
+
+OK
+{
+  "passed": true,
+  "methods": 21,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "src/simulation/division_live.py": "719b16a3c52e4c53d3eef185b42880eccf9625310b1dde779c507aeec03b98cd",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/services.py": "344e070bc5a85ab69b767feea3c08f1feb11af9344935dc94b590c6ba575fc22",
+    "research/pass13_division_live_review.py": "3bfd421b938073115d37e1e616c2116a493c6ece5c5a363745be0e6f5a95c87b"
+  },
+  "seeds": {
+    "initial_world": 713,
+    "illustrative_interception_and_crt_dice": 2,
+    "illustrative_winning_crt_dice": 25
+  },
+  "observations": {
+    "actual_cincinnati_charleston": {
+      "endpoint": "Charleston, WV",
+      "movement_spent": 4,
+      "post_state_hash": "c0fd188ef14794f764d11f46aa163f00c067048a42ed3135cc408c93428a3526",
+      "paid_cards": [
+        64
+      ],
+      "infantry_totals": {
+        "USA": 19,
+        "CSA": 13
+      }
+    },
+    "rail_mp7_interception": {
+      "route": [
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Harpers Ferry"
+      ],
+      "paid_cards": [
+        64
+      ],
+      "movement_spent": 7,
+      "post_state_hash": "d150aedae77f759b2fdbcedec3ba2c32354f89f592d57a4692beb000153b7f15",
+      "scope": "Executed source interpretation: legal empty entry announcement still exposes mandatory5.81 interception; no independent designer ruling on5.92 interaction found"
+    },
+    "rail_mp6_interception": {
+      "route": [
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Harpers Ferry"
+      ],
+      "paid_cards": [
+        64
+      ],
+      "movement_spent": 6,
+      "post_state_hash": "601710aeeb775d722d38df13192c7aff1e76207139efaba21de1a2e04df53231",
+      "scope": "Executed source interpretation: legal empty entry announcement still exposes mandatory5.81 interception; no independent designer ruling on5.92 interaction found"
+    }
+  },
+  "scope": "Independent constructed Division actions and actual service integration; no complete game, strength or physical-play result"
+}

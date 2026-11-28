@@ -1,0 +1,127 @@
+{
+  "status": "confirmed_operator_policy_deviation_not_illegal_game_action",
+  "initial_checker_failure": "AssertionError: positivefeeder source ascendingtie Louisiana",
+  "script_before_correction_sha256": "d48897023b43811d6853bb24924926e6208ca45759c858a0d0a70c10eb0246bd",
+  "accepted_choice": "New Orleans",
+  "prior_ascending_eligible_source": "Monroe",
+  "positive_LOC": {
+    "status": "supplied",
+    "path": [
+      "Monroe",
+      "Camden, AR",
+      "Little Rock"
+    ],
+    "source": "Little Rock",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.11"
+      ],
+      "source_evidence": {
+        "type": "paired_confederate_resource",
+        "paired_source_path": [
+          "Little Rock",
+          "Arkansas Post",
+          "Memphis"
+        ],
+        "links": [
+          {
+            "from": "Little Rock",
+            "to": "Arkansas Post",
+            "source_record_id": "west:0093",
+            "mode": "river",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Arkansas Post",
+            "to": "Memphis",
+            "source_record_id": "west:0099",
+            "mode": "river",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ]
+      },
+      "links": [
+        {
+          "from": "Monroe",
+          "to": "Camden, AR",
+          "source_record_id": "west:0028",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        },
+        {
+          "from": "Camden, AR",
+          "to": "Little Rock",
+          "source_record_id": "west:0024",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        }
+      ],
+      "excluded_spaces": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "actual_friendly_rail_witness": {
+    "path": [
+      "Monroe",
+      "Vicksburg",
+      "Jackson, MS",
+      "Canton City",
+      "Winona",
+      "Grenada",
+      "Oxford",
+      "Grand Jct",
+      "Corinth",
+      "Tuscumbia",
+      "Decatur, AL",
+      "Steven",
+      "Chattanooga",
+      "Missionary Ridge",
+      "Cleveland, TN",
+      "Knoxville",
+      "Rodgersville",
+      "Saltville",
+      "Wytheville",
+      "Lynchburg",
+      "Charlottesville",
+      "Gordonsville",
+      "Culpepper",
+      "Manassas"
+    ],
+    "edge_ids": [
+      "west:0071",
+      "west:0046",
+      "west:0047",
+      "west:0040",
+      "west:0039",
+      "west:0038",
+      "center:0070",
+      "center:0069",
+      "center:0062",
+      "center:0063",
+      "center:0061",
+      "center:0060",
+      "center:0057",
+      "center:0056",
+      "center:0055",
+      "center:0053",
+      "center:0054",
+      "east:0028",
+      "east:0027",
+      "east:0026",
+      "east:0024",
+      "east:0023",
+      "east:0022"
+    ]
+  },
+  "source_policy": "FORCE_PROCEDURE I.2: legal source able to feed highest need, then theatre/name order. Both Louisiana destinations share WEST; currentCSA19 ascending.",
+  "original_accepted_placement_retained": true,
+  "rules_failure": false,
+  "new_game_count": 0
+}

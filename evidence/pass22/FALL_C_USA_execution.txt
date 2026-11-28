@@ -1,0 +1,24 @@
+{
+  "accepted": true,
+  "index": 41,
+  "turn": 3,
+  "phase": "reinforcement_C_CSA",
+  "receipt": {
+    "action_id": "reinforcement-C-USA",
+    "rule_sections": [
+      "3.1.C",
+      "10.61-10.64",
+      "5.54"
+    ],
+    "implemented": true,
+    "details": {
+      "public_placements": [],
+      "cohort_counts": {
+        "regular": 0,
+        "cavalry": 0
+      },
+      "scope": "Actual schedule and due returns, destination before identity, simultaneous reveal pending"
+    }
+  }
+}
+{"turn": 3, "phase": "reinforcement_C_CSA", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 41, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

@@ -1,0 +1,19 @@
+{
+  "scope": "Actual action/use contract reproduction, not a complete game",
+  "source_sha256": "d6d64b65ba45a205a7151eee5c98048d003417214eb93038edc9d4e3119ddc03",
+  "submitted_kind": "politics",
+  "submitted_use": "EC",
+  "expected": "Reject mismatched use before any action/payment",
+  "observed": {
+    "action_id": "normal-oc-political-placement",
+    "actual_log_use": "OC",
+    "normal_rounds": {
+      "USA": 1,
+      "CSA": 0
+    },
+    "card_discard": [
+      15
+    ]
+  },
+  "diagnosis": "Adapter actually pays OC, but incorrectly accepts a request labelled EC; no free event or extra normal play occurs."
+}

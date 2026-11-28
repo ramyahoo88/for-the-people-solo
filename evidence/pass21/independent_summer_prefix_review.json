@@ -1,0 +1,171 @@
+{
+  "input_hashes": {
+    "evidence/pass21/independent_actual_rows33_36.json": "ee2f930caf1f89e57a14144b3560cf93d77fc02af753f2b6a2fae3ad05c61e9a",
+    "evidence/pass13/operator_pilot/private_after_032.json": "dec42cc4c97d06530be3b77ef151eddf03e6f7455908f0d8bf8ab13f81050901",
+    "evidence/pass13/operator_pilot/private_after_033.json": "1e8c9a907cff08f177ba286db578f92a9e92ab16b133e4568a383515e6aa67d0",
+    "evidence/pass13/operator_pilot/private_after_034.json": "ec0102bee34115980a5ca140811d9a72910e60a22ba6a9afe8f1cbb02ef00c0e",
+    "evidence/pass13/operator_pilot/private_after_035.json": "5d0e545e0561ce311d67442e4f923cdabebf3d5e2350d7176ec4d4217147901b",
+    "evidence/pass13/operator_pilot/private_after_036.json": "e0608f42ad95e016357cb745206bcceadf97b8e942d20f5dbe4bdc5eac8d5ced"
+  },
+  "independent_conversion_loc": [
+    "Charleston, WV",
+    "Lewisburg",
+    "Wytheville",
+    "Lynchburg",
+    "Charlottesville",
+    "Gordonsville",
+    "Hanover",
+    "Richmond"
+  ],
+  "paired_resource_path": [
+    "Richmond",
+    "Drewys Bluff",
+    "Suffolk",
+    "Weldon",
+    "Goldsboro",
+    "Fayetteville, NC"
+  ],
+  "actual_rows_checked": [
+    33,
+    34,
+    35,
+    36
+  ],
+  "phase_executions_or_replays": 0,
+  "created_utc": "2026-11-25T19:40:01.927863+00:00",
+  "passed": true,
+  "checks_run": 23,
+  "checks_passed": 23,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "Actual33 is its exact mandatory phase and continuous immutable state chain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual33 whole nonlog delta is only prescribed phase/occupation effect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual33 retains prior logs and adds only one phase completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual34 is its exact mandatory phase and continuous immutable state chain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual34 whole nonlog delta is only prescribed phase/occupation effect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual34 retains prior logs and adds only one phase completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual35 is its exact mandatory phase and continuous immutable state chain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual35 whole nonlog delta is only prescribed phase/occupation effect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual35 retains prior logs and adds only one phase completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual36 is its exact mandatory phase and continuous immutable state chain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual36 whole nonlog delta is only prescribed phase/occupation effect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual36 retains prior logs and adds only one phase completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Both hands empty and17historicalnormalplays remain throughout mandatory phases",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Both capitals remain onmap; no replacement/card orSW occurs at33",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Charleston alone has eligible hostilePC occupation to convert",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual34 conversion has independent friendlylandLOC to realpaired resource",
+      "passed": true,
+      "detail": [
+        "Charleston, WV",
+        "Lewisburg",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Hanover",
+        "Richmond"
+      ]
+    },
+    {
+      "name": "Actual34 does not destroyresource/capturefort/removeCavPCorawardSW",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Occupation changesWVfrom4USA/3CSAto3USA/4CSAatproperPCstep only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "WVretains alreadyfirst-controlledCSA; no repeated first-control5SW",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Other borderstates do not newlymeet7PCthreshold for either side",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ActualMississippi denial has physicalColumbusfort and no bonus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Summerturn2doesnotpayFallweariness/guilt evenwhenphasecalled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All immutable phase/snapshot files remain unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "error": null,
+  "checker_sha256": "e8c5c0474a538a8d7f4a9520341c7f8d1ff4283c29591c8f2e36a55c60a60a6f",
+  "new_historical_actions": 0,
+  "completed_games": 0,
+  "scope": "Read-only actual33-36 phase legality/accounting, not autonomous policy or a complete game"
+}

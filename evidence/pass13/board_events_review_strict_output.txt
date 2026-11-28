@@ -1,0 +1,22 @@
+test_actual_face_46_requires_two_tennessee_unionist_targets (__main__.IndependentBoardContracts.test_actual_face_46_requires_two_tennessee_unionist_targets) ... ok
+test_actual_loss_helper_eliminates_army_and_returns_real_general (__main__.IndependentBoardContracts.test_actual_loss_helper_eliminates_army_and_returns_real_general) ... ok
+test_barton_cannot_split_less_than_fixed_three_infantry (__main__.IndependentBoardContracts.test_barton_cannot_split_less_than_fixed_three_infantry) ... ok
+test_copperheads_cannot_displace_relocated_union_national_capital (__main__.IndependentBoardContracts.test_copperheads_cannot_displace_relocated_union_national_capital) ... ok
+test_cotton_places_in_two_closed_ports_without_open_port_substitution (__main__.IndependentBoardContracts.test_cotton_places_in_two_closed_ports_without_open_port_substitution) ... ok
+test_crittenden_can_flip_border_but_not_other_enemy_pc (__main__.IndependentBoardContracts.test_crittenden_can_flip_border_but_not_other_enemy_pc) ... ok
+test_crittenden_excludes_destroyed_resources_as_printed_resource_spaces (__main__.IndependentBoardContracts.test_crittenden_excludes_destroyed_resources_as_printed_resource_spaces) ... ok
+test_global_unionist_reinforcement_ban_covers_eastern_inventory (__main__.IndependentBoardContracts.test_global_unionist_reinforcement_ban_covers_eastern_inventory) ... ok
+test_loss_without_consequence_service_stops_atomically (__main__.IndependentBoardContracts.test_loss_without_consequence_service_stops_atomically) ... ok
+test_lyon_cannot_destroy_unoccupied_confederate_fort (__main__.IndependentBoardContracts.test_lyon_cannot_destroy_unoccupied_confederate_fort) ... ok
+test_normal_loss_choice_is_bound_once_before_payment (__main__.IndependentBoardContracts.test_normal_loss_choice_is_bound_once_before_payment) ... ok
+test_port_event_cannot_lose_sp_when_three_actual_ports_available (__main__.IndependentBoardContracts.test_port_event_cannot_lose_sp_when_three_actual_ports_available) ... ok
+test_random_discard_uses_actual_uniform_rng_index_after_payment (__main__.IndependentBoardContracts.test_random_discard_uses_actual_uniform_rng_index_after_payment) ... ok
+test_random_triggered_ep_selects_losses_only_after_the_real_draw (__main__.IndependentBoardContracts.test_random_triggered_ep_selects_losses_only_after_the_real_draw) ... ok
+test_random_triggered_foreign_intervention_has_no_free_current_arrivals (__main__.IndependentBoardContracts.test_random_triggered_foreign_intervention_has_no_free_current_arrivals) ... ok
+test_washington_defenses_fort_quantities_are_official_maxima (__main__.IndependentBoardContracts.test_washington_defenses_fort_quantities_are_official_maxima) ... ok
+test_original_map_and_all_original_confederate_node_bottoms (__main__.OriginalMapSourceReview.test_original_map_and_all_original_confederate_node_bottoms) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.311s
+
+OK

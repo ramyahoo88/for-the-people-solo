@@ -1,0 +1,19 @@
+test_01_actual_layout_table_and_exact24_ports (__main__.StateControlReview.test_01_actual_layout_table_and_exact24_ports) ... ok
+test_02_first_border_control_six_literal_sw_cases (__main__.StateControlReview.test_02_first_border_control_six_literal_sw_cases) ... ok
+test_03_first_fill_preserves_enemy_force_fort_and_friendly_cavalry (__main__.StateControlReview.test_03_first_fill_preserves_enemy_force_fort_and_friendly_cavalry) ... ok
+test_04_csa_first_conversion_has_both_sw_effects_no_second_fill (__main__.StateControlReview.test_04_csa_first_conversion_has_both_sw_effects_no_second_fill) ... ok
+test_05_original_state_conversion_loses_only_confederate_value_once (__main__.StateControlReview.test_05_original_state_conversion_loses_only_confederate_value_once) ... ok
+test_06_unknown_and_contradictory_conditions_roll_back_whole_step (__main__.StateControlReview.test_06_unknown_and_contradictory_conditions_roll_back_whole_step) ... ok
+test_07_two_original_union_states_repeat_but_border_never_joins_penalty (__main__.StateControlReview.test_07_two_original_union_states_repeat_but_border_never_joins_penalty) ... ok
+test_08_valley_doubles_pc_spaces_not_cavalry_presence (__main__.StateControlReview.test_08_valley_doubles_pc_spaces_not_cavalry_presence) ... ok
+test_09_mississippi_foreign_intervention_unknowns_and_once_only (__main__.StateControlReview.test_09_mississippi_foreign_intervention_unknowns_and_once_only) ... ok
+test_10_hunley_torpedo_do_not_deny_but_ironclad_does (__main__.StateControlReview.test_10_hunley_torpedo_do_not_deny_but_ironclad_does) ... ok
+test_11_border_history_migration_and_public17_3_distinction (__main__.StateControlReview.test_11_border_history_migration_and_public17_3_distinction) ... ok
+test_12_csa_fall_order_projects_ep_tail_only_when_real (__main__.StateControlReview.test_12_csa_fall_order_projects_ep_tail_only_when_real) ... ok
+test_13_actual_step2_ending_stops_driver_before_weariness (__main__.StateControlReview.test_13_actual_step2_ending_stops_driver_before_weariness) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.644s
+
+OK
+

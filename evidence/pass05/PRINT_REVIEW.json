@@ -1,0 +1,12 @@
+{
+  "reviewed_utc": "2026-11-25T10:01:31.278742+00:00",
+  "book_pages": [
+    2,
+    5,
+    11,
+    12,
+    14
+  ],
+  "observed": "No clipping/overlap in targeted changed content",
+  "limits": "No browser/native UI rendering or physical timing; unchanged artifacts retain prior reviews"
+}

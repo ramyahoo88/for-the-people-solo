@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:16.298174+00:00",
+  "accepted_actual_index": 17,
+  "choice": "SUMMER_B_USA",
+  "checks_passed": 27,
+  "checks": [
+    "actual beforeafter journal hashes",
+    "exact own public input matches unchanged choice",
+    "retained earlier halt had same unmutated actualbefore",
+    "halt documents only typedIOboundary error",
+    "actual Summer UnionStepB to CSAStepB",
+    "no own or opposing hand identity available",
+    "no card or normal action",
+    "no battle or blind general RNG",
+    "actual exactly one threeinfantry transfer",
+    "existingArmy twelve plus3 reaches15SPcap",
+    "originalsource6drops3no identity stranded",
+    "source not capital or activeessentialobjective guard",
+    "greatest independent eligible surplus donor6",
+    "actual exact declared route receipt",
+    "allactualroutefriendly no enemySPfort",
+    "allactualroute sourcequalifiedrail availableturn2",
+    "positive actual donor and recipient LOC",
+    "ordinaryfriendlyroute needs no neutralArmyorNavalexception",
+    "exacttwofields change no arrivalorPC",
+    "both actualinfantry totalsconserved",
+    "real3of15 strategic budget only",
+    "threeactualuniqueinfantry tokens markedonce",
+    "no generalsArmycavalryblindarrival movement",
+    "noSWresourcefortcapitalstate change",
+    "realArmyneed fulfilled stopsdespite12unusedcapacity",
+    "actual allcomponent and deckinvariants",
+    "still no completedSummerturn orgame"
+  ],
+  "public_view_hash": "0d2d8edfaef6a9a4f2496d9fbe141868e64f2190d870678a35ba9659a820c5a7",
+  "before_state": "9f1c1652768762a53c610d748d8f8667adba6adeb9810b52fea0a8fab918dd1a",
+  "after_state": "a152e235c597fb467066cebd09c986d844c0ec7b4173664887a1712568e23278",
+  "positive_supply": {
+    "Zanesville": {
+      "status": "supplied",
+      "path": [
+        "Zanesville",
+        "Columbus, OH",
+        "Cincinnati"
+      ],
+      "source": "Cincinnati",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [
+          {
+            "from": "Zanesville",
+            "to": "Columbus, OH",
+            "source_record_id": "center:0031",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Columbus, OH",
+            "to": "Cincinnati",
+            "source_record_id": "center:0029",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Washington, DC": {
+      "status": "supplied",
+      "path": [
+        "Washington, DC"
+      ],
+      "source": "Washington, DC",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "actualroute": [
+    "Zanesville",
+    "Coshocton",
+    "Pittsburgh",
+    "Johnstown",
+    "Lewistown",
+    "Harrisburg",
+    "York",
+    "Baltimore",
+    "Washington, DC"
+  ],
+  "actualsourceedges": [
+    "center:0032",
+    "center:0036",
+    "east:0001",
+    "east:0002",
+    "east:0003",
+    "east:0005",
+    "east:0008",
+    "east:0018"
+  ],
+  "halt_retained": true,
+  "original_choice_retained": true,
+  "not_an_additional_normal_play": true,
+  "physical_result": {
+    "USA_infantry": 35,
+    "CSA_infantry": 28,
+    "WashingtonDC": 15,
+    "Zanesville": 3,
+    "Urbana": 4,
+    "used_strategic": 3,
+    "limit": 15
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "scripts/run_operator_pilot.py": "37360dfad8aec923b6eadad1744fbfee9181e4809573a4c90be1d646f3a93a3f",
+    "src/simulation/services.py": "7efc6d7cb0393b7ecdcc0a9ac466bf34cb4b50f50bc32a3552b62792c49d006b",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "evidence/pass13/operator_pilot/halt_017.json": "ff6a9c134acc926c7f6e8407f8db0220ee458e773afeb1997db5e2994f368c93",
+    "evidence/pass13/operator_pilot/private_after_016.json": "86b8a04b808ba7149a00be1de236e204d5541ad2a38fdfea9c38fd250d612e21",
+    "evidence/pass13/operator_pilot/private_after_017.json": "d245ec4595a80c0f82bbedb8417b1b2043bf99aeaa6f292954f14deb37c88db2"
+  },
+  "limits": [
+    "Actual StepB transfer; neither a card action nor an extra game sample",
+    "RetainedIOboundary halt is evidenceofneededadaptercorrection; selectedmovementdidnotchange",
+    "Goal15remainsoriginalpolicy and notproofbalancedoroptimalplay",
+    "Futurearrivinggeneralidentities/cardsstillblindandunqueried"
+  ]
+}

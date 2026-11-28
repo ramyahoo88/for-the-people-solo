@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-11-25T18:24:52.689211+00:00",
+  "status": "frozen_independent_actual27_review",
+  "pilot_seed": 1,
+  "actual_transition_contracts": 36,
+  "general_moves": 1,
+  "SP_moved": 0,
+  "isolated_same_choice_replays": 1,
+  "new_game_samples_from_replay": 0,
+  "historical_normal_plays": 12,
+  "completed_games": 0,
+  "after_state": "af502f4d30379ae7aa8a3d45fd22aec27b4dcb365ae47ee94878dd420f7dc752",
+  "prior_frozen_files_and_live_game_modified": false,
+  "hashes": {
+    "research/pass16_operator_actual27_review.md": "dfc3adfd6a769a02921b1cf4f770e368f14456eb40766367768a3e9251c8c553",
+    "evidence/pass16/operator_review_CSA006_actual.py": "2bd9cb8bb6e6f72737a8419d17c4f75a4c396221ebb0ab182dcd174b34393623",
+    "evidence/pass16/operator_review_CSA006_actual.json": "b63433f706929a04dc8d62474e6d76d7bb15b64dbd735a6e63c67476aadf3f67"
+  },
+  "limits": [
+    "Onegeneral-onlyreorganizationnotSPactivationorautomaticArmycommandpromotion",
+    "TiedinactiveCorpscommandchoiceislegal; nobattle/interceptionhasuseditsratingyet",
+    "Knownpostreceiptobjectiveclearinggapremainsvisible; norewriteofactual27",
+    "Nocurrentviewfuturechoiceornewseedused; isolatedreplayissameactualcard"
+  ]
+}

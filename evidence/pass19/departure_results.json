@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T18:57:52.266051+00:00",
+  "protocol_sha256": "35fd0efc5b73c0e66c7ecf5738ba5908f7bc063de2258a3d49a0db66a76582bb",
+  "fixture_cases": 9,
+  "candidate_legal_preparation_attempts": 18,
+  "contracts_passed": 39,
+  "checks": [
+    "pure candidate leaves fixture unchanged actual_CSA026general_only",
+    "pure candidate leaves fixture unchanged actual_CSA026Corps_with_one",
+    "actual CSA both samecard candidates legal",
+    "source preference qualifies actual CSA",
+    "projection conserves pieces/cards J. JohnstonWinchester, VA0",
+    "projection conserves pieces/cards J. JohnstonWinchester, VA1",
+    "actual different source destination counts",
+    "source1forces real attacker1 and defender1 losses allpairs",
+    "pure candidate leaves fixture unchanged Union_samecard_and_cheaper_reorggeneral_only",
+    "pure candidate leaves fixture unchanged Union_samecard_and_cheaper_reorgCorps_with_one",
+    "Union both same2OC candidates legal",
+    "Union actualcheaper1OC blocks proposed preference",
+    "pure candidate leaves fixture unchanged remaining_general_needs_SPgeneral_only",
+    "pure candidate leaves fixture unchanged remaining_general_needs_SPCorps_with_one",
+    "remaining general blocks unaccompanied infantry withdrawal",
+    "pure candidate leaves fixture unchanged capital_guardgeneral_only",
+    "pure candidate leaves fixture unchanged capital_guardCorps_with_one",
+    "physicalwithdrawallegalbutcapitalsoftguardblocks",
+    "pure candidate leaves fixture unchanged field_fort_sourcegeneral_only",
+    "pure candidate leaves fixture unchanged field_fort_sourceCorps_with_one",
+    "fort supplies battle/capture benefit whileemptyfortlandentryautomatic",
+    "pure candidate leaves fixture unchanged Army_protected_commandergeneral_only",
+    "pure candidate leaves fixture unchanged Army_protected_commanderCorps_with_one",
+    "protectedArmycommand blocksbothcandidatefunctions",
+    "pure candidate leaves fixture unchanged cheaper_CSA_reorganizationgeneral_only",
+    "pure candidate leaves fixture unchanged cheaper_CSA_reorganizationCorps_with_one",
+    "oneOCreorglegalbutoneOCJohnstonCorpsnotpayable",
+    "pure candidate leaves fixture unchanged PC_retention_first_controlgeneral_only",
+    "pure candidate leaves fixture unchanged PC_retention_first_controlCorps_with_one",
+    "PC garrison both departurefunctions physicallylegal",
+    "projection conserves pieces/cards J. JohnstonGrafton0",
+    "projection conserves pieces/cards J. JohnstonGrafton1",
+    "realfirstUnioncontrol retainsoccupiedCSAmarkeronly",
+    "pure candidate leaves fixture unchanged Corps_route_interceptiongeneral_only",
+    "pure candidate leaves fixture unchanged Corps_route_interceptionCorps_with_one",
+    "publicfiveSPinterceptoradjacenttoStrasburg",
+    "interceptedCorpsfailsanyvoluntarygateevengivenextra2",
+    "exactninefrozencasesexecuted",
+    "protocolstillunchangedafterfixtures"
+  ],
+  "rows": [
+    {
+      "case": "actual_CSA026",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 4,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": true,
+        "movement_steps": 2,
+        "reference_organization_valid": true
+      },
+      "proposed_preference": true,
+      "conditional_same_public_Pope6": {
+        "capture_pairs_with_garrison": 36,
+        "pairs": 36,
+        "CSA_losses_if_garrison": 1,
+        "USA_losses_if_garrison": 1,
+        "losses_if_empty_land_entry": {
+          "CSA": 0,
+          "USA": 0
+        },
+        "remaining_enemy_force_if_garrison": 5,
+        "remaining_enemy_force_if_empty": 6,
+        "warning": "Counterfactualopponentnotforcedtorepeatitsactualattack; noswingscoredasuniversaldominance"
+      }
+    },
+    {
+      "case": "Union_samecard_and_cheaper_reorg",
+      "side": "USA",
+      "selected_card": 13,
+      "selected_ops": 2,
+      "general": "Burnside",
+      "origin": "Frederick",
+      "destination": "Baltimore",
+      "reorganization_route": [
+        "Frederick",
+        "Baltimore"
+      ],
+      "Corps_route": [
+        "Frederick",
+        "Baltimore"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 1,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": true,
+        "movement_steps": 1,
+        "reference_organization_valid": true
+      },
+      "proposed_preference": false,
+      "reason": "Same2OCcomponentcomparisonlegalbutactualUnionhandhascheaper1OCgeneral-onlypayment; donotmanufactureequalpricing",
+      "constructed": true
+    },
+    {
+      "case": "remaining_general_needs_SP",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 4,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": false,
+        "error_type": "ValueError",
+        "reason": "An inactive general cannot be stranded withoutSP or a fort"
+      },
+      "proposed_preference": false,
+      "constructed": true
+    },
+    {
+      "case": "capital_guard",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 4,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": true,
+        "movement_steps": 2,
+        "reference_organization_valid": true
+      },
+      "proposed_preference": false,
+      "guard": 1,
+      "constructed": true
+    },
+    {
+      "case": "field_fort_source",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 4,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": true,
+        "movement_steps": 2,
+        "reference_organization_valid": true
+      },
+      "proposed_preference": false,
+      "conditional_capture_pairs_with_oneinfantry_fort": 31,
+      "empty_fort_land_entry": "6.81automaticcapture; realcounterSWconsequencesnotquantifiedhere",
+      "constructed": true
+    },
+    {
+      "case": "Army_protected_commander",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": false,
+        "error_type": "ValueError",
+        "reason": "5.65 cannot reorganize an Army commanding general"
+      },
+      "Corps_with_one": {
+        "legal_preparation": false,
+        "error_type": "ValueError",
+        "reason": "Corps/cavalry detachment cannot remove Army command positions"
+      },
+      "proposed_preference": false,
+      "constructed": true
+    },
+    {
+      "case": "cheaper_CSA_reorganization",
+      "side": "CSA",
+      "selected_card": 50,
+      "selected_ops": 1,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 4,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": false,
+        "error_type": "ValueError",
+        "reason": "Actual OC does not meet the activated general strategy rating"
+      },
+      "proposed_preference": false,
+      "constructed": true,
+      "cardzone_swap": "50fromdiscardtohand,115fromhandtodiscard; noadditionalcardornewshuffle"
+    },
+    {
+      "case": "PC_retention_first_control",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Grafton",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Grafton",
+        "Franklin, WV",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Grafton",
+        "Franklin, WV",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 5,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": true,
+        "movement_steps": 3,
+        "reference_organization_valid": true
+      },
+      "proposed_preference": false,
+      "source_control_after_actual_component": {
+        "general_only": "CSA",
+        "Corps_withdrawal": "USA"
+      },
+      "constructed": true,
+      "scope": "Constructedendturncomponent; allheldcardssenttodiscard,nocompletegamehistoryclaimed"
+    },
+    {
+      "case": "Corps_route_interception",
+      "side": "CSA",
+      "selected_card": 63,
+      "selected_ops": 2,
+      "general": "J. Johnston",
+      "origin": "Winchester, VA",
+      "destination": "Manassas",
+      "reorganization_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Culpepper",
+        "Wilderness",
+        "Manassas"
+      ],
+      "Corps_route": [
+        "Winchester, VA",
+        "Strasburg",
+        "Manassas"
+      ],
+      "general_only": {
+        "legal_preparation": true,
+        "movement_steps": 4,
+        "reference_organization_valid": true
+      },
+      "Corps_with_one": {
+        "legal_preparation": true,
+        "movement_steps": 2,
+        "reference_organization_valid": true
+      },
+      "proposed_preference": false,
+      "conditional_interception_capture_pairs": 0,
+      "general_only_noninterceptable": true,
+      "constructed": true
+    }
+  ],
+  "actual_seed_reused": 1,
+  "new_seeds": [],
+  "completed_games": 0,
+  "no_baseline_source_choices_or_actor_messages_changed": true,
+  "adopted": false,
+  "result": "Deferautomaticruleadoption. NarrowpreferencecanrelocatetheactualCSA1SPsafelybutisnotdominance: source1SPforcesanenemy1SPloss; withdrawalavoidsbothcasualtiesandstrengthensbothsurvivingforcesatdifferentlocations.",
+  "minimum_wording_candidate": "Experimental only: when a general-only move and a Corps move reach the same command objective with the same card, prefer taking the sole infantry only if no other general, cavalry, Army or fort remains, no cheaper general-only payment exists, the infantry has no guard, PC-retention or useful screening/battle duty, and the Corps route passes the existing screen. Otherwise keep the ordinary comparison.",
+  "administration": "Oneextraexceptioncheckforanalreadycomparedsame-sourcepair; noextraenemyactivationsearchorCRTtablewhenexistingroutescreenisclear. RecognizingneededPC/source-delaybenefitsstillrequiresjudgment; rulemustnotbeclaimedautomaticbestplay.",
+  "omissions": [
+    "Noalternatefullturnorcampaignandnoopponentreoptimization",
+    "ActualPope6same-responsecomparisonconditionalonly; enemycanchooseadifferentactiononadifferentboard",
+    "CounterfactualfortSWtransactionsandfutureArmycreation/attritioneffectsnotquantified",
+    "Constructedphysicalpositionsandcard-zonevariantnotclaimedhistoricallyreachablefromtheactualdeal",
+    "Unionactualhandcontrolhascheaperreorganization; nopositiveUnionlive-handpreferencevalidated",
+    "Preparationsandreferenceprojectionsnotfullresponseexecutions; interceptedbranchrepresentedbyconditionalCRT",
+    "NoStrengthorwinrateestimate"
+  ],
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "evidence/pass19/departure_protocol.json": "35fd0efc5b73c0e66c7ecf5738ba5908f7bc063de2258a3d49a0db66a76582bb",
+    "evidence/pass19/departure_hypothesis_frozen.md": "c2252d8f6e3e1f1f98003b02efbc8ffc452d846c31286356e65ec7a597e423dc"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "saved_version": 19,
+  "file_id": "file_0000000051a881f5965c593a95762c3f",
+  "archive_sha256": "76756109f6584153eb2a05f7102f605047590f3729f942ab34808c675661e869",
+  "basis": "Exactsavedsourceand720receiptsbeforeterminalbookkeepingcorrection; samegamecodethrough62",
+  "members": {
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "scripts/verify_pass13.py": "c4bac6c8443073bfd5020104c128c492d7de1473bd07f43699017835de8c688f",
+    "scripts/verify.py": "3f24f003e1ea77a05d1cb2e557abebe405331b4d37c08491cd752ac94d152907",
+    "scripts/recheck_legacy84.py": "21da694255c088d93ae828cabc760741563be2a20f9333be23bb13d16e5fbed2",
+    "CHECKPOINT.json": "fffec99f68e7a088444d16f58e081e52b5f4583dfb20dab00a618a980f3787f0",
+    "CONTINUATION.md": "7d328c50627a9521c96c410db8e1b5dd72570bbaebb84fd6b3b72312362c2799",
+    "SIMULATION_STATUS.md": "af3db95ec43f5640a14cae80f9d3bbf047d106e0ec40389047d430a9105851e8",
+    "evidence/unit_test_output.txt": "6a6cc34f72b04d7b2ae1e70fd3a0f5cd9b25d5e1b7ad045addc2268df6423c23",
+    "evidence/SNAPSHOT_VERIFICATION.json": "d363244df20808feb8f5c1fa601452999c33c454098117fde67938e94adb75d8",
+    "evidence/pass13/current_verification.json": "7de48a7c862b0c8a95dbc451706f0d53b4ac04b5ce871b733d763c8a284edf5b"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "Author component and public-policy integration methods, not games",
+  "tests_run": 39,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "completed_games": 0,
+  "suites": [
+    "tests.simulation.test_responses",
+    "tests.simulation.test_campaign",
+    "tests.simulation.test_response_policy"
+  ],
+  "source_hashes": {
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "tests/simulation/test_responses.py": "260fcb5d0e8a4af03d88d9c174496673fa664e9947a4e5ece9c8071068f588d9",
+    "tests/simulation/test_campaign.py": "d718cf03c2c2b5a16f169b01afb34f5dd7bbf844e48fec444678862a844350a8",
+    "tests/simulation/test_response_policy.py": "c35e3f9767119e62164b20e3804e211c810907c894ccaaaf4fb6403abc4ff2da",
+    "research/pass13_responses.md": "97a450065db717b26f128c3c1d72401bf7fcb04a6c76316af183452e9c4e9fdf",
+    "research/pass13_responses_validation.py": "010a94e04bdd0fec04d9876cf7f64dbfb001ba36affa0b04ce58dda267f7a90b",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2"
+  }
+}

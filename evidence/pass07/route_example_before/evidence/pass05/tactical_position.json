@@ -1,0 +1,54 @@
+{
+  "name": "West Virginia check versus Nashville follow-through",
+  "kind": "Constructed partial position; omitted board supplied as explicit constraints, not complete save",
+  "date": "Summer1862, near end of Strategy rounds",
+  "public_board": {
+    "UnionPC": [
+      "Wheeling WV",
+      "Parkersburg WV",
+      "Bowling Green KY",
+      "Clarksville TN"
+    ],
+    "neutral_clear": [
+      "Grafton WV",
+      "Charleston WV"
+    ],
+    "ConfederatePC_unoccupied_unspent_resource": [
+      "Nashville TN"
+    ],
+    "UnionArmy": {
+      "commander": "Grant",
+      "infantry": 6,
+      "space": "Bowling Green KY",
+      "subordinates": [],
+      "cavalry": []
+    },
+    "objective": "Nashville TN",
+    "objective_plays_remaining": 1,
+    "explicit_external_constraints": [
+      "Both national capitals remain on board and no emergency or compulsory card is pending.",
+      "All supplied locations have actual LOC; friendly Clarksville extends the Army LOC to the Nashville approach.",
+      "No enemy can legally intercept or reach the planned Nashville stopping space by one ordinary activation from public current positions.",
+      "No enemy infantry, forts or PCs occupy Grafton or Charleston; no other Union PCs are in West Virginia, and it is still unconverted.",
+      "There is no enemy force en route or in Nashville; the Grant Army may detach the light one-infantry package and leave five infantry in Bowling Green.",
+      "No general is stranded; the objective route crosses only the legally specified Bowling Green-Clarksville-Nashville connections.",
+      "The original hands were normally dealt; these are remaining real cards after earlier legal plays. Opponent identities are unspecified and unavailable."
+    ]
+  },
+  "candidate_effects": {
+    "WV": "Spend29EC or an actual2OC to place PCs in Grafton and Charleston. The four-PC threshold is reached; first Union WV conversion at the coming political step awards real5SW. EC29 is removed; OC ordinarycard is discarded.",
+    "Nashville": "Spend29OC or68OC to activateGrant (realcost1). Move light Army1infantry BowlingGreen-Clarksville-Nashville (2movement), convert Nashville (1more) while supplied and stop. Nobattle, noSPcreation. Resource5 is actually destroyed once upon conversion; Union+5 andConfederate-5SW apply normally."
+  },
+  "authorities": [
+    "GMT2024 5.14/5.2 Army activation,5.71 conversion,8.2 supply,11.3 political placement,12.1.3-12.1.4 BorderState conversion,12.2 resource destruction",
+    "Actual29 CrittendenCompromise and68 LincolnDeclaresSouthernBlockade faces/metadata",
+    "Previously source-grounded BowlingGreen-Clarksville-Nashville connection in docs/FORCE_PROCEDURE.md constructedexample1; no general map graph inferred",
+    "GMT2024 printedp9 published Nashvillecapture explicitly gives5SW;17.21 ConfederatezeroinstantUnionvictory subjecttoitsPoliticalphasewording."
+  ],
+  "limits": [
+    "No full board save or independently generated legal candidates",
+    "No unknown event prediction or winrate claim",
+    "Outcomes are priority choices, not an empirical optimality assessment"
+  ],
+  "immediate_win_variant": "Only in this variant, ConfederateSW is5(-) and an actual Nashville conversion subtracts5 to0 at its applicable instant victory checkpoint. Other variants stipulate bothSW totals100(-). No future enemy response can occur during the unopposed supplied move. Mark Nashville as a certified immediatewin, which must outrank the expiringWVgain."
+}

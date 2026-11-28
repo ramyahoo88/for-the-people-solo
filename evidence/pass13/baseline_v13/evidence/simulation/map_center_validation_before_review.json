@@ -1,0 +1,155 @@
+{
+  "scope": "Author structural/provenance validation of source-grounded CENTRAL map transcription. Not an independent map audit or a legal movement/naval-control engine.",
+  "checked_utc": "2026-11-25T13:21:29.847482+00:00",
+  "source_file": "data/simulation/map_center.json",
+  "sha256": "3ab487bd46ef167c3886993a0c9294827cbc466a97a053baaf1daf9190ba309d",
+  "validator_sha256": "699a204623e85a1026e2181f4038f49beb771b82c53ea5df927a0d49e68024e4",
+  "node_count": 100,
+  "edge_record_count": 180,
+  "nodes_by_state": {
+    "Alabama": 15,
+    "Georgia": 26,
+    "Tennessee": 23,
+    "Kentucky": 9,
+    "Illinois": 11,
+    "Indiana": 8,
+    "Ohio": 8
+  },
+  "edge_records_by_mode": {
+    "rail": 125,
+    "road": 31,
+    "special_path": 2,
+    "river": 19,
+    "coastal": 3
+  },
+  "source_properties": {
+    "resource_spaces": {
+      "Selma": 2,
+      "Atlanta": 5,
+      "Macon": 2,
+      "Columbus, GA": 3,
+      "Augusta": 4,
+      "Memphis": 5,
+      "Nashville": 5
+    },
+    "ports": [
+      "Tuscumbia",
+      "Decatur, AL",
+      "Mobile",
+      "Fort Morgan",
+      "Columbus, GA",
+      "Savannah",
+      "Fort Pulaski",
+      "Memphis",
+      "Pittsburg Landing",
+      "Dover, TN",
+      "Clarksville, TN",
+      "Nashville",
+      "Columbus, KY",
+      "Paducah",
+      "Louisville",
+      "Alton",
+      "Cairo",
+      "Terre Haute",
+      "Vincennes",
+      "Evansville",
+      "Cincinnati"
+    ],
+    "north_edge_rail_exits": [
+      "Peoria",
+      "Bloomington, IL",
+      "La Fayette",
+      "Sidney"
+    ],
+    "unionist_spaces": [
+      "Clinton",
+      "Cleveland, TN",
+      "Knoxville",
+      "Rodgersville"
+    ]
+  },
+  "checks": [
+    {
+      "name": "All100ownednodes match exactmodule names andstates",
+      "passed": true
+    },
+    {
+      "name": "Ownedstates coverexactlyallcentralmodule spaces",
+      "passed": true
+    },
+    {
+      "name": "All180edge endpoints reference realmodule spaces",
+      "passed": true
+    },
+    {
+      "name": "DistinctedgeIDs",
+      "passed": true
+    },
+    {
+      "name": "Everycrossingmask uses both actualendpointnames",
+      "passed": true
+    },
+    {
+      "name": "ClarksvilleNashvilleconfirmedlandrail exists",
+      "passed": true
+    },
+    {
+      "name": "BothCairoPaducahroadarcs preservedwith oppositecrossingmasks",
+      "passed": true
+    },
+    {
+      "name": "MeridianDemopolisroad ends9andrail begins10",
+      "passed": true
+    },
+    {
+      "name": "NortheastALpaths keep sideactivationandLOCretreatinterceptrestrictions",
+      "passed": true
+    },
+    {
+      "name": "Guardedcoastalport associations areseparatefromlandedges",
+      "passed": true
+    },
+    {
+      "name": "TightPittsburgWaynesbororoad crossingpreserved",
+      "passed": true
+    },
+    {
+      "name": "Riverrecords do notclaim resolveddirectionalbars",
+      "passed": true
+    },
+    {
+      "name": "Unknownpressureandcompleteness remain explicit",
+      "passed": true
+    },
+    {
+      "name": "Noownedspaceisolatedinthistranscription",
+      "passed": true
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "complete_games": 0,
+  "limits": [
+    {
+      "kind": "pressure_topology",
+      "detail": "River junction positions and directional naval pressure require a separate topology; river-port reachability edges are not legal naval-control permissions."
+    },
+    {
+      "kind": "special_crossings",
+      "detail": "Cairo-Paducah has two separate road arcs; retain route_variant and endpoint blue bars. Actual directional exceptions in6.24-6.26 are not implemented in this data."
+    },
+    {
+      "kind": "cross_region_audit",
+      "detail": "Cross-region duplicate/conflicting edges require independent merge audit; node ownership does not certify all omitted cross-region routes."
+    },
+    {
+      "kind": "graph_fidelity",
+      "detail": "Source-grounded transcription is not yet independently audited or asserted complete; all simulation admission must remain fail-closed."
+    },
+    {
+      "kind": "river_branches",
+      "detail": "Cumberland/Ohio and Wabash/Ohio junction semantics require virtual pressure junctions or equivalent rule-aware river topology. This file does not add speculative bypass edges. River reachability records alone are not complete naval legality."
+    }
+  ],
+  "visual_crop_location": "tmp/simulation_map_*.png only; commercial images excluded from deliverable"
+}

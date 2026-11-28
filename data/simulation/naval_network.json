@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source_map": "Supplied module images/FTP map-2014C BR.png",
+  "source_map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "source_rules": "GMT2024 6.2,6.26,6.6,6.63,8.11,8.12,10.23",
+  "scope": "Pressure and water-route topology of all64 depicted ports; virtual water junctions are not game spaces. Dover's Tennessee and Cumberland stations are separate for pressure.",
+  "full_2024_physical_art_parity_verified": false,
+  "sources": ["@north_mississippi", "@north_ohio", "@north_wabash", "@sea"],
+  "non_navigable_pressure_sources": ["@north_mississippi", "@north_ohio", "@north_wabash"],
+  "pressure_only_points": ["Pittsburgh", "La Fayette"],
+  "chains": [
+    {"river": "Mississippi", "code": "M", "downstream": ["@north_mississippi", "Alton", "St. Louis", "Cairo", "Columbus, KY", "New Madrid", "Memphis", "@yazoo_north", "@arkansas_mouth", "@yazoo_south", "Vicksburg", "Grand Gulf", "@red_mouth", "Port Hudson", "Baton Rouge", "New Orleans", "Forts St. Philip/Jackson", "@sea"]},
+    {"river": "Ohio", "code": "O", "downstream": ["@north_ohio", "Pittsburgh", "Wheeling", "Parkersburg", "@kanawha_mouth", "Cincinnati", "Louisville", "Evansville", "@wabash_mouth", "@cumberland_mouth", "Paducah", "Cairo"]},
+    {"river": "Ohio tributary shown to Charleston", "code": "O", "downstream": ["Charleston, WV", "@kanawha_mouth"]},
+    {"river": "Wabash", "code": "W", "downstream": ["@north_wabash", "La Fayette", "Terre Haute", "Vincennes", "@wabash_mouth"]},
+    {"river": "Tennessee", "code": "T", "downstream": ["Decatur, AL", "Tuscumbia", "Pittsburg Landing", "Dover, TN|T", "Paducah"]},
+    {"river": "Cumberland", "code": "C", "downstream": ["Nashville", "Clarksville, TN", "Dover, TN|C", "@cumberland_mouth"]},
+    {"river": "Arkansas", "code": "A", "downstream": ["Little Rock", "Arkansas Post", "@arkansas_mouth"]},
+    {"river": "Yazoo", "code": "Y", "downstream": ["@yazoo_north", "Yazoo City", "@yazoo_south"]},
+    {"river": "Red", "code": "R", "downstream": ["Shreveport", "Grand Ecore", "Alexandria", "@red_mouth"]},
+    {"river": "Potomac", "code": "P", "downstream": ["Washington, DC", "Acquia Creek", "@sea"]}
+  ],
+  "station_ports": {"Dover, TN|T": "Dover, TN", "Dover, TN|C": "Dover, TN"},
+  "navigation_only_station_transfers": [],
+  "coastal_guards": {
+    "Mobile": "Fort Morgan",
+    "New Orleans": "Forts St. Philip/Jackson",
+    "Pensacola": "Fort Pickens",
+    "Columbus, GA": "Fort Gadson",
+    "Savannah": "Fort Pulaski",
+    "Charleston, SC": "Fort Sumter",
+    "Wilmington, NC": "Fort Fisher",
+    "Norfolk": "Fort Monroe"
+  },
+  "unfortified_sea_ports": ["Annapolis", "Atlantic City", "Baltimore", "Cedar Key", "Dover, DE", "Fernandina", "Jacksonville, FL", "Morehead City", "New Bern", "Philadelphia", "Sabine City", "St. Augustine", "St. Marks", "Urbanna", "Wilmington, DE"],
+  "coastal_forts": ["Fort Fisher", "Fort Gadson", "Fort Monroe", "Fort Morgan", "Fort Pickens", "Fort Pulaski", "Fort Sumter", "Forts St. Philip/Jackson"],
+  "crossed_bar_river": {"Dover, TN": "T"},
+  "notes": [
+    "Water junction positions follow the actual2014 bitmap: Wabash west of Evansville; Cumberland east of Paducah; Arkansas between Memphis and Vicksburg; Red between GrandGulf and PortHudson; Yazoo joins aboveVicksburg.",
+    "Dover has two separate rivers. Pressure never transfers between itsT/Cstations merely because the game-space name is shared. Its western blue bar isTennessee under6.26B.",
+    "Navigation does not cross inland betweenDover'sT/Cstations. Those rivers connect throughOhio. A voyage may encountertheDovergameporttwiceonitsdistinctriverstations; repeatedfort-runningthereisunresolvedandstopsunknown.",
+    "The abstract northern pressure sources are not navigable gateways from the ocean. This layer certifies routes through the displayed river mouths only; off-map ocean-to-northern-river transit is not asserted.",
+    "Official Q&A3/2017 explicitly allows forts on nonnavigable northern river continuations to block pressure, namingPittsburgh. The2014bitmap also showsLaFayette ontheWabashheadbetweenNorthmapedgeandTerreHaute. Botharepressurepoints,notportsornavalroutes.",
+    "All64 port identities are covered; this is one source transcription pending independentreview. It is not fullgameor2024componentcertification."
+  ]
+}

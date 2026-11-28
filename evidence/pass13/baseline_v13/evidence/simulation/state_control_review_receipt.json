@@ -1,0 +1,38 @@
+{
+  "scope": "Independent12.1/12.4/12.8/17.3-history phase fixtures and numeric witnesses; not a complete game or all-condition oracle",
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "results": "test_01_actual_layout_table_and_exact24_ports (__main__.StateControlReview.test_01_actual_layout_table_and_exact24_ports) ... ok\ntest_02_first_border_control_six_literal_sw_cases (__main__.StateControlReview.test_02_first_border_control_six_literal_sw_cases) ... ok\ntest_03_first_fill_preserves_enemy_force_fort_and_friendly_cavalry (__main__.StateControlReview.test_03_first_fill_preserves_enemy_force_fort_and_friendly_cavalry) ... ok\ntest_04_csa_first_conversion_has_both_sw_effects_no_second_fill (__main__.StateControlReview.test_04_csa_first_conversion_has_both_sw_effects_no_second_fill) ... ok\ntest_05_original_state_conversion_loses_only_confederate_value_once (__main__.StateControlReview.test_05_original_state_conversion_loses_only_confederate_value_once) ... ok\ntest_06_unknown_and_contradictory_conditions_roll_back_whole_step (__main__.StateControlReview.test_06_unknown_and_contradictory_conditions_roll_back_whole_step) ... ok\ntest_07_two_original_union_states_repeat_but_border_never_joins_penalty (__main__.StateControlReview.test_07_two_original_union_states_repeat_but_border_never_joins_penalty) ... ok\ntest_08_valley_doubles_pc_spaces_not_cavalry_presence (__main__.StateControlReview.test_08_valley_doubles_pc_spaces_not_cavalry_presence) ... ok\ntest_09_mississippi_foreign_intervention_unknowns_and_once_only (__main__.StateControlReview.test_09_mississippi_foreign_intervention_unknowns_and_once_only) ... ok\ntest_10_hunley_torpedo_do_not_deny_but_ironclad_does (__main__.StateControlReview.test_10_hunley_torpedo_do_not_deny_but_ironclad_does) ... ok\ntest_11_border_history_migration_and_public17_3_distinction (__main__.StateControlReview.test_11_border_history_migration_and_public17_3_distinction) ... ok\ntest_12_csa_fall_order_projects_ep_tail_only_when_real (__main__.StateControlReview.test_12_csa_fall_order_projects_ep_tail_only_when_real) ... ok\ntest_13_actual_step2_ending_stops_driver_before_weariness (__main__.StateControlReview.test_13_actual_step2_ending_stops_driver_before_weariness) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.641s\n\nOK\n",
+  "source_hashes": {
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/state.py": "425ca7d89ea945438ea726660fc80b5863c0d062d08ed39617a4304bb3623a88",
+    "src/simulation/phases.py": "2a7db1c6e4a266f6dc9d676380a5f940083b5db9c7b0308182d95047716d3e73",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867"
+  },
+  "source_review": {
+    "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "printed_page39_layout_viewed": true,
+    "actual82_face_viewed": true,
+    "references": [
+      "12.1.1-12.1.4",
+      "8.43",
+      "12.4",
+      "12.8",
+      "4.42",
+      "17.3"
+    ]
+  },
+  "literal_threshold_rows": 14,
+  "literal_mississippi_ports": 24,
+  "first_border_numeric_cases": 6,
+  "full_games": 0,
+  "limits": [
+    "Constructedphasepositions;nofullpriorhistory",
+    "Actualport/LOCnavalstatepredicatesremainexternallycertified",
+    "Optionalfirst-borderfillusesfixedpolicytofillalleligibleemptyspaces",
+    "17.3scalarcancellationwitnessisnotanintegratedWorldStateendgameexecutor",
+    "No full2024physicalcomponentclaim or competitive win rate"
+  ]
+}

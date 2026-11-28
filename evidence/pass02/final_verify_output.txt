@@ -1,0 +1,144 @@
+{
+  "scope": "Component and artifact checks; no complete game engine or campaign simulations",
+  "full_campaigns": 0,
+  "human_tabletop_playtests": 0,
+  "checks": [
+    {
+      "name": "unit_cases",
+      "passed": 81,
+      "failed": 0
+    },
+    {
+      "name": "independent_policy_assertions",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "independent_retention_assertions",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "independent_phase_arithmetic_assertions",
+      "passed": 6,
+      "failed": 0,
+      "limit": "Arithmetic only; supply, exemptions andlegal transactionorder external"
+    },
+    {
+      "name": "official_example_two_turn_accounting",
+      "passed": 95,
+      "turns_reconstructed": 2,
+      "limit": "Published moves/dice replay; notbot-generated strategy, maplegalityoracle orcompletegame"
+    },
+    {
+      "name": "event_manifest_identity_and_selector_coverage",
+      "passed": 130,
+      "failed": 0,
+      "limit": "Coverage and factual card metadata, not execution of 130 event effects"
+    },
+    {
+      "name": "printable_rebuilds",
+      "outputs": [
+        {
+          "file": "For_the_People_Battle_Aid.pdf",
+          "sha256": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Bot_Rules.pdf",
+          "sha256": "4a17b35775d900eee67b993dcb0dd4345119a5ad7a2c9736be051e34df1bdd82",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Confederate_Dispatches.pdf",
+          "sha256": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Event_Guide.pdf",
+          "sha256": "08d36f64a40ac383cd8e7738a913c112a757c218aa10860a0ba1e8bf21e9789d",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Quick_Reference.pdf",
+          "sha256": "b18ba28d2ad9a21287679b536c6e0ebab3421e38e1ccf30dc3cfb5e1d81a7418",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Union_Dispatches.pdf",
+          "sha256": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+          "two_fresh_builds_byte_identical": true
+        }
+      ]
+    },
+    {
+      "name": "pdf_text_bounds_and_card_inventory",
+      "outputs": [
+        {
+          "file": "For_the_People_Battle_Aid.pdf",
+          "pages": 3,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Bot_Rules.pdf",
+          "pages": 16,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Confederate_Dispatches.pdf",
+          "pages": 3,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Event_Guide.pdf",
+          "pages": 14,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Quick_Reference.pdf",
+          "pages": 1,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Union_Dispatches.pdf",
+          "pages": 3,
+          "text_within_page_bounds": true
+        }
+      ],
+      "limit": "Text bounds are not a replacement for rendered-page review"
+    },
+    {
+      "name": "retained_paper_battle_aid_verification",
+      "raw_entries": 600,
+      "minimum_cells": 180,
+      "conditional_forecasts": 56560,
+      "limit": "Conditional outcomes before retreats/casualties/responses, not games"
+    },
+    {
+      "name": "retained_actual_shipped_javascript_bookkeeping",
+      "passed": 151,
+      "failed": 0,
+      "limit": "Minimal DOM execution, not real browser rendering/native file/storage/UI checks"
+    }
+  ],
+  "source_hashes": {
+    "src/policy.py": "5861994f0f474b559a2888aa713488536c0d22b7e5054f16994346b3f0101386",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "scripts/pass02_trace_check.py": "c30c32de925a9371077956fe7f4a26fc470502319ed90ff3b0c586df47ace3e6",
+    "data/rules_profile.json": "461b5f519c585a7ad8b4404ed476a95543c4679d07514b9e14d6c6ecd6b833aa",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "7b4fc961013a94d12a2816f83cfa24fa4493e17da5421877de26da8e8f88c0a3",
+    "scripts/build_printables.py": "00554d73975c37af1d6c8f4ffcc00a9855b5acce2c4ead9d27201f7a031eac23",
+    "scripts/build_battle_aid.py": "b3f6757181ed8209c914b93d192d5f602931afcc3885924f9380622289f8a184",
+    "scripts/build_helper.py": "0842189da358f23fca04a03587e0114e69bf5651e0a13ab70cbc28d8c43de2f3"
+  },
+  "known_limits": [
+    "External legal candidate generation and final DRM calculation",
+    "No complete campaign, balance estimate or physical playtest",
+    "130 event policy rows have not all been independently played through",
+    "Map topology is not modeled",
+    "Land fort mutual-elimination profile is an explicit inference with sensitivity option",
+    "Real browser blocked or unavailable; see helper_validation.md"
+  ]
+}

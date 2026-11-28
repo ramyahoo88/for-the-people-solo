@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-25T19:23:56.717652+00:00",
+  "passed": true,
+  "index": 32,
+  "choice": "CSA009 corrected fort",
+  "scope": "Bounded independent source/accounting review of actual32 and its pre-execution priority correction; one same-card clone replay, not a new sample/game.",
+  "checks": [
+    "actual row32 matches final corrected own CSA009 choice",
+    "actual action is only49OC3 fort at Manassas",
+    "preserved rejected49EC and final49OC share unchanged pre-outcome own-public input",
+    "old EC remained unexecuted and correction records actual priority mistake",
+    "immutable031 is final realCSA Summer strategy round",
+    "actual final own49 remains and no opposing card or response is resolving",
+    "no discarded-proposal49EC appears in preaction actual log",
+    "actual49 printed3OC CSAidentity bound to original viewed face bytes",
+    "required final normal preparation revealsCSA04 fromcompletedCSA14",
+    "exactly one required normal Dispatch reveal with no reshuffle",
+    "normal preparation changes no opposing Dispatch Strategy zone or game RNG",
+    "immutable031 plus idempotent normal preparation matches exact row32 prehash",
+    "actual own-public actor hash matches both pre-execution choices",
+    "actual actor input has only own49/count0 and no hidden deck/RNG",
+    "currentCSA04 usefulFORT precedesEVENT after passive WV objective reassessment",
+    "correction restricts expiring-gain priority to an actual changed political result, not genericSW",
+    "actual target is friendly unfortified garrison1SP/two generals with no enemy force",
+    "source remains legal5.34 before and after stationary fort placement",
+    "realCSAavailable2 and physicalsix-counter placement limit respected",
+    "fresh nonmutating actual Manassas positiveLOC witness",
+    "ultimateRichmond resource has actual second intactresource link",
+    "Fredericksburg: independent8.1 friendly/neutral enemyfree supply condition",
+    "Hanover: independent8.1 friendly/neutral enemyfree supply condition",
+    "Richmond: independent8.1 friendly/neutral enemyfree supply condition",
+    "Drewys Bluff: independent8.1 friendly/neutral enemyfree supply condition",
+    "Suffolk: independent8.1 friendly/neutral enemyfree supply condition",
+    "Weldon: independent8.1 friendly/neutral enemyfree supply condition",
+    "Goldsboro: independent8.1 friendly/neutral enemyfree supply condition",
+    "Fayetteville, NC: independent8.1 friendly/neutral enemyfree supply condition",
+    "actual nonriver land supply edge east:0110",
+    "actual nonriver land supply edge east:0040",
+    "actual nonriver land supply edge east:0036",
+    "actual nonriver land supply edge east:0117",
+    "actual nonriver land supply edge east:0119",
+    "actual nonriver land supply edge east:0045",
+    "actual nonriver land supply edge east:0050",
+    "actual nonriver land supply edge east:0126",
+    "one same-card replay matches entire actual build-fort receipt",
+    "same-card replay matches immutable032 and exact journal posthash",
+    "one actual normalCSA3OC fortfunction carries human source sections",
+    "receipt retains fresh actual positiveLOC check once",
+    "only physicalboard change is oneCSA counterfort at Manassas",
+    "one actualfort counter leaves available2to1 and adds oneonmap",
+    "armies: no unrelated action or earlyphase effect",
+    "generals: no unrelated action or earlyphase effect",
+    "cavalry: no unrelated action or earlyphase effect",
+    "capitals: no unrelated action or earlyphase effect",
+    "state_control: no unrelated action or earlyphase effect",
+    "border_first_control: no unrelated action or earlyphase effect",
+    "destroyed_resources: no unrelated action or earlyphase effect",
+    "event_flags: no unrelated action or earlyphase effect",
+    "fort_return_track: no unrelated action or earlyphase effect",
+    "army_return_track: no unrelated action or earlyphase effect",
+    "cavalry_sp_return_track: no unrelated action or earlyphase effect",
+    "blockade: no unrelated action or earlyphase effect",
+    "amphibious: no unrelated action or earlyphase effect",
+    "emancipation: no unrelated action or earlyphase effect",
+    "foreign_intervention: no unrelated action or earlyphase effect",
+    "used_strategic_infantry: no unrelated action or earlyphase effect",
+    "no49ECUnionSWloss or fortconstruction bonus; bothSW103plus",
+    "49ordinaryOCdiscard once noECremoval/replacement/additionalcard",
+    "final fifthCSAcard plays whileUSAstaysat4normalplays; bothhands0",
+    "bothhands0 stops exactly before real political phase steps, notearlynewturn",
+    "completed actualfortobjective clears with no invented extra commitment play",
+    "forteffect reveals noextraDispatch beyondrequirednormalpreparation",
+    "construction consumes no die/general randomness",
+    "only one final normal49OC receipt, no49EC or phase log",
+    "Charlestonconversion/attrition/WVaward remainunexecutedat actual32boundary"
+  ],
+  "isolated_same_card_replays": 1,
+  "new_games": 0,
+  "pilot_mutated": false,
+  "live_phases_or_current_views_read": false,
+  "source_author_overlap": "Reviewer authored response/Campaign source, not military.py/play_build_fort or the CSA009 actor choice. Exact replay uses the same runtime, not a second independent game engine.",
+  "provenance": "Reviewer history includes prior permitted private accounting; no globally blind reviewer claim. This review does not select a policy or consult live/future phase results.",
+  "journal_row_sha256": "f2e8c7d9e6a73bb3b7922a191828c3b4688086fdbf2d6b2caed2c677dae4d291",
+  "finished_utc": "2026-11-25T19:23:57.025577+00:00",
+  "checks_passed": 68,
+  "source_stable": true,
+  "observations": {
+    "immutable031_hash": "59588aab1ec54f61ba7a06226fa3db804dfe79ab1d5994334f873caab496c8b3",
+    "row32_before": "79bb9dd34be838409e9eec962b7d17d3d5f1c50e2021d3191b5d091601f2a25d",
+    "row32_after": "03d5d2debf625387650baf791d16ab70d3f179e90c2f05dac8129273b53068e2",
+    "own_public_hash": "779ed90460c0926303a8b08cec18d3ea0da12d2c9a13d4c6afd81b55e9ff669c",
+    "actual49_face_sha256": "10c9653ee9849f1596c767624c31c0fdc3331b633eea6a5596c1a28e2029b752",
+    "policy_correction": {
+      "before": "unexecuted49EC directSW",
+      "after": "actual49OC3 FORT Manassas",
+      "same_public_input": true,
+      "new_bot_rules_or_resources": false
+    },
+    "required_normal_dispatch": {
+      "from": "CSA-14",
+      "to": "CSA-04",
+      "reveals": 1,
+      "effect_extra_reveals": 0
+    },
+    "positive_supply": {
+      "status": "supplied",
+      "path": [
+        "Manassas",
+        "Fredericksburg",
+        "Hanover",
+        "Richmond"
+      ],
+      "source": "Richmond",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Richmond",
+            "Drewys Bluff",
+            "Suffolk",
+            "Weldon",
+            "Goldsboro",
+            "Fayetteville, NC"
+          ],
+          "links": [
+            {
+              "from": "Richmond",
+              "to": "Drewys Bluff",
+              "source_record_id": "east:0117",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Drewys Bluff",
+              "to": "Suffolk",
+              "source_record_id": "east:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Suffolk",
+              "to": "Weldon",
+              "source_record_id": "east:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Weldon",
+              "to": "Goldsboro",
+              "source_record_id": "east:0050",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Goldsboro",
+              "to": "Fayetteville, NC",
+              "source_record_id": "east:0126",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Manassas",
+            "to": "Fredericksburg",
+            "source_record_id": "east:0110",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Fredericksburg",
+            "to": "Hanover",
+            "source_record_id": "east:0040",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Hanover",
+            "to": "Richmond",
+            "source_record_id": "east:0036",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "changed_spaces": {
+      "Manassas": {
+        "fort": [
+          null,
+          "CSA"
+        ]
+      }
+    },
+    "available_CSA_forts_before": 2,
+    "available_CSA_forts_after": 1,
+    "onmap_CSA_counterforts_before": 4,
+    "onmap_CSA_counterforts_after": 5,
+    "normal_round": {
+      "USA": 4,
+      "CSA": 5
+    },
+    "strategy_round": 9,
+    "phase": "capital_relocation",
+    "current_side": null,
+    "turn": 2,
+    "hand_counts": {
+      "USA": 0,
+      "CSA": 0
+    },
+    "SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "effect_receipt": {
+      "action_id": "build-fort-Manassas",
+      "rule_sections": [
+        "4.1E",
+        "6.86"
+      ],
+      "implemented": true,
+      "details": {
+        "side": "CSA",
+        "space": "Manassas",
+        "supply_checks": [
+          {
+            "side": "CSA",
+            "space": "Manassas",
+            "result": {
+              "status": "supplied",
+              "path": [
+                "Manassas",
+                "Fredericksburg",
+                "Hanover",
+                "Richmond"
+              ],
+              "source": "Richmond",
+              "reason": "Actual positive LOC witness under8.1/8.2",
+              "evidence": {
+                "rule_sections": [
+                  "8.1",
+                  "8.2",
+                  "8.11"
+                ],
+                "source_evidence": {
+                  "type": "paired_confederate_resource",
+                  "paired_source_path": [
+                    "Richmond",
+                    "Drewys Bluff",
+                    "Suffolk",
+                    "Weldon",
+                    "Goldsboro",
+                    "Fayetteville, NC"
+                  ],
+                  "links": [
+                    {
+                      "from": "Richmond",
+                      "to": "Drewys Bluff",
+                      "source_record_id": "east:0117",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    },
+                    {
+                      "from": "Drewys Bluff",
+                      "to": "Suffolk",
+                      "source_record_id": "east:0119",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    },
+                    {
+                      "from": "Suffolk",
+                      "to": "Weldon",
+                      "source_record_id": "east:0045",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    },
+                    {
+                      "from": "Weldon",
+                      "to": "Goldsboro",
+                      "source_record_id": "east:0050",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    },
+                    {
+                      "from": "Goldsboro",
+                      "to": "Fayetteville, NC",
+                      "source_record_id": "east:0126",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    }
+                  ]
+                },
+                "links": [
+                  {
+                    "from": "Manassas",
+                    "to": "Fredericksburg",
+                    "source_record_id": "east:0110",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Fredericksburg",
+                    "to": "Hanover",
+                    "source_record_id": "east:0040",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  },
+                  {
+                    "from": "Hanover",
+                    "to": "Richmond",
+                    "source_record_id": "east:0036",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  }
+                ],
+                "excluded_spaces": [],
+                "coastal_OOS_immunity_used_as_LOC": false
+              }
+            }
+          }
+        ],
+        "forts_remaining": 1
+      }
+    }
+  },
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "evidence/pass13/operator_pilot/private_after_031.json": "68d57b879b78ab4e3b3e2af9da0724f383fd2e74be7e2c269c5b9f9d3b5cfcbe",
+    "evidence/pass13/operator_pilot/private_after_032.json": "dec42cc4c97d06530be3b77ef151eddf03e6f7455908f0d8bf8ab13f81050901",
+    "evidence/pass13/operator_pilot/CSA_009.json": "9d21ad2c7a1f58c4e064ba4d3654061f0bb4736bdc470933fc3e48fd83af38ba",
+    "evidence/pass13/operator_pilot/CSA_009_before_priority_review.json": "0dc400c5c941922df99babefe9d2306a62bf93c772782be787bddebe8993097f",
+    "evidence/pass20/CSA009_actual_check.py": "da252c75c117c6017249b1bd26bfa1c684a85de753844b5e424d7e555dc97d12"
+  },
+  "source_basis": {
+    "rules": "GMT2024 4.1E,6.86-6.87,8.1-8.2,3.32; paper unchanged expiring-gain and first useful Dispatch-purpose priority",
+    "official_pdf_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "current_printing_parity": "Not newly established by this audit; module sourceface49 is hash-bound"
+  },
+  "limits": [
+    "Exact actual32 only; clone replay is samecard/runtime, not another sample",
+    "Unexecutedbefore-reviewEC expectation98minus is historical proposal only, never actual32",
+    "No livepolitical/attrition/endturnphase read or executed",
+    "No complete all-map optimality or futurefortdefense outcome proof",
+    "No new broadunit count, completedgame, winrate or physicalplaytest"
+  ]
+}

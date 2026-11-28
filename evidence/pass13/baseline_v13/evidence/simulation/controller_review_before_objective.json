@@ -1,0 +1,65 @@
+{
+  "scope": "Three controlled legal normal event transactions to expose stored objective-clock integration; not game, response or candidate policy validation",
+  "steps": [
+    {
+      "side": "USA",
+      "card": 68,
+      "dispatch": "USA-13",
+      "objective_before": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      },
+      "after_reveal": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      },
+      "after_normal": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      }
+    },
+    {
+      "side": "CSA",
+      "card": 12,
+      "dispatch": "CSA-05",
+      "objective_before": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      },
+      "after_reveal": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      },
+      "after_normal": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      }
+    },
+    {
+      "side": "USA",
+      "card": 67,
+      "dispatch": "USA-05",
+      "objective_before": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      },
+      "after_reveal": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      },
+      "after_normal": {
+        "target": "Kentucky",
+        "plays_remaining": 2
+      }
+    }
+  ],
+  "final_objective": {
+    "target": "Kentucky",
+    "plays_remaining": 2
+  },
+  "source_sha256": {
+    "src/simulation/turns.py": "fc80c84cb666500c385fed2eb856df2bfb219c7aa8d70dd2fb31b00490cb119d",
+    "src/simulation/controller.py": "cac36d3dafa038c220f5e23e5fe4ebfc81e325c121d14d37fa5c2efbb6f94304",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b"
+  }
+}

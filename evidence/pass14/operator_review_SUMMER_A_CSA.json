@@ -1,0 +1,1471 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:16.103068+00:00",
+  "status": "accepted_legal_play_with_one_recorded_policy_deviation",
+  "accepted_actual_index": 16,
+  "choice": "SUMMER_A_CSA",
+  "checks_passed": 73,
+  "checks": [
+    "exact actual phase before after hashes",
+    "exact own public actor input hash",
+    "no opposing identity or random future in input",
+    "actual Summer CSA StepA only",
+    "no Strategy deal or normal action",
+    "actual deck unchanged",
+    "no blind general draw transfer or cavalry",
+    "all11 originalCSA states still CSA",
+    "actual forts deny fullMississippi reduction",
+    "nine ordinary entitlement no lost units",
+    "actual9 distinct originalstate destinations",
+    "no WVreinforcement and no uncontrolledMO orKYbonus",
+    "no ProUnionarrival destination",
+    "all9 friendly sites noUnionSPPCfort",
+    "positive actualLOC all9state sites",
+    "declared landLOC Manassas allfriendly",
+    "declared landLOC Manassas actual legal edges resourceend",
+    "declared landLOC Artesia allfriendly",
+    "declared landLOC Artesia actual legal edges resourceend",
+    "declared landLOC New Orleans allfriendly",
+    "declared landLOC New Orleans actual legal edges resourceend",
+    "declared landLOC Branchville allfriendly",
+    "declared landLOC Branchville actual legal edges resourceend",
+    "declared landLOC Charlotte allfriendly",
+    "declared landLOC Charlotte actual legal edges resourceend",
+    "declared landLOC Albany allfriendly",
+    "declared landLOC Albany actual legal edges resourceend",
+    "declared landLOC Baldwin allfriendly",
+    "declared landLOC Baldwin actual legal edges resourceend",
+    "declared landLOC Chattanooga allfriendly",
+    "declared landLOC Chattanooga actual legal edges resourceend",
+    "declared landLOC Decatur, AL allfriendly",
+    "declared landLOC Decatur, AL actual legal edges resourceend",
+    "declared landLOC Morehead City allfriendly",
+    "declared landLOC Morehead City actual legal edges resourceend",
+    "declared landLOC Charleston, SC allfriendly",
+    "declared landLOC Charleston, SC actual legal edges resourceend",
+    "declared landLOC Columbus, GA allfriendly",
+    "declared landLOC Columbus, GA actual legal edges resourceend",
+    "declared landLOC Sabine City allfriendly",
+    "declared landLOC Sabine City actual legal edges resourceend",
+    "actual four announced zone ports",
+    "correct open closed statuses in each actualzone",
+    "blockadeport Morehead City anotherresource witness",
+    "blockadeport Charleston, SC anotherresource witness",
+    "blockadeport Columbus, GA anotherresource witness",
+    "blockadeport Sabine City anotherresource witness",
+    "Charleston own coastalguard stillCSA",
+    "NorfolkNOandPensacola closed by actualguards",
+    "StMarksnot activated by actualevent",
+    "closedrunnerNOLA stilllegalnormalLouisianainfantry",
+    "exact4alreadyexecuted blockaderolls3one2four",
+    "all rolls strictly exceedactual0blockade",
+    "each successfulzone exactlyoneinfantry",
+    "only actual13infantry appear no movementorPC",
+    "no SWpenalty from closedindividualport whenzonehasopenalternative",
+    "statefortresourcecapital unchanged",
+    "finitepublicManassasneed8isnotArmygoal15",
+    "actualfirstarrivalonly3leaves5strategicdeficit",
+    "Manassas approach true public Armyconnection",
+    "all8selectednormalfeeders havepositivefriendlyrail",
+    "no futureGeneralStrategyorRNGusedinfinitegoal",
+    "positivefeeder source ascendingtie Virginia",
+    "positivefeeder source ascendingtie Mississippi",
+    "positivefeeder source ascendingtie South Carolina",
+    "positivefeeder source ascendingtie North Carolina",
+    "positivefeeder source ascendingtie Georgia",
+    "positivefeeder source ascendingtie Florida",
+    "positivefeeder source ascendingtie Tennessee",
+    "positivefeeder source ascendingtie Alabama",
+    "confirmed uniqueLouisianapolicydeviation retained",
+    "actualstate cardandcomponent invariants",
+    "notcompletedSummerturnscenarioorCampaign"
+  ],
+  "policy_findings": [
+    {
+      "state": "Louisiana",
+      "accepted_choice": "New Orleans",
+      "prior_ascending_eligible_source": "Monroe",
+      "positive_LOC": {
+        "status": "supplied",
+        "path": [
+          "Monroe",
+          "Camden, AR",
+          "Little Rock"
+        ],
+        "source": "Little Rock",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.11"
+          ],
+          "source_evidence": {
+            "type": "paired_confederate_resource",
+            "paired_source_path": [
+              "Little Rock",
+              "Arkansas Post",
+              "Memphis"
+            ],
+            "links": [
+              {
+                "from": "Little Rock",
+                "to": "Arkansas Post",
+                "source_record_id": "west:0093",
+                "mode": "river",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Arkansas Post",
+                "to": "Memphis",
+                "source_record_id": "west:0099",
+                "mode": "river",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ]
+          },
+          "links": [
+            {
+              "from": "Monroe",
+              "to": "Camden, AR",
+              "source_record_id": "west:0028",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Camden, AR",
+              "to": "Little Rock",
+              "source_record_id": "west:0024",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "friendly_rail_witness": {
+        "path": [
+          "Monroe",
+          "Vicksburg",
+          "Jackson, MS",
+          "Canton City",
+          "Winona",
+          "Grenada",
+          "Oxford",
+          "Grand Jct",
+          "Corinth",
+          "Tuscumbia",
+          "Decatur, AL",
+          "Steven",
+          "Chattanooga",
+          "Missionary Ridge",
+          "Cleveland, TN",
+          "Knoxville",
+          "Rodgersville",
+          "Saltville",
+          "Wytheville",
+          "Lynchburg",
+          "Charlottesville",
+          "Gordonsville",
+          "Culpepper",
+          "Manassas"
+        ],
+        "edge_ids": [
+          "west:0071",
+          "west:0046",
+          "west:0047",
+          "west:0040",
+          "west:0039",
+          "west:0038",
+          "center:0070",
+          "center:0069",
+          "center:0062",
+          "center:0063",
+          "center:0061",
+          "center:0060",
+          "center:0057",
+          "center:0056",
+          "center:0055",
+          "center:0053",
+          "center:0054",
+          "east:0028",
+          "east:0027",
+          "east:0026",
+          "east:0024",
+          "east:0023",
+          "east:0022"
+        ]
+      },
+      "game_action_legal": true,
+      "policy_name_tie_satisfied": false,
+      "original_action_retained": true
+    }
+  ],
+  "policy_perfect": false,
+  "public_view_hash": "83d2d0845a844b60e9485a62fd7d2d467d44f7983be4a246c1f1a3aa53a4c760",
+  "actual_before_state_hash": "0918ec997b35323ca61b32bab49352e2a2ac14781a4476652508e57b0c135578",
+  "actual_after_state_hash": "9f1c1652768762a53c610d748d8f8667adba6adeb9810b52fea0a8fab918dd1a",
+  "ordinary_LOCs": {
+    "Manassas": {
+      "status": "supplied",
+      "path": [
+        "Manassas",
+        "Fredericksburg",
+        "Hanover",
+        "Richmond"
+      ],
+      "source": "Richmond",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Richmond",
+            "Drewys Bluff",
+            "Suffolk",
+            "Weldon",
+            "Goldsboro",
+            "Fayetteville, NC"
+          ],
+          "links": [
+            {
+              "from": "Richmond",
+              "to": "Drewys Bluff",
+              "source_record_id": "east:0117",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Drewys Bluff",
+              "to": "Suffolk",
+              "source_record_id": "east:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Suffolk",
+              "to": "Weldon",
+              "source_record_id": "east:0045",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Weldon",
+              "to": "Goldsboro",
+              "source_record_id": "east:0050",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Goldsboro",
+              "to": "Fayetteville, NC",
+              "source_record_id": "east:0126",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Manassas",
+            "to": "Fredericksburg",
+            "source_record_id": "east:0110",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Fredericksburg",
+            "to": "Hanover",
+            "source_record_id": "east:0040",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Hanover",
+            "to": "Richmond",
+            "source_record_id": "east:0036",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Artesia": {
+      "status": "supplied",
+      "path": [
+        "Artesia",
+        "Gainesville Jct",
+        "Canton City",
+        "Jackson, MS"
+      ],
+      "source": "Jackson, MS",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Jackson, MS",
+            "Vicksburg",
+            "Memphis"
+          ],
+          "links": [
+            {
+              "from": "Jackson, MS",
+              "to": "Vicksburg",
+              "source_record_id": "west:0046",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Vicksburg",
+              "to": "Memphis",
+              "source_record_id": "west:0088",
+              "mode": "river",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Artesia",
+            "to": "Gainesville Jct",
+            "source_record_id": "west:0042",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Gainesville Jct",
+            "to": "Canton City",
+            "source_record_id": "west:0058",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Canton City",
+            "to": "Jackson, MS",
+            "source_record_id": "west:0047",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "New Orleans": {
+      "status": "supplied",
+      "path": [
+        "New Orleans",
+        "Springfield, LA",
+        "Holmsville",
+        "Jackson, MS"
+      ],
+      "source": "Jackson, MS",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Jackson, MS",
+            "Vicksburg",
+            "Memphis"
+          ],
+          "links": [
+            {
+              "from": "Jackson, MS",
+              "to": "Vicksburg",
+              "source_record_id": "west:0046",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Vicksburg",
+              "to": "Memphis",
+              "source_record_id": "west:0088",
+              "mode": "river",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "New Orleans",
+            "to": "Springfield, LA",
+            "source_record_id": "west:0072",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Springfield, LA",
+            "to": "Holmsville",
+            "source_record_id": "west:0049",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Holmsville",
+            "to": "Jackson, MS",
+            "source_record_id": "west:0048",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Branchville": {
+      "status": "supplied",
+      "path": [
+        "Branchville",
+        "Augusta"
+      ],
+      "source": "Augusta",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Augusta",
+            "Branchville",
+            "Charleston, SC"
+          ],
+          "links": [
+            {
+              "from": "Augusta",
+              "to": "Branchville",
+              "source_record_id": "center:0078",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Branchville",
+              "to": "Charleston, SC",
+              "source_record_id": "east:0063",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Branchville",
+            "to": "Augusta",
+            "source_record_id": "center:0078",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Charlotte": {
+      "status": "supplied",
+      "path": [
+        "Charlotte",
+        "Salisbury",
+        "Melvers",
+        "Fayetteville, NC"
+      ],
+      "source": "Fayetteville, NC",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Fayetteville, NC",
+            "Lumberton",
+            "Wilmington, NC"
+          ],
+          "links": [
+            {
+              "from": "Fayetteville, NC",
+              "to": "Lumberton",
+              "source_record_id": "east:0127",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Lumberton",
+              "to": "Wilmington, NC",
+              "source_record_id": "east:0076",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Charlotte",
+            "to": "Salisbury",
+            "source_record_id": "east:0054",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Salisbury",
+            "to": "Melvers",
+            "source_record_id": "east:0122",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Melvers",
+            "to": "Fayetteville, NC",
+            "source_record_id": "east:0074",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Albany": {
+      "status": "supplied",
+      "path": [
+        "Albany",
+        "Smithville",
+        "Macon"
+      ],
+      "source": "Macon",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Macon",
+            "Columbus, GA"
+          ],
+          "links": [
+            {
+              "from": "Macon",
+              "to": "Columbus, GA",
+              "source_record_id": "center:0087",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Albany",
+            "to": "Smithville",
+            "source_record_id": "center:0091",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Smithville",
+            "to": "Macon",
+            "source_record_id": "center:0089",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Baldwin": {
+      "status": "supplied",
+      "path": [
+        "Baldwin",
+        "Fernandina"
+      ],
+      "source": "Fernandina",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "open_blockade_port",
+          "required_resource_path": [
+            "Fernandina",
+            "Baldwin",
+            "Live Oak",
+            "Lantin",
+            "Thomasville",
+            "Albany",
+            "Smithville",
+            "Macon"
+          ],
+          "links": [
+            {
+              "from": "Fernandina",
+              "to": "Baldwin",
+              "source_record_id": "west:0079",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Baldwin",
+              "to": "Live Oak",
+              "source_record_id": "west:0078",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Live Oak",
+              "to": "Lantin",
+              "source_record_id": "center:0101",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Lantin",
+              "to": "Thomasville",
+              "source_record_id": "center:0093",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Thomasville",
+              "to": "Albany",
+              "source_record_id": "center:0150",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Albany",
+              "to": "Smithville",
+              "source_record_id": "center:0091",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Smithville",
+              "to": "Macon",
+              "source_record_id": "center:0089",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Baldwin",
+            "to": "Fernandina",
+            "source_record_id": "west:0079",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Chattanooga": {
+      "status": "supplied",
+      "path": [
+        "Chattanooga",
+        "Tullahoma",
+        "Murfreesboro",
+        "Nashville"
+      ],
+      "source": "Nashville",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Nashville",
+            "Clarksville, TN",
+            "Dover, TN",
+            "McKenzie",
+            "Humboldt",
+            "Memphis"
+          ],
+          "links": [
+            {
+              "from": "Nashville",
+              "to": "Clarksville, TN",
+              "source_record_id": "center:0121",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Clarksville, TN",
+              "to": "Dover, TN",
+              "source_record_id": "center:0120",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Dover, TN",
+              "to": "McKenzie",
+              "source_record_id": "center:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "McKenzie",
+              "to": "Humboldt",
+              "source_record_id": "center:0064",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Humboldt",
+              "to": "Memphis",
+              "source_record_id": "center:0065",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Chattanooga",
+            "to": "Tullahoma",
+            "source_record_id": "center:0133",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Tullahoma",
+            "to": "Murfreesboro",
+            "source_record_id": "center:0049",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Murfreesboro",
+            "to": "Nashville",
+            "source_record_id": "center:0045",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "Decatur, AL": {
+      "status": "supplied",
+      "path": [
+        "Decatur, AL",
+        "Columbia, TN",
+        "Franklin, TN",
+        "Nashville"
+      ],
+      "source": "Nashville",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.11"
+        ],
+        "source_evidence": {
+          "type": "paired_confederate_resource",
+          "paired_source_path": [
+            "Nashville",
+            "Clarksville, TN",
+            "Dover, TN",
+            "McKenzie",
+            "Humboldt",
+            "Memphis"
+          ],
+          "links": [
+            {
+              "from": "Nashville",
+              "to": "Clarksville, TN",
+              "source_record_id": "center:0121",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Clarksville, TN",
+              "to": "Dover, TN",
+              "source_record_id": "center:0120",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Dover, TN",
+              "to": "McKenzie",
+              "source_record_id": "center:0119",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "McKenzie",
+              "to": "Humboldt",
+              "source_record_id": "center:0064",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Humboldt",
+              "to": "Memphis",
+              "source_record_id": "center:0065",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ]
+        },
+        "links": [
+          {
+            "from": "Decatur, AL",
+            "to": "Columbia, TN",
+            "source_record_id": "center:0048",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Columbia, TN",
+            "to": "Franklin, TN",
+            "source_record_id": "center:0047",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Franklin, TN",
+            "to": "Nashville",
+            "source_record_id": "center:0046",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "all_declared_LOC_witnesses": [
+    {
+      "space": "Manassas",
+      "path": [
+        "Manassas",
+        "Fredericksburg",
+        "Hanover",
+        "Richmond"
+      ],
+      "source_edge_ids": [
+        "east:0110",
+        "east:0040",
+        "east:0036"
+      ]
+    },
+    {
+      "space": "Artesia",
+      "path": [
+        "Artesia",
+        "Gainesville Jct",
+        "Canton City",
+        "Jackson, MS"
+      ],
+      "source_edge_ids": [
+        "west:0042",
+        "west:0058",
+        "west:0047"
+      ]
+    },
+    {
+      "space": "New Orleans",
+      "path": [
+        "New Orleans",
+        "Springfield, LA",
+        "Holmsville",
+        "Jackson, MS"
+      ],
+      "source_edge_ids": [
+        "west:0072",
+        "west:0049",
+        "west:0048"
+      ]
+    },
+    {
+      "space": "Branchville",
+      "path": [
+        "Branchville",
+        "Augusta"
+      ],
+      "source_edge_ids": [
+        "center:0078"
+      ]
+    },
+    {
+      "space": "Charlotte",
+      "path": [
+        "Charlotte",
+        "Salisbury",
+        "Melvers",
+        "Fayetteville, NC"
+      ],
+      "source_edge_ids": [
+        "east:0054",
+        "east:0122",
+        "east:0074"
+      ]
+    },
+    {
+      "space": "Albany",
+      "path": [
+        "Albany",
+        "Smithville",
+        "Macon"
+      ],
+      "source_edge_ids": [
+        "center:0091",
+        "center:0089"
+      ]
+    },
+    {
+      "space": "Baldwin",
+      "path": [
+        "Baldwin",
+        "Live Oak",
+        "Lantin",
+        "Thomasville",
+        "Albany",
+        "Smithville",
+        "Macon"
+      ],
+      "source_edge_ids": [
+        "west:0078",
+        "center:0101",
+        "center:0093",
+        "center:0150",
+        "center:0091",
+        "center:0089"
+      ]
+    },
+    {
+      "space": "Chattanooga",
+      "path": [
+        "Chattanooga",
+        "Tullahoma",
+        "Murfreesboro",
+        "Nashville"
+      ],
+      "source_edge_ids": [
+        "center:0133",
+        "center:0049",
+        "center:0045"
+      ]
+    },
+    {
+      "space": "Decatur, AL",
+      "path": [
+        "Decatur, AL",
+        "Columbia, TN",
+        "Franklin, TN",
+        "Nashville"
+      ],
+      "source_edge_ids": [
+        "center:0048",
+        "center:0047",
+        "center:0046"
+      ]
+    },
+    {
+      "space": "Morehead City",
+      "path": [
+        "Morehead City",
+        "New Bern",
+        "Goldsboro",
+        "Fayetteville, NC"
+      ],
+      "source_edge_ids": [
+        "east:0073",
+        "east:0072",
+        "east:0126"
+      ]
+    },
+    {
+      "space": "Charleston, SC",
+      "path": [
+        "Charleston, SC",
+        "Branchville",
+        "Augusta"
+      ],
+      "source_edge_ids": [
+        "east:0063",
+        "center:0078"
+      ]
+    },
+    {
+      "space": "Columbus, GA",
+      "path": [
+        "Columbus, GA",
+        "Macon"
+      ],
+      "source_edge_ids": [
+        "center:0087"
+      ]
+    },
+    {
+      "space": "Sabine City",
+      "path": [
+        "Sabine City",
+        "Nacodoches",
+        "Marshall"
+      ],
+      "source_edge_ids": [
+        "west:0070",
+        "west:0069"
+      ]
+    }
+  ],
+  "positive_feeder_paths": {
+    "Artesia": {
+      "path": [
+        "Artesia",
+        "Tupelo",
+        "Corinth",
+        "Tuscumbia",
+        "Decatur, AL",
+        "Steven",
+        "Chattanooga",
+        "Missionary Ridge",
+        "Cleveland, TN",
+        "Knoxville",
+        "Rodgersville",
+        "Saltville",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "west:0041",
+        "west:0034",
+        "center:0062",
+        "center:0063",
+        "center:0061",
+        "center:0060",
+        "center:0057",
+        "center:0056",
+        "center:0055",
+        "center:0053",
+        "center:0054",
+        "east:0028",
+        "east:0027",
+        "east:0026",
+        "east:0024",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "New Orleans": {
+      "path": [
+        "New Orleans",
+        "Springfield, LA",
+        "Holmsville",
+        "Jackson, MS",
+        "Canton City",
+        "Winona",
+        "Grenada",
+        "Oxford",
+        "Grand Jct",
+        "Corinth",
+        "Tuscumbia",
+        "Decatur, AL",
+        "Steven",
+        "Chattanooga",
+        "Missionary Ridge",
+        "Cleveland, TN",
+        "Knoxville",
+        "Rodgersville",
+        "Saltville",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "west:0072",
+        "west:0049",
+        "west:0048",
+        "west:0047",
+        "west:0040",
+        "west:0039",
+        "west:0038",
+        "center:0070",
+        "center:0069",
+        "center:0062",
+        "center:0063",
+        "center:0061",
+        "center:0060",
+        "center:0057",
+        "center:0056",
+        "center:0055",
+        "center:0053",
+        "center:0054",
+        "east:0028",
+        "east:0027",
+        "east:0026",
+        "east:0024",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "Branchville": {
+      "path": [
+        "Branchville",
+        "Charleston, SC",
+        "Kingston, SC",
+        "Florence",
+        "Marion, SC",
+        "Wilmington, NC",
+        "Strickland Depot",
+        "Goldsboro",
+        "Weldon",
+        "Hickford Jct",
+        "Petersburg",
+        "Richmond",
+        "Hanover",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "east:0063",
+        "east:0065",
+        "east:0066",
+        "east:0067",
+        "east:0068",
+        "east:0069",
+        "east:0070",
+        "east:0050",
+        "east:0046",
+        "east:0042",
+        "east:0037",
+        "east:0036",
+        "east:0039",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "Charlotte": {
+      "path": [
+        "Charlotte",
+        "Salisbury",
+        "Greensboro",
+        "Hillsborough",
+        "Raleigh",
+        "Weldon",
+        "Hickford Jct",
+        "Petersburg",
+        "Richmond",
+        "Hanover",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "east:0054",
+        "east:0053",
+        "east:0052",
+        "east:0051",
+        "east:0049",
+        "east:0046",
+        "east:0042",
+        "east:0037",
+        "east:0036",
+        "east:0039",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "Albany": {
+      "path": [
+        "Albany",
+        "Smithville",
+        "Macon",
+        "Barnesville",
+        "Atlanta",
+        "Kingston, GA",
+        "Dalton",
+        "Cleveland, TN",
+        "Knoxville",
+        "Rodgersville",
+        "Saltville",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "center:0091",
+        "center:0089",
+        "center:0082",
+        "center:0083",
+        "center:0072",
+        "center:0071",
+        "center:0059",
+        "center:0055",
+        "center:0053",
+        "center:0054",
+        "east:0028",
+        "east:0027",
+        "east:0026",
+        "east:0024",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "Baldwin": {
+      "path": [
+        "Baldwin",
+        "Live Oak",
+        "Lantin",
+        "Tebeauville",
+        "Screvern",
+        "Walthourville",
+        "Savannah",
+        "Charleston, SC",
+        "Kingston, SC",
+        "Florence",
+        "Marion, SC",
+        "Wilmington, NC",
+        "Strickland Depot",
+        "Goldsboro",
+        "Weldon",
+        "Hickford Jct",
+        "Petersburg",
+        "Richmond",
+        "Hanover",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "west:0078",
+        "center:0101",
+        "center:0094",
+        "center:0096",
+        "center:0097",
+        "center:0098",
+        "center:0100",
+        "east:0065",
+        "east:0066",
+        "east:0067",
+        "east:0068",
+        "east:0069",
+        "east:0070",
+        "east:0050",
+        "east:0046",
+        "east:0042",
+        "east:0037",
+        "east:0036",
+        "east:0039",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "Chattanooga": {
+      "path": [
+        "Chattanooga",
+        "Missionary Ridge",
+        "Cleveland, TN",
+        "Knoxville",
+        "Rodgersville",
+        "Saltville",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "center:0057",
+        "center:0056",
+        "center:0055",
+        "center:0053",
+        "center:0054",
+        "east:0028",
+        "east:0027",
+        "east:0026",
+        "east:0024",
+        "east:0023",
+        "east:0022"
+      ]
+    },
+    "Decatur, AL": {
+      "path": [
+        "Decatur, AL",
+        "Steven",
+        "Chattanooga",
+        "Missionary Ridge",
+        "Cleveland, TN",
+        "Knoxville",
+        "Rodgersville",
+        "Saltville",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Culpepper",
+        "Manassas"
+      ],
+      "edge_ids": [
+        "center:0061",
+        "center:0060",
+        "center:0057",
+        "center:0056",
+        "center:0055",
+        "center:0053",
+        "center:0054",
+        "east:0028",
+        "east:0027",
+        "east:0026",
+        "east:0024",
+        "east:0023",
+        "east:0022"
+      ]
+    }
+  },
+  "positivefeeder_name_ties": {
+    "Virginia": "Acquia Creek",
+    "Mississippi": "Artesia",
+    "Louisiana": "Monroe",
+    "South Carolina": "Branchville",
+    "North Carolina": "Charlotte",
+    "Georgia": "Albany",
+    "Florida": "Baldwin",
+    "Tennessee": "Chattanooga",
+    "Alabama": "Decatur, AL"
+  },
+  "used_dice": [
+    3,
+    1,
+    2,
+    4
+  ],
+  "physical_result": {
+    "USA_infantry": 35,
+    "CSA_infantry": 28,
+    "Manassas": 3,
+    "finite_public_goal": 8,
+    "remaining_strategic_deficit": 5
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "evidence/pass13/operator_pilot/private_after_015.json": "0a6983aef2903c804d5b29c543b84fea247564ab3366f58b687bddb90b96ad50",
+    "evidence/pass13/operator_pilot/private_after_016.json": "86b8a04b808ba7149a00be1de236e204d5541ad2a38fdfea9c38fd250d612e21"
+  },
+  "limits": [
+    "One actual mandatory arrival segment; futurestrategicmovement still separate",
+    "EightManassasdefenders preventordinarymax15Armycontinuationby5.73 ratio; notaguaranteedvictoryoruniversalcapitaldefense",
+    "Feeder/tieaudits usepositivelyqualifiedcurrentgraphpaths; completephysicalmapnegativeclaimsnotcertified",
+    "Onlyfourexecuteddice reconstructed afterchoice; nofuture RNGqueried"
+  ]
+}

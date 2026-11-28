@@ -1,0 +1,40 @@
+======================================================================
+ERROR: test_army_commander_cannot_reorganize (tests.simulation.test_reorganization.ReorganizationTests.test_army_commander_cannot_reorganize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_reorganization.py", line 56, in test_army_commander_cannot_reorganize
+    t=self.transfer('McDowell',('Washington, DC','Frederick'))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_reorganization.py", line 23, in transfer
+    e=next(e for e in self.g.edges if {e['a'],e['b']}=={a,b} and mode in e['modes'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_highest_subordinate_is_protected (tests.simulation.test_reorganization.ReorganizationTests.test_highest_subordinate_is_protected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_reorganization.py", line 62, in test_highest_subordinate_is_protected
+    t=self.transfer('McClellan',('Washington, DC','Frederick'))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_reorganization.py", line 23, in transfer
+    e=next(e for e in self.g.edges if {e['a'],e['b']}=={a,b} and mode in e['modes'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_lower_subordinate_can_reorganize_with_actual_source_support (tests.simulation.test_reorganization.ReorganizationTests.test_lower_subordinate_can_reorganize_with_actual_source_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_reorganization.py", line 68, in test_lower_subordinate_can_reorganize_with_actual_source_support
+    t=self.transfer('Grant',('Washington, DC','Frederick'))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_reorganization.py", line 23, in transfer
+    e=next(e for e in self.g.edges if {e['a'],e['b']}=={a,b} and mode in e['modes'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.733s
+
+FAILED (errors=3)

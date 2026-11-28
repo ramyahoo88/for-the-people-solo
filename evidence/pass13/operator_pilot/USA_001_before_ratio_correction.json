@@ -1,0 +1,71 @@
+{
+  "public_view_hash": "ff4dbf8182f2a341188d3c419d751f7ea3ec13937eb6d1de2ecd97a857bf5d72",
+  "kind": "naval",
+  "side": "USA",
+  "card_number": 58,
+  "use": "EC",
+  "purpose": "NAVAL",
+  "target": "Forts St. Philip/Jackson",
+  "objective": "Forts St. Philip/Jackson",
+  "payload": {
+    "origin": "St. Louis",
+    "destination": "Forts St. Philip/Jackson",
+    "infantry": 2,
+    "general": "Fremont",
+    "cavalry": null,
+    "path": [
+      "St. Louis",
+      "Cairo",
+      "Columbus, KY",
+      "New Madrid",
+      "Memphis",
+      "Vicksburg",
+      "Grand Gulf",
+      "Port Hudson",
+      "Baton Rouge",
+      "New Orleans",
+      "Forts St. Philip/Jackson"
+    ]
+  },
+  "policy_reason": {
+    "priority": "No held compulsory play, certified automatic victory, certain immediate capital/automatic-defeat threat, threatened Army or expiring gain precedes the Dispatch. Current purpose order is NAVAL, SUPPORT, MANEUVER, POLITICS, ATTACK; there is no live objective. NAVAL has a useful legal held event and therefore precedes later purposes.",
+    "objective_effect": "Obtain a surviving infantry foothold at the western coastal river gate, then acquire its political control with an actual later legal PC play or the Political Control Phase. The official initial-configuration note says control of this fort opens the Mississippi/Yazoo/Arkansas/Red network except the Dover-controlled Tennessee/Cumberland system. It also opens a concrete approach to New Orleans and its blockade-running port. No immediate state threshold, resource destruction or Mississippi bonus is claimed.",
+    "bounded_targets": [
+      {
+        "target": "Memphis",
+        "tier": 4,
+        "assessment": "West resource 5. The strongest immediately accessible naval formation is St. Louis's 2 infantry with Fremont; Cairo's 1 infantry is the initial alternative and Cincinnati's 1 infantry is the failure-only rescue. Washington's 3 infantry cannot reach this inland target from sea past the hostile coastal fort. At 2 versus Polk's 1, Porter +2 and 2:1 +2 give final 4/0 in a protected Small battle. Printed small casualties give only 6/36 formal wins with surviving occupation; 6.42 prevents occupation after a formal amphibious loss even if Polk's SP dies. The 1-infantry alternatives yield only 5/36 surviving occupation. All fail the steady 24/36 gate; do not assume Polk retreats. A Columbus Running the Guns roll would additionally precede arrival."
+      },
+      {
+        "target": "Little Rock",
+        "tier": 4,
+        "assessment": "West resource 1. The same initial accessible formations and one failure-only rescue apply. The single defending infantry has no general, but the resource still cancels asterisks and the amphibious-loss exception still applies. Strongest 2-infantry final 4/0 plan yields only 6/36 surviving occupation; 1-infantry plans yield 5/36. Reject under the 24/36 gate, without assuming an enemy retreat or inventing a sea bypass of Forts St. Philip/Jackson."
+      },
+      {
+        "target": "Forts St. Philip/Jackson",
+        "tier": 4,
+        "assessment": "West river gate, currently an ungarrisoned hostile coastal fort. First formation: 3 infantry detached from Washington, no general, direct Potomac/sea approach; its field package has 36/36 surviving occupation conditional on the stated battle. Second formation: St. Louis's 2 infantry plus Fremont, by Mississippi; its field package also has 36/36 surviving occupation conditional on reaching battle. One-infantry light packages have only 6/36 surviving capture and fail; no third formation assessment is triggered because both initial field packages qualify. Of the acceptable field packages, St. Louis exposes 2 rather than 3 infantry and wins that earlier material tie despite moving one general and requiring Running the Guns. The higher gun-success preference applies only when all preceding material fields match; it cannot replace this with Washington merely to avoid the roll."
+      }
+    ],
+    "payment": "Card 58 is actually held, and its actual Admiral Porter event explicitly permits this naval move. No held ordinary OC is 3; none can pay ordinary naval movement. Spend 58 once as EC and discard it normally. Do not use its 2 OC in addition to its event, draw a replacement or reveal another Dispatch.",
+    "force": "Carry all 2 St. Louis infantry with its only general Fremont, within 6.12's 3-SP/one-general cap. Taking Fremont avoids illegally leaving him with no infantry and no fort. St. Louis has no capital/essential-gate soft guard in this position. No Army marker, cavalry, second general, pickup or drop accompanies the move. Washington retains its full 5-infantry Army because it is not the selected source.",
+    "stopping": "If Running the Guns fails, remain at St. Louis and the paid activation ends. If it succeeds, finish the actual fort battle and stop at the destination with survivors; no land movement or conversion follows a naval activation. Keep the one-space objective only for its remaining one normal play if political control is still outstanding. An assault win alone does not flip PC; assess the next actual public position before selecting the next card."
+  },
+  "source_checks": {
+    "information_boundary": "Only the current public_USA_current.json wrapper, own hand [35,66,64,58], public opponent count 4, player policy documents, static public map/card/event data and the official 2024 rules were used. No opponent hand, private state, deck order, seed, old attempt or fixture was read.",
+    "actual_card": "Visually inspected immutable supplied module member images/058.png: Union may make a naval move with up to three SPs plus one general; +2 if an amphibious assault occurs; +2 to Running the Guns. This is an event move, not ordinary activation of Fremont's strategy-3 rating.",
+    "route": "Use actual Mississippi river connectivity from St. Louis to the named destination. Ordinary enemy infantry and PC in transit do not stop Union riverine movement under 6.22. Pass only the one non-coastal Confederate fort at Columbus, KY. No public ironclad or torpedo is on this route; Dover and Richmond are off route. Stop upon entering the hostile coastal fort; do not pass it. No second gun roll or land/sea teleport is included. A distinct legal route from this same St. Louis force cannot avoid the lower-Mississippi access restriction. The alternative Washington formation was assessed separately.",
+    "running_the_guns": "Rule 6.31: ordinary success 4-6; Porter adds +2, no torpedo subtraction. Raw rolls 2-6 pass, 1 fails: 5/6 access chance. This is not a certified automatic complete-operation success. No automatic victory is claimed across this die-dependent route.",
+    "battle": "If it arrives unchanged, 2 USA infantry/Fremont versus nominal 0 CSA SP, no defending general, Small ordinary coastal-fort battle. Origin St. Louis is supplied. Ungarrisoned-fort ratio is +4 under 6.81; Porter assault +2 cancels fort amphibious +2 under 6.41, giving final attacker 4, defender 0. Under 6.81/18, a 2-SP amphibious assault on this ungarrisoned fort wins with survivors in 36/36 ordinary CRT pairs. The fort can still inflict 1 actual casualty under 7.81; do not waive rolls, damage or general-casualty procedures. One-SP light final 4/0 keeps a surviving infantry only on defender die 1, hence 6/36. These counts are conditional on no legal response changing the inputs.",
+    "interception_safety": "The actual destination coastal-fort space has no public adjacent road/rail enemy general force eligible to intercept there; the New Orleans association is river/coastal, not a land adjacency. Do not treat every river transit port as a fought landing. No adjacent enemy can perform a legal land overrun of the coastal-fort endpoint next normal activation. Do not assume the opponent holds, or lacks, a response event.",
+    "loc_and_control": "Rules 1.2 and the official p7 Fort Pulaski example distinguish surviving occupation from control after an amphibious assault. The destination can trace its sea LOC outward to a friendly Union coastal port, with the occupied force's own space exempt from intermediate friendly-control requirements under 8.1; the hostile fort is the endpoint, not an intervening fort to be passed. Validate the actual supplied endpoint and later 11.3A PC placement after battle. If this interpretation fails actual legality, do not silently grant LOC/PC or free conversion: return the specific blocker for a revised actual choice. Held 35/64/66 can pay a later legal one-OC PC if the expected surviving occupation and LOC hold. No current SW gain or pressure change is booked until real political control changes.",
+    "public_emergency_review": "Both SW values are 100. CSA Manassas 3 cannot cross directly into fortified Washington under 6.25/6.63, and no public enemy force supplies a certain next-activation capital capture. Washington's 5-SP Army and LOC are intact. Harpers Ferry is a 2-SP garrison, not a threatened Army or essential immediate capital connection. No expiring state threshold exists at normal round 0 with four cards each.",
+    "references": [
+      "docs/DESIGN_SPECIFICATION.md sections 3-6",
+      "docs/FORCE_PROCEDURE.md sections B-F",
+      "data/event_policy.json card 58",
+      "data/simulation/map_west.json and map_center.json Mississippi routes",
+      "research/rules_2024_layout.txt rules 1.2, 5.34, 5.81, 6.11-6.14, 6.21-6.23, 6.31-6.42, 6.6 initial-configuration note, 6.81-6.87, 7.10, 7.81, 8.1-8.2, 11.1/11.3, 12.11 and 18; official Fort Pulaski occupation example p7"
+    ]
+  }
+}

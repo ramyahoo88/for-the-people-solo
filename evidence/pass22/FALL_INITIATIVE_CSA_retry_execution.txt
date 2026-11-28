@@ -1,0 +1,11 @@
+{
+  "accepted": true,
+  "index": 45,
+  "turn": 3,
+  "phase": "strategy",
+  "receipt": {
+    "initiative": "CSA",
+    "campaign_card": 99
+  }
+}
+{"turn": 3, "phase": "strategy", "current_side": "CSA", "normal_plays": 0, "accepted_operator_choices": 45, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

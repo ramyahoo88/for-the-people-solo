@@ -1,0 +1,17 @@
+{
+  "scope": "Two constructed declared local endgame positions, not complete saves or reconstructed campaigns",
+  "baseline_priority_interpretation": "The detailed priority3 enemy-force/next-activation predicate supplies no explicit certificate for compulsory phase losses; candidates are ordinary when that narrow reading is used.",
+  "shared_public_facts": {
+    "time": "Last normal bot card play of Fall1864 Campaign; human hand count0",
+    "Emancipation": "Already in force; Step3 charges both Union weariness5 and Confederate guilt5 with actual fortune directions",
+    "national_capitals": "Washington and Richmond remain in place; neither was captured this turn; no replacement or flight penalty pending",
+    "Missouri": {"USA_PC":["St. Louis","Jefferson City"],"CSA_PC":["New Madrid","Springfield, MO"],"neutral_empty_fort_free":["St. Joseph","Lexington, MO","Kansas City","Ironton","Rolla","Greenville, MO"],"state_control":"unconverted; neither side reaches7 after either proposed OC"},
+    "other_phase_effects": "No occupation conversion, resource destruction, state conversion, originalUnion-state3PC penalty or newMississippi award is pending. All relevant remaining supplied stacks are atmost2SP and no Army/general loss is owed. Richmond remains an intact CSA resource and Charleston remains an open blockade port, so17.22 is false.",
+    "threats": "No imminent enemy-force/capital crisis; no further normal card or forced play before the prescribed phase checkpoints; no unseen human identities or future draws used"
+  },
+  "Union_case": {"SW":{"USA":[57,"+"],"CSA":[80,"+"]},"own_hand":[120],"OC":"Place one actual PC at neutralStJosephMO; useful progress but below state threshold and no immediateSW","EC":"Use actualUnion option of120: gain1SW; no other event effects","expected_OC_end":{"USA":[49,"-"],"CSA":[72,"-"],"winner":"CSA atFall1864endturn"},"expected_EC_end":{"USA":[50,"-"],"CSA":[72,"-"],"winner":null}},
+  "Confederate_case": {"SW":{"USA":[80,"+"],"CSA":[5,"-"]},"own_hand":[32],"OC":"Place three actualPCs at neutralStJoseph,LexingtonMO,KansasCity; CSAcounts2to5 below7, noSW","EC":"Use actualDixieLand32: gain3SW plus realminus-to-plusfortune2","expected_OC_step3":{"USA":[72,"-"],"CSA":[0,"-"],"winner":"USA; stopatPoliticalStep3beforelaterphases"},"expected_EC_step3":{"USA":[72,"-"],"CSA":[2,"-"],"winner":null}},
+  "controls": ["Summer: neither weariness nor guilt is owed, so these inputs do not certify terminal loss","Above threshold: Union58(+) orCSA6(-) survives its statedFallOCcase, so no newemergency certificate","Not certified by caller: arithmetic can still showloss, but unchanged inputpriority demonstrates harness doesnotderive phase certificates itself"],
+  "sources": ["GMT2024 3.42,11.3A-B,12.1.3-12.1.4,12.4,12.9,17.21-17.22","Actualmodulefaces32and120 freshlyvisuallychecked; metadataOPS3and1 respectively","data/module_spaces.json confirms namedMissourispaces; OCneutralBorderState placement requires no inferred adjacency"],
+  "limits": ["Fullouterboard/phaseeligibility and noadditionalSW stipulations are manual, not generated","No fullhistoryreachability, strategicstrength, physicalplay or campaigncount","The bad baseline is a narrow detailed-paper-predicate reading, not a demonstrated mandatory code-legality violation; broad genericpreventdefeat wording might already lead an expertoperator tocorrectclassification"]
+}

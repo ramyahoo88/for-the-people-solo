@@ -1,0 +1,16 @@
+{
+  "status": "frozen_own_public_precheck_only_wait_root_clean_save",
+  "public_view_hash": "e40ee5d595b539fbcb1266ce1fa3fa1635ccdfabc464dadc9fe87af73da043cb",
+  "positive_LOC": "supplied",
+  "bounded_checks_confirmed": 18,
+  "source_and_input_bindings_unchanged": true,
+  "artifacts": {
+    "research/pass24_CSA011_army_review.md": "6376c6d2772f8d56c3e00b9374a2a653b20323c21f4b0b8e53998a81c01dd4b5",
+    "evidence/pass24/CSA011_legal_precheck.py": "cb785de37a07b2e7f53cdb9679394d2b64f5441c9fc613ce61056bad833491d6",
+    "evidence/pass24/CSA011_legal_precheck.json": "ea6a0225998e60ed7cc546820b53a332b93370cfecad48a639063b30723ce5eb"
+  },
+  "actual48_reviewed_or_executed": false,
+  "private_or_journal_read": false,
+  "game_action_phase_or_test_execution": false,
+  "output_writes_paused_until_root_notification": true
+}

@@ -1,0 +1,148 @@
+{
+  "before_state": "b58a85dabc331d9b4228e146813227fb24127bb37ca5a3592e6086047de4a0ab",
+  "choice": {
+    "public_view_hash": "3c08f78fcda994a00d9364815e6d2c41b0c62b3a90154f71f0431758fa52bd90",
+    "kind": "move",
+    "side": "USA",
+    "card_number": 64,
+    "use": "OC",
+    "purpose": "MANEUVER",
+    "target": "Charleston, WV",
+    "objective": "Charleston, WV",
+    "payload": {
+      "kind": "DIVISION",
+      "origin": "Cincinnati",
+      "commander": null,
+      "infantry": 1,
+      "cavalry": [],
+      "companions": [],
+      "steps": [
+        {
+          "action": "move",
+          "destination": "Washington, OH",
+          "edge_id": "center:0033",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Jackson, OH",
+          "edge_id": "center:0035",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Parkersburg",
+          "edge_id": "center:0116",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Charleston, WV",
+          "edge_id": "east:0102",
+          "mode": "road"
+        }
+      ]
+    },
+    "policy_reason": {
+      "priority": "No compulsory play, certified automatic win, certain immediate capital/automatic-defeat threat, threatened Army/essential connection, or active objective applies. There are two held cards and two opposing cards; the special expiring-gain condition of at most one opposing card is absent. Dispatch USA-03 orders CAMPAIGN, MANEUVER, ATTACK, SUPPORT, POLITICS. No actual held Campaign exists, so consider MANEUVER first and take its useful legal play before later purposes.",
+      "higher_target_filter": "Both held cards are 1 OC. Every current USA regular general has strategy3, so no Army/Corps general can be activated. No cavalry exists, and ordinary naval movement requires an unheld3OC or actual naval event. The available ordinary force is a one-infantry Division. Under5.42 it cannot enter hostile-controlled spaces in the original CSA states or in still-neutral Border States. Consequently the undestroyed Confederate resources, fortified New Orleans, hostile New Madrid and hostile river/coastal gates are not payable eligible maneuver targets. Existing occupied Forts PJ is already USA-controlled and has no outstanding control gain; its sea LOC remains intact despite the New Orleans fort. No Border State threshold can be completed with the two available1OC plays from the public control totals. No claimed cut to a named enemy essential LOC or resource approach is invented for the selected occupation.",
+      "bounded_targets": [
+        {
+          "target": "Charleston, WV",
+          "tier": 6,
+          "theatre": "EAST",
+          "assessment": "A useful new neutral-state occupation with a positive actual Ohio-drainage LOC, enabling later political control of one West Virginia space. It is not a finished four-space threshold. Among the currently equal useful new-control targets in EAST, the printed ascending target-name tie selects Charleston before Franklin,WV and Grafton. No fixed point score, new river-gate effect or unheld future event is assigned to this space."
+        },
+        {
+          "target": "Franklin, WV",
+          "tier": 6,
+          "theatre": "EAST",
+          "assessment": "Next eligible named neutral new-control target in the same tier/theatre; one occupation and a later supplied PC can yield one state-control space, just as for the selected target. It loses the earlier ascending target-name tie. No detailed formation/CRT search is spent on this lower-ranked target after the first target qualifies."
+        },
+        {
+          "target": "Grafton",
+          "tier": 6,
+          "theatre": "EAST",
+          "assessment": "Third neutral new-control target in the same tier/theatre. Its rail junction is not called an emergency or an immediately restored essential route: current Harpers Ferry already has its eastern LOC, and unconverted intervening WV rail spaces cannot be treated as an already completed friendly strategic-movement chain. It loses the earlier target-name tie. Its shorter possible route does not create a higher target tier or displace the already selected target under the target-priority sequence."
+        }
+      ],
+      "formations": "For selected Charleston,WV every payable ordinary Division carries at most1infantry. The initial largest eligible formation tie therefore selects Cincinnati by printed name before Columbus,OH and Pittsburgh; no battle leader rating distinguishes these general-free forces. The cheapest eligible alternative is Columbus,OH, also1infantry on1OC. Cincinnati reaches the target in4actual movement points; Columbus,OH needs5 via Cincinnati and the same remaining route. The selected plan wins the completed-plan movement-cost tie. No failure-only third formation is triggered because no battle occurs on either current route.",
+      "package": "Use the field package of all1Cincinnati infantry, capped by the actual1OC Division allowance. No general is left unsupported there, no capital guard applies and no current objective essential-gate guard is lost. A nominal one-infantry light package is identical in size, and cannot be certified safe under the wider one-enemy-activation test: public Confederate generals can reach the eventual endpoint. Do not relabel this as a safe light package. The one-SP field package is checked once under the actual common endpoint rules; the policy does not require pretending a larger payable Division exists.",
+      "payment": "Spend actual card64 as1OC. Neither held card is a critical response. Card64's event guide prefers a useful low-cost OC absent an immediate victory, direction benefit or emergency SW recovery; USA is currently103 on its plus side. Preserve the otherwise useful card35 Elite Units event for the real Army lacking an elite marker, unless a higher-priority use arises next. Card64's SW event does not fire when used as OC.",
+      "stopping": "Move only the recorded infantry along the four-step route, make no pickups or drops, and stop at Charleston,WV on arrival. No PC marker is placed by entry and no Army conversion is available to a Division. The selected objective is political control of this one space, so it remains outstanding for at most one further normal play: remaining card35 can pay a later legal1OC PC if the actual next public position still makes that useful and safe. The Political Control Phase is another actual conversion opportunity if the force still has its LOC. Do not promise a state-control threshold or an unchanged future position. Reassess after any actual response; no unit or movement allowance is restored."
+    },
+    "source_checks": {
+      "public_boundary": "Used the current own public_USA_current.json, actual own hand[35,64], opponent card count2, public completed plays58/17/66/61, static map/component/event sources, player policy documents and actual2024 rules. A pure MapGraph query supplied source_record_id values for the specified connections. No private state, opponent hand, future random values or game fixtures were read.",
+      "division_legality": "Rules5.41-5.42 permit one infantry on an actual1OC, with no accompanying general, through friendly Ohio and neutral West Virginia. The neutral WV spaces contain no enemy PC, SP or fort. This is not naval movement and not a general-led Corps. Four movement points are within the ordinary five-point Division allowance. No rail bonus is claimed because the route enters neutral WV and ends over a road. The B&O Grafton-Harpers Ferry connection is not used for ordinary movement.",
+      "actual_route_ids": "MapGraph source_record_ids: center:0033 Cincinnati-Washington,OH rail; center:0035 Washington,OH-Jackson,OH rail; center:0116 Jackson,OH-Parkersburg rail; east:0102 Parkersburg-Charleston,WV road. The duplicated east:0138 record describes the same physical JacksonOH-Parkersburg rail; it is not a second movement or an extra route. Union entry across Parkersburg's blue bar is allowed because no Confederate fort is present. No adjacency is inferred from proximity.",
+      "positive_loc": "The end space is an Ohio-drainage river port with Union naval control in this public configuration. The Confederate New Orleans and Columbus forts deny the lower Mississippi between them, and Dover denies the Tennessee/Cumberland; none denies the Ohio and CharlestonWV drainage north of those barriers. Under8.2 any port where the Union has naval control is an ultimate supply source. Independently, the occupied endpoint can trace the friendly/neutral path back through Parkersburg, JacksonOH and WashingtonOH to Cincinnati. Do not rely on8.3's limited battle-supply treatment for Division moves as an exemption from the bot's endpoint LOC requirement.",
+      "interception_and_battle": "No current road/rail-adjacent enemy general force can intercept any of the four actual entries. The visible enemy generals are in Winchester, Manassas, Nashville, Memphis and FayettevilleAR, with no such adjacency. Therefore no ordinary CRT battle is planned on this activation and no18/36 tally is being claimed. A legal actual response that changes this requires a fresh calculation and stopping decision.",
+      "endpoint_risk": "The endpoint is supplied and contains no Army/general to strand. No adjacent enemy can make a10:1 overrun of its one infantry, and no compulsory attrition will eliminate an Army there. This is not a promise of security against a later normal activation: Beauregard's3infantry can legally approach through Manassas-Strasburg-FranklinWV-Lewisburg-CharlestonWV, and JJohnston has a similar four-space approach from Winchester. In particular, if the opponent can pay for and chooses Beauregard's unchanged3-SP approach, ordinary supplied final3/0 (offense1 plus3:1 ratio2) against this unfortified general-free1SP produces surviving enemy occupation in36/36 pairs, including7.33's eliminated-defender branch. No unseen payable card or enemy decision is assumed. The light-package public threat screen therefore fails. The written common field-package test specifies adjacent automatic overrun and Army attrition as its trivial-sacrifice exclusions; neither is present. This exposes a material policy limitation for one-OC field Divisions, and is not represented as a protected one-SP foothold.",
+      "no_resource_bonus": "Movement grants no PC, SW, reinforcement, elite marker, Army marker or supply exception. At most one future WV control space is enabled; the official threshold is4 and the current state is neutral. All future phase changes need their actual checks.",
+      "audit_continuity": "Earlier reviews corrected an actual target-shortlist theatre error and rejected combat-input error in USA001. Those are procedure corrections, not evidence that the original walk was perfect. This decision applies the printed EAST/CENTER/WEST labels and at-most-three target ceiling to its current public facts without using the outcome of any unplayed choice.",
+      "executor_requirement": "This is an ordinary Division move. If the current action schema or response executor lacks DIVISION support, halt this exact choice for faithful implementation and replay; do not replace it with an inferior supported event or falsely execute it as a Corps with a general.",
+      "references": [
+        "docs/DESIGN_SPECIFICATION.md sections3-6",
+        "docs/FORCE_PROCEDURE.md sectionsB-F",
+        "data/event_policy.json cards35 and64",
+        "data/simulation/map_east.json and map_center.json",
+        "src/simulation/graph.py pure MapGraph source-ID query",
+        "research/rules_2024_layout.txt rules5.41-5.44,5.81,5.9,6.24,6.6,8.1-8.3,11.1,11.3 and12.1.4"
+      ]
+    }
+  },
+  "error": {
+    "message": "The selected Division needs the full live response/movement adapter; the earlier unopposed adapter is narrower",
+    "subsystem": "selected_division_execution",
+    "details": {}
+  },
+  "source_hashes": {
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "data/simulation/rules_coverage.json": "6cf251286bda2fc66c7be7c4c89b1427564fa8cebe7c5a6c095b3bcd704ce1e8",
+    "data/simulation/event_coverage.json": "27941da577adb0432541a7240ad4259d8712ccaa235c9892704c077011c5cd4a",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/campaign.py": "1458582fdf7f6e1f932a53ffb116b7063e31453f7c2aa393bf2cf4d40c00850b",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_move.py": "5a568cc94793ffdb78a485a4dd7e78748593abe456e6e3254221794a78ba444d",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/naval.py": "1d1bb7f910a2e9cb3cec239837cf7b573fefc7fcea8ac5ecaa810b2f293d25bc",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "src/simulation/naval_retreat.py": "c294e2a61fc8c28e44d56f65818993114e8fd54425c574b9f4251e74284bd09b",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/planner.py": "71769200f507299ae10aa3a249b80fcd16a3d5aa295b9b2d368849d1ceb9eab6",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "d84c73b9e498c825332c071844ae48ab2665bfdd7e5eb09d920d9457f40316c1",
+    "src/simulation/services.py": "498115770ae3d301d8f5951346cacc702776b687f12a30181d5d25beb0d99725",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53"
+  },
+  "completed": false,
+  "winner": null
+}

@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-25T19:56:38.081513+00:00",
+  "base_clean_candidate": "fad58b0108f6ff3476ff404f79a087de55f7ad52fbd56450b27a154fae84bee3",
+  "existing_material_files": 139,
+  "unchanged_existing": 137,
+  "changed_existing": {
+    "scripts/pass06_clean_rebuild.py": {
+      "before": "7ce88f919762f2b704bb59b7f930337975862740398b91c663b8e99a94b41e4d",
+      "after": "63eec2a5d08e7269a4963a5809b3dd3dc3e60bec07c164fad24fcbd57cd544dc"
+    },
+    "src/simulation/battle.py": {
+      "before": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+      "after": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c"
+    }
+  },
+  "new_test": {
+    "tests/simulation/test_nonbattle_losses.py": "56dc7875da6fd65286208903ad2bbb210694550f633cac5bfd8541a5a37f904d"
+  },
+  "scope": "Expectednonbattlelossrepair,rawcleanlogretentionand4regressions;paper/outputfilesunchanged",
+  "new_full_unit_methods": 715,
+  "completed_games": 0
+}

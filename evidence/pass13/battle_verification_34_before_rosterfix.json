@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T15:39:39.452991+00:00",
+  "command": "python3 -m unittest tests.simulation.test_battle -q",
+  "author_methods_passed": 34,
+  "author_methods_failed": 0,
+  "elapsed_seconds_reported_by_unittest": 1.497,
+  "source_hashes": {
+    "src/simulation/battle.py": "34e4918ac60906faea1396de629edefc79f0560c6e39d04e5282a33b884b3d4c",
+    "tests/simulation/test_battle.py": "3a66e0337e34c68f9a18da7071d36d31050c29d7923be3d0e2bf8ea82883ee12",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4"
+  },
+  "source_sections": ["5.24", "5.28", "5.29", "5.31", "5.54", "5.66", "6.32", "6.41", "6.42", "6.7", "6.81", "6.87", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "8.3", "8.12", "12.3", "12.7"],
+  "independent_review": "Separate response reviewer retains card105 floor witness and interoperability evidence; these author34 are not independent reviews",
+  "completed_games": 0,
+  "limits": [
+    "Caller supplies paid operation, actual route/interception/retreat-before-battle and response windows",
+    "Manual fixture supply and retreat certificates are not autonomous map certification",
+    "Actual counter-fort removal, capital capture and later PC conversion belong to operation entry adapters",
+    "Two-Army retreat merge, selected naval retreat, missing material choices and card105 below-zero rating remain explicit stops",
+    "The existing conditional forecast still omits later general casualties and retreat effects",
+    "No physical playtest or campaign strength claim"
+  ]
+}

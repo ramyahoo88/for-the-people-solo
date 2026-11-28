@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:38:55.784506+00:00",
+  "accepted_actual_play": "USA_003",
+  "checks_passed": 31,
+  "checks": [
+    "exact full before and after journal hashes",
+    "exact actual own public input",
+    "no other hand or future random state in actor view",
+    "actual held ordinary OC only",
+    "exactly one own real card discarded",
+    "other hand unchanged",
+    "no Strategy draw removal or reshuffle",
+    "actual battle and blind-general RNG unchanged",
+    "one normal paid play and actual alternation",
+    "no SP loss or invented reinforcement",
+    "generals cavalry Armies unchanged",
+    "no SW or track reward",
+    "fort counters resources and capitals unchanged",
+    "no state control or first-control checkpoint early",
+    "no ordinary enemy event effect",
+    "actual one OC and general-free Division",
+    "exact actual four-step recorded route",
+    "actual connection Cincinnati to Washington, OH",
+    "actual connection Washington, OH to Jackson, OH",
+    "actual connection Jackson, OH to Parkersburg",
+    "actual connection Parkersburg to Charleston, WV",
+    "Division enters no enemy-controlled state space",
+    "exact moved one infantry no PC no pickups drops",
+    "real four MP within five no invented rail bonus",
+    "all official response windows exposed no battle rolled",
+    "no adjacent actual Confederate interceptor",
+    "actual positive endpoint LOC",
+    "actual selected plan retained after unsupported halt",
+    "one future own play only in objective",
+    "current public hand cannot activate regular general",
+    "still actual incomplete Campaign"
+  ],
+  "public_view_hash": "3c08f78fcda994a00d9364815e6d2c41b0c62b3a90154f71f0431758fa52bd90",
+  "details": {
+    "endpoint_supply": {
+      "status": "supplied",
+      "path": [
+        "Charleston, WV"
+      ],
+      "source": "Charleston, WV",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    "policy_limit": "Legal Field package under current common screen, but known public certain-capture counterstroke loophole; proposal separately tested and not adopted mid-pilot."
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "evidence/pass13/operator_pilot/USA_003.json": "2cdb2baa77800dddfa0a701fd173a0d49c40784e15cc203809c92d69196fea31",
+    "evidence/pass13/operator_pilot/private_after_004.json": "27ca6784cb98be86cf3936126bb7d825522cf90d2ce4344e2fcbe8b801d80acc",
+    "evidence/pass13/operator_pilot/private_after_005.json": "8e1078fb0b5e7a6b5baf11cf279d5b8a5bc4d21546e9a37bb4df8710e9c01036"
+  },
+  "limits": [
+    "One actual paid operator decision; no complete game or win rate",
+    "Private retrospective accounting only; hidden replay facts not sent to actors"
+  ]
+}

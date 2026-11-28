@@ -1,0 +1,25 @@
+{
+  "scope": "Independent selected normalOC political-action review; actualWorldState/actualmap/supply fixtures plus explicit unsupported boundaries; no fullgame/legalmenu claim",
+  "reviewed_source_sha256": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "results": "test_CSA_coastal_recapture_stops_without_free_capture_or_SW (__main__.PoliticalReview.test_CSA_coastal_recapture_stops_without_free_capture_or_SW) ... ok\ntest_CSA_native_resource_recovery_keeps_destruction_and_pays_no_SW (__main__.PoliticalReview.test_CSA_native_resource_recovery_keeps_destruction_and_pays_no_SW) ... ok\ntest_a_destroyed_resource_never_pays_again (__main__.PoliticalReview.test_a_destroyed_resource_never_pays_again) ... ok\ntest_actual_nashville_five_SW_and_fortune_with_real_one_OC (__main__.PoliticalReview.test_actual_nashville_five_SW_and_fortune_with_real_one_OC) ... ok\ntest_counterfort_and_enemy_capital_pending_effects_cannot_be_evaded (__main__.PoliticalReview.test_counterfort_and_enemy_capital_pending_effects_cannot_be_evaded) ... ok\ntest_displaced_own_capital_forbids_OC_payment (__main__.PoliticalReview.test_displaced_own_capital_forbids_OC_payment) ... ok\ntest_fisher_coastal_capture_uses_PC_not_occupation_and_only_one_card (__main__.PoliticalReview.test_fisher_coastal_capture_uses_PC_not_occupation_and_only_one_card) ... ok\ntest_last_unknown_eligibility_rolls_back_the_two_valid_prefixes (__main__.PoliticalReview.test_last_unknown_eligibility_rolls_back_the_two_valid_prefixes) ... ok\ntest_mid_card_instant_ending_is_blocked_instead_of_playing_past_it (__main__.PoliticalReview.test_mid_card_instant_ending_is_blocked_instead_of_playing_past_it) ... ok\ntest_neutral_border_exception_and_weapon_removal_without_LOC (__main__.PoliticalReview.test_neutral_border_exception_and_weapon_removal_without_LOC) ... ok\ntest_partial_spending_is_explicitly_unsupported_not_declared_illegal (__main__.PoliticalReview.test_partial_spending_is_explicitly_unsupported_not_declared_illegal) ... ok\ntest_reaching_WV_threshold_waits_for_actual_political_state_phase (__main__.PoliticalReview.test_reaching_WV_threshold_waits_for_actual_political_state_phase) ... ok\ntest_single_target_instant_CSA_zero_ends_without_another_round (__main__.PoliticalReview.test_single_target_instant_CSA_zero_ends_without_another_round) ... ok\ntest_stale_prepared_plan_rejects_without_any_effect (__main__.PoliticalReview.test_stale_prepared_plan_rejects_without_any_effect) ... ok\ntest_target_port_resource_and_only_its_empty_fort_apply_real_SW (__main__.PoliticalReview.test_target_port_resource_and_only_its_empty_fort_apply_real_SW) ... ok\ntest_three_sequential_placements_are_paid_and_do_not_convert_fourth (__main__.PoliticalReview.test_three_sequential_placements_are_paid_and_do_not_convert_fourth) ... ok\ntest_unordered_inputs_are_rejected_without_reserving_a_card (__main__.PoliticalReview.test_unordered_inputs_are_rejected_without_reserving_a_card) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 1.446s\n\nOK\n",
+  "source_hashes": {
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "tests/simulation/test_political_action.py": "2339465f90ae5a2a73d003f3a9ff551566e09f4db03ce40ff48e242ea6c74766",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "evidence/simulation/political_action_review_assertions.py": "1782d03a6f76abd41b614ad4b2b6390b545980158105e5467fe07034342f0927"
+  },
+  "full_games": 0,
+  "physical_trials": 0
+}

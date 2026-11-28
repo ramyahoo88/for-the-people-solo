@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:38:55.535791+00:00",
+  "accepted_actual_play": "USA_002",
+  "checks_passed": 26,
+  "checks": [
+    "exact privatebeforematchesjournal",
+    "exact publicactorinputmatcheschoice",
+    "actorviewhasnootherhandorfutureRNG",
+    "cardwasactuallyheld",
+    "printedOCpaymentonly",
+    "allinfantryunchanged",
+    "generalsArmiescavalryandcapitalsunchanged",
+    "noextracarddraworremoval",
+    "one actual discardedOC",
+    "onlyownhandpaid",
+    "one normalroundandproperalternation",
+    "noresourceorblockadetrackchange",
+    "realoneOCtarget",
+    "liveobjectiveoneplaybeforethenachieved",
+    "actualfriendlyinfantryatcoastalfort",
+    "positiveactualLOCnotjustOOSimmunity",
+    "exactactualcontrolcapture",
+    "onlyfortPCboardfieldchanges",
+    "actualfortuneSWarithmetic",
+    "noavailablefortcounterchangedforprintedcoastalfort",
+    "associatedNOLAblockadeportclosedbyguardPC",
+    "actualsouthernMississippipressureopens",
+    "Doverstilldeniesitsrivers",
+    "ColumbusfortpreventsfullMississippiBonus",
+    "noWilsonsCreekeventeffect",
+    "noearlycompletegameclaim"
+  ],
+  "public_view_hash": "ed6285608f846f304b875d544d5961d666ce64f547709d7f93386b8c924ed8eb",
+  "details": {
+    "positive_supply": {
+      "status": "supplied",
+      "path": [
+        "Forts St. Philip/Jackson"
+      ],
+      "source": "Forts St. Philip/Jackson",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "coastal_sea_source",
+          "rule": "6.11/6.61/8.2",
+          "basis": "Sea-facing coastal fort;6.11/6.61/8.2 and published pp7-8 occupied-Pulaski LOC witness"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "evidence/pass13/operator_pilot/USA_002.json": "a44caf0d8aecf418cedc24be1582d0c4b8435dbaa884057b64669a0d573b40ca",
+    "evidence/pass13/operator_pilot/private_after_002.json": "91a584b038f647ea4fc89e5a37fc2273bbee3abd0bfbb12f6ec2f27f6fcab22d",
+    "evidence/pass13/operator_pilot/private_after_003.json": "7a49241d801517a56447c878319489f01646a77067de3f38a643dabd5013329c"
+  },
+  "limits": [
+    "Oneoperatorselectedpaidplay; wholeturn/scenarioincomplete",
+    "Privateauditonlyafterdecision; nohiddenhandorfuturedrawsuppliedtoactors"
+  ]
+}

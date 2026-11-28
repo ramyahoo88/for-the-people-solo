@@ -1,0 +1,95 @@
+{
+  "method": "Independent manual source comparison; no automatic route validation",
+  "cases": [
+    {
+      "id": "N01",
+      "position": "Ordinary Union move, otherwise legal port route",
+      "expected_accepted": "3SP + one general with3OC",
+      "expected_rejected": "4SP with3OC",
+      "source": "6.11\u20136.12"
+    },
+    {
+      "id": "N02",
+      "position": "Same Union ordinary naval force/payment",
+      "expected_accepted": "3OC or actual authorizing event",
+      "expected_rejected": "2OC without authorizing event",
+      "source": "6.11"
+    },
+    {
+      "id": "N03",
+      "position": "Confederate riverine route with Union naval control denied",
+      "expected_accepted": "1SP with1OC",
+      "expected_rejected": "2SP using same1OC",
+      "source": "6.51\u20136.52"
+    },
+    {
+      "id": "N04",
+      "position": "Confederate riverine route otherwise eligible",
+      "expected_accepted": "No Union SP/fort anywhere entered",
+      "expected_rejected": "Enter/pass a Union SP or fort",
+      "source": "6.52"
+    },
+    {
+      "id": "N05",
+      "position": "Fort Sumter Confederate PC remains despite a Union SP",
+      "expected_accepted": "Assault the fort directly",
+      "expected_rejected": "Ordinary bypass into Charleston from sea",
+      "source": "6.13/6.82"
+    },
+    {
+      "id": "N06",
+      "position": "Route passes a Confederate noncoastal fort then reaches otherwise legal landing",
+      "expected_accepted": "One gun-running procedure",
+      "expected_rejected": "Route requiring two gun-running procedures",
+      "source": "6.14/6.31"
+    },
+    {
+      "id": "N07",
+      "position": "Dover contains Confederate ironclad but no fort; Union land entry from Paducah",
+      "expected_accepted": "Crossing permitted by the ironclad rule",
+      "expected_rejected": "Treat ironclad as a fort blocking this crossing",
+      "source": "6.24/6.26B"
+    },
+    {
+      "id": "N08",
+      "position": "Special Grant riverine Army move, otherwise legal river ports/path",
+      "expected_accepted": "9SP and entire Campaign",
+      "expected_rejected": "10SP under riverine branch or another Campaign move",
+      "source": "6.15b/4.32"
+    },
+    {
+      "id": "N09",
+      "position": "Special McClellan Army move Washington to Fort Monroe, otherwise legal",
+      "expected_accepted": "Entire Campaign used",
+      "expected_rejected": "Retain an unused Campaign activation afterwards",
+      "source": "6.15a/4.32"
+    },
+    {
+      "id": "N10",
+      "position": "A Campaign activation is cancelled by eligible interrupt",
+      "expected_accepted": "Mark its Army/general/SPs unavailable",
+      "expected_rejected": "Reactivate the same pieces as unused",
+      "source": "4.31"
+    },
+    {
+      "id": "N11",
+      "position": "Union force lands unopposed in enemy port without a special immediate-PC effect",
+      "expected_accepted": "Movement ends; use real later PC timing",
+      "expected_rejected": "Add land movement or assume immediate occupation PC",
+      "source": "6.11/11.1"
+    },
+    {
+      "id": "N12",
+      "position": "Union naval control meets12.8 listed-space condition",
+      "expected_accepted": "Check one-time SW in Political Control Phase",
+      "expected_rejected": "Award a fresh Mississippi bonus every turn",
+      "source": "12.8"
+    }
+  ],
+  "case_count": 12,
+  "confirmed_main_procedure_rule_defects": 0,
+  "clarification_candidates": [
+    "Ironclad crossing wording",
+    "Conditional gun-running operation comparison"
+  ]
+}

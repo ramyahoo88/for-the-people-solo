@@ -1,0 +1,185 @@
+{
+  "status": "frozen_actual48_own_public_and_receipt_only",
+  "actual_index": 48,
+  "own_public_hash_before": "e40ee5d595b539fbcb1266ce1fa3fa1635ccdfabc464dadc9fe87af73da043cb",
+  "own_public_hash_after": "0c96a321ff0a3fbaf9c60ac1d6bd95748879ca7b4158e03478ee50f7d9f04cf9",
+  "checks": [
+    {
+      "name": "Exact frozen precheck view and both own-public canonical hashes",
+      "status": "confirmed"
+    },
+    {
+      "name": "Precheck input/source bindings unchanged at actual review",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual implemented receipt is one Richmond Army creation",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual Army marker, location, commander and strength match precheck",
+      "status": "confirmed"
+    },
+    {
+      "name": "Complete spatial diff is exactly Richmond Army reference; no movement or other physical changes",
+      "status": "confirmed"
+    },
+    {
+      "name": "Only actual new Army structure added with all legal existing subordinates and cavalry",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual11infantry+Stuart remain12SP with5unchanged generals and existing fort",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual CSA103plus\u219298minus and Union SW unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "One base2 political-precedence transaction plus actual3fortune; not2 per higher general",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual positive LOC receipt matches independent own-public precheck witness",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly one actual held76 available for normal payment",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly76 paid from own hand and normally discarded; no event removal/draw/opponent payment",
+      "status": "confirmed"
+    },
+    {
+      "name": "One CSA normal play, one Strategy-round increment, next side USA",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly the expected eight own-public fields changed",
+      "status": "confirmed"
+    },
+    {
+      "name": "All other own-public fields unchanged, including resources/control/history/phase/Dispatch",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual named1861 Strategy position remains nonterminal; no early13.2 adjudication",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_actual_checks_confirmed": 16,
+  "actual_army": {
+    "side": "CSA",
+    "space": "Richmond",
+    "commander": "Smith",
+    "subordinates": [
+      "Stuart",
+      "Van Dorn",
+      "Pemberton",
+      "Beauregard"
+    ],
+    "cavalry": [
+      "Stuart"
+    ],
+    "elite": 0
+  },
+  "actual_SP": {
+    "CSA_infantry": 11,
+    "CSA_cavalry_SP": 1,
+    "total": 12,
+    "generals": 5
+  },
+  "actual_SW": {
+    "USA": {
+      "value": 103,
+      "direction": "+"
+    },
+    "CSA": {
+      "value": 98,
+      "direction": "-"
+    },
+    "base_creation_cost": 2,
+    "fortune_cost": 3
+  },
+  "payment": {
+    "card": 76,
+    "use": "OC",
+    "own_hand_count_before": 5,
+    "own_hand_count_after": 4,
+    "normal_play_increment": 1,
+    "event_or_movement_performed": false
+  },
+  "unchanged_own_public_field_names": [
+    "schema",
+    "scenario",
+    "turn",
+    "phase",
+    "generals",
+    "cavalry",
+    "capitals",
+    "blockade",
+    "amphibious",
+    "emancipation",
+    "foreign_intervention",
+    "event_flags",
+    "own_special_eligibility",
+    "state_control",
+    "border_first_control",
+    "objectives",
+    "opponent_card_count",
+    "strategy_draw_count",
+    "strategy_removed",
+    "resolving_cards",
+    "general_pool_counts",
+    "blind_arrivals",
+    "available_forts",
+    "fort_return_track",
+    "army_return_track",
+    "cavalry_sp_return_track",
+    "destroyed_resources",
+    "mississippi_bonus_awarded",
+    "game_over",
+    "result",
+    "face_up_dispatch",
+    "dispatch_draw_count",
+    "dispatch_discards"
+  ],
+  "artifact_bindings": {
+    "evidence/pass23/public_CSA_before048.json": "6e5cf29eea6709abe83703271becab18ebfeb24b40a4cb0c993768d2e36011df",
+    "evidence/pass24/public_CSA_after048.json": "fc3fbd6b09be14a887534c84c5b7554e57a3042f2c0aae4c6e0b5e9cb201e9c0",
+    "evidence/pass24/CSA011_actual_receipt.json": "5d22b304e389d3bb7e68c7217fb8a2aeb2422f508a67e2a7a38d60d74df24237",
+    "evidence/pass24/CSA011_legal_precheck.json": "ea6a0225998e60ed7cc546820b53a332b93370cfecad48a639063b30723ce5eb",
+    "evidence/pass24/CSA011_legal_precheck.py": "cb785de37a07b2e7f53cdb9679394d2b64f5441c9fc613ce61056bad833491d6",
+    "evidence/pass13/operator_pilot/CSA_011.json": "5bacacda0c84908eeeac8dc016cc6f411c602ee064dbad9c367762e7facdb889"
+  },
+  "source_bindings": {
+    "evidence/pass23/public_CSA_before048.json": "6e5cf29eea6709abe83703271becab18ebfeb24b40a4cb0c993768d2e36011df",
+    "evidence/pass13/operator_pilot/CSA_011.json": "5bacacda0c84908eeeac8dc016cc6f411c602ee064dbad9c367762e7facdb889",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867"
+  },
+  "private_journal_opponent_hand_or_RNG_read": false,
+  "game_action_phase_or_test_execution": false,
+  "source_test_package_edits": false,
+  "material_defense_scope": "Actual Army organization improves ordinary legal command/subordinate contribution; no certain-defense/battle/win claim",
+  "evidence_limit": "Own-public and played-receipt audit; no private state/journal/RNG check is claimed",
+  "scenario_ending": "Not reached/adjudicated by this review"
+}

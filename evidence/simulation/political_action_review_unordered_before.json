@@ -1,0 +1,25 @@
+{
+  "scope": "Input-order reproduction only, not game simulation",
+  "source_sha256": "3a0ab07251a54384df2cd881f3c256397e508262f9792e54df0d7651488a1c2e",
+  "input_type": "set of same3names",
+  "observed": [
+    {
+      "PYTHONHASHSEED": "1",
+      "accepted_targets": [
+        "Somerset",
+        "Falmouth",
+        "Lexington, KY"
+      ]
+    },
+    {
+      "PYTHONHASHSEED": "2",
+      "accepted_targets": [
+        "Lexington, KY",
+        "Falmouth",
+        "Somerset"
+      ]
+    }
+  ],
+  "player_effect": "Set accepted despite ordered-sequence contract; distinct plan order can alter sequential LOC availability",
+  "full_games": 0
+}

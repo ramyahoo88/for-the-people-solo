@@ -1,0 +1,110 @@
+[
+  {
+    "public_view_hash": "045f0708325614bfff3e07807f3cca89a7e37b806438dbce79d0a570f6ce7198",
+    "ledger_hash": "571eab334e29f288496bdb47c1aaeae760f0faa17dec0ae25913da3ff2526a05",
+    "decision": {
+      "kind": "CORPS",
+      "activation_id": "CSA-99-01",
+      "origin": "Richmond",
+      "commander": "Van Dorn",
+      "infantry": 5,
+      "companions": [],
+      "cavalry": [
+        "Stuart"
+      ],
+      "steps": [
+        {
+          "action": "move",
+          "destination": "Hanover",
+          "edge_id": "east:0036",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Fredericksburg",
+          "edge_id": "east:0040",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Manassas",
+          "edge_id": "east:0110",
+          "mode": "road"
+        }
+      ]
+    },
+    "notes": [
+      "Fresh actual slot1 request has an empty used-component ledger, two Campaign slots available, and actual99 already reserved as the one paid event. This activation uses Van Dorn, five existing Richmond infantry and the indivisible Stuart brigade once; Stuart implicitly includes its general and is not also listed as a companion.",
+      "SECURE the Manassas gate for Richmond. Its two infantry plus five arriving infantry and Stuart equal eight total SP, so the public15-infantry Army cannot satisfy the ordinary at-least2:1 victory-and-continue condition there. Stop at Manassas immediately upon filling that concrete need. This does not guarantee the fort's survival or erase Pope's separate capital approach.",
+      "This is the legal six-total-SP field package, not a light package: Washington's public Army can reach the final gate next activation. Stuart is the sole optional Corps companion and provides the actual7.23 retreat benefit. Pemberton remains at Richmond with two infantry and the capital fort, satisfying stationary general support and the capital's soft infantry guard.",
+      "The selected three-link route is shorter than the four-rail-link route contemplated at initiative. Both intermediate spaces are friendly controlled, empty of Union SPs, supplied and not adjacent to an eligible public Union land interceptor. Manassas already contains CSA infantry, so an opposing interceptor cannot enter that enemy-occupied destination. No expected battle, pickup, drop or PC conversion is part of this activation.",
+      "The final road link means no all-rail movement bonus is claimed; three movement points fit the normal eight-space Corps allowance. Every edge ID is the actual static source-record index, with rail/rail/road modes. Resolve all real responses and stops before any further choice, then use a fresh slot2 own-public request and actual used ledger. No second activation is fixed here."
+    ]
+  },
+  {
+    "public_view_hash": "357ab1015099e8d723e981e82e4e5950ebade42bc0108aa5b8291468101178fd",
+    "ledger_hash": "0d640fad65c0be985376e1d91a3c73f4f9dcb1ab4925f878d3537f08f1ee1478",
+    "decision": {
+      "kind": "CORPS",
+      "activation_id": "CSA-99-02",
+      "origin": "Charleston, WV",
+      "commander": "Smith",
+      "infantry": 4,
+      "companions": [
+        "Beauregard"
+      ],
+      "cavalry": [],
+      "steps": [
+        {
+          "action": "move",
+          "destination": "Lewisburg",
+          "edge_id": "east:0103",
+          "mode": "road"
+        },
+        {
+          "action": "move",
+          "destination": "Wytheville",
+          "edge_id": "east:0104",
+          "mode": "road"
+        },
+        {
+          "action": "move",
+          "destination": "Lynchburg",
+          "edge_id": "east:0027",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Appomattox Court House",
+          "edge_id": "east:0030",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Burkeville",
+          "edge_id": "east:0031",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Amelia C.H.",
+          "edge_id": "east:0032",
+          "mode": "rail"
+        },
+        {
+          "action": "move",
+          "destination": "Richmond",
+          "edge_id": "east:0035",
+          "mode": "rail"
+        }
+      ]
+    },
+    "notes": [
+      "Fresh actual slot2 ledger records CSA-99-01 cancelled at Richmond. The Manassas transfer did not happen: Manassas still has two infantry, and Richmond still has seven infantry plus Stuart. Nevertheless Van Dorn, Stuart and the five selected Richmond infantry are marked used and cannot activate again in this Campaign.",
+      "Re-evaluate SECURE after that real cancellation: use the largest wholly unused supplied field Corps, Smith with Charleston WV's four infantry and Beauregard, to reinforce the capital directly. This finite support move raises Richmond from seven to eleven infantry plus its existing cavalry, without assuming that the Manassas gate was strengthened. Smith's public political rating six exceeds the existing regular generals there, providing a regular defense rating of one under the actual Corps command rule; no Army or cavalry combat bonus is invented.",
+      "The four-infantry field package is legal within the six-SP Corps cap. Beauregard is the sole additional general and must accompany the full departure to avoid leaving him without SPs or a fort. The source keeps its existing CSA PC; no new PC or free conversion is requested. Every moving component is absent from the actual used ledger, and no cancelled first-slot component is moved, picked up or counted again.",
+      "Seven existing friendly road/rail links fit the normal eight-space Corps allowance. The first two links are roads, so no all-rail bonus is claimed. The southern route through Lewisburg and Wytheville avoids the public northern approach/interception concerns; no eligible adjacent Union land interceptor can enter its empty intermediate steps. Richmond already contains CSA infantry and has a valid capital/resource LOC.",
+      "Stop on arrival in Richmond once the concrete four-infantry support transfer is complete. No battle, pickup, drop, naval move, extra card payment or third activation is planned. Resolve any actual response or compulsory stop without replaying the used first force; this is the last permitted Minor Campaign slot."
+    ]
+  }
+]

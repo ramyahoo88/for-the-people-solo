@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "methods": 21,
+  "failures": 0,
+  "errors": 0,
+  "source_hashes": {
+    "src/simulation/division_live.py": "e20e8eb1b5c96985fddd11eec66703c498135cad8761be9e38630ab455bd8d87",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "research/pass13_division_live_review.py": "3bfd421b938073115d37e1e616c2116a493c6ece5c5a363745be0e6f5a95c87b"
+  },
+  "seeds": {
+    "initial_world": 713,
+    "illustrative_interception_and_crt_dice": 2,
+    "illustrative_winning_crt_dice": 25
+  },
+  "observations": {
+    "actual_cincinnati_charleston": {
+      "endpoint": "Charleston, WV",
+      "movement_spent": 4,
+      "post_state_hash": "c0fd188ef14794f764d11f46aa163f00c067048a42ed3135cc408c93428a3526",
+      "paid_cards": [
+        64
+      ],
+      "infantry_totals": {
+        "USA": 19,
+        "CSA": 13
+      }
+    },
+    "rail_mp7_interception": {
+      "route": [
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Harpers Ferry"
+      ],
+      "paid_cards": [
+        64
+      ],
+      "movement_spent": 7,
+      "post_state_hash": "d150aedae77f759b2fdbcedec3ba2c32354f89f592d57a4692beb000153b7f15",
+      "scope": "Executed source interpretation: legal empty entry announcement still exposes mandatory5.81 interception; no independent designer ruling on5.92 interaction found"
+    },
+    "rail_mp6_interception": {
+      "route": [
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Baltimore",
+        "Frederick",
+        "Harpers Ferry"
+      ],
+      "paid_cards": [
+        64
+      ],
+      "movement_spent": 6,
+      "post_state_hash": "601710aeeb775d722d38df13192c7aff1e76207139efaba21de1a2e04df53231",
+      "scope": "Executed source interpretation: legal empty entry announcement still exposes mandatory5.81 interception; no independent designer ruling on5.92 interaction found"
+    }
+  },
+  "scope": "Independent constructed Division actions and actual service integration; no complete game, strength or physical-play result"
+}

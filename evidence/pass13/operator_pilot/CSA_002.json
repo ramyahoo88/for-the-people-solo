@@ -1,0 +1,42 @@
+{
+  "choice_number": 2,
+  "public_view_hash": "03dd412944a5e846e2585a5eadee3bc7ed62515406019bef0b7311befef66ca7",
+  "kind": "fort",
+  "side": "CSA",
+  "card_number": 61,
+  "use": "OC",
+  "purpose": "FORT",
+  "target": "New Orleans",
+  "payload": { "space": "New Orleans" },
+  "objective": "New Orleans",
+  "objective_achieved": true,
+  "policy_reason": {
+    "priority_checks": [
+      "The current view is a Confederate normal Strategy round, with three ordinary cards and two opposing cards remaining.",
+      "There is no held mandatory play, certain immediate victory/defeat, threatened friendly Army or active two-play objective. Richmond still has its infantry and fort; no earlier emergency presently requires another function.",
+      "Dispatch CSA-18 starts with SECURE, then FORT. SECURE has no current capital/Army/essential-connection emergency to repair.",
+      "FORT has a concrete useful legal placement at New Orleans. The Union now politically controls its associated coastal fort and has Fremont with one infantry there. Naval access to New Orleans is therefore actually open to the Union.",
+      "A fort at the garrisoned New Orleans port changes the current defense and reinforces a Mississippi river gate. It supplies the actual fort combat benefit and forces a later Union operation to respect the non-coastal fort and Running the Guns rules. This is a current public threat, not a speculative inland fort."
+    ],
+    "targets_considered": [
+      { "space": "New Orleans", "tier": 4, "reason": "Reachable Mississippi river gate with a legal public Union approach from the newly controlled coastal fort; West is the Dispatch's first theatre." }
+    ],
+    "payment": "A Confederate fort costs 3 OC. Held #61 is the only 3-OC card in [16,98,61], so it is the lowest actual affordable payment. It is an enemy event and does not fire when spent as OC. Neither 2-OC card can perform this function; no critical held Confederate response is sacrificed.",
+    "force_and_safety": "Place one available fort counter. New Orleans already has one CSA infantry and a friendly land LOC. No SP or general moves, no garrison is stripped, no attack or interception is initiated, and no PC conversion or extra activation is included.",
+    "objective_clock": "The selected objective is the fort placement at New Orleans. That counter placement completes the objective deterministically; clear it after successful resolution. This does not certify that the port is safe against all future attacks."
+  },
+  "source_checks": {
+    "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json, hash 03dd412944a5e846e2585a5eadee3bc7ed62515406019bef0b7311befef66ca7. Current side CSA; own hand [16,98,61]; opposing count 2; no active objective.",
+    "New_Orleans": "CSA home-controlled, one CSA infantry, no Union infantry, no fort counter. Forts St. Philip/Jackson now has USA PC and Fremont with one Union infantry. Three Confederate fort counters are available.",
+    "supply": ["New Orleans", "Springfield, LA", "Holmsville", "Jackson, MS"],
+    "supply_check": "The listed road/rail connections appear in data/simulation/map_west.json. All listed spaces remain CSA controlled and free of Union SPs; Jackson, MS is an unspent resource supply source.",
+    "rules": [
+      "2024 6.86: Confederate fort construction uses a 3 OC, requires a supplied friendly-controlled space without a fort or enemy SPs, and available counter capacity.",
+      "2024 6.82: USA political control of the associated coastal fort permits Union naval movement into its port.",
+      "2024 6.87: a garrisoned fort gives the actual land defense DRM; forts also give the Amphibious DRM.",
+      "2024 6.14/6.3: movement past a Confederate non-coastal fort uses the actual Running the Guns procedure."
+    ],
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3-6, especially FORT and actual OC thrift; docs/FORCE_PROCEDURE.md preserves actual legal placement and resources.",
+    "card_identity": "data/module_cards.json: #61 Ship Island / Key West is an ordinary USA-side event with 3 OC; #16 and #98 each have 2 OC. Their enemy events do not resolve on a Confederate OC play."
+  }
+}

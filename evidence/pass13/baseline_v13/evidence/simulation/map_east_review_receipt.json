@@ -1,0 +1,48 @@
+{
+  "scope": "Independent visual2014-map transcription audit of all84easternnodes/144existingrecords plus two source-confirmed additions,146finalrecords; version-pinned postfix checks only on rerun",
+  "reviewed_source_map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+  "baseline_sha256": "144d99f9593bed56bba5ca63e3cdb346339e6da001a4914c86c8fdcbb8045acc",
+  "reviewed_final_sha256": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+  "reviewed_nodes": 84,
+  "reviewed_existing_edge_records": 144,
+  "confirmed_missing_roads_corrected": 2,
+  "final_edge_records": 146,
+  "reviewed_modes": {
+    "rail": 82,
+    "road": 58,
+    "coastal": 3,
+    "river": 3
+  },
+  "checks": {
+    "exact_final_reviewed_hash": true,
+    "all84_nodes_preserved_exactly": true,
+    "all144_preexisting_records_preserved_exactly": true,
+    "only_two_source_confirmed_roads_added": true,
+    "Pittsburgh--Uniontown:real_ordinary_road": true,
+    "Goldsboro--Fayetteville, NC:real_ordinary_road": true,
+    "wilderness_five_real_roads_retained": true,
+    "richmond_drewys_road_tightly_reconfirmed": true,
+    "BO_preserves_actual_restricted_permissions": true,
+    "danville_greensboro_road_and_dated_rail": true,
+    "all_three_endpoint_bar_records_match_source": true,
+    "actual20_ports_match_visible_symbols": true,
+    "actual_three_resource_values_match_source": true,
+    "actual_five_union_state_capitals_match_source": true,
+    "four_north_exit_rails_match_source": true,
+    "four_printed_state_control_tables_match_source": true,
+    "three_coastal_relations_not_land_edges": true,
+    "full_fidelity_blockers_remain": true
+  },
+  "passed": 18,
+  "failed": 0,
+  "commercial_source_reopened_by_check_script": false,
+  "full_games": 0,
+  "physical_trials": 0,
+  "full_legal_map_certified": false,
+  "remaining_limits": [
+    "Full2024physicalartparity unverified",
+    "Navalpressure/oceanconnections/actualcrossingpermissions not implemented by this audit",
+    "Independentvisual audit is finitehuman source inspection, not a formalproof of every connectionabsence",
+    "No fullgame or strength claim"
+  ]
+}

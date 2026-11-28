@@ -1,0 +1,26 @@
+{
+  "scope": "Targeted independent documentary postfix review; no repeated full flow/grid or game",
+  "finding": "U11-01",
+  "verdict": "fixed",
+  "checks": {
+    "actual_pdf_explicit_land_shortcut": true,
+    "actual_pdf_real_amphibious_crt_and_casualties": true,
+    "old_unqualified_shortcut_removed": true,
+    "constructed_land_overrun_example_retained": true,
+    "battle_aid_low_sp_amphibious_capture_zero_retained": true,
+    "battle_aid_land_entry_shortcut_retained": true
+  },
+  "passed": 6,
+  "hashes": {
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "output/For_the_People_Bot_Rules.pdf": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+    "output/For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "output/For_the_People_Print_and_Play.pdf": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498"
+  },
+  "review_correction": "First checker looked for Markdown source wording in custom-built Battle Aid PDF; actual PDF phrasing differs but preserves the same land-only meaning. Checker corrected after fresh page2 read; no production bug.",
+  "limits": [
+    "Text/procedure review; changed-page rendered layout belongs to separate worker",
+    "No new die roll or campaign result",
+    "Original baseline receipt preserved with prechange hashes"
+  ]
+}

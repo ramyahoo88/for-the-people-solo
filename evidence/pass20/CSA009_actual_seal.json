@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-11-25T19:24:34.718508+00:00",
+  "status": "FROZEN_ACTUAL32_REVIEW",
+  "bounded_checks": 68,
+  "same_card_clone_replays": 1,
+  "new_games": 0,
+  "actual_posthash": "03d5d2debf625387650baf791d16ab70d3f179e90c2f05dac8129273b53068e2",
+  "policy_correction_preexecution": true,
+  "live_phase_files_read": false,
+  "sha256": {
+    "research/pass20_CSA009_actual_review.md": "99f2b8d68221bba123baca2fe31c5a692b3137b7c097242b3e4efe0ff5544663",
+    "evidence/pass20/CSA009_actual_check.py": "da252c75c117c6017249b1bd26bfa1c684a85de753844b5e424d7e555dc97d12",
+    "evidence/pass20/CSA009_actual_review.json": "9e7b3af3ecf6fee1c65a50d99bf99a981221e2ec2d513c48de669dbddb088701"
+  }
+}

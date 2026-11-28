@@ -1,0 +1,28 @@
+{
+  "reviewed_utc": "2026-11-25T11:55:03.346753+00:00",
+  "rendered_rule_page": 32,
+  "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+  "observed_priority_classes": [
+    "friendly withLOC",
+    "neutral withLOC",
+    "friendly withoutLOC",
+    "neutral withoutLOC",
+    "enemycontrolled withLOC",
+    "enemycontrolled withoutLOC"
+  ],
+  "victorious_chooser_tiers": [
+    5,
+    6
+  ],
+  "freshly_displayed_counters": {
+    "J. Johnston": {
+      "political": 8,
+      "sha256": "9cef63726c06c9e936d53061676a77c42293ce8c39cbf7d0cb01edf98d4a3c16"
+    },
+    "Bragg": {
+      "political": 8,
+      "sha256": "ee8e95f718556a38309e01e45cb6c5fb0b20929ebe9c80f8ffbdf95fcdcbd640"
+    }
+  },
+  "commercial_images_included": false
+}

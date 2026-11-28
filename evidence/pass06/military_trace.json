@@ -1,0 +1,245 @@
+{
+  "scope": "One selected Union activation with a legal human Confederate interception, battle and forced stop; not a turn/game",
+  "candidate_count": 4,
+  "distinct_effects": [
+    "Nashville occupation",
+    "blockade increase"
+  ],
+  "selected": {
+    "id": "attack-with-15",
+    "purpose": "ATTACK",
+    "card_number": 15,
+    "use": "OC",
+    "target": "Nashville TN",
+    "theatre": "CENTER",
+    "legal": true,
+    "minimum_ops": 1,
+    "tier": 4,
+    "urgency": 5,
+    "plays_to_benefit": 1,
+    "known_sw_benefit": 0,
+    "infantry_exposed": 6,
+    "meaningful": true,
+    "favorable_pairs": 18,
+    "prospect_outcome": "capture_and_survive",
+    "requires_battle": true,
+    "attack_is_forced": false,
+    "leaves_immediate_defeat": false,
+    "future_victory_certain": false,
+    "event_legal": false,
+    "event_usefulness": 0,
+    "preserve_for_objective": false,
+    "campaign_moves": [],
+    "naval_activations": 0,
+    "special_army_naval": false,
+    "ops_wasted": 0,
+    "payment_group": "same-Grant-Sherman-Thomas-elite-6SP-Nashville"
+  },
+  "selection_trace": {
+    "accepted": [
+      "attack-with-15",
+      "attack-with-68",
+      "attack-with-12",
+      "blockade-68"
+    ],
+    "rejected": {},
+    "unavoidable_exposure_fallback": false,
+    "deferred_for_critical_response": [],
+    "scope": "Ranking externally checked legal candidates; not full game simulation"
+  },
+  "public_context": {
+    "side": "USA",
+    "own_hand": [
+      15,
+      12,
+      68
+    ],
+    "mandatory_event_ids": [],
+    "special_event_eligible": [],
+    "strategy_round": 1,
+    "cards_left": 3,
+    "opponent_cards_left": 2,
+    "objective": null,
+    "objective_plays_remaining": 0,
+    "critical_response_ids": []
+  },
+  "conditional_forecast": {
+    "model_version": "0.1.0",
+    "scope": "Conditional one-battle CRT prospects with immediate SP/occupation exceptions; not a legal-action generator or full battle/game engine. All survivors are before retreat and leader-casualty effects.",
+    "inputs": {
+      "attacker_sp": 6,
+      "defender_sp": 4,
+      "attacker_drm": 9,
+      "defender_drm": 4,
+      "resource_or_capital": true,
+      "defender_fort": false,
+      "defender_general": true,
+      "naval": false,
+      "attacker_force": "army",
+      "land_fort_mutual_elimination_profile": "fort_survives"
+    },
+    "battle_size": "medium",
+    "die_pairs": 36,
+    "battle_win_pairs": 18,
+    "capture_pairs": 18,
+    "attacker_alive_pairs": 36,
+    "defender_alive_pairs": 36,
+    "attacker_continuation_pairs": 0,
+    "mutual_rescue_pairs": 0,
+    "general_casualty_window_pairs": 36,
+    "battle_win_fraction": "1/2",
+    "capture_fraction": "1/2",
+    "mean_attacker_sp_loss_before_retreat": "13/6",
+    "mean_defender_sp_loss_before_retreat": "3",
+    "omissions": [
+      "legality of the attack, participating force, route or final DRMs",
+      "interception, retreat before battle and event-card effects before rolls",
+      "retreat destination, extra retreat losses and surrender",
+      "general casualties, including a killed Army commander stopping movement",
+      "elite-unit removal, cavalry/general identity and Army organizational effects",
+      "Strategic Will, PC placement, Emancipation qualification and campaign timing",
+      "remaining movement allowance and other permissions to continue movement",
+      "events changing resolution beyond the supplied final DRMs"
+    ],
+    "interpretation": {
+      "land_fort_mutual_elimination": "Default fort_survives profile extends the surviving zero-SP fort principle from glossary/6.81 and the explicit amphibious cases in 18 to land battles. This is a documented inference, not a designer ruling. The alternate mutual_rescue profile permits sensitivity checks. Naval fort cases follow the explicit section18 result in both profiles."
+    }
+  },
+  "fixed_dice": {
+    "interception": 1,
+    "attacker_battle": 1,
+    "defender_battle": 1,
+    "attacker_general_casualty": 4,
+    "defender_general_casualty": 4
+  },
+  "response_choice": "Human Confederate chooses this legal ordinary interception; no claim it is optimal or a generated CSA policy choice",
+  "battle_outcome": {
+    "attacker_die": 1,
+    "defender_die": 1,
+    "attacker_modified": 10,
+    "defender_modified": 5,
+    "raw_crt_against_attacker": 1,
+    "raw_crt_against_defender": 3,
+    "asterisk_printed": true,
+    "asterisk_effective": false,
+    "battle_winner": "attacker",
+    "attacker_sp_before_retreat": 5,
+    "defender_sp_before_retreat": 1,
+    "occupation": "attacker",
+    "may_continue_before_other_checks": false,
+    "mutual_elimination_rescue": false,
+    "possible_general_casualty_window": true
+  },
+  "final": {
+    "union_infantry": {
+      "Nashville TN": 5,
+      "Dover TN": 1
+    },
+    "confederate_infantry": {
+      "Murfreesboro TN": 1,
+      "Chattanooga TN": 1
+    },
+    "union_generals": {
+      "Nashville TN": [
+        "Grant",
+        "Sherman",
+        "Thomas"
+      ]
+    },
+    "confederate_generals": {
+      "Murfreesboro TN": [
+        "J. Johnston"
+      ]
+    },
+    "pc": {
+      "Nashville TN": "CSA",
+      "Clarksville TN": "USA",
+      "Dover TN": "USA",
+      "Murfreesboro TN": "CSA",
+      "Franklin TN": "USA",
+      "Bowling Green KY": "USA"
+    },
+    "sw": {
+      "USA": [
+        100,
+        "+"
+      ],
+      "CSA": [
+        100,
+        "-"
+      ]
+    },
+    "union_hand": [
+      12,
+      68
+    ],
+    "spent_cards": [
+      {
+        "number": 15,
+        "use": "OC",
+        "disposition": "discard"
+      }
+    ],
+    "opponent_cards_spent": 0,
+    "interception_attempts_used": 1,
+    "movement_points_spent": 1,
+    "nominal_movement_allowance_remaining": 5,
+    "activation_ended_by_battle_rule": true,
+    "resource_destroyed": false,
+    "army_conversion_performed": false,
+    "retreat_extra_losses": 0,
+    "general_casualty_rolls": 2,
+    "union_elite_markers": 1,
+    "blockade": 0
+  },
+  "checks_passed": 30,
+  "checks": [
+    "actual commander and subordinate contributions",
+    "actual Grant ordinary OC cost",
+    "valid Army command and density",
+    "whole intercepting Corps within cap",
+    "actual medium battle",
+    "known interception incorporated in voluntary prospect",
+    "actual press Dispatch gate",
+    "alternative blockade event has actual useful legal track room",
+    "actual policy chooses a useful held action",
+    "cheapest actual payment is enemy event without firing",
+    "one actual card consumed no replacement",
+    "opponent hand identities unavailable",
+    "ordinary interception succeeds at actual defensive rating",
+    "ordinary attempt is whole force not voluntary package",
+    "CRT modified rolls match exact manual inputs",
+    "actual CRT losses",
+    "Union wins and occupies despite resource protection",
+    "survivors before retreat",
+    "actual general casualty window recognized",
+    "neither low nor high ratio exempts these supplied forces",
+    "Union casualty roll avoids one-to-three loss",
+    "Confederate casualty roll avoids one-only loss",
+    "Army commander protected by actual subordinates",
+    "elite survives because actual Union loss is below two",
+    "prebattle ratio fails 2to1 continuation",
+    "defender has legal supplied friendly retreat by supplied position",
+    "retreat does not detach or strand its general",
+    "total SP conservation including separate supply forts",
+    "no resource SW before actual PC conversion",
+    "cannot spend leftover nominal allowance after forced stop"
+  ],
+  "source_hashes": {
+    "scripts/pass06_military_trace.py": "74882d582ad838ca70d7e543a8bc9e0a0425b13e748f2b03b899501cadf1c0f5",
+    "evidence/pass06/military_plan.json": "0f2b91773807c126d7e24ee1b8b90346aab07ba419fa2376a4d89e0d447012d3",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2"
+  },
+  "limits": [
+    "Complete activation, not turn/campaign",
+    "Map routes, full LOC and unique priority1 retreat stipulated and independently manually checked",
+    "Only one inspected fixed dice branch; not random performance sample",
+    "Two required leader casualty rolls manually resolved under7.7 from fixeddice; not general casualty engine",
+    "No human hand identities or future draws used by policy",
+    "No physical playtest or browser test"
+  ]
+}

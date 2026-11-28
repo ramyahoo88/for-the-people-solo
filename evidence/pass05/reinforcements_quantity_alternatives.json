@@ -1,0 +1,80 @@
+{
+  "scope": "Two quantity alternatives in one externally source-grounded original Spring1864 Campaign phase position; not a complete phase/action generator or strategic-strength test",
+  "before": {
+    "Washington DC": 2,
+    "Fort Monroe VA": 10,
+    "Cincinnati OH": 0,
+    "Cairo IL": 0
+  },
+  "normal_arrivals": {
+    "Washington DC": 8,
+    "Cincinnati OH": 6,
+    "Cairo IL": 4
+  },
+  "after_arrivals": {
+    "Washington DC": 10,
+    "Fort Monroe VA": 10,
+    "Cincinnati OH": 6,
+    "Cairo IL": 4
+  },
+  "active_objective": "Prepare FortMonroe Army for a future legal Richmond operation",
+  "alternatives": [
+    {
+      "moved_infantry": 1,
+      "strategic_capacity_used": 1,
+      "strategic_capacity_left": 14,
+      "board_after": {
+        "Washington DC": 9,
+        "Fort Monroe VA": 11,
+        "Cincinnati OH": 6,
+        "Cairo IL": 4
+      },
+      "ordinary_future_attrition_if_unchanged": {
+        "Washington DC": 2,
+        "Fort Monroe VA": 2,
+        "Cincinnati OH": 1,
+        "Cairo IL": 1
+      },
+      "total_future_attrition_if_unchanged": 6,
+      "supports_same_active_objective": true,
+      "external_permissions": [
+        "Union Campaign turn10 complete ReinforcementPhase, normal18SP, no Union state-capital reduction",
+        "DC and FortMonroe friendly controlled in-supply Union ports with unobstructed Union sea access",
+        "Existing supplied Butler Army at FortMonroe; no general/cavalry strategic movement",
+        "Both transfers are infantry only and satisfy Army15SP cap; no newcard action"
+      ]
+    },
+    {
+      "moved_infantry": 5,
+      "strategic_capacity_used": 5,
+      "strategic_capacity_left": 10,
+      "board_after": {
+        "Washington DC": 5,
+        "Fort Monroe VA": 15,
+        "Cincinnati OH": 6,
+        "Cairo IL": 4
+      },
+      "ordinary_future_attrition_if_unchanged": {
+        "Washington DC": 1,
+        "Fort Monroe VA": 2,
+        "Cincinnati OH": 1,
+        "Cairo IL": 1
+      },
+      "total_future_attrition_if_unchanged": 5,
+      "supports_same_active_objective": true,
+      "external_permissions": [
+        "Union Campaign turn10 complete ReinforcementPhase, normal18SP, no Union state-capital reduction",
+        "DC and FortMonroe friendly controlled in-supply Union ports with unobstructed Union sea access",
+        "Existing supplied Butler Army at FortMonroe; no general/cavalry strategic movement",
+        "Both transfers are infantry only and satisfy Army15SP cap; no newcard action"
+      ]
+    }
+  ],
+  "observed_policy_gap": "DESIGN_SPECIFICATION8 ranks destination priorities but does not specify amount/source/stop; both alternatives support the same active objective. No deterministic quantity selection exists in the current text.",
+  "source_hashes": {
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "scripts/pass05_reinforcements_probe.py": "29e97807c0df7faec142087ffd38f30afbc10306de1bea22b62c15b9ea0f394c",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e"
+  },
+  "full_campaigns": 0
+}

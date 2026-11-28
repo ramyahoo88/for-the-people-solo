@@ -1,0 +1,2387 @@
+{
+  "ClearedOncePerStackMove": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "ClearedOncePerStackMove",
+    "wrap": "false"
+  },
+  "SizeOfStackMove": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "SizeOfStackMove",
+    "wrap": "false"
+  },
+  "State_Names": {
+    "description": "",
+    "initialValue": "Illinois Indiana Ohio Pennsylvania New Jersey Delaware Maryland DC Missouri Kentucky West Virginia Arkansas Texas Louisiana Tennessee Mississippi Alabama Florida Georgia North Carolina South Carolina Virginia",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "State_Names",
+    "wrap": "false"
+  },
+  "ReorgPref": {
+    "description": "",
+    "initialValue": "-1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "ReorgPref",
+    "wrap": "false"
+  },
+  "Reorg": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Reorg",
+    "wrap": "true"
+  },
+  "ReorgLoc": {
+    "description": "",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ReorgLoc",
+    "wrap": "false"
+  },
+  "ReorgArmy": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgArmy",
+    "wrap": "false"
+  },
+  "ReorgCSAArmy": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgCSAArmy",
+    "wrap": "false"
+  },
+  "ReorgUSAArmy": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgUSAArmy",
+    "wrap": "false"
+  },
+  "ReorgSP": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgSP",
+    "wrap": "false"
+  },
+  "ReorgGen": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgGen",
+    "wrap": "false"
+  },
+  "ReorgOther": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgOther",
+    "wrap": "false"
+  },
+  "ReorgTotalSP": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "ReorgTotalSP",
+    "wrap": "false"
+  },
+  "ReorgRank": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "10",
+    "min": "0",
+    "name": "ReorgRank",
+    "wrap": "false"
+  },
+  "ReorgCSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgCSA",
+    "wrap": "false"
+  },
+  "ReorgUSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgUSA",
+    "wrap": "false"
+  },
+  "ReorgBOTH": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgBOTH",
+    "wrap": "false"
+  },
+  "ReorgMode": {
+    "description": "<= 0: No Reorg, 1: only non-military units need to splay, 2: multiple military categories present but only one side, 3: \"battle mode\" - both players' forces present in space.",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ReorgMode",
+    "wrap": "false"
+  },
+  "GlobalTrails": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "GlobalTrails",
+    "wrap": "false"
+  },
+  "DeletingPC": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "DeletingPC",
+    "wrap": "false"
+  },
+  "Turn": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "13",
+    "min": "1",
+    "name": "Turn",
+    "wrap": "true"
+  },
+  "Emancipation": {
+    "description": "When E.P. is played, this = 1",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "Emancipation",
+    "wrap": "false"
+  },
+  "ForeignIntervention": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "ForeignIntervention",
+    "wrap": "true"
+  },
+  "Acts": {
+    "description": "If Acts is on then = 1",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "Acts",
+    "wrap": "false"
+  },
+  "ActiveArmy": {
+    "description": "Army for current global operation",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ActiveArmy",
+    "wrap": "false"
+  },
+  "ActiveSpace": {
+    "description": "",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ActiveSpace",
+    "wrap": "false"
+  },
+  "ActiveSide": {
+    "description": "",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ActiveSide",
+    "wrap": "false"
+  },
+  "ActiveList": {
+    "description": "",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ActiveList",
+    "wrap": "false"
+  },
+  "ActiveAmount": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "30",
+    "min": "-30",
+    "name": "ActiveAmount",
+    "wrap": "false"
+  },
+  "ActiveOriginal": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "30",
+    "min": "-30",
+    "name": "ActiveOriginal",
+    "wrap": "false"
+  },
+  "ActiveCav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "ActiveCav",
+    "wrap": "false"
+  },
+  "ActiveZone": {
+    "description": "",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ActiveZone",
+    "wrap": "false"
+  },
+  "ActiveNotMe": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ActiveNotMe",
+    "wrap": "false"
+  },
+  "AotP_Strength": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AotP_Strength",
+    "wrap": "false"
+  },
+  "AotT_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AotT_Strength",
+    "wrap": "false"
+  },
+  "AotC_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AotC_Strength",
+    "wrap": "false"
+  },
+  "AotM_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AotM_Strength",
+    "wrap": "false"
+  },
+  "ANV_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "ANV_Strength",
+    "wrap": "false"
+  },
+  "AoT_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AoT_Strength",
+    "wrap": "false"
+  },
+  "AoM_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AoM_Strength",
+    "wrap": "false"
+  },
+  "AoW_Strength": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "AoW_Strength",
+    "wrap": "false"
+  },
+  "AotP_Loc": {
+    "description": "",
+    "initialValue": "Washington, DC",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotP_Loc",
+    "wrap": "false"
+  },
+  "AotT_Loc": {
+    "description": "",
+    "initialValue": "Army of the Tennessee: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotT_Loc",
+    "wrap": "false"
+  },
+  "AotC_Loc": {
+    "description": "",
+    "initialValue": "Army of the Cumberland: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotC_Loc",
+    "wrap": "false"
+  },
+  "AotM_Loc": {
+    "description": "",
+    "initialValue": "Army of the Missouri: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotM_Loc",
+    "wrap": "false"
+  },
+  "ANV_Loc": {
+    "description": "",
+    "initialValue": "Army of Northern Virginia: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ANV_Loc",
+    "wrap": "false"
+  },
+  "AoT_Loc": {
+    "description": "",
+    "initialValue": "Army of Tennessee: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoT_Loc",
+    "wrap": "false"
+  },
+  "AoM_Loc": {
+    "description": "",
+    "initialValue": "Army of Mississippi: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoM_Loc",
+    "wrap": "false"
+  },
+  "AoW_Loc": {
+    "description": "",
+    "initialValue": "Army of the West: Commanding General",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoW_Loc",
+    "wrap": "false"
+  },
+  "AotP_Zone": {
+    "description": "",
+    "initialValue": "DC",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotP_Zone",
+    "wrap": "false"
+  },
+  "AotT_Zone": {
+    "description": "",
+    "initialValue": "Union Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotT_Zone",
+    "wrap": "false"
+  },
+  "AotC_Zone": {
+    "description": "",
+    "initialValue": "Union Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotC_Zone",
+    "wrap": "false"
+  },
+  "AotM_Zone": {
+    "description": "",
+    "initialValue": "Union Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotM_Zone",
+    "wrap": "false"
+  },
+  "ANV_Zone": {
+    "description": "",
+    "initialValue": "Confederate Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ANV_Zone",
+    "wrap": "false"
+  },
+  "AoT_Zone": {
+    "description": "",
+    "initialValue": "Confederate Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoT_Zone",
+    "wrap": "false"
+  },
+  "AoM_Zone": {
+    "description": "",
+    "initialValue": "Confederate Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoM_Zone",
+    "wrap": "false"
+  },
+  "AoW_Zone": {
+    "description": "",
+    "initialValue": "Confederate Army Strength Track",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoW_Zone",
+    "wrap": "false"
+  },
+  "AotP_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AotP_Strategy",
+    "wrap": "false"
+  },
+  "AotT_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AotT_Strategy",
+    "wrap": "false"
+  },
+  "AotC_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AotC_Strategy",
+    "wrap": "false"
+  },
+  "AotM_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AotM_Strategy",
+    "wrap": "false"
+  },
+  "ANV_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "ANV_Strategy",
+    "wrap": "false"
+  },
+  "AoT_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AoT_Strategy",
+    "wrap": "false"
+  },
+  "AoM_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AoM_Strategy",
+    "wrap": "false"
+  },
+  "AoW_Strategy": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "3",
+    "min": "0",
+    "name": "AoW_Strategy",
+    "wrap": "false"
+  },
+  "AotP_Cmdr": {
+    "description": "",
+    "initialValue": "McDowell",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotP_Cmdr",
+    "wrap": "false"
+  },
+  "AotT_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotT_Cmdr",
+    "wrap": "false"
+  },
+  "AotC_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotC_Cmdr",
+    "wrap": "false"
+  },
+  "AotM_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotM_Cmdr",
+    "wrap": "false"
+  },
+  "ANV_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ANV_Cmdr",
+    "wrap": "false"
+  },
+  "AoT_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoT_Cmdr",
+    "wrap": "false"
+  },
+  "AoM_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoM_Cmdr",
+    "wrap": "false"
+  },
+  "AoW_Cmdr": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoW_Cmdr",
+    "wrap": "false"
+  },
+  "Momentum_CSA": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "1",
+    "name": "Momentum_CSA",
+    "wrap": "true"
+  },
+  "Momentum_USA": {
+    "description": "",
+    "initialValue": "2",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "1",
+    "name": "Momentum_USA",
+    "wrap": "true"
+  },
+  "Strategic_Will_CSA": {
+    "description": "",
+    "initialValue": "100",
+    "isNumeric": "true",
+    "max": "200",
+    "min": "0",
+    "name": "Strategic_Will_CSA",
+    "wrap": "false"
+  },
+  "Strategic_Will_CSA_1": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "9",
+    "min": "0",
+    "name": "Strategic_Will_CSA_1",
+    "wrap": "false"
+  },
+  "Strategic_Will_CSA_10": {
+    "description": "",
+    "initialValue": "100",
+    "isNumeric": "true",
+    "max": "200",
+    "min": "0",
+    "name": "Strategic_Will_CSA_10",
+    "wrap": "false"
+  },
+  "Strategic_Will_USA": {
+    "description": "",
+    "initialValue": "100",
+    "isNumeric": "true",
+    "max": "200",
+    "min": "0",
+    "name": "Strategic_Will_USA",
+    "wrap": "false"
+  },
+  "Strategic_Will_USA_1": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "9",
+    "min": "0",
+    "name": "Strategic_Will_USA_1",
+    "wrap": "false"
+  },
+  "Strategic_Will_USA_10": {
+    "description": "",
+    "initialValue": "100",
+    "isNumeric": "true",
+    "max": "200",
+    "min": "0",
+    "name": "Strategic_Will_USA_10",
+    "wrap": "false"
+  },
+  "Blockade": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "5",
+    "min": "0",
+    "name": "Blockade",
+    "wrap": "false"
+  },
+  "Amphibious": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "5",
+    "min": "0",
+    "name": "Amphibious",
+    "wrap": "false"
+  },
+  "Randomizer_X": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "8000",
+    "min": "0",
+    "name": "Randomizer_X",
+    "wrap": "false"
+  },
+  "Randomizer_Y": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "8000",
+    "min": "0",
+    "name": "Randomizer_Y",
+    "wrap": "false"
+  },
+  "Randomizer_Num": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "Randomizer_Num",
+    "wrap": "false"
+  },
+  "Randomizer_Name": {
+    "description": "",
+    "initialValue": "None",
+    "isNumeric": "false",
+    "max": "1000",
+    "min": "0",
+    "name": "Randomizer_Name",
+    "wrap": "false"
+  },
+  "Army of the Potomac": {
+    "description": "",
+    "initialValue": "AotP",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of the Potomac",
+    "wrap": "false"
+  },
+  "Army of the Tennessee": {
+    "description": "",
+    "initialValue": "AotT",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of the Tennessee",
+    "wrap": "false"
+  },
+  "Army of the Cumberland": {
+    "description": "",
+    "initialValue": "AotC",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of the Cumberland",
+    "wrap": "false"
+  },
+  "Army of the Missouri": {
+    "description": "",
+    "initialValue": "AotM",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of the Missouri",
+    "wrap": "false"
+  },
+  "Army of Northern Virginia": {
+    "description": "",
+    "initialValue": "ANV",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of Northern Virginia",
+    "wrap": "false"
+  },
+  "Army of Tennessee": {
+    "description": "",
+    "initialValue": "AoT",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of Tennessee",
+    "wrap": "false"
+  },
+  "Army of Mississippi": {
+    "description": "",
+    "initialValue": "AoM",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of Mississippi",
+    "wrap": "false"
+  },
+  "Army of the West": {
+    "description": "",
+    "initialValue": "AoW",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Army of the West",
+    "wrap": "false"
+  },
+  "AotP": {
+    "description": "",
+    "initialValue": "Army of the Potomac",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotP",
+    "wrap": "false"
+  },
+  "AotT": {
+    "description": "",
+    "initialValue": "Army of the Tennessee",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotT",
+    "wrap": "false"
+  },
+  "AotC": {
+    "description": "",
+    "initialValue": "Army of the Cumberland",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotC",
+    "wrap": "false"
+  },
+  "AotM": {
+    "description": "",
+    "initialValue": "Army of the Missouri",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AotM",
+    "wrap": "false"
+  },
+  "ANV": {
+    "description": "",
+    "initialValue": "Army of Northern Virginia",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "ANV",
+    "wrap": "false"
+  },
+  "AoT": {
+    "description": "",
+    "initialValue": "Army of Tennessee",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoT",
+    "wrap": "false"
+  },
+  "AoM": {
+    "description": "",
+    "initialValue": "Army of Mississippi",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoM",
+    "wrap": "false"
+  },
+  "AoW": {
+    "description": "",
+    "initialValue": "Army of the West",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "AoW",
+    "wrap": "false"
+  },
+  "AotP_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AotP_Cav",
+    "wrap": "false"
+  },
+  "AotT_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AotT_Cav",
+    "wrap": "false"
+  },
+  "AotC_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AotC_Cav",
+    "wrap": "false"
+  },
+  "AotM_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AotM_Cav",
+    "wrap": "false"
+  },
+  "ANV_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "ANV_Cav",
+    "wrap": "false"
+  },
+  "AoT_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AoT_Cav",
+    "wrap": "false"
+  },
+  "AoM_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AoM_Cav",
+    "wrap": "false"
+  },
+  "AoW_Cav": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "AoW_Cav",
+    "wrap": "false"
+  },
+  "CavArmy": {
+    "description": "",
+    "initialValue": "none",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "CavArmy",
+    "wrap": "false"
+  },
+  "CavAdjust": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "-2",
+    "name": "CavAdjust",
+    "wrap": "false"
+  },
+  "OptionalCavGenerals": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "OptionalCavGenerals",
+    "wrap": "false"
+  },
+  "OptionalGeneralCapabilities": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "OptionalGeneralCapabilities",
+    "wrap": "false"
+  },
+  "OptionalOperationsQueue": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "OptionalOperationsQueue",
+    "wrap": "false"
+  },
+  "OptionalRailroadLogistics": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "OptionalRailroadLogistics",
+    "wrap": "false"
+  },
+  "WillSemaphore": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "WillSemaphore",
+    "wrap": "false"
+  },
+  "Alabama_SW": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Alabama_SW",
+    "wrap": "false"
+  },
+  "Arkansas_SW": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Arkansas_SW",
+    "wrap": "false"
+  },
+  "Florida_SW": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Florida_SW",
+    "wrap": "false"
+  },
+  "Georgia_SW": {
+    "description": "",
+    "initialValue": "15",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Georgia_SW",
+    "wrap": "false"
+  },
+  "Kentucky_SW": {
+    "description": "",
+    "initialValue": "10",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Kentucky_SW",
+    "wrap": "false"
+  },
+  "Louisiana_SW": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Louisiana_SW",
+    "wrap": "false"
+  },
+  "Mississippi_SW": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi_SW",
+    "wrap": "false"
+  },
+  "Missouri_SW": {
+    "description": "",
+    "initialValue": "10",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Missouri_SW",
+    "wrap": "false"
+  },
+  "North Carolina_SW": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "North Carolina_SW",
+    "wrap": "false"
+  },
+  "South Carolina_SW": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "South Carolina_SW",
+    "wrap": "false"
+  },
+  "Tennessee_SW": {
+    "description": "",
+    "initialValue": "10",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Tennessee_SW",
+    "wrap": "false"
+  },
+  "Texas_SW": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Texas_SW",
+    "wrap": "false"
+  },
+  "Virginia_SW": {
+    "description": "",
+    "initialValue": "15",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Virginia_SW",
+    "wrap": "false"
+  },
+  "West Virginia_SW": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "West Virginia_SW",
+    "wrap": "false"
+  },
+  "Alabama_Control": {
+    "description": "",
+    "initialValue": "9",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Alabama_Control",
+    "wrap": "false"
+  },
+  "Arkansas_Control": {
+    "description": "",
+    "initialValue": "6",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Arkansas_Control",
+    "wrap": "false"
+  },
+  "Florida_Control": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Florida_Control",
+    "wrap": "false"
+  },
+  "Georgia_Control": {
+    "description": "",
+    "initialValue": "12",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Georgia_Control",
+    "wrap": "false"
+  },
+  "Kentucky_Control": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Kentucky_Control",
+    "wrap": "false"
+  },
+  "Louisiana_Control": {
+    "description": "",
+    "initialValue": "6",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Louisiana_Control",
+    "wrap": "false"
+  },
+  "Mississippi_Control": {
+    "description": "",
+    "initialValue": "10",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi_Control",
+    "wrap": "false"
+  },
+  "Missouri_Control": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Missouri_Control",
+    "wrap": "false"
+  },
+  "North Carolina_Control": {
+    "description": "",
+    "initialValue": "10",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "North Carolina_Control",
+    "wrap": "false"
+  },
+  "South Carolina_Control": {
+    "description": "",
+    "initialValue": "9",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "South Carolina_Control",
+    "wrap": "false"
+  },
+  "Tennessee_Control": {
+    "description": "",
+    "initialValue": "13",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Tennessee_Control",
+    "wrap": "false"
+  },
+  "Texas_Control": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Texas_Control",
+    "wrap": "false"
+  },
+  "Virginia_Control": {
+    "description": "",
+    "initialValue": "14",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Virginia_Control",
+    "wrap": "false"
+  },
+  "West Virginia_Control": {
+    "description": "",
+    "initialValue": "4",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "West Virginia_Control",
+    "wrap": "false"
+  },
+  "Alabama_Total": {
+    "description": "",
+    "initialValue": "15",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Alabama_Total",
+    "wrap": "false"
+  },
+  "Arkansas_Total": {
+    "description": "",
+    "initialValue": "9",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Arkansas_Total",
+    "wrap": "false"
+  },
+  "Florida_Total": {
+    "description": "",
+    "initialValue": "12",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Florida_Total",
+    "wrap": "false"
+  },
+  "Georgia_Total": {
+    "description": "",
+    "initialValue": "26",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Georgia_Total",
+    "wrap": "false"
+  },
+  "Kentucky_Total": {
+    "description": "",
+    "initialValue": "9",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Kentucky_Total",
+    "wrap": "false"
+  },
+  "Louisiana_Total": {
+    "description": "",
+    "initialValue": "9",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Louisiana_Total",
+    "wrap": "false"
+  },
+  "Mississippi_Total": {
+    "description": "",
+    "initialValue": "17",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi_Total",
+    "wrap": "false"
+  },
+  "Missouri_Total": {
+    "description": "",
+    "initialValue": "10",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Missouri_Total",
+    "wrap": "false"
+  },
+  "North Carolina_Total": {
+    "description": "",
+    "initialValue": "17",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "North Carolina_Total",
+    "wrap": "false"
+  },
+  "South Carolina_Total": {
+    "description": "",
+    "initialValue": "12",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "South Carolina_Total",
+    "wrap": "false"
+  },
+  "Tennessee_Total": {
+    "description": "",
+    "initialValue": "23",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Tennessee_Total",
+    "wrap": "false"
+  },
+  "Texas_Total": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Texas_Total",
+    "wrap": "false"
+  },
+  "Virginia_Total": {
+    "description": "",
+    "initialValue": "29",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Virginia_Total",
+    "wrap": "false"
+  },
+  "West Virginia_Total": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "West Virginia_Total",
+    "wrap": "false"
+  },
+  "Alabama_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Alabama_USA",
+    "wrap": "false"
+  },
+  "Arkansas_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Arkansas_USA",
+    "wrap": "false"
+  },
+  "Florida_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Florida_USA",
+    "wrap": "false"
+  },
+  "Georgia_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Georgia_USA",
+    "wrap": "false"
+  },
+  "Kentucky_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Kentucky_USA",
+    "wrap": "false"
+  },
+  "Louisiana_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Louisiana_USA",
+    "wrap": "false"
+  },
+  "Mississippi_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi_USA",
+    "wrap": "false"
+  },
+  "Missouri_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Missouri_USA",
+    "wrap": "false"
+  },
+  "North Carolina_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "North Carolina_USA",
+    "wrap": "false"
+  },
+  "South Carolina_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "South Carolina_USA",
+    "wrap": "false"
+  },
+  "Tennessee_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Tennessee_USA",
+    "wrap": "false"
+  },
+  "Texas_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Texas_USA",
+    "wrap": "false"
+  },
+  "Virginia_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Virginia_USA",
+    "wrap": "false"
+  },
+  "West Virginia_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "West Virginia_USA",
+    "wrap": "false"
+  },
+  "Illinois_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Illinois_USA",
+    "wrap": "false"
+  },
+  "Indiana_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Indiana_USA",
+    "wrap": "false"
+  },
+  "Ohio_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Ohio_USA",
+    "wrap": "false"
+  },
+  "Pennsylvania_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Pennsylvania_USA",
+    "wrap": "false"
+  },
+  "Maryland_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Maryland_USA",
+    "wrap": "false"
+  },
+  "Delaware_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Delaware_USA",
+    "wrap": "false"
+  },
+  "New Jersey_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "New Jersey_USA",
+    "wrap": "false"
+  },
+  "Alabama_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Alabama_CSA",
+    "wrap": "false"
+  },
+  "Arkansas_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Arkansas_CSA",
+    "wrap": "false"
+  },
+  "Florida_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Florida_CSA",
+    "wrap": "false"
+  },
+  "Georgia_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Georgia_CSA",
+    "wrap": "false"
+  },
+  "Kentucky_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Kentucky_CSA",
+    "wrap": "false"
+  },
+  "Louisiana_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Louisiana_CSA",
+    "wrap": "false"
+  },
+  "Mississippi_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi_CSA",
+    "wrap": "false"
+  },
+  "Missouri_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Missouri_CSA",
+    "wrap": "false"
+  },
+  "North Carolina_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "North Carolina_CSA",
+    "wrap": "false"
+  },
+  "South Carolina_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "South Carolina_CSA",
+    "wrap": "false"
+  },
+  "Tennessee_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Tennessee_CSA",
+    "wrap": "false"
+  },
+  "Texas_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Texas_CSA",
+    "wrap": "false"
+  },
+  "Virginia_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Virginia_CSA",
+    "wrap": "false"
+  },
+  "West Virginia_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "West Virginia_CSA",
+    "wrap": "false"
+  },
+  "Illinois_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Illinois_CSA",
+    "wrap": "false"
+  },
+  "Indiana_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Indiana_CSA",
+    "wrap": "false"
+  },
+  "Ohio_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Ohio_CSA",
+    "wrap": "false"
+  },
+  "Pennsylvania_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Pennsylvania_CSA",
+    "wrap": "false"
+  },
+  "Maryland_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Maryland_CSA",
+    "wrap": "false"
+  },
+  "Delaware_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Delaware_CSA",
+    "wrap": "false"
+  },
+  "New Jersey_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "New Jersey_CSA",
+    "wrap": "false"
+  },
+  "Alabama_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Alabama_Who",
+    "wrap": "false"
+  },
+  "Arkansas_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Arkansas_Who",
+    "wrap": "false"
+  },
+  "Florida_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Florida_Who",
+    "wrap": "false"
+  },
+  "Georgia_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Georgia_Who",
+    "wrap": "false"
+  },
+  "Kentucky_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Kentucky_Who",
+    "wrap": "false"
+  },
+  "Louisiana_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Louisiana_Who",
+    "wrap": "false"
+  },
+  "Mississippi_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi_Who",
+    "wrap": "false"
+  },
+  "Missouri_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Missouri_Who",
+    "wrap": "false"
+  },
+  "North Carolina_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "North Carolina_Who",
+    "wrap": "false"
+  },
+  "South Carolina_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "South Carolina_Who",
+    "wrap": "false"
+  },
+  "Tennessee_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Tennessee_Who",
+    "wrap": "false"
+  },
+  "Texas_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Texas_Who",
+    "wrap": "false"
+  },
+  "Virginia_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Virginia_Who",
+    "wrap": "false"
+  },
+  "West Virginia_Who": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "West Virginia_Who",
+    "wrap": "false"
+  },
+  "Resource_Annapolis": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Annapolis",
+    "wrap": "false"
+  },
+  "Resource_Philadelphia": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Philadelphia",
+    "wrap": "false"
+  },
+  "Resource_Harrisburg": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Harrisburg",
+    "wrap": "false"
+  },
+  "Resource_Dover": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Dover",
+    "wrap": "false"
+  },
+  "Resource_Indianapolis": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Indianapolis",
+    "wrap": "false"
+  },
+  "Resource_Columbus": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Columbus",
+    "wrap": "false"
+  },
+  "Resource_Springfield": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Springfield",
+    "wrap": "false"
+  },
+  "Resource_Trenton": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "Resource_Trenton",
+    "wrap": "false"
+  },
+  "Resource List": {
+    "description": "",
+    "initialValue": "Annapolis Philadelphia Harrisburg Dover, DE Indianapolis Columbus, OH Springfield, IL Trenton",
+    "isNumeric": "false",
+    "max": "100",
+    "min": "0",
+    "name": "Resource List",
+    "wrap": "false"
+  },
+  "Site Selma": {
+    "description": "",
+    "initialValue": "2",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Selma",
+    "wrap": "false"
+  },
+  "Site Little Rock": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Little Rock",
+    "wrap": "false"
+  },
+  "Site Atlanta": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Atlanta",
+    "wrap": "false"
+  },
+  "Site Macon": {
+    "description": "",
+    "initialValue": "2",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Macon",
+    "wrap": "false"
+  },
+  "Site Columbus, GA": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Columbus, GA",
+    "wrap": "false"
+  },
+  "Site Augusta": {
+    "description": "",
+    "initialValue": "4",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Augusta",
+    "wrap": "false"
+  },
+  "Site Jackson, MS": {
+    "description": "",
+    "initialValue": "4",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Jackson, MS",
+    "wrap": "false"
+  },
+  "Site Fayetteville, NC": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Fayetteville, NC",
+    "wrap": "false"
+  },
+  "Site Charleston, SC": {
+    "description": "",
+    "initialValue": "3",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Charleston, SC",
+    "wrap": "false"
+  },
+  "Site Memphis": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Memphis",
+    "wrap": "false"
+  },
+  "Site Nashville": {
+    "description": "",
+    "initialValue": "5",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Nashville",
+    "wrap": "false"
+  },
+  "Site Marshall": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Marshall",
+    "wrap": "false"
+  },
+  "Site Richmond": {
+    "description": "",
+    "initialValue": "12",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "Site Richmond",
+    "wrap": "false"
+  },
+  "Site List": {
+    "description": "",
+    "initialValue": "Selma Atlanta Macon Columbus, GA Augusta Jackson, MS Fayetteville, NC Charleston, SC Memphis Nashville Marshall Richmond Little Rock",
+    "isNumeric": "false",
+    "max": "100",
+    "min": "0",
+    "name": "Site List",
+    "wrap": "false"
+  },
+  "Confederate States": {
+    "description": "",
+    "initialValue": "Alabama Arkansas Florida Georgia Louisiana Mississippi North Carolina South Carolina Tennessee Texas Virginia",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Confederate States",
+    "wrap": "false"
+  },
+  "Union States": {
+    "description": "",
+    "initialValue": "Illinois Indiana Ohio Pennsylvania Maryland Delaware New Jersey",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Union States",
+    "wrap": "false"
+  },
+  "Border States": {
+    "description": "",
+    "initialValue": "Missouri Kentucky West Virginia",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Border States",
+    "wrap": "false"
+  },
+  "State Control List": {
+    "description": "",
+    "initialValue": "Alabama Arkansas Florida Georgia Louisiana Mississippi North Carolina South Carolina Tennessee Texas Virginia Missouri Kentucky West Virginia",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "State Control List",
+    "wrap": "false"
+  },
+  "Turn Name": {
+    "description": "",
+    "initialValue": "Spring 1861",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Turn Name",
+    "wrap": "false"
+  },
+  "Destination": {
+    "description": "",
+    "initialValue": "Brunswick",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Destination",
+    "wrap": "false"
+  },
+  "CountUnits": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "CountUnits",
+    "wrap": "false"
+  },
+  "PlaceString": {
+    "description": "",
+    "initialValue": "",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "PlaceString",
+    "wrap": "false"
+  },
+  "HighRank": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "10",
+    "min": "0",
+    "name": "HighRank",
+    "wrap": "false"
+  },
+  "Blockade Runner List": {
+    "description": "",
+    "initialValue": "Sabine City New Orleans Mobile Pensacola Columbus, GA Cedar Key St. Augustine Jacksonville, FL Fernandina Savannah Charleston, SC Wilmington, NC Morehead City Norfolk",
+    "isNumeric": "false",
+    "max": "100",
+    "min": "0",
+    "name": "Blockade Runner List",
+    "wrap": "false"
+  },
+  "ClandestinePort": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "ClandestinePort",
+    "wrap": "true"
+  },
+  "Mississippi List": {
+    "description": "",
+    "initialValue": "Forts St. Philip/Jackson New Orleans Baton Rouge Port Hudson Grand Gulf Vicksburg Memphis New Madrid Pittsburg Landing Tuscumbia Decatur, AL Columbus, KY Dover, TN Nashville Clarksville, TN St. Louis Parkersburg Wheeling Cincinnati Alton Cairo",
+    "isNumeric": "false",
+    "max": "100",
+    "min": "0",
+    "name": "Mississippi List",
+    "wrap": "false"
+  },
+  "MississippiControl": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "-1",
+    "name": "MississippiControl",
+    "wrap": "false"
+  },
+  "ConfederateRail": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "-1",
+    "name": "ConfederateRail",
+    "wrap": "false"
+  },
+  "Missouri List": {
+    "description": "",
+    "initialValue": "St. Joseph/Lexington, MO/Kansas City/Jefferson City/St. Louis/Ironton/Rolla/Springfield, MO/Greenville, MO/New Madrid",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Missouri List",
+    "wrap": "false"
+  },
+  "Kentucky List": {
+    "description": "",
+    "initialValue": "Columbus, KY/Paducah/Bowling Green/Lebanon/Louisville/Frankfort/Lexington, KY/Falmouth/Somerset",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "Kentucky List",
+    "wrap": "false"
+  },
+  "West Virginia List": {
+    "description": "",
+    "initialValue": "Wheeling/Grafton/Franklin, WV/Parkersburg/Weston/Lewisburg/Charleston, WV",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "West Virginia List",
+    "wrap": "false"
+  },
+  "SavedPref": {
+    "description": "",
+    "initialValue": "2",
+    "isNumeric": "true",
+    "max": "2",
+    "min": "0",
+    "name": "SavedPref",
+    "wrap": "false"
+  },
+  "ACTSPref": {
+    "description": "",
+    "initialValue": "1",
+    "isNumeric": "true",
+    "max": "1",
+    "min": "0",
+    "name": "ACTSPref",
+    "wrap": "false"
+  },
+  "DrawCount_USA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "100",
+    "min": "0",
+    "name": "DrawCount_USA",
+    "wrap": "false"
+  },
+  "DrawCount_CSA": {
+    "description": "",
+    "initialValue": "0",
+    "isNumeric": "true",
+    "max": "1000",
+    "min": "0",
+    "name": "DrawCount_CSA",
+    "wrap": "false"
+  },
+  "ChooChoo_USA": {
+    "description": "",
+    "initialValue": "15",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "ChooChoo_USA",
+    "wrap": "false"
+  },
+  "ChooChoo_CSA": {
+    "description": "",
+    "initialValue": "7",
+    "isNumeric": "true",
+    "max": "15",
+    "min": "0",
+    "name": "ChooChoo_CSA",
+    "wrap": "false"
+  },
+  "TurnTracker.defaultFontSize": {
+    "description": "",
+    "initialValue": "18",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "TurnTracker.defaultFontSize",
+    "wrap": "false"
+  },
+  "TurnTracker.defaultFontBold": {
+    "description": "",
+    "initialValue": "true",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "TurnTracker.defaultFontBold",
+    "wrap": "false"
+  },
+  "TurnTracker.defaultDocked": {
+    "description": "",
+    "initialValue": "true",
+    "isNumeric": "false",
+    "max": "null",
+    "min": "null",
+    "name": "TurnTracker.defaultDocked",
+    "wrap": "false"
+  }
+}

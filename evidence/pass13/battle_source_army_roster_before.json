@@ -1,0 +1,11 @@
+{
+  "source_sha256": "34e4918ac60906faea1396de629edefc79f0560c6e39d04e5282a33b884b3d4c",
+  "independent_reporter": "naval_engine",
+  "confirmed_by_battle_author": true,
+  "position": "Union ArmyofPotomac at Washington5inf plus Pleasonton; McDowell commands, Burnside second, Sherman detachable; actualemptyCSAFortFisher",
+  "operation": "Sherman Corps2inf amphibious battle to Fort Fisher; seeded dice1/6; both actual supply facts specified",
+  "observed": "ValueError: Army subordinate must be present and distinct from its commander",
+  "atomic_rollback_confirmed": true,
+  "cause": "battle._relocate moved Sherman but did not refresh the origin Army's subordinate list",
+  "expected": "Sherman and survivinginfantry at Fisher; actualsourceArmy retains McDowell, Burnside, Pleasonton and threeinfantry, without stale Sherman subordinate link"
+}

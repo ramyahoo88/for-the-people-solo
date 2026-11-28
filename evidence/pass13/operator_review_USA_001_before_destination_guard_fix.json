@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:04:05.450990+00:00",
+  "accepted_actual_play": "USA_001",
+  "checks_passed": 29,
+  "checks": [
+    "public input recovered at exact original actor hash",
+    "snapshot has no seed/future RNG/opposing hand identities",
+    "actual own hand and public opponent count",
+    "real Dispatch NAVAL purpose first",
+    "selected real event and actor",
+    "selected actual formation and legal event cap",
+    "source general carried instead of left unsupported",
+    "actual displayed water route allowed",
+    "exactly one actual noncoastal fort requires guns",
+    "actual source has positive LOC",
+    "Porter guns success is five raw faces",
+    "conditional emptyfort capture and surviving force all36",
+    "rejected Memphis corrected no2to1bonus has5of36",
+    "rejected LittleRock corrected has5of36",
+    "one actual successful guns roll",
+    "real recorded inputs are conditional4and0",
+    "actual recorded battle dice and CRT independently recompute",
+    "exact actual casualty no waived automaticwin",
+    "no generalcasualty roll at modified8and4",
+    "surviving endpoint and actual general",
+    "departure exact source emptied",
+    "wholecountry infantry loss only actual casualty",
+    "political control unchanged by occupation",
+    "Washington Army untouched",
+    "SW and naval tracks unchanged",
+    "one actual card consumed with no replacement",
+    "one normalplay then opposing round",
+    "inclusive objective remains only one normalplay",
+    "no fullgame flag"
+  ],
+  "public_view_hash": "ff4dbf8182f2a341188d3c419d751f7ea3ec13937eb6d1de2ecd97a857bf5d72",
+  "actual_outcome": {
+    "guns": "4+2 succeeds",
+    "battle_dice": [
+      4,
+      4
+    ],
+    "union_infantry": 18,
+    "confederate_infantry": 13,
+    "destination_infantry": 1,
+    "sw": {
+      "USA": {
+        "value": 100,
+        "direction": "-"
+      },
+      "CSA": {
+        "value": 100,
+        "direction": "+"
+      }
+    },
+    "completed_games": 0
+  },
+  "policy_review_limit": "Original rejectedcounterfactualratio and Memphis theatrelabel required explanationcorrections. Selected action legal; fulltargetshortlistoptimality/normalpolicyselection remains manuallyaudited, not autonomous candidateenumeration.",
+  "source_hashes": {
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/simulation/naval.py": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "evidence/pass13/operator_pilot/USA_001.json": "0ddf7bc3a7c8b70fe3e3e88200338e7aca5aaa032497fd4ce9d1b950a401d478",
+    "evidence/pass13/operator_pilot/USA_001_before_ratio_correction.json": "14a343aaf2cb7e716c9d8332de08c0e63e589db31f1d0c4a7d61cf7b31ac7423",
+    "evidence/pass13/operator_pilot/private_after_001.json": "f432a698f8b292eef03948dcb18d453c40402af7643ed0dffeccabaddc7d0ade"
+  },
+  "limits": [
+    "Oneoperator-selectedplay,not a fullturn/scenario/game",
+    "Actual private replay data used only afterdecision for accounting; no opposinghand/futuredie input supplied toactors",
+    "Original policyview reconstructed exactly by its hash; full privateprestate/RNGnotreconstructed"
+  ]
+}

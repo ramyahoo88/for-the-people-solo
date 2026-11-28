@@ -1,0 +1,5294 @@
+{
+  "scope": "Policy-generated completeSpring1861turn under declared restricted candidate provider; notfulllegalactioncoverage/campaign/strengthtest",
+  "seed": 32001,
+  "initial_public_board": {
+    "infantry": {
+      "USA": {
+        "Washington DC": 5,
+        "Springfield IL": 1,
+        "Cairo IL": 1,
+        "Indianapolis IN": 1,
+        "Frederick MD": 1,
+        "St Louis MO": 2,
+        "Cincinnati OH": 1,
+        "Columbus OH": 1,
+        "Pittsburgh PA": 2,
+        "Philadelphia PA": 1,
+        "Harpers Ferry VA": 2,
+        "Fort Monroe VA": 1
+      },
+      "CSA": {
+        "Fayetteville AR": 1,
+        "Little Rock AR": 1,
+        "Mobile AL": 1,
+        "Columbus KY": 1,
+        "Fort Sumter SC": 1,
+        "Dover TN": 1,
+        "Memphis TN": 1,
+        "Nashville TN": 1,
+        "Winchester VA": 1,
+        "Manassas VA": 3,
+        "Richmond VA": 1
+      }
+    },
+    "pc": {
+      "St Louis MO": "USA",
+      "Harpers Ferry VA": "USA",
+      "Fort Monroe VA": "USA",
+      "Fort Pickens FL": "USA",
+      "Columbus KY": "CSA",
+      "New Madrid MO": "CSA"
+    },
+    "SW": {
+      "USA": {
+        "value": 100,
+        "direction": "-"
+      },
+      "CSA": {
+        "value": 100,
+        "direction": "+"
+      }
+    },
+    "blockade": 0,
+    "state_control": {},
+    "phase": "Spring1861"
+  },
+  "initial_private_hands_for_reproduction": {
+    "USA": [
+      29,
+      43,
+      44,
+      68
+    ],
+    "CSA": [
+      12,
+      42,
+      50,
+      91
+    ]
+  },
+  "decisions": [
+    {
+      "side": "USA",
+      "normal_round": 1,
+      "dispatch": "USA-03",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          29,
+          43,
+          44,
+          68
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 4,
+        "opponent_cards_left": 4,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "29:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:EC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "EC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:EC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "EC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:OC:MANEUVER:West Virginia",
+          "purpose": "MANEUVER",
+          "card_number": 29,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 29,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "43:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 43,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "43:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 43,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "43:EC:SUPPORT:Missouri",
+          "purpose": "SUPPORT",
+          "card_number": 43,
+          "use": "EC",
+          "target": "Missouri",
+          "theatre": "WEST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "43:OC:MANEUVER:West Virginia",
+          "purpose": "MANEUVER",
+          "card_number": 43,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "43:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 43,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 44,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 44,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:EC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 44,
+          "use": "EC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:OC:MANEUVER:West Virginia",
+          "purpose": "MANEUVER",
+          "card_number": 44,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 44,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:EC:NAVAL:Blockade",
+          "purpose": "NAVAL",
+          "card_number": 68,
+          "use": "EC",
+          "target": "Blockade",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 4,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:MANEUVER:West Virginia",
+          "purpose": "MANEUVER",
+          "card_number": 68,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 68,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "29:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "29:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "29:EC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "29:EC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "29:OC:MANEUVER:West Virginia": {
+          "kind": "division",
+          "from": "Columbus OH",
+          "to": "Wheeling WV",
+          "number": 1,
+          "route_authority": "2024p7 published Division subroute; no complete graph oracle"
+        },
+        "29:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "43:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV"
+          ]
+        },
+        "43:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY"
+          ]
+        },
+        "43:EC:SUPPORT:Missouri": {
+          "kind": "reinforce",
+          "space": "Kansas City MO",
+          "number": 1
+        },
+        "43:OC:MANEUVER:West Virginia": {
+          "kind": "division",
+          "from": "Columbus OH",
+          "to": "Wheeling WV",
+          "number": 1,
+          "route_authority": "2024p7 published Division subroute; no complete graph oracle"
+        },
+        "43:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "44:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "44:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "44:EC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV",
+            "Grafton WV"
+          ]
+        },
+        "44:OC:MANEUVER:West Virginia": {
+          "kind": "division",
+          "from": "Columbus OH",
+          "to": "Wheeling WV",
+          "number": 1,
+          "route_authority": "2024p7 published Division subroute; no complete graph oracle"
+        },
+        "44:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "68:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "68:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "68:EC:NAVAL:Blockade": {
+          "kind": "blockade",
+          "number": 1
+        },
+        "68:OC:MANEUVER:West Virginia": {
+          "kind": "division",
+          "from": "Columbus OH",
+          "to": "Wheeling WV",
+          "number": 1,
+          "route_authority": "2024p7 published Division subroute; no complete graph oracle"
+        },
+        "68:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "43:OC:MANEUVER:West Virginia",
+        "purpose": "MANEUVER",
+        "card_number": 43,
+        "use": "OC",
+        "target": "West Virginia",
+        "theatre": "EAST",
+        "legal": true,
+        "minimum_ops": 1,
+        "tier": 6,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 0,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": false,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "43:OC:MANEUVER:West Virginia",
+          "29:OC:MANEUVER:West Virginia",
+          "44:OC:MANEUVER:West Virginia",
+          "68:OC:MANEUVER:West Virginia",
+          "43:EC:SUPPORT:Missouri",
+          "29:EC:POLITICS:West Virginia",
+          "44:EC:POLITICS:West Virginia",
+          "43:OC:POLITICS:West Virginia",
+          "29:OC:POLITICS:West Virginia",
+          "44:OC:POLITICS:West Virginia",
+          "68:OC:POLITICS:West Virginia",
+          "29:EC:POLITICS:Kentucky",
+          "43:OC:POLITICS:Kentucky",
+          "29:OC:POLITICS:Kentucky",
+          "44:OC:POLITICS:Kentucky",
+          "68:OC:POLITICS:Kentucky",
+          "68:EC:NAVAL:Blockade",
+          "29:DISCARD:EVENT:",
+          "43:DISCARD:EVENT:",
+          "44:DISCARD:EVENT:",
+          "68:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "division",
+        "from": "Columbus OH",
+        "to": "Wheeling WV",
+        "number": 1,
+        "route_authority": "2024p7 published Division subroute; no complete graph oracle"
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 1,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [
+          29,
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          50,
+          91
+        ]
+      },
+      "next_objective": [
+        "West Virginia",
+        1
+      ],
+      "useful_candidates": 17
+    },
+    {
+      "side": "CSA",
+      "normal_round": 1,
+      "dispatch": "CSA-16",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          12,
+          42,
+          50,
+          91
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 4,
+        "opponent_cards_left": 3,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "12:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 12,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 3,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 12,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 3,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:EC:EVENT:Strategic Will",
+          "purpose": "EVENT",
+          "card_number": 12,
+          "use": "EC",
+          "target": "Strategic Will",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 3,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 12,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 42,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "50:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 50,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "50:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 50,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "50:EC:EVENT:Strategic Will",
+          "purpose": "EVENT",
+          "card_number": 50,
+          "use": "EC",
+          "target": "Strategic Will",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 1,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "50:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 50,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 91,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 91,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:EC:EVENT:Strategic Will",
+          "purpose": "EVENT",
+          "card_number": 91,
+          "use": "EC",
+          "target": "Strategic Will",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 1,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 91,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "12:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Weston WV",
+            "Parkersburg WV",
+            "Lewisburg WV"
+          ]
+        },
+        "12:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Somerset KY",
+            "Louisville KY",
+            "Lexington KY"
+          ]
+        },
+        "12:EC:EVENT:Strategic Will": {
+          "kind": "sw",
+          "side": "USA",
+          "delta": -3
+        },
+        "12:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "42:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Weston WV",
+            "Parkersburg WV"
+          ]
+        },
+        "42:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Somerset KY",
+            "Louisville KY"
+          ]
+        },
+        "42:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "50:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Weston WV"
+          ]
+        },
+        "50:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Somerset KY"
+          ]
+        },
+        "50:EC:EVENT:Strategic Will": {
+          "kind": "sw",
+          "side": "USA",
+          "delta": -1
+        },
+        "50:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "91:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Weston WV",
+            "Parkersburg WV"
+          ]
+        },
+        "91:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Somerset KY",
+            "Louisville KY"
+          ]
+        },
+        "91:EC:EVENT:Strategic Will": {
+          "kind": "sw",
+          "side": "CSA",
+          "delta": 1
+        },
+        "91:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "50:OC:POLITICS:Kentucky",
+        "purpose": "POLITICS",
+        "card_number": 50,
+        "use": "OC",
+        "target": "Kentucky",
+        "theatre": "CENTER",
+        "legal": true,
+        "minimum_ops": 1,
+        "tier": 6,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 0,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": false,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "50:OC:POLITICS:Kentucky",
+          "91:OC:POLITICS:Kentucky",
+          "42:OC:POLITICS:Kentucky",
+          "12:OC:POLITICS:Kentucky",
+          "50:OC:POLITICS:West Virginia",
+          "91:OC:POLITICS:West Virginia",
+          "42:OC:POLITICS:West Virginia",
+          "12:OC:POLITICS:West Virginia",
+          "12:EC:EVENT:Strategic Will",
+          "91:EC:EVENT:Strategic Will",
+          "50:EC:EVENT:Strategic Will",
+          "91:DISCARD:EVENT:",
+          "50:DISCARD:EVENT:",
+          "42:DISCARD:EVENT:",
+          "12:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "pc",
+        "spaces": [
+          "Somerset KY"
+        ]
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [
+          29,
+          44,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          91
+        ]
+      },
+      "next_objective": [
+        "Kentucky",
+        1
+      ],
+      "useful_candidates": 11
+    },
+    {
+      "side": "USA",
+      "normal_round": 2,
+      "dispatch": "USA-11",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          29,
+          44,
+          68
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 3,
+        "objective": "West Virginia",
+        "objective_plays_remaining": 1,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "29:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:EC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "EC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:EC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "EC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 29,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 44,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 44,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:EC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 44,
+          "use": "EC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "44:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 44,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:EC:NAVAL:Blockade",
+          "purpose": "NAVAL",
+          "card_number": 68,
+          "use": "EC",
+          "target": "Blockade",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 4,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 68,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "29:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Wheeling WV",
+            "Weston WV"
+          ]
+        },
+        "29:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Louisville KY",
+            "Lexington KY"
+          ]
+        },
+        "29:EC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Wheeling WV",
+            "Weston WV"
+          ]
+        },
+        "29:EC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Somerset KY",
+            "Louisville KY"
+          ]
+        },
+        "29:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "44:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Wheeling WV",
+            "Weston WV"
+          ]
+        },
+        "44:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Louisville KY",
+            "Lexington KY"
+          ]
+        },
+        "44:EC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Wheeling WV",
+            "Weston WV",
+            "Parkersburg WV"
+          ]
+        },
+        "44:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "68:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Wheeling WV",
+            "Weston WV"
+          ]
+        },
+        "68:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Louisville KY",
+            "Lexington KY"
+          ]
+        },
+        "68:EC:NAVAL:Blockade": {
+          "kind": "blockade",
+          "number": 1
+        },
+        "68:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "44:EC:POLITICS:West Virginia",
+        "purpose": "POLITICS",
+        "card_number": 44,
+        "use": "EC",
+        "target": "West Virginia",
+        "theatre": "EAST",
+        "legal": true,
+        "minimum_ops": 1,
+        "tier": 6,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 0,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": true,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "44:EC:POLITICS:West Virginia",
+          "29:EC:POLITICS:West Virginia",
+          "68:OC:POLITICS:West Virginia",
+          "44:OC:POLITICS:West Virginia",
+          "29:OC:POLITICS:West Virginia",
+          "29:EC:POLITICS:Kentucky",
+          "68:OC:POLITICS:Kentucky",
+          "44:OC:POLITICS:Kentucky",
+          "29:OC:POLITICS:Kentucky",
+          "68:EC:NAVAL:Blockade",
+          "68:DISCARD:EVENT:",
+          "44:DISCARD:EVENT:",
+          "29:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "pc",
+        "spaces": [
+          "Wheeling WV",
+          "Weston WV",
+          "Parkersburg WV"
+        ]
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [
+          29,
+          68
+        ],
+        "CSA": [
+          12,
+          42,
+          91
+        ]
+      },
+      "next_objective": [
+        null,
+        0
+      ],
+      "useful_candidates": 10
+    },
+    {
+      "side": "CSA",
+      "normal_round": 2,
+      "dispatch": "CSA-13",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          12,
+          42,
+          91
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 3,
+        "opponent_cards_left": 2,
+        "objective": "Kentucky",
+        "objective_plays_remaining": 1,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "12:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 12,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 3,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 12,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 3,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:EC:EVENT:Strategic Will",
+          "purpose": "EVENT",
+          "card_number": 12,
+          "use": "EC",
+          "target": "Strategic Will",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 3,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 12,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 42,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 91,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 91,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:EC:EVENT:Strategic Will",
+          "purpose": "EVENT",
+          "card_number": 91,
+          "use": "EC",
+          "target": "Strategic Will",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 1,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "91:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 91,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "12:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Lewisburg WV",
+            "Grafton WV",
+            "Franklin WV"
+          ]
+        },
+        "12:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Louisville KY",
+            "Lexington KY",
+            "Lebanon KY"
+          ]
+        },
+        "12:EC:EVENT:Strategic Will": {
+          "kind": "sw",
+          "side": "USA",
+          "delta": -3
+        },
+        "12:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "42:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Lewisburg WV",
+            "Grafton WV"
+          ]
+        },
+        "42:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Louisville KY",
+            "Lexington KY"
+          ]
+        },
+        "42:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "91:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Lewisburg WV",
+            "Grafton WV"
+          ]
+        },
+        "91:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Louisville KY",
+            "Lexington KY"
+          ]
+        },
+        "91:EC:EVENT:Strategic Will": {
+          "kind": "sw",
+          "side": "CSA",
+          "delta": 1
+        },
+        "91:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "91:OC:POLITICS:Kentucky",
+        "purpose": "POLITICS",
+        "card_number": 91,
+        "use": "OC",
+        "target": "Kentucky",
+        "theatre": "CENTER",
+        "legal": true,
+        "minimum_ops": 2,
+        "tier": 6,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 0,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": false,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "91:OC:POLITICS:Kentucky",
+          "42:OC:POLITICS:Kentucky",
+          "12:OC:POLITICS:Kentucky",
+          "91:OC:POLITICS:West Virginia",
+          "42:OC:POLITICS:West Virginia",
+          "12:OC:POLITICS:West Virginia",
+          "12:EC:EVENT:Strategic Will",
+          "91:EC:EVENT:Strategic Will",
+          "91:DISCARD:EVENT:",
+          "42:DISCARD:EVENT:",
+          "12:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "pc",
+        "spaces": [
+          "Louisville KY",
+          "Lexington KY"
+        ]
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [
+          29,
+          68
+        ],
+        "CSA": [
+          12,
+          42
+        ]
+      },
+      "next_objective": [
+        null,
+        0
+      ],
+      "useful_candidates": 8
+    },
+    {
+      "side": "USA",
+      "normal_round": 3,
+      "dispatch": "USA-01",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          29,
+          68
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 2,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "29:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 5,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:EC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "EC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 5,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:EC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 29,
+          "use": "EC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "29:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 29,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 5,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:EC:NAVAL:Blockade",
+          "purpose": "NAVAL",
+          "card_number": 68,
+          "use": "EC",
+          "target": "Blockade",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 4,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 68,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "29:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "29:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "29:EC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "29:EC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "29:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "68:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Charleston WV",
+            "Franklin WV"
+          ]
+        },
+        "68:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "68:EC:NAVAL:Blockade": {
+          "kind": "blockade",
+          "number": 1
+        },
+        "68:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "29:EC:POLITICS:West Virginia",
+        "purpose": "POLITICS",
+        "card_number": 29,
+        "use": "EC",
+        "target": "West Virginia",
+        "theatre": "EAST",
+        "legal": true,
+        "minimum_ops": 1,
+        "tier": 3,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 5,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": true,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "29:EC:POLITICS:West Virginia",
+          "29:OC:POLITICS:West Virginia",
+          "68:OC:POLITICS:West Virginia",
+          "29:EC:POLITICS:Kentucky",
+          "29:OC:POLITICS:Kentucky",
+          "68:OC:POLITICS:Kentucky",
+          "68:EC:NAVAL:Blockade",
+          "29:DISCARD:EVENT:",
+          "68:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "pc",
+        "spaces": [
+          "Charleston WV",
+          "Franklin WV"
+        ]
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [
+          68
+        ],
+        "CSA": [
+          12,
+          42
+        ]
+      },
+      "next_objective": [
+        null,
+        0
+      ],
+      "useful_candidates": 7
+    },
+    {
+      "side": "CSA",
+      "normal_round": 3,
+      "dispatch": "CSA-20",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          12,
+          42
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 2,
+        "opponent_cards_left": 1,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "12:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 12,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 12,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 3,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 10,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:EC:EVENT:Strategic Will",
+          "purpose": "EVENT",
+          "card_number": 12,
+          "use": "EC",
+          "target": "Strategic Will",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 3,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 3,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "12:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 12,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 42,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "12:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Grafton WV",
+            "Lewisburg WV"
+          ]
+        },
+        "12:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY",
+            "Frankfort KY"
+          ]
+        },
+        "12:EC:EVENT:Strategic Will": {
+          "kind": "sw",
+          "side": "USA",
+          "delta": -3
+        },
+        "12:DISCARD:EVENT:": {
+          "kind": "discard"
+        },
+        "42:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Grafton WV",
+            "Lewisburg WV"
+          ]
+        },
+        "42:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "42:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "12:EC:EVENT:Strategic Will",
+        "purpose": "EVENT",
+        "card_number": 12,
+        "use": "EC",
+        "target": "Strategic Will",
+        "theatre": "EAST",
+        "legal": true,
+        "minimum_ops": 1,
+        "tier": 3,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 3,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": true,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "12:EC:EVENT:Strategic Will",
+          "12:OC:POLITICS:Kentucky",
+          "42:OC:POLITICS:West Virginia",
+          "12:OC:POLITICS:West Virginia",
+          "42:OC:POLITICS:Kentucky",
+          "12:DISCARD:EVENT:",
+          "42:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "sw",
+        "side": "USA",
+        "delta": -3,
+        "transaction": {
+          "side": "USA",
+          "base": -3,
+          "before": {
+            "value": 100,
+            "direction": "-"
+          },
+          "after": {
+            "value": 97,
+            "direction": "-"
+          }
+        }
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 97,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [
+          68
+        ],
+        "CSA": [
+          42
+        ]
+      },
+      "next_objective": [
+        null,
+        0
+      ],
+      "useful_candidates": 5
+    },
+    {
+      "side": "USA",
+      "normal_round": 4,
+      "dispatch": "USA-05",
+      "context": {
+        "side": "USA",
+        "own_hand": [
+          68
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 1,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "68:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 68,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:EC:NAVAL:Blockade",
+          "purpose": "NAVAL",
+          "card_number": 68,
+          "use": "EC",
+          "target": "Blockade",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 4,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "68:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 68,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "68:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ]
+        },
+        "68:EC:NAVAL:Blockade": {
+          "kind": "blockade",
+          "number": 1
+        },
+        "68:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "68:OC:POLITICS:Kentucky",
+        "purpose": "POLITICS",
+        "card_number": 68,
+        "use": "OC",
+        "target": "Kentucky",
+        "theatre": "CENTER",
+        "legal": true,
+        "minimum_ops": 2,
+        "tier": 6,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 0,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": false,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "68:OC:POLITICS:Kentucky",
+          "68:EC:NAVAL:Blockade",
+          "68:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "pc",
+        "spaces": [
+          "Bowling Green KY",
+          "Falmouth KY"
+        ]
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 97,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 97,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [],
+        "CSA": [
+          42
+        ]
+      },
+      "next_objective": [
+        "Kentucky",
+        1
+      ],
+      "useful_candidates": 2
+    },
+    {
+      "side": "CSA",
+      "normal_round": 4,
+      "dispatch": "CSA-21",
+      "context": {
+        "side": "CSA",
+        "own_hand": [
+          42
+        ],
+        "mandatory_event_ids": [],
+        "special_event_eligible": [],
+        "strategy_round": 1,
+        "cards_left": 1,
+        "opponent_cards_left": 0,
+        "objective": null,
+        "objective_plays_remaining": 0,
+        "critical_response_ids": []
+      },
+      "candidates": [
+        {
+          "id": "42:OC:POLITICS:West Virginia",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "West Virginia",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:OC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "OC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 2,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:EC:POLITICS:Kentucky",
+          "purpose": "POLITICS",
+          "card_number": 42,
+          "use": "EC",
+          "target": "Kentucky",
+          "theatre": "CENTER",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": true,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        },
+        {
+          "id": "42:DISCARD:EVENT:",
+          "purpose": "EVENT",
+          "card_number": 42,
+          "use": "DISCARD",
+          "target": "",
+          "theatre": "EAST",
+          "legal": true,
+          "minimum_ops": 1,
+          "tier": 6,
+          "urgency": 5,
+          "plays_to_benefit": 1,
+          "known_sw_benefit": 0,
+          "infantry_exposed": 0,
+          "meaningful": true,
+          "favorable_pairs": null,
+          "prospect_outcome": null,
+          "requires_battle": false,
+          "attack_is_forced": false,
+          "leaves_immediate_defeat": false,
+          "future_victory_certain": false,
+          "event_legal": false,
+          "event_usefulness": 1,
+          "preserve_for_objective": false,
+          "campaign_moves": [],
+          "naval_activations": 0,
+          "special_army_naval": false,
+          "ops_wasted": 0,
+          "payment_group": null
+        }
+      ],
+      "effects": {
+        "42:OC:POLITICS:West Virginia": {
+          "kind": "pc",
+          "spaces": [
+            "Grafton WV",
+            "Lewisburg WV"
+          ]
+        },
+        "42:OC:POLITICS:Kentucky": {
+          "kind": "pc",
+          "spaces": [
+            "Frankfort KY",
+            "Lebanon KY"
+          ]
+        },
+        "42:EC:POLITICS:Kentucky": {
+          "kind": "remove_pc",
+          "enemy": [
+            "Bowling Green KY",
+            "Falmouth KY"
+          ],
+          "own": [
+            "Columbus KY"
+          ]
+        },
+        "42:DISCARD:EVENT:": {
+          "kind": "discard"
+        }
+      },
+      "selected": {
+        "id": "42:OC:POLITICS:West Virginia",
+        "purpose": "POLITICS",
+        "card_number": 42,
+        "use": "OC",
+        "target": "West Virginia",
+        "theatre": "EAST",
+        "legal": true,
+        "minimum_ops": 2,
+        "tier": 6,
+        "urgency": 5,
+        "plays_to_benefit": 1,
+        "known_sw_benefit": 0,
+        "infantry_exposed": 0,
+        "meaningful": true,
+        "favorable_pairs": null,
+        "prospect_outcome": null,
+        "requires_battle": false,
+        "attack_is_forced": false,
+        "leaves_immediate_defeat": false,
+        "future_victory_certain": false,
+        "event_legal": false,
+        "event_usefulness": 1,
+        "preserve_for_objective": false,
+        "campaign_moves": [],
+        "naval_activations": 0,
+        "special_army_naval": false,
+        "ops_wasted": 0,
+        "payment_group": null
+      },
+      "selection_diagnostic": {
+        "accepted": [
+          "42:OC:POLITICS:West Virginia",
+          "42:EC:POLITICS:Kentucky",
+          "42:OC:POLITICS:Kentucky",
+          "42:DISCARD:EVENT:"
+        ],
+        "rejected": {},
+        "unavoidable_exposure_fallback": false,
+        "deferred_for_critical_response": [],
+        "scope": "Ranking externally checked legal candidates; not full game simulation"
+      },
+      "effect_applied": {
+        "kind": "pc",
+        "spaces": [
+          "Grafton WV",
+          "Lewisburg WV"
+        ]
+      },
+      "before": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 97,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "after": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA",
+          "Grafton WV": "CSA",
+          "Lewisburg WV": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 97,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "remaining_private_hands_for_reproduction": {
+        "USA": [],
+        "CSA": []
+      },
+      "next_objective": [
+        "West Virginia",
+        1
+      ],
+      "useful_candidates": 3
+    }
+  ],
+  "phase_ledger": [
+    {
+      "step": "PC1",
+      "board": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA",
+          "Grafton WV": "CSA",
+          "Lewisburg WV": "CSA"
+        },
+        "SW": {
+          "USA": {
+            "value": 97,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {},
+        "phase": "Spring1861"
+      },
+      "supply_scope": "Existing startingLOCs preserved; KC published neutralMO chain untouched; Wheeling suppliedfromOhio. No generalLOC resolver."
+    },
+    {
+      "step": "PC2-state",
+      "state": "West Virginia",
+      "winner": "USA",
+      "transaction": {
+        "side": "USA",
+        "base": 5,
+        "before": {
+          "value": 97,
+          "direction": "-"
+        },
+        "after": {
+          "value": 104,
+          "direction": "+"
+        }
+      },
+      "board": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA",
+          "Grafton WV": "USA",
+          "Lewisburg WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 104,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {
+          "West Virginia": "USA"
+        },
+        "phase": "Spring1861"
+      }
+    },
+    {
+      "step": "PC3",
+      "effects": [],
+      "reason": "Spring1861; notFall, noEmancipation",
+      "board": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 5,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 3,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA",
+          "Grafton WV": "USA",
+          "Lewisburg WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 104,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {
+          "West Virginia": "USA"
+        },
+        "phase": "Spring1861"
+      }
+    },
+    {
+      "step": "Attrition/end",
+      "losses": [
+        {
+          "side": "USA",
+          "space": "Washington DC",
+          "initial_sp": 5,
+          "normal_loss": 1,
+          "after_normal": 4,
+          "forage_loss": 0,
+          "final_sp": 4
+        },
+        {
+          "side": "CSA",
+          "space": "Manassas VA",
+          "initial_sp": 3,
+          "normal_loss": 1,
+          "after_normal": 2,
+          "forage_loss": 0,
+          "final_sp": 2
+        }
+      ],
+      "board": {
+        "infantry": {
+          "USA": {
+            "Washington DC": 4,
+            "Springfield IL": 1,
+            "Cairo IL": 1,
+            "Indianapolis IN": 1,
+            "Frederick MD": 1,
+            "St Louis MO": 2,
+            "Cincinnati OH": 1,
+            "Columbus OH": 0,
+            "Pittsburgh PA": 2,
+            "Philadelphia PA": 1,
+            "Harpers Ferry VA": 2,
+            "Fort Monroe VA": 1,
+            "Wheeling WV": 1
+          },
+          "CSA": {
+            "Fayetteville AR": 1,
+            "Little Rock AR": 1,
+            "Mobile AL": 1,
+            "Columbus KY": 1,
+            "Fort Sumter SC": 1,
+            "Dover TN": 1,
+            "Memphis TN": 1,
+            "Nashville TN": 1,
+            "Winchester VA": 1,
+            "Manassas VA": 2,
+            "Richmond VA": 1
+          }
+        },
+        "pc": {
+          "St Louis MO": "USA",
+          "Harpers Ferry VA": "USA",
+          "Fort Monroe VA": "USA",
+          "Fort Pickens FL": "USA",
+          "Columbus KY": "CSA",
+          "New Madrid MO": "CSA",
+          "Somerset KY": "CSA",
+          "Wheeling WV": "USA",
+          "Weston WV": "USA",
+          "Parkersburg WV": "USA",
+          "Louisville KY": "CSA",
+          "Lexington KY": "CSA",
+          "Charleston WV": "USA",
+          "Franklin WV": "USA",
+          "Bowling Green KY": "USA",
+          "Falmouth KY": "USA",
+          "Grafton WV": "USA",
+          "Lewisburg WV": "USA"
+        },
+        "SW": {
+          "USA": {
+            "value": 104,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        },
+        "blockade": 0,
+        "state_control": {
+          "West Virginia": "USA"
+        },
+        "phase": "Spring1861"
+      },
+      "continue_to": "Summer1861",
+      "campaign_complete": false
+    }
+  ],
+  "removed_strategy_cards": [
+    29,
+    44
+  ],
+  "reshuffle_required": false,
+  "undealt_strategy_card_count": 122,
+  "discarded_strategy_card_ids": [
+    12,
+    42,
+    43,
+    50,
+    68,
+    91
+  ],
+  "final": {
+    "infantry": {
+      "USA": {
+        "Washington DC": 4,
+        "Springfield IL": 1,
+        "Cairo IL": 1,
+        "Indianapolis IN": 1,
+        "Frederick MD": 1,
+        "St Louis MO": 2,
+        "Cincinnati OH": 1,
+        "Columbus OH": 0,
+        "Pittsburgh PA": 2,
+        "Philadelphia PA": 1,
+        "Harpers Ferry VA": 2,
+        "Fort Monroe VA": 1,
+        "Wheeling WV": 1
+      },
+      "CSA": {
+        "Fayetteville AR": 1,
+        "Little Rock AR": 1,
+        "Mobile AL": 1,
+        "Columbus KY": 1,
+        "Fort Sumter SC": 1,
+        "Dover TN": 1,
+        "Memphis TN": 1,
+        "Nashville TN": 1,
+        "Winchester VA": 1,
+        "Manassas VA": 2,
+        "Richmond VA": 1
+      }
+    },
+    "pc": {
+      "St Louis MO": "USA",
+      "Harpers Ferry VA": "USA",
+      "Fort Monroe VA": "USA",
+      "Fort Pickens FL": "USA",
+      "Columbus KY": "CSA",
+      "New Madrid MO": "CSA",
+      "Somerset KY": "CSA",
+      "Wheeling WV": "USA",
+      "Weston WV": "USA",
+      "Parkersburg WV": "USA",
+      "Louisville KY": "CSA",
+      "Lexington KY": "CSA",
+      "Charleston WV": "USA",
+      "Franklin WV": "USA",
+      "Bowling Green KY": "USA",
+      "Falmouth KY": "USA",
+      "Grafton WV": "USA",
+      "Lewisburg WV": "USA"
+    },
+    "SW": {
+      "USA": {
+        "value": 104,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 100,
+        "direction": "+"
+      }
+    },
+    "blockade": 0,
+    "state_control": {
+      "West Virginia": "USA"
+    },
+    "phase": "Spring1861"
+  },
+  "checks": [
+    {
+      "check": "candidatepublicboundary 0",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 0",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 0",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 0",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 1",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 1",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 1",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 1",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 2",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 2",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 2",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 2",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 3",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 3",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 3",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 3",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 4",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 4",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 4",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 4",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 5",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 5",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 5",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 5",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 6",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 6",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 6",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 6",
+      "passed": true
+    },
+    {
+      "check": "candidatepublicboundary 7",
+      "passed": true
+    },
+    {
+      "check": "actualheldcard 7",
+      "passed": true
+    },
+    {
+      "check": "nonnegative 7",
+      "passed": true
+    },
+    {
+      "check": "SPconservation 7",
+      "passed": true
+    },
+    {
+      "check": "all8normalcardsplayed",
+      "passed": true
+    },
+    {
+      "check": "normalUSAloss1",
+      "passed": true
+    },
+    {
+      "check": "normalCSAloss1",
+      "passed": true
+    },
+    {
+      "check": "distinctstrategycards",
+      "passed": true
+    },
+    {
+      "check": "Strategydeckconservation",
+      "passed": true
+    },
+    {
+      "check": "nohiddenhandcontext",
+      "passed": true
+    }
+  ],
+  "passed": 38,
+  "check_count": 38
+}

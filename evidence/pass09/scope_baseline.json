@@ -1,0 +1,8 @@
+{
+  "status": "Frozen before root fallback clarification",
+  "files": {
+    "research/pass09_scope_before.md": "507e989a3bbd19d6487f463605881b1fe778403b9cded036a4f2152f1b173ef3",
+    "scripts/pass09_scope_probe_before.py": "03bc0fb6935792bea129662fd2c20c2a590c7cca42728562335318f0a9b29e25",
+    "evidence/pass09/scope_receipt_before.json": "1a7b82c192c5caed8f5aad590a9730dca0eace92dc538e658b83fc8c94f58db1"
+  }
+}

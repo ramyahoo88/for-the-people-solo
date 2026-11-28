@@ -1,0 +1,40 @@
+{
+  "status": "frozen_actual56_62_nonambiguous_operator_1861_draw",
+  "actual_indices": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "final_CSA_public_hash": "a3fd5636c5147ecce255deacb7738714e58100ec727c7391971db8f7f14ffed4",
+  "bounded_checks_confirmed": 139,
+  "source_and_input_bindings_unchanged": true,
+  "artifacts": {
+    "research/pass25_1861_actual_ending_review.md": "324f3f8f11cbaf9fe234d8f118c7a3b6e9d24708c7bc3ae85aa8cc8c45adb646",
+    "evidence/pass25/ending_actual_review.py": "951419fdc0d60ef08ad359575257285a1042706506f7692c682ba27caec6d4a8",
+    "evidence/pass25/ending_actual_review.json": "7e7eb673d98c0da6925676f47c2ca03f58e8f5994fd888e585e2304ce811f7b6"
+  },
+  "result": {
+    "winner": "DRAW",
+    "rule": "13.2",
+    "checkpoint": "turn_end",
+    "reason": "Neither side meets its scenario victory conditions"
+  },
+  "final_infantry": {
+    "USA": 22,
+    "CSA": 22
+  },
+  "final_CSA_cavalry_SP": 1,
+  "completed_operator_1861_scenarios_this_run": 1,
+  "automated_games": 0,
+  "full_Campaigns": 0,
+  "Fall_normal_plays_public": 11,
+  "lifetime_normal_plays_with_root_prefix_basis": 28,
+  "metrics_reconciliation_and_coherent_save_separate_owner": true,
+  "private_journal_other_hand_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false,
+  "source_test_package_or_metrics_edits": false
+}

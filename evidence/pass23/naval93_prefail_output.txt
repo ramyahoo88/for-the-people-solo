@@ -1,0 +1,114 @@
+test_actual_payment_side_and_other_event_boundaries (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_actual_payment_side_and_other_event_boundaries) ... ok
+test_one_optional_general_and_actual_source_force_guards (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_one_optional_general_and_actual_source_force_guards) ... ERROR
+test_operator_path_assault_pays_93_and_actual_two_dice_casualty (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_operator_path_assault_pays_93_and_actual_two_dice_casualty) ... ERROR
+test_real_battle_response_is_paid_and_missing_response_rolls_back (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_real_battle_response_is_paid_and_missing_response_rolls_back) ... ERROR
+test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) ... 
+  test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) (card=93, die=2, torpedo=False) ... ERROR
+  test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) (card=93, die=4, torpedo=False) ... ERROR
+  test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) (card=93, die=4, torpedo=True) ... ERROR
+
+======================================================================
+ERROR: test_one_optional_general_and_actual_source_force_guards (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_one_optional_general_and_actual_source_force_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 141, in test_one_optional_general_and_actual_source_force_guards
+    services.execute(proposal(origin="Fort Monroe", destination="Annapolis",
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/services.py", line 310, in execute
+    plan=prepare_naval_move(state,self.graph,side,n,**p,use=proposal.use)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 188, in prepare_naval_move
+    return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 127, in _prepare_naval_move
+    raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+src.simulation.state.RulesBlocked: Naval event needs its complete actual printed exceptions/effects
+
+======================================================================
+ERROR: test_operator_path_assault_pays_93_and_actual_two_dice_casualty (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_operator_path_assault_pays_93_and_actual_two_dice_casualty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 65, in test_operator_path_assault_pays_93_and_actual_two_dice_casualty
+    receipt = services.execute(proposal())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/services.py", line 310, in execute
+    plan=prepare_naval_move(state,self.graph,side,n,**p,use=proposal.use)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 188, in prepare_naval_move
+    return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 127, in _prepare_naval_move
+    raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+src.simulation.state.RulesBlocked: Naval event needs its complete actual printed exceptions/effects
+
+======================================================================
+ERROR: test_real_battle_response_is_paid_and_missing_response_rolls_back (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_real_battle_response_is_paid_and_missing_response_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 187, in test_real_battle_response_is_paid_and_missing_response_rolls_back
+    receipt = services.execute(proposal())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/services.py", line 310, in execute
+    plan=prepare_naval_move(state,self.graph,side,n,**p,use=proposal.use)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 188, in prepare_naval_move
+    return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 127, in _prepare_naval_move
+    raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+src.simulation.state.RulesBlocked: Naval event needs its complete actual printed exceptions/effects
+
+======================================================================
+ERROR: test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) (card=93, die=2, torpedo=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 121, in test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus
+    receipt = services.execute(proposal(card, origin="Cairo",
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/services.py", line 310, in execute
+    plan=prepare_naval_move(state,self.graph,side,n,**p,use=proposal.use)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 188, in prepare_naval_move
+    return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 127, in _prepare_naval_move
+    raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+src.simulation.state.RulesBlocked: Naval event needs its complete actual printed exceptions/effects
+
+======================================================================
+ERROR: test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) (card=93, die=4, torpedo=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 121, in test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus
+    receipt = services.execute(proposal(card, origin="Cairo",
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/services.py", line 310, in execute
+    plan=prepare_naval_move(state,self.graph,side,n,**p,use=proposal.use)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 188, in prepare_naval_move
+    return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 127, in _prepare_naval_move
+    raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+src.simulation.state.RulesBlocked: Naval event needs its complete actual printed exceptions/effects
+
+======================================================================
+ERROR: test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus (tests.simulation.test_strategy_board_naval.StrategyBoardNavalTests.test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus) (card=93, die=4, torpedo=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_strategy_board_naval.py", line 121, in test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus
+    receipt = services.execute(proposal(card, origin="Cairo",
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/services.py", line 310, in execute
+    plan=prepare_naval_move(state,self.graph,side,n,**p,use=proposal.use)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 188, in prepare_naval_move
+    return _prepare_naval_move(state, graph, side, card_number, origin, destination,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/src/simulation/naval_actions.py", line 127, in _prepare_naval_move
+    raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
+src.simulation.state.RulesBlocked: Naval event needs its complete actual printed exceptions/effects
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.670s
+
+FAILED (errors=6)

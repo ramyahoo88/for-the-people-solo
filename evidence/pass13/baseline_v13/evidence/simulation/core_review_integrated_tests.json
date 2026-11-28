@@ -1,0 +1,24 @@
+{
+  "command": "python3 -m unittest discover -s tests/simulation -v",
+  "returncode": 0,
+  "tests_run": 79,
+  "source_stable_during_run": true,
+  "source_sha256": {
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/runner.py": "e6109734bd282a60bdb72d23cbbeeeabef037294da90cfe5f4c68c699334ea0a",
+    "src/simulation/event_adapter.py": "c2b320c43958f231a6d4f19da92ee7c6c2007850711d66c52f7c1d0d4d5b6bed",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "src/simulation/state.py": "eec756b02a43340bfa32580d70dec3d532831f0560bdfa384b7cdd76b52ee62b",
+    "src/simulation/turns.py": "825c9b6f57dcaa9a71bc6f7c8e7753f6f4e7ad44f8185771cf4b3abe1c29fccb",
+    "tests/simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/simulation/test_events.py": "278284d8acd9f91e6d427741871bcff4070cf9f990a2cc9e86777f10e2344c05",
+    "tests/simulation/test_runner.py": "e84e9cf141b7d3716f3d37a353543f954f03d11dba183870c9dd0ab35d3bd209",
+    "tests/simulation/test_graph.py": "3f1e059c779e66b59a6905aa9a1d52c95da04f9f7f6a1774b40c8539b084732a",
+    "tests/simulation/test_victory.py": "3d45d9300488328b500a8bdf3128bb045d02e5a0d4f67e4104f6007918735d2d",
+    "tests/simulation/test_state_turns.py": "47b16ff646459e622513e4159f3f5bfa87afb39016a6ea26c166199f531adc29",
+    "tests/simulation/test_event_adapter.py": "4de2cd5c0fcf8df12a44c2f028c365f818107c3c2fa88f951bb00c428d466acd"
+  },
+  "complete_games": 0
+}

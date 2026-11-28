@@ -1,0 +1,558 @@
+{
+  "source_hashes": {
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/battle.py": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "research/rules_module_2014.pdf": "cbad3d3a6f37483ebd1362d8758bfd5b43464a1212e1d2c3b0e9e5ced9f5c922",
+    "evidence/pass18/USA007_actual_rules2024_p33.png": "96531948adad17fd0de524924f54d8a278bdba89af4d61fb33fca7bbbc9014d8",
+    "evidence/pass18/USA007_actual_rules2024_p34.png": "46f5279ee287ba04da57c4f2bb56bf51f215872c340b06fde4552fffb45b2a06",
+    "evidence/pass18/USA007_actual_rules2014_p34.png": "703814cdd4231b7e8c1fdf634cc91c50e6460e99540fb6a894c721e3b0bdeef5",
+    "evidence/pass18/CSA007_actual_card115.png": "41cccd59eab1e1260d1b18f4cf5d2107da5ab9ce0797450aa1644c7cd9a8a57b"
+  },
+  "input_hashes": {
+    "evidence/pass13/operator_pilot/private_after_028.json": "6c8ca7cd9a183fc02a6a2c252e69795080080d5ba78c54565dbd2f4b6675aef8",
+    "evidence/pass13/operator_pilot/private_after_029.json": "501992ef1c1ee107f3476063d03fe387cf05b3c85805db56f36e67bc6ba64bbd",
+    "evidence/pass18/CSA007_actual_row29.json": "d73693514b2235963ce330c0737e79551832485656261d8dacf3a8c8b68ecd88",
+    "evidence/pass18/CSA007_preplan_choice.json": "f9e137b68e5b2841523b0a7139ea7a15dffcf74d514bf6705b52e8f32b77ee62",
+    "evidence/pass18/CSA007_preplan_public.json": "237e4a19e9432cb1da24d1609e26938775e5c53a3b091d2a65de418ba52ecf13"
+  },
+  "actual_before_state_hash": "6b8cd80d4a453592eee178281877e707c25a158b73ad2863091af97faf8d2252",
+  "actual_after_state_hash": "16ef39db02c4c7a529cc428c939b7e6eb85ae64d8d57f0f049d14b2fbb5f52a0",
+  "actual_battle": {
+    "size": "medium",
+    "forces": {
+      "CSA": 6,
+      "USA": 1
+    },
+    "drm": {
+      "CSA": 5,
+      "USA": 0
+    },
+    "dice": [
+      3,
+      1
+    ],
+    "modified": [
+      8,
+      1
+    ],
+    "raw_losses": {
+      "CSA": 1,
+      "USA": 2
+    },
+    "actual_losses": {
+      "CSA": 1,
+      "USA": 1
+    },
+    "survivors": {
+      "CSA": 5,
+      "USA": 0
+    },
+    "winner": "CSA",
+    "occupation": "CSA",
+    "response_windows": 16,
+    "general_casualty_window": false,
+    "general_casualty_dice": 0,
+    "actual_branch_limit": "No casualty window; actual7.72-window-skip branch not exercised",
+    "retreat_metadata": "Ineligible leaderless Division evaluation; no die or naval retreat occurred"
+  },
+  "independent_positive_land_loc": {
+    "CSA_approach": [
+      "Lewisburg",
+      "Wytheville",
+      "Lynchburg",
+      "Charlottesville",
+      "Gordonsville",
+      "Hanover",
+      "Richmond"
+    ],
+    "CSA_paired_source": [
+      "Richmond",
+      "Drewys Bluff",
+      "Suffolk",
+      "Weldon",
+      "Goldsboro",
+      "Fayetteville, NC"
+    ],
+    "USA_defender": [
+      "Charleston, WV",
+      "Parkersburg",
+      "Grafton",
+      "Wheeling",
+      "Pittsburgh"
+    ]
+  },
+  "literal_medium_columns": {
+    "Att": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      3
+    ],
+    "Def": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3
+    ]
+  },
+  "historical_normal_plays_after_record29": 14,
+  "created_utc": "2026-11-25T19:00:49.169807+00:00",
+  "passed": true,
+  "checks_run": 77,
+  "checks_passed": 77,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "Audit is only the frozen accepted29 play",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual choice exactly equals its sealed pre-plan payload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Frozen own public content binds wrapper and actual choice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Policy view contains no private other hand or randomness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Source028 is the actual nextCSAstrategy round",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "One normal Dispatch reconstruction binds exact before-state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reconstructed CSA own view exactly equals sealed actor input",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Immutable029 binds exact accepted after-state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Exactly one actual battle occurs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual twoOC115 Galveston face matches immutable module registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Real115 pays only the selected ordinaryOC activation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual selected force is Corps Smith6 and sole companion Beauregard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Real Smith and Beauregard strategy political offense ratings are correct",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Only one actual origin-eligible companion is carried",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Source really has7infantry/four regulars and noArmy/cavalry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Political8 origin generals are not smuggled as Smith companions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Detachment leaves exact literal2generals/1infantry support floor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Target is realUSA1 without leaders cavalryArmyfort or protected capital/resource",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route1 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route2 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route3 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route4 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route5 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route6 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route7 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Seven exact moves never pickup drop convert or create a loop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "SevenMP uses ordinary Corps8 allowance and no mixed-route rail bonus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Culpepper",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Gordonsville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Charlottesville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Lynchburg",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Wytheville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Lewisburg",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Charleston, WV",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Grafton credible-interceptor location Franklin is not in selected route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All16 actual response windows run in exact legal sequence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every window invokes implemented source-backed response service",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LeaderlessUSA Division gets no actual prebattle retreat roll or move",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No response/card/ordinary interception changes the actual battle modifiers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "IndependentCSA battle approach LOC reaches actual intact Richmond resource",
+      "passed": true,
+      "detail": [
+        "Lewisburg",
+        "Wytheville",
+        "Lynchburg",
+        "Charlottesville",
+        "Gordonsville",
+        "Hanover",
+        "Richmond"
+      ]
+    },
+    {
+      "name": "Richmond has real friendly resource pairing with intact FayettevilleNC",
+      "passed": true,
+      "detail": [
+        "Richmond",
+        "Drewys Bluff",
+        "Suffolk",
+        "Weldon",
+        "Goldsboro",
+        "Fayetteville, NC"
+      ]
+    },
+    {
+      "name": "IndependentUSA land LOC excludes Lewisburg and reaches northern rail source",
+      "passed": true,
+      "detail": [
+        "Charleston, WV",
+        "Parkersburg",
+        "Grafton",
+        "Wheeling",
+        "Pittsburgh"
+      ]
+    },
+    {
+      "name": "OccupiedCSA endpoint remains supplied despite unchangedUnionPC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual battle supply queries use approachLewisburg and targetCharleston",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent positive land proofs avoid relying on all naval-network conclusions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Seven totalSP is Medium and6to1 is not overrun",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Smith1 plus ratio4 givesCSA5; Beauregard supplies noCorpsDRM",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Supplied leaderlessUSA defender has no contributed rating or other modifier",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual complete battle inputs match independent6versus1landCorps fixture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Rendered primary Medium columns match legacy independent transcription",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Natural3/1 modifies to8/1 and printedMedium2star/1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Raw2versus1, not capped1versus1, determinesCSA formal win",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual losses cap at one each with twice-inflictor limits respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Separate legacy actual pair exactly agrees with actual outcome",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FiveCSA survivors occupy; no retreat mutual rescue orArmy consequence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actualmodified8/1 creates NO general casualty window",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No7.72skip branch is claimed from this actualno-window trace",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual saved diceRNG advances exactly two d6 calls3/1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "General Strategy and Dispatch randomness do not advance during action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Legal Corpscontinuation available but actual7step plan ends at named objective",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Only actual115 is paid/discarded; own event removal is not triggered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "OneCSA normal action completes and nextsideUSA without extra round",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "NewCharleston objective gets one normalplay; USAWinchester memory unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Wholeboard actual infantry loses one each and all cavalry is conserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Manassas retains1infantry with exactlyBragg/Johnston",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Charleston contains actual5CSA with Smith/Beauregard and noUSA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Only Smith and Beauregard change general location; everyArmy unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "EveryPC fort resource and capital remains unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FourUSA WestVirginiaPC remain; no earlyCSAconversion/state/SW award",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No death/return tracks change and game is not ended",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Entire nonlog after-state matches independent exact manual delta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Old logprefix retained; only actual response/battle/normal ledgers appended",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ActualMedium battle ownership/timing refers to CSAthirdnormal, not extra action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Critical current engine sources match frozen actual29source bindings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "One isolated same-choice replay matches full accepted actual receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Same-choice clone matches full accepted after-state and hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Immutable source snapshots and sealed owninput remain unmodified",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "error": null,
+  "isolated_same_choice_replays": 1,
+  "checker_sha256": "16121eceda343230b8e38e677bea81dcef188e7a7e54da624c075e6fe4f180da",
+  "author_overlap": {
+    "military.py": "Reviewer authored military.py; movement/source is overlapping-author audit",
+    "battle.py": "Separate battle_engine author",
+    "combat.py": "Separate legacy author; literal primary CRT checked"
+  },
+  "new_historical_actions": 0,
+  "complete_games": 0,
+  "limits": [
+    "Accepted29actual combat/accounting audit, not a full game or strategy-optimality result",
+    "One isolated replay verifies the same sample",
+    "Actual no-general-window trace does not exercise general-casualty exemptions or death",
+    "No current or future USA decision/view inspected",
+    "No source or live pilot mutation; prior evidence retained"
+  ]
+}

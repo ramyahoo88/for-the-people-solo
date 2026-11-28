@@ -1,0 +1,39 @@
+{
+  "module_filename": "For_the_People_3.5.vmod.zip",
+  "module_sha256": "a0ce1251e7858f48f68e2274ddb1a508a2557f77540681946d64e21fc3455224",
+  "buildFile_sha256": "b150753a8066014a1882d4979cd3308c7ea9802e0ff833ff9d9617cb4351b2fe",
+  "module_attributes": {
+    "ModuleOther1": "",
+    "ModuleOther2": "",
+    "VassalVersion": "3.6.4",
+    "description": "Mark Herman's Card-Driven Game of the US Civil War",
+    "name": "For the People",
+    "nextPieceSlotId": "3119",
+    "version": "3.5"
+  },
+  "archive_members": 497,
+  "embedded_rulebook": {
+    "member": "help/FTP-rules-2014.pdf",
+    "sha256": "cbad3d3a6f37483ebd1362d8758bfd5b43464a1212e1d2c3b0e9e5ced9f5c922"
+  },
+  "main_map": {
+    "member": "images/FTP map-2014C BR.png",
+    "sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99"
+  },
+  "counts": {
+    "strategy_cards": 130,
+    "other_card_slots": 14,
+    "geographical_region_points": 258,
+    "playable_spaces_including_coastal_forts": 244,
+    "state_control_boxes": 14,
+    "named_general_faces_including_replacement_and_optional_variants": 51
+  },
+  "limitations": [
+    "No explicit adjacency/rail/river edge graph encoded in buildFile.xml. All edges remain null, not empty.",
+    "Coordinates and state names are module metadata, not a verified 2024 map graph.",
+    "Original card images and embedded rules are not included in generated metadata.",
+    "Card text is held in a separate internal research file; use the player's physical card text as authority.",
+    "Named general list includes replacement/optional variant faces, not a claim that all start in play.",
+    "No current-edition card/general equivalence is implied by this extraction."
+  ]
+}

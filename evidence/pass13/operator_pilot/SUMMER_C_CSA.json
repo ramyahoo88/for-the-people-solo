@@ -1,0 +1,32 @@
+{
+  "side": "CSA",
+  "public_view_hash": "f4175513401b060f90920b87cb775e933487ce1306bfce69238e7fc8a7d557ef",
+  "phase": "reinforcement_C_CSA",
+  "phase_choices": {
+    "generals": {
+      "placements": [
+        ["regular", "Manassas"],
+        ["regular", "Manassas"],
+        ["cavalry", "Manassas"]
+      ]
+    }
+  },
+  "policy_reason": {
+    "cohort": "Use the official public Summer 1861 arriving cohort's two regular slots and one cavalry slot, in that pool order. These are pool types and counts only. No arriving identity, rating, pool order or RNG result enters the destination decision.",
+    "regular_slot_1": "No CSA Army exists, so there is no leaderless-Army requirement or Army-subordinate category. There is no current Strategy objective requiring a separate leaderless stack. Manassas is the largest supplied infantry field force, eight infantry, and is the existing finite Richmond-approach defense concentration. Announce Manassas before drawing the first regular identity; keep it face down.",
+    "regular_slot_2": "After the first face-down arrival, Manassas remains the largest supplied infantry field force and still has legal placement capacity. Announce Manassas independently before drawing the second regular identity, without inspecting the first. Keep both arrivals face down.",
+    "cavalry_slot": "No CSA Army or active Strategy objective changes the cavalry priorities. Manassas is the largest supplied infantry formation without cavalry, and has at least two infantry. Announce Manassas for the cavalry pool slot before its identity is selected. Its required infantry is reserved exactly once.",
+    "capacity": "Manassas begins with eight infantry and one existing regular general, Beauregard. After the first arrival there are two counted generals; after the second there are three; after the cavalry arrival there are four. Each count is at most the eight available infantry for 10.61 placement. Only one cavalry arrival requires infantry here.",
+    "reveal_and_command": "All three new CSA counters remain face down until both factions have finished placements, then reveal the actual arrivals simultaneously with the seven already face-down Union regular counters. Apply the real inactive Corps political hierarchy only after reveal. No first-arrival Army commander exception is invoked because Manassas is not an Army, and no identity is selected to replace Beauregard.",
+    "resources": "On the actual simultaneous reveal, the single cavalry arrival absorbs one existing Manassas infantry under 10.64: seven infantry plus one cavalry SP remain, preserving eight total SP. Across the CSA this changes 28 infantry into 27 infantry plus one cavalry SP; it grants no additional strength point. No general, Army or fort is transferred or created by the destination choices."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash f4175513401b060f90920b87cb775e933487ce1306bfce69238e7fc8a7d557ef. Turn 2, reinforcement_C_CSA; Manassas eight infantry, Beauregard, no Army or cavalry, zero unrevealed CSA arrivals. No actual Strategy hand exists. The explicit phase request authorizes this choice despite current_side null.",
+    "public_opponent_information": "The public view shows seven face-down Union regular arrival slots at Washington and McDowell as the only revealed general there. No hidden counter is inspected and no Union arriving rating or identity is assumed.",
+    "cohort_count": "Official public turn-2 reinforcement cohort, used only as two regular and one cavalry slots. The pre-step public pool count zero is not interpreted as no arrivals: this phase registers the scheduled cohort before drawing. No unscheduled or optional cavalry replacement slot is added.",
+    "LOC": ["Manassas", "Fredericksburg", "Hanover", "Richmond"],
+    "LOC_check": "The listed actual road/rail path from data/simulation/map_east.json traverses currently friendly spaces, free of Union SPs, and reaches the unspent Richmond resource. Manassas is supplied and contains actual friendly infantry for placement.",
+    "rules": "2024 10.61 destinations before random identities and simultaneous reveal, 10.62 leaderless Army priority (none exists), 10.63 Army command (not applicable here), 10.64 mandatory cavalry formation from existing infantry, and stationary 5.34 general support. docs/FORCE_PROCEDURE.md H prescribes these blind destination priorities and capacity pre-counting.",
+    "format": "phase_choices.generals.placements is an ordered list of [pool_type, space] pairs. Exactly two regular pairs precede the one cavalry pair. No draw, reveal, identity or general relocation is encoded as an operator choice."
+  }
+}

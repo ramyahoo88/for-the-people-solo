@@ -1,0 +1,29 @@
+{
+  "reviewed_utc": "2026-11-25T11:00:51.121183+00:00",
+  "static_manuscript_data_methods_passed": 2,
+  "independent_fixed_trace_methods_passed": 5,
+  "trace_internal_checks": 30,
+  "source_hashes": {
+    "docs/REACTIONS.md": "735d02a5f9b3ee80fb6c7d2cd6e353a79bc2d93a00d9efe36fdd451942f6b445",
+    "research/pass06_response_review_assertions.py": "a66ace3d32259294e0a3ecc566353600603f2e3cea0586beeb5da6b977ba5697",
+    "research/pass06_response_review_trace_assertions.py": "1148b9ece134f9bf744383db6b657e569b6652db6370c10a6bf1ed7a455506f1",
+    "evidence/pass06/military_plan.json": "0f2b91773807c126d7e24ee1b8b90346aab07ba419fa2376a4d89e0d447012d3",
+    "evidence/pass06/military_trace.json": "744c9d3509a60f9db9381ef2aea209881f7567ef1d1c2fad99187bde47adbffa",
+    "scripts/pass06_military_trace.py": "74882d582ad838ca70d7e543a8bc9e0a0425b13e748f2b03b899501cadf1c0f5",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566"
+  },
+  "confirmed_finding": "Generic response replacement-draw ban contradicted printed130; corrected qualifier independently verified",
+  "rejected_hypothesis": "Clarksville-Nashville river-only; actual immutablemap shows direct railroad, consistent5.26example",
+  "development_corrections": [
+    "Initial trace resource-protection omission superseded byexplicitamendment",
+    "Independent review firstexpected29checks beforeworkerfinal30, refreshedbeforepass"
+  ],
+  "limits": [
+    "One constructed completeactivation, not turn/game",
+    "Fixed exploratory branch, not confirmation/performance sample",
+    "OuterLOC and unique retreat stipulated",
+    "No human hand identities available todecision",
+    "No physical/browser test"
+  ]
+}

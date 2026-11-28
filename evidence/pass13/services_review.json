@@ -1,0 +1,13 @@
+{
+  "scope": "Independent source-derived service/reorganization contracts; no completed games",
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "source_hashes": {
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "research/pass13_services_review.py": "0d2d52581bfd77e7b58c9fbde4e4a8ac167b2e8e9a97cecbd005a70f72d374a3"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "status": "frozen_precheck_only_no_actual48",
+  "public_view_hash": "e40ee5d595b539fbcb1266ce1fa3fa1635ccdfabc464dadc9fe87af73da043cb",
+  "input_policy": "Frozen own-CSA public snapshot, named planned choice and static sources only",
+  "checks": [
+    {
+      "name": "Exact frozen own-public view and planned-choice binding",
+      "status": "confirmed"
+    },
+    {
+      "name": "Named1861 turn3 actual CSA normal Strategy round, no terminal/resolving effect",
+      "status": "confirmed"
+    },
+    {
+      "name": "One Army OC payload only",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual held76 is a2OC with Union-only event",
+      "status": "confirmed"
+    },
+    {
+      "name": "Lowest adequate OC value is2 and no own Special is mandatory",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual CSA NorthernVirginia marker absent from map and return track",
+      "status": "confirmed"
+    },
+    {
+      "name": "Richmond controlled, no existing Army or enemy force,11infantry+Stuart=12SP",
+      "status": "confirmed"
+    },
+    {
+      "name": "Five actual face-up generals meet Army density and15SP movement cap",
+      "status": "confirmed"
+    },
+    {
+      "name": "Smith uniquely highest local regular political rating6",
+      "status": "confirmed"
+    },
+    {
+      "name": "Three higher political regulars are on map outside Army displays",
+      "status": "confirmed"
+    },
+    {
+      "name": "Ordinary one-time2SW precedence loss plus3 fortune is103plus\u219298minus",
+      "status": "confirmed"
+    },
+    {
+      "name": "Positive actual Richmond LOC with paired Confederate ultimate source",
+      "status": "confirmed"
+    },
+    {
+      "name": "Read-only physical LOC query changed no public material",
+      "status": "confirmed"
+    },
+    {
+      "name": "Existing creator enforces actual minimum2OC, highest local regular and actual supply",
+      "status": "confirmed"
+    },
+    {
+      "name": "Source charges a single flat political-precedence loss regardless of higher-general count",
+      "status": "confirmed"
+    },
+    {
+      "name": "Creator uses one normal OC payment and no movement/event function",
+      "status": "confirmed"
+    },
+    {
+      "name": "Current Corps commander defense1 becomes conditional Army defense4 using two legal subordinates",
+      "status": "confirmed"
+    },
+    {
+      "name": "Projected98 remains above strict13.2 ConfederateSW<80 branch; no early endpoint",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_checks_confirmed": 18,
+  "planned_operation": {
+    "card": 76,
+    "use": "OC",
+    "ops": 2,
+    "location": "Richmond",
+    "army": "Army of Northern Virginia",
+    "commander": "Smith",
+    "SP": 12,
+    "generals": 5
+  },
+  "positive_LOC": {
+    "status": "supplied",
+    "path": [
+      "Richmond"
+    ],
+    "source": "Richmond",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.11"
+      ],
+      "source_evidence": {
+        "type": "paired_confederate_resource",
+        "paired_source_path": [
+          "Richmond",
+          "Drewys Bluff",
+          "Suffolk",
+          "Weldon",
+          "Goldsboro",
+          "Fayetteville, NC"
+        ],
+        "links": [
+          {
+            "from": "Richmond",
+            "to": "Drewys Bluff",
+            "source_record_id": "east:0117",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Drewys Bluff",
+            "to": "Suffolk",
+            "source_record_id": "east:0119",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Suffolk",
+            "to": "Weldon",
+            "source_record_id": "east:0045",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Weldon",
+            "to": "Goldsboro",
+            "source_record_id": "east:0050",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Goldsboro",
+            "to": "Fayetteville, NC",
+            "source_record_id": "east:0126",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ]
+      },
+      "links": [],
+      "excluded_spaces": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "local_regular_political": {
+    "Van Dorn": 5,
+    "Pemberton": 3,
+    "Smith": 6,
+    "Beauregard": 5
+  },
+  "higher_map_regular_political": {
+    "A. Johnston": 10,
+    "Bragg": 8,
+    "J. Johnston": 8
+  },
+  "conditional_SW_effect": {
+    "before": {
+      "value": 103,
+      "direction": "+"
+    },
+    "base_penalty": 2,
+    "fortune_penalty": 3,
+    "after": {
+      "value": 98,
+      "direction": "-"
+    }
+  },
+  "material_defense": {
+    "ordinary_current_Corps_general_rating": 1,
+    "ordinary_Army_general_plus_two_subordinates_rating": 4,
+    "subordinate_example": [
+      "Stuart",
+      "Beauregard"
+    ],
+    "fort_defense": "Existing+2 remains; not newly created",
+    "scope": "Conditional ordinary rule benefit; no opponent hand, battle outcome or certain-defense claim"
+  },
+  "source_bindings": {
+    "evidence/pass23/public_CSA_before048.json": "6e5cf29eea6709abe83703271becab18ebfeb24b40a4cb0c993768d2e36011df",
+    "evidence/pass13/operator_pilot/CSA_011.json": "5bacacda0c84908eeeac8dc016cc6f411c602ee064dbad9c367762e7facdb889",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867"
+  },
+  "private_or_journal_read": false,
+  "opponent_hand_or_future_RNG_read": false,
+  "game_action_phase_or_test_execution": false,
+  "source_test_package_edits": false,
+  "actual48": "Not notified or inspected; await root",
+  "scenario_ending": "Not adjudicated"
+}

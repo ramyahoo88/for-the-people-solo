@@ -1,0 +1,8 @@
+{
+  "accepted": false,
+  "halt": {
+    "message": "ActionProposal.__init__() missing 6 required positional arguments: 'kind', 'card_number', 'use', 'purpose', 'target', and 'payload'",
+    "class": "TypeError"
+  }
+}
+{"turn": 3, "phase": "initiative", "current_side": null, "normal_plays": 0, "accepted_operator_choices": 44, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

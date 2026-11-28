@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-11-25T19:11:20.382911+00:00",
+  "status": "FROZEN_SOURCE_PREPLAN_REVIEW",
+  "bounded_assertions": 38,
+  "game_or_RNG_executions": 0,
+  "actual_discard_identity_revealed": false,
+  "reviewer_prior_hidden_exposure_disclosed": true,
+  "sha256": {
+    "research/pass20_CSA008_preplan.md": "1c2394c63dee3c19c4f30e34bee1e28d2ac80cf96c07c3bbc4428ba3c3873657",
+    "evidence/pass20/CSA008_preplan_review.json": "bb4ce495fe8406004c5af921538589c812818a41035d86302750cbb8436f0213",
+    "evidence/pass20/CSA008_preplan_check.py": "e6f83e998abceafbb564af782f93e665ca60a68ef1b0ac71744e6b909f2b2f20",
+    "evidence/pass20/CSA008_preplan_choice.json": "a4bbc8e344b2ae428bd48fd4753a62817ff86ab19624231964c1fa2795d34899",
+    "evidence/pass20/CSA008_preplan_public.json": "96b45c7d251676ea52fd17a7c4eb7c02d268b07f82fef47eb906d018504627de"
+  },
+  "choice_still_matches_frozen_actor_file": true
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Input-contract consistency edge; not full-board play evidence",
+  "observed_source_sha256": "b923289da3158815127eb07f518d80db9f8cbaee94e7e1c35148322cc9fe62d6",
+  "context": {
+    "side": "USA",
+    "own_hand": [
+      1,
+      12
+    ],
+    "cards_left": 2,
+    "opponent_cards_left": 5,
+    "critical_response_ids": [
+      1
+    ]
+  },
+  "candidates": "Same certified fort payment group, both urgency4. rank_key downgrades urgency4 toordinary5 because opponent stillhasmanycards.",
+  "observed": "Critical deferral checks raw urgency==5 anddoesnotprotect#1; selects#1",
+  "proposed": "Use same effective urgency for rank andordinarypayment protection",
+  "status": "Reportedtoparent; notusedtopromoteanygame-strength claim",
+  "final_status": "Corrected withsharedeffectiveurgency; independentlyverified24downgraded-expiryfixtures",
+  "final_policy_sha256": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566"
+}

@@ -1,0 +1,24 @@
+# Historical card84 provenance and current-source recheck
+
+**PASS: the exact frozen actual84 checker executed all 61 original contracts and its exact recorded-action clone replay on the new naval source.** No historical Pass15 artifact was rewritten. The fresh result is `evidence/pass23/legacy84_current_receipt.json`; its separate verification is `evidence/pass23/legacy84_recheck.json` and raw original-checker output is `evidence/pass23/legacy84_recheck_output.txt`.
+
+The first successful run occurred while the durable pilot was held at record46. Its byte-exact receipts are preserved separately as `legacy84_first46_current_receipt.json`, `legacy84_first46_recheck.json` and `legacy84_first46_output.txt` in the same folder. Their live-file preservation proof applies to that execution interval. The coordinator subsequently accepted record47; that later authorized change does not retroactively invalidate the earlier read-only proof. Subsequent full integration runs regenerate the generic receipt filenames against their own stable current pilot, retaining these first-run copies.
+
+`scripts/recheck_legacy84.py` first requires the exact frozen Pass15 verification SHA `8ad362e8845470b3d1881eeaf929604ce195ebe76028195d7ec0ec11135be30d`, the original checker SHA `840c20ac4d7f9f01f83117166a8637f921863e38b16ffcede87c1340410444bf`, and original actual receipt SHA `8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac`. Every frozen non-image artifact is verified against that immutable verification. The one specifically named commercial card image may be absent from the distributed artifact; if present, its exact original hash is required. There is no general image/hash bypass.
+
+The historical receipt pins twenty sources and fixtures. Nineteen still match current files exactly. Only `src/simulation/naval_actions.py` differs:
+
+| Binding | Exact SHA-256 |
+| --- | --- |
+| Historical naval implementation; retained exact copy `evidence/pass23/baseline_v18/naval_actions.py` | `10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125` |
+| Current reviewed naval implementation | `a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179` |
+
+This is a single path and exact-version exception, conditional on the original historical pin matching the exact saved-v18 copy. Any other source/fixture mismatch, baseline mismatch, frozen-artifact change or unrecognized naval version fails closed. The old receipt remains evidence about the old implementation; it is not relabelled as if all its source hashes were current.
+
+The wrapper parses the byte-verified original checker. It requires exactly one occurrence of its original output-path literal and confirms that occurrence is the `ROOT / literal` target of `write_text`. Only that literal changes to the distinct Pass23 receipt path. Reversing the replacement reproduces the entire original AST; original and redirected AST hashes are recorded. The original `__file__` and derived project `ROOT` are retained. Compilation enables assertions, and optimized Python invocation is rejected. The original script, assertions, fixtures, review and output JSON are untouched.
+
+The fresh run checks the same sixty-one names in the same order, one isolated replay, zero new games and the exact historical outcome. Comparing every result field except timestamp and source hashes reproduces the frozen actual receipt. The fresh receipt's complete source/fixture map matches current files, including the new naval version. The wrapper hashes protected historical/source/fixture files and the live pilot save/journal before and after execution; all remain byte-identical. No private hand, future deck order or RNG values are emitted or sent to an actor.
+
+`scripts/verify_pass13.py` now keeps the historical sixty-one-contract group with explicit original-source qualification. Whenever this exact approved naval change is present, it executes the wrapper and independently validates the fresh receipt before adding a separate current-source recheck group. That group reports verification repetition of the same accepted record24, rather than another independent sample. It does not replace the original checker, restamp old artifacts, waive arbitrary source mismatches or claim that the two groups contain 122 distinct contracts.
+
+Validation completed here: the actual 61-contract wrapper execution passed, its exact recorded receipt/state clone replay passed, preservation checks passed, current receipt validation passed and the modified integration script parses. The full root integration/package check remains the coordinator's next check; it was not represented as already passed by this task. This recheck uses the same fixtures, assertions, implementation and historical play, with no new normal play, completed game, rules-implementation independence or strength evidence.

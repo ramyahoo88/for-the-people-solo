@@ -1,0 +1,13 @@
+{
+  "scope": "96 bounded policy-priority decisions from one externally source-grounded constructed public position; not96turns/games or exhaustive legal search",
+  "position_file": "evidence/pass05/tactical_position.json",
+  "decisions": 96,
+  "all_contracts_pass": true,
+  "source_hashes": {
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "scripts/pass05_tactical_probe.py": "c099cea85a2f99b53cdcff9b8cf68ec3a3a603744c9b32f1a0b9ec6415779453",
+    "evidence/pass05/tactical_position.json": "3aaac44bea84c8d8098208bf8b8043729f0270cc7c9d5e4f81dd0f62e7735ee2"
+  }
+}

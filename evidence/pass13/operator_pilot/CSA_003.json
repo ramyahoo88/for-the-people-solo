@@ -1,0 +1,42 @@
+{
+  "choice_number": 3,
+  "public_view_hash": "28f0ddaff2911ea05d8025be1f1865c87862997adf6e3f452a0141e3fc70592e",
+  "kind": "politics",
+  "side": "CSA",
+  "card_number": 16,
+  "use": "OC",
+  "purpose": "POLITICS",
+  "target": "West Virginia",
+  "payload": { "targets": ["Franklin, WV", "Grafton"] },
+  "objective": "West Virginia",
+  "objective_achieved": false,
+  "policy_reason": {
+    "priority_checks": [
+      "No actual mandatory play, certain immediate victory/defeat, threatened friendly Army or essential-connection crisis currently precedes the political opportunity.",
+      "Two Confederate cards and one opposing card remain. The paper procedure's expiring-gain priority therefore applies before Dispatch COMMAND/SUPPORT.",
+      "West Virginia's threshold of four PC spaces is reachable by the two actual remaining 2-OC cards. Missouri and Kentucky require seven controlled spaces and begin with only one CSA PC each, so four actual remaining OC placements cannot complete either threshold.",
+      "Start the named West Virginia objective with this first of at most two normal plays. Place two legal PC now; the held second 2-OC card can supply two further legal PC on the next normal round if the objective remains reachable after the Union's intervening choice. This is an expiring opportunity, not a claim that the unseen opposing card cannot disrupt it."
+    ],
+    "targets_considered": [
+      { "space": "Franklin, WV", "reason": "Eligible neutral border-state space; advances the reachable state threshold and a friendly connection from Virginia. First ascending-name choice within the current East objective." },
+      { "space": "Grafton", "reason": "Still eligible after Franklin placement; advances the same threshold and connects to the newly placed Franklin PC. Next ascending-name candidate." },
+      { "space": "Lewisburg", "reason": "An additional presently eligible state-threshold candidate; not placed this card because two OC permit only two placements." }
+    ],
+    "sequential_legality": "Franklin, WV initially has no PC, SP or fort. Place its CSA PC. Recheck Grafton: it also remains without PC, SP or fort, so place the second CSA PC. No enemy marker is overwritten. The Union infantry in Charleston, WV is untouched.",
+    "payment": "Both actual held cards #16 and #98 are ordinary enemy events worth 2 OC. Neither can be a Confederate event or critical Confederate response. Ascending Dispatch card-number tie selects #16. Spend exactly one card for two PC placements and retain actual #98 for the objective's last possible normal play.",
+    "objective_clock": "West Virginia starts on normal Confederate play 3. This selection play counts as play 1; at most one further normal play remains. Do not declare it achieved until the actual legal threshold is completed. Clear it sooner if intervening public changes make it unreachable or an emergency supersedes it.",
+    "safety_and_resources": "No force movement, general relocation, combat, free infantry, resource destruction or immediate SW award is included. State control and any applicable SW wait for the actual political-control checkpoint."
+  },
+  "source_checks": {
+    "public_position": "Only evidence/pass13/operator_pilot/public_CSA_current.json, hash 28f0ddaff2911ea05d8025be1f1865c87862997adf6e3f452a0141e3fc70592e; phase strategy; current_side CSA; own_hand [16,98]; opposing count 1; no active objective.",
+    "neutral_spaces": "Franklin, WV, Grafton and Lewisburg have home_side null, pc null, zero infantry, no generals, no Army and no fort in the current own public view. West Virginia is uncontrolled.",
+    "rules": [
+      "2024 11.3: an OC places PC markers equal to its value, including in a still-neutral Border State space with no PC, enemy SP or fort. Adjacency is not required for that permission.",
+      "2024 12.1.4: West Virginia requires four spaces and is worth five SW; Kentucky and Missouri each require seven spaces.",
+      "2024 12.1.3: first Border State control is resolved at the actual political-control timing, with its stated enemy-PC exceptions."
+    ],
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md sections 3 priority 5, 4 target tiers and two-play objective, 5 POLITICS, and 6 OC thrift; docs/FORCE_PROCEDURE.md A objective clock.",
+    "map": "data/simulation/map_east.json confirms the ordinary road connections Strasburg/Staunton to Franklin, WV and Franklin, WV to Grafton/Lewisburg. B&O is not used for any movement or claimed ordinary route.",
+    "card_identity": "data/module_cards.json and data/event_policy.json: #16 Grierson's Raid and #98 Cape Hatteras Operations are ordinary USA-side 2-OC cards. Their events do not fire on this Confederate OC play."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "Static extension of frozen pass22 preaudit; no game/RNG object, no engine/test edits or test-suite execution",
+  "frozen_precheck": "evidence/pass22/USA009_naval_precheck.json",
+  "frozen_review": "research/pass22_USA009_naval_review.md",
+  "frozen_precheck_sha256": "20ed79d38045596fef5e4ac9b40fce6e5dd15cf08afd8e85b8db689cf6ad9e86",
+  "frozen_review_sha256": "b615f7c3bb3d5cba7e5e6c79249f8450facc7664ceb312b7c951042bb9739daf",
+  "consumer_sha256": {
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/response_policy.py": "939e070f43ac69ffd4df80a2cfc5c5ce6d20764c92e5f976dd022d1ffcd96a76",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/battle.py": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0"
+  },
+  "findings": [
+    {
+      "branch": "Services actual naval EC dispatch",
+      "source": "src/simulation/services.py:309",
+      "finding": "Passes actual card/use/payload directly to prepare_naval_move; normal93EC has no event-adapter substitution."
+    },
+    {
+      "branch": "Source force and formation",
+      "source": "src/simulation/naval_actions.py:43 and :68 (frozen old source)",
+      "finding": "No-general3inf is DIVISION with no Army/general/cavalry; leaves12 infantry/all5generals in source Army; existing source guard remains applicable."
+    },
+    {
+      "branch": "Response public activation",
+      "source": "src/simulation/response_policy.py:94 and src/simulation/responses.py:187",
+      "finding": "Actual93EC is preserved; SevereStorms requires a3OC naval activation and cannot cancel event93. No enemy held identity consulted."
+    },
+    {
+      "branch": "Response conditional admiral bonus",
+      "source": "src/simulation/response_policy.py:246",
+      "finding": "Only actual57/58EC grants2;93 must declare0 or mismatch guard blocks. Fix must not append93 to an undifferentiated+2 set."
+    },
+    {
+      "branch": "Battle and capped casualties",
+      "source": "src/simulation/battle.py:318, :384, :399, :470, :786",
+      "finding": "Hostile coastal fort reaches actual amphibious CRT despite0 defenders; ratio4/amphi0/admiral0 vsfort2; no continuation; no general-casualty roll without candidates. Conditional all36 evidence retained separately."
+    },
+    {
+      "branch": "Coastal occupation vs capture",
+      "source": "src/simulation/military.py:415 and src/simulation/naval_actions.py:337 (frozen old source)",
+      "finding": "Naval calls _capture_entry (capital/weapon effects), not land-only _empty_fort. CoastalPC is retained. Only defeated counterfort removal awards immediate12.11 here."
+    },
+    {
+      "branch": "Single payment and clocks",
+      "source": "src/simulation/turns.py:121, :180, :203",
+      "finding": "Normal event legality/faction guard applies; normal effect reserves/finishes93 exactly once, defaults to discard with no replacement; normal/strategy clocks each advance once."
+    },
+    {
+      "branch": "Positive current origin LOC",
+      "source": "data/simulation/map_east.json + evidence/pass22/public_USA_before047.json",
+      "finding": "Reviewed public-USA rail witness Washington,DC\u2192Baltimore\u2192York\u2192Harrisburg; Harrisburg is a north-edge rail exit. Also friendly Annapolis/Baltimore are free-sea ports."
+    },
+    {
+      "branch": "Future conversion LOC and timing",
+      "source": "src/simulation/supply.py:_has_free_sea_source; src/simulation/political_action.py:175; src/simulation/phases.py:_capture_coastal",
+      "finding": "Occupied sea-facing coastal endpoint LOC is explicitly based on6.11/6.61/8.2 and published occupied-Pulaski example, not8.3 immunity; later actualOC/phase conversion calls capture once."
+    },
+    {
+      "branch": "No ordinary land interception into Fisher",
+      "source": "data/simulation/map_east.json",
+      "finding": "Fisher only has nonordinary coastal association to Wilmington,NC, no ordinary road/rail adjacency; this is no claim about unknown held event identities."
+    }
+  ],
+  "verdict": "No additional blocker identified for exact selected93EC3inf/noGeneral payload; pending frozen correction and actual47 review."
+}

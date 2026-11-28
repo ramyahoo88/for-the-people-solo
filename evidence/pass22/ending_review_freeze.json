@@ -1,0 +1,14 @@
+{
+  "status": "frozen_read_only_ending_review",
+  "source_manifest_unchanged_at_freeze": true,
+  "artifacts": {
+    "research/pass22_1861_ending_review.md": "21b7279ae594d7956bb6eb7583c9410413c7cab1ab3b3f24bfa839b33e6e312e",
+    "evidence/pass22/ending_review_static.py": "4c7c05f2dc99d764bc240937e489f4c97d2b5a4aa26fbbd5741257874383378a",
+    "evidence/pass22/ending_review_static.json": "54010c6d389bb136b6c3ae5f40daf8bfb91e90ad9757d459a0d22404bf8c6b10"
+  },
+  "production_or_test_edits": false,
+  "game_execution": false,
+  "existing_test_execution": false,
+  "actual_outcome": "not assessed",
+  "confirmed_narrow_13_2_implementation_fix": null
+}

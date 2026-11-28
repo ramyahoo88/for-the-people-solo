@@ -1,0 +1,68 @@
+{
+  "choice_number": 5,
+  "public_view_hash": "fc46d02c5f66d8397521b6335cc4ada1eedbf24cf5429788fb953f7a663965cb",
+  "kind": "move",
+  "side": "CSA",
+  "card_number": 63,
+  "use": "OC",
+  "purpose": "SECURE",
+  "target": "Richmond",
+  "payload": {
+    "kind": "CORPS",
+    "commander": "J. Johnston",
+    "infantry": 1,
+    "cavalry": [],
+    "companions": [],
+    "steps": [
+      { "action": "move", "destination": "Strasburg", "edge_id": "east:0092", "mode": "road" },
+      { "action": "move", "destination": "Culpepper", "edge_id": "east:0094", "mode": "road" },
+      { "action": "move", "destination": "Gordonsville", "edge_id": "east:0023", "mode": "rail" },
+      { "action": "move", "destination": "Hanover", "edge_id": "east:0039", "mode": "rail" },
+      { "action": "move", "destination": "Richmond", "edge_id": "east:0036", "mode": "rail" }
+    ]
+  },
+  "objective": "Richmond",
+  "objective_achieved": false,
+  "execution_status": "PLANNED ONLY: do not execute until the orchestrator explicitly accepts the completed Union Campaign and this exact pending choice.",
+  "policy_reason": {
+    "priority_checks": [
+      "The actual Confederate hand contains five ordinary cards, no compulsory held instruction and no certain immediate automatic win. Four opposing cards remain, so the expiring-gain priority does not apply.",
+      "The completed public Union Campaign has created a real Corps approach around Manassas. Buell or Burnside with five infantry at Grafton can follow Grafton-Franklin, WV-Strasburg-Culpepper-Gordonsville-Hanover-Richmond in six moves. A legal pickup round trip to Wheeling or Parkersburg can raise that force to the six-SP Corps maximum within eight moves. The forecast uses public capability only, not an opposing card identity or future intention.",
+      "Richmond currently has one infantry and a fort but no general. Repair that newly exposed capital defense. This precedes ordinary support and agrees with the current Dispatch's first purpose SECURE. A possible capital battle is a threat, not a certified die-independent loss.",
+      "The selected response supplies Richmond with its highest available defensive Corps leader without dismantling the eight-SP Manassas barrier against the direct Washington Army approach. It does not voluntarily move the capital."
+    ],
+    "target_candidates": [
+      { "space": "Richmond", "tier": 2, "reason": "Current capital, publicly reachable by the Grafton Corps on one normal activation." }
+    ],
+    "formation_candidates": [
+      {
+        "origin": "Manassas",
+        "formation": "Beauregard with five infantry and Stuart's one cavalry SP; no additional regular companion; two infantry remain with Bragg and Smith",
+        "assessment": "A field package could reinforce Richmond immediately, but removing six of Manassas's eight SP leaves only two there and opens the direct Washington Army's continuation condition. A light package is ineligible at the threatened destination. Preserve this barrier when the other eligible source repairs the same capital threat."
+      },
+      {
+        "origin": "Winchester, VA",
+        "formation": "J. Johnston and one infantry, cost two OC",
+        "assessment": "Selected affordable alternative. J. Johnston has defense 2. His single infantry is the complete largest legal origin field package, not an artificial light detachment. Winchester is neither the capital nor an essential current supply gate and has no remaining general to strand. Richmond becomes two infantry with J. Johnston and its existing fort; Manassas remains seven infantry plus Stuart, eight total SP."
+      }
+    ],
+    "route_and_packages": "Carry the one existing infantry and its active general only. No companions, cavalry, pickups, drops or conversions. The shortest eligible route costs five movement points, below the Corps allowance of eight. Among equal-cost unopposed routes, ascending sequence order chooses Culpepper after Strasburg instead of Manassas. A second route is not needed because the selected route passes the actual screen.",
+    "response_and_safety": "No planned space contains Union SPs. No public Union force is adjacent by an eligible land interception edge to any selected entry: Grafton's adjacent southern space is Franklin, WV, which is not entered, and the Washington Army is adjacent to Manassas, which is not entered. No battle or ordinary interception is expected. Stop at Richmond after reinforcement; any actual legal event response must still be resolved and may invalidate the remaining plan.",
+    "defensive_forecast": "Richmond obtains J. Johnston's actual defense 2 and the real fort benefit; no companion DRM is invented. The Grafton Corps' projected inland thrust would be out of supply at Richmond unless actual intervening public control changes; do not silently count it as a supplied attack. Richmond retains a separate friendly supply path south through Petersburg, avoiding the threatened Hanover entry. This movement improves the defense but does not certify safety against unseen events.",
+    "payment": "J. Johnston's Strategy rating is 2. Held #63 and #115 each pay two OC, but #63 is an enemy event and is preferred by actual OC thrift. #50 has only one OC and cannot activate him; #49/#27 cost three. No critical Confederate response card is consumed. Spend #63 solely as OC; its Union blockade event does not fire.",
+    "objective_clock": "The selected operational objective is delivery of J. Johnston and this infantry to Richmond. This planned movement can be interrupted, so objective_achieved is false. Reassess the actual receipt: clear the objective if delivery completes, otherwise retain at most the one remaining normal play if still useful. No future activation is included and no long-term safety claim is made."
+  },
+  "source_checks": {
+    "public_position": "Only current public_CSA_current.json, hash fc46d02c5f66d8397521b6335cc4ada1eedbf24cf5429788fb953f7a663965cb. Turn 2, strategy, current_side CSA; own hand [49,27,63,115,50]; opponent count four; face-up CSA-20; no active objective.",
+    "own_force": "Winchester, VA has exactly J. Johnston and one CSA infantry, no cavalry, Army or fort. J. Johnston is Strategy 2, political 8, defense 2. Richmond has one CSA infantry, no general, and a CSA fort. Manassas has seven CSA infantry and Stuart's one cavalry SP, with Beauregard, Bragg and Smith; those forces are untouched.",
+    "map_route": "Each selected origin/destination/mode pair is unique in the permitted factual data/simulation/map_east.json. The orchestrator supplied only the corresponding static canonical MapGraph edge records: east:0092, east:0094, east:0023, east:0039, east:0036. Binding these factual IDs changes no route, action or game choice.",
+    "movement_rules": "2024 5.14 activates a Strategy-2 general using at least two OC; 5.32 permits the Corps with its actual infantry; 5.34 checks stationary general support; 5.91 gives no rail bonus to a route with road edges, and none is needed.",
+    "departure_and_arrival": "Departure leaves an empty Winchester space with no general or Army. Arrival leaves Richmond with two infantry and one general, within the literal G <= S+1 stationary Corps rule. The current capital's existing infantry is retained throughout. No permanent fort moves.",
+    "endpoint_supply": ["Richmond", "Petersburg", "Hickford Jct", "Weldon", "Goldsboro", "Fayetteville, NC"],
+    "supply_check": "These actual friendly road/rail connections avoid Hanover and enemy-occupied spaces and reach the unspent Fayetteville, NC resource. The current friendly resource/port network supplies that resource in turn; no hostile river or coastal-fort connection is assumed.",
+    "interception": "2024 5.81 requires adjacency by an eligible road/rail connection and forbids entry into a space already occupied by the interceptor's enemy. Current public forces and exact map edges are used, with no assumed held response identity.",
+    "capital_timing": "2024 11.22 removes the capital on an actual enemy entry/battle victory under its stated conditions. A Corps need not have a free Army conversion to threaten government flight, and no premature PC or SW change is awarded here.",
+    "paper_policy": "docs/DESIGN_SPECIFICATION.md priorities 3/4 and SECURE, actual card payment, bounded formation/target search; docs/FORCE_PROCEDURE.md B-F field package, organization, route, supply and stopping; docs/REACTIONS.md actual response windows only.",
+    "card_identity": "data/module_cards.json and data/event_policy.json identify #63 as a USA ordinary two-OC event. No Union hand identity, future deck order, unexposed plan, private state, journal or RNG was read."
+  }
+}

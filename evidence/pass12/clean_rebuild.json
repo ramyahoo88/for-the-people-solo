@@ -1,0 +1,375 @@
+{
+  "scope": "Isolated extraction of packaged source, same runtime and implementation; no commercial original rules/maps/transcripts; not an independent rules engine",
+  "candidate_archive_sha256": "9454e8a407eb706586a3b3b19fc205abbc5f26c048a2042e34b06e0a69a6094e",
+  "manifest_files_validated": 535,
+  "verification_passed": true,
+  "full_campaigns": 0,
+  "checks": [
+    {
+      "name": "unit_cases",
+      "passed": 297,
+      "failed": 0
+    },
+    {
+      "name": "independent_policy_assertions",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "independent_retention_assertions",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "independent_phase_arithmetic_assertions",
+      "passed": 6,
+      "failed": 0,
+      "limit": "Arithmetic only; supply, exemptions andlegal transactionorder external"
+    },
+    {
+      "name": "official_example_two_turn_accounting",
+      "passed": 95,
+      "turns_reconstructed": 2,
+      "limit": "Published moves/dice replay; notbot-generated strategy, maplegalityoracle orcompletegame"
+    },
+    {
+      "name": "restricted_policy_generated_turns",
+      "turns": 2,
+      "checks": [
+        38,
+        38
+      ],
+      "limit": "Restricted source-grounded candidate provider; not full legal search or campaign strength"
+    },
+    {
+      "name": "independent_pilot_ledger_review",
+      "passed_methods": 1,
+      "limit": "Bounded ledger/provider audit on two retained development seeds"
+    },
+    {
+      "name": "retained_reaction_payment_comparison",
+      "cases": 144,
+      "limit": "Declared same-effect payments and external material-threat eligibility, not fullgame"
+    },
+    {
+      "name": "ordinary_sw_grouping_comparison",
+      "cases": 1254,
+      "permutation_evaluations": 32760,
+      "independent_numeric_witnesses": 8,
+      "limit": "Same-step interchangeable ordinary effects with fixed tail; no phase legality or victory engine"
+    },
+    {
+      "name": "helper_fresh_source_rebuild",
+      "byte_identical": true
+    },
+    {
+      "name": "objective_clock_actual_javascript",
+      "passed": 37,
+      "independent_transition_checks": 10,
+      "limit": "Minimal DOM, not real browser or physical usability"
+    },
+    {
+      "name": "bounded_tactical_priority_probe",
+      "decisions": 96,
+      "limit": "One supplied position,24Dispatches and4contexts, not games"
+    },
+    {
+      "name": "named_naval_tie_fixture",
+      "baseline_order_executions": 2,
+      "independent_methods": 5,
+      "limit": "Externally checked route/LOC/force; not general naval legality or game"
+    },
+    {
+      "name": "event_manifest_identity_and_selector_coverage",
+      "passed": 130,
+      "failed": 0,
+      "limit": "Coverage and factual card metadata, not execution of 130 event effects"
+    },
+    {
+      "name": "complete_selected_military_activation",
+      "checks": 30,
+      "independent_methods": 5,
+      "limit": "One fixed branch, human legal interception and external route/LOC; not turn/game"
+    },
+    {
+      "name": "complete_selected_csa_campaign_play",
+      "checks": 27,
+      "independent_methods": 5,
+      "limit": "One Campaign event with human interrupt and externally grounded routes/LOC, not turn/game"
+    },
+    {
+      "name": "two_selected_naval_political_plays",
+      "checks": 28,
+      "conditional_crt_pairs": 36,
+      "retained_independent_source_review_tests": 9,
+      "fresh_source_free_review_tests": 8,
+      "limit": "One constructed two-play operation, not turn/campaign; commercial face audit retained, not rerun without originals"
+    },
+    {
+      "name": "end_phase_caller_classification_probe",
+      "paired_decisions": 192,
+      "terminal_rescues_before": 15,
+      "terminal_rescues_after": 48,
+      "scope": "Two supplied Fall positions across48Dispatches andfourcontexts; classification contract, not phase engine"
+    },
+    {
+      "name": "special_card_boundary_probe",
+      "timing_contracts": 34,
+      "recomputed_eligibility_cases": 4,
+      "dispatch_scope_comparisons": 2,
+      "limit": "Supplied card legality/eligibility contexts; no full hand or effect engine"
+    },
+    {
+      "name": "independent_paper_scope_design_and_layout",
+      "dispatch_cards": 48,
+      "event_identities": 130,
+      "scope_postfix_checks": 18,
+      "design_postfix_checks": 14,
+      "retained_pass09_layout_checks": 27,
+      "limit": "Current source/PDF/helper scope/design consistency; pass09 visual receipt retained at its frozen hashes, later layout changes reviewed separately. No games/native browser"
+    },
+    {
+      "name": "retained_edition_profile_layout_review",
+      "changed_book_pages": [
+        1,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "checks": 22,
+      "limit": "Historical pass10 review at its frozen PDF hashes; not a current visual stamp"
+    },
+    {
+      "name": "land_vs_amphibious_entry_layout_review",
+      "changed_book_pages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "checks": 19,
+      "limit": "Version-pinned current PDF/packet checks; targeted independent visual review, not browser/physical testing"
+    },
+    {
+      "name": "independent_land_amphibious_wording_postfix",
+      "passed": 6,
+      "documentary_admin_paths": 5,
+      "limit": "Actual PDF text/procedure and retained land controls; not physical trials or new games"
+    },
+    {
+      "name": "assembled_packet_parity",
+      "copied_pages": 43,
+      "total_pages": 44,
+      "text_geometry_and_pixels_match": true,
+      "bookmarks_match": true,
+      "limit": "72dpi copied-page comparison; cover separately visually reviewed"
+    },
+    {
+      "name": "printable_rebuilds",
+      "outputs": [
+        {
+          "file": "For_the_People_Battle_Aid.pdf",
+          "sha256": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Bot_Rules.pdf",
+          "sha256": "b8e8e384dac0b9e511c181e59c0aded26f853029176c18d6240419222af650ba",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Confederate_Dispatches.pdf",
+          "sha256": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Event_Guide.pdf",
+          "sha256": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Print_and_Play.pdf",
+          "sha256": "5292f3e1f4d51dd7a4ecf003bba79fce6f652e13ab1a12b20fe0f8d17cf56498",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Quick_Reference.pdf",
+          "sha256": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+          "two_fresh_builds_byte_identical": true
+        },
+        {
+          "file": "For_the_People_Union_Dispatches.pdf",
+          "sha256": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+          "two_fresh_builds_byte_identical": true
+        }
+      ]
+    },
+    {
+      "name": "pdf_text_bounds_and_card_inventory",
+      "outputs": [
+        {
+          "file": "For_the_People_Battle_Aid.pdf",
+          "pages": 3,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Bot_Rules.pdf",
+          "pages": 19,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Confederate_Dispatches.pdf",
+          "pages": 3,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Event_Guide.pdf",
+          "pages": 14,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Print_and_Play.pdf",
+          "pages": 44,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Quick_Reference.pdf",
+          "pages": 1,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Union_Dispatches.pdf",
+          "pages": 3,
+          "text_within_page_bounds": true
+        }
+      ],
+      "limit": "Text bounds are not a replacement for rendered-page review"
+    },
+    {
+      "name": "retained_paper_battle_aid_verification",
+      "raw_entries": 600,
+      "minimum_cells": 180,
+      "conditional_forecasts": 56560,
+      "limit": "Conditional outcomes before retreats/casualties/responses, not games"
+    },
+    {
+      "name": "retained_actual_shipped_javascript_bookkeeping",
+      "passed": 151,
+      "failed": 0,
+      "limit": "Minimal DOM execution, not real browser rendering/native file/storage/UI checks"
+    },
+    {
+      "name": "simulation_engine_foundation",
+      "checks": [
+        {
+          "name": "unit_suite",
+          "scope": "Executed by the parent all-project verifier"
+        },
+        {
+          "name": "normal_human_resources_and_declared_profile",
+          "passed": true
+        },
+        {
+          "name": "structural_map_inventory",
+          "nodes": 244,
+          "raw_edge_records": 432,
+          "distinct_endpoint_pairs": 391,
+          "full_legal_map_certified": false
+        },
+        {
+          "name": "retained_east_map_review",
+          "checks": 18,
+          "scope": "Fresh version-pinned checks; retained independent2014-map visual audit"
+        },
+        {
+          "name": "retained_center_map_review",
+          "checks": 24,
+          "scope": "Fresh version-pinned checks; retained independent2014-map visual audit"
+        },
+        {
+          "name": "retained_west_map_review",
+          "checks": 21,
+          "scope": "Fresh version-pinned checks; retained independent2014-map visual audit"
+        },
+        {
+          "name": "real_event_effect_coverage",
+          "effect_builder_complete": 27,
+          "partial_effect_builder": 5,
+          "blocked": 98,
+          "scope": "Effect-builder coverage, not full event/game execution"
+        },
+        {
+          "name": "independent_kernel_contracts",
+          "passed": 17
+        },
+        {
+          "name": "independent_event_components",
+          "passed": 13,
+          "scope": "No commercial original reopened; full32-face review retained separately"
+        },
+        {
+          "name": "independent_supply_phase_contracts",
+          "passed": 17,
+          "scope": "Independent bounded contracts; no full-game claim"
+        },
+        {
+          "name": "independent_state_control_contracts",
+          "passed": 13,
+          "scope": "Independent bounded contracts; no full-game claim"
+        },
+        {
+          "name": "independent_controller_contracts",
+          "passed": 5,
+          "scope": "Independent bounded contracts; no full-game claim"
+        },
+        {
+          "name": "independent_normal_pc_contracts",
+          "passed": 17,
+          "scope": "Independent bounded contracts; no full-game claim"
+        },
+        {
+          "name": "independent_unopposed_division_contracts",
+          "passed": 8,
+          "scope": "Independent bounded contracts; no full-game claim"
+        },
+        {
+          "name": "seeded_attempt_replay_and_stop_contract",
+          "attempts": 2,
+          "completed_games": 0,
+          "stops": [
+            "legal_candidate_generation",
+            "legal_candidate_generation"
+          ],
+          "scope": "No restricted-menu substitution or unsupported-card OC fallback"
+        }
+      ],
+      "complete_games": 0,
+      "limit": "Actual state/deck/graph/effects and bounded phase/action components; first two attempts stop before full legal action generation"
+    }
+  ],
+  "source_hashes": {
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/formation_search.py": "bee613621dceab8acf0c668a715c58e3d6750e7ff66595d7705ec7f1a1a9a3e9",
+    "src/naval_choice.py": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567",
+    "scripts/pass02_trace_check.py": "c34f3c9a3eab795550ec2055c1d3be00f604eac6e296a0845b1820d93cd70120",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "scripts/build_printables.py": "d14206bc5df2edc5ab67bd924ff491a20b6c52b0b5f42693936f80635e81d8ff",
+    "scripts/build_battle_aid.py": "b3f6757181ed8209c914b93d192d5f602931afcc3885924f9380622289f8a184",
+    "scripts/build_packet.py": "e191b3feb7405717d180bc6c82786660db928011dffdd7a9e84e5ea711677b68",
+    "scripts/build_helper.py": "0842189da358f23fca04a03587e0114e69bf5651e0a13ab70cbc28d8c43de2f3"
+  },
+  "limits": [
+    "Final archive also includes this later receipt; candidate code and player artifacts remain unchanged",
+    "Not a different machine/runtime or second implementation",
+    "No browser/physical/strength result"
+  ]
+}

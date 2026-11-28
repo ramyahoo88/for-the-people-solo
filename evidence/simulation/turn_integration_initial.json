@@ -1,0 +1,757 @@
+{
+  "scope": "One complete Spring1861 game-kernel turn with predeclared human-script choices; not A House Divided policy, a purposeful opponent, a whole scenario, a full game or a strength sample",
+  "seed": {
+    "strategy_python": 1,
+    "strategy_deal": "alternatingUSA-first actual4cards each",
+    "note": "NoJavaScripthelperseed equivalence; noDispatchdecksusedbecausebothrolesarehuman-scriptfixtures"
+  },
+  "initial_hands_private_for_reproduction": {
+    "USA": [
+      35,
+      66,
+      64,
+      58
+    ],
+    "CSA": [
+      17,
+      16,
+      98,
+      61
+    ]
+  },
+  "initial_state_hash": "c894eafa73690d7da16e32f87634da8a05d1d31c1baebf6ac7bffdbb579720dc",
+  "normal_plays": [
+    {
+      "side": "USA",
+      "card": 35,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "USA",
+        "own_hand": [
+          35,
+          66,
+          64,
+          58
+        ],
+        "opponent_count": 4,
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-35",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": "CSA",
+      "afterSW": {
+        "USA": {
+          "value": 100,
+          "direction": "-"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "CSA",
+      "card": 17,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "CSA",
+        "own_hand": [
+          17,
+          16,
+          98,
+          61
+        ],
+        "opponent_count": 3,
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-17",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": "USA",
+      "afterSW": {
+        "USA": {
+          "value": 100,
+          "direction": "-"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "USA",
+      "card": 66,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "USA",
+        "own_hand": [
+          66,
+          64,
+          58
+        ],
+        "opponent_count": 3,
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-66",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": "CSA",
+      "afterSW": {
+        "USA": {
+          "value": 100,
+          "direction": "-"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "CSA",
+      "card": 16,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "CSA",
+        "own_hand": [
+          16,
+          98,
+          61
+        ],
+        "opponent_count": 2,
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-16",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": "USA",
+      "afterSW": {
+        "USA": {
+          "value": 100,
+          "direction": "-"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "USA",
+      "card": 64,
+      "use": "EC",
+      "before": {
+        "side_to_act": "USA",
+        "own_hand": [
+          64,
+          58
+        ],
+        "opponent_count": 2,
+        "SW": {
+          "USA": {
+            "value": 100,
+            "direction": "-"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "normal-event-64",
+        "rule_sections": [
+          "4.21",
+          "Strategy card 64",
+          "12.4"
+        ],
+        "implemented": true,
+        "details": {
+          "adapter": "supported_normal_event_v1",
+          "event_plan": {
+            "card_number": 64,
+            "side": "USA",
+            "disposition": "discard",
+            "effects": [
+              {
+                "kind": "set_sw",
+                "side": "USA",
+                "before": {
+                  "value": 100,
+                  "direction": "-"
+                },
+                "after": {
+                  "value": 103,
+                  "direction": "+"
+                },
+                "ordinary_delta": 1
+              }
+            ],
+            "requirements": [
+              {
+                "path": [
+                  "phase"
+                ],
+                "equals": "strategy"
+              },
+              {
+                "path": [
+                  "current_side"
+                ],
+                "equals": "USA"
+              },
+              {
+                "path": [
+                  "sw",
+                  "USA"
+                ],
+                "equals": {
+                  "value": 100,
+                  "direction": "-"
+                }
+              }
+            ],
+            "pending_randomness": null,
+            "resolution": null,
+            "notes": [
+              "TurnDriver must authorize mandatory timing, consume the real card and apply disposition; no free action or replacement is granted."
+            ]
+          },
+          "source_face_sha256": "01e774a96318a5e7f8af6dcdf7d3ba430da43c47663960101ef9105ddebca6fe",
+          "card_disposition": "discard",
+          "checkpoint_status": "1861_13.2_end_turn_scoring_pending",
+          "terminal_result": null,
+          "scope": "One paid normal event and Campaign instant SW check; no OC movement, response, Campaign-card or complete-game claim"
+        }
+      },
+      "after_side_to_act": "CSA",
+      "afterSW": {
+        "USA": {
+          "value": 103,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "CSA",
+      "card": 98,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "CSA",
+        "own_hand": [
+          98,
+          61
+        ],
+        "opponent_count": 1,
+        "SW": {
+          "USA": {
+            "value": 103,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-98",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": "USA",
+      "afterSW": {
+        "USA": {
+          "value": 103,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "USA",
+      "card": 58,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "USA",
+        "own_hand": [
+          58
+        ],
+        "opponent_count": 1,
+        "SW": {
+          "USA": {
+            "value": 103,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-58",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": "CSA",
+      "afterSW": {
+        "USA": {
+          "value": 103,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    },
+    {
+      "side": "CSA",
+      "card": 61,
+      "use": "DISCARD",
+      "before": {
+        "side_to_act": "CSA",
+        "own_hand": [
+          61
+        ],
+        "opponent_count": 0,
+        "SW": {
+          "USA": {
+            "value": 103,
+            "direction": "+"
+          },
+          "CSA": {
+            "value": 100,
+            "direction": "+"
+          }
+        }
+      },
+      "receipt": {
+        "action_id": "discard-61",
+        "rule_sections": [
+          "4.23"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_side_to_act": null,
+      "afterSW": {
+        "USA": {
+          "value": 103,
+          "direction": "+"
+        },
+        "CSA": {
+          "value": 100,
+          "direction": "+"
+        }
+      }
+    }
+  ],
+  "phase_sequence": [
+    {
+      "phase": "capital_relocation",
+      "receipt": {
+        "action_id": "no-capital-replacement-needed",
+        "rule_sections": [
+          "3.41",
+          "11.22"
+        ],
+        "implemented": true,
+        "details": {}
+      },
+      "after_phase": "political_pc",
+      "after_turn": 1
+    },
+    {
+      "phase": "political_pc",
+      "receipt": {
+        "action_id": "political-occupation-conversion",
+        "rule_sections": [
+          "3.42.1",
+          "11.1",
+          "5.53",
+          "6.84",
+          "12.2",
+          "12.4",
+          "12.11"
+        ],
+        "implemented": true,
+        "details": {
+          "conversions": [],
+          "resources_destroyed": [],
+          "coastal_captures": [],
+          "cavalry_pc_removals": [],
+          "sw_transactions": [],
+          "supply_checks": [],
+          "not_resolved_here": [
+            "state control and Mississippi step2",
+            "capital replacement choices"
+          ]
+        }
+      },
+      "after_phase": "political_state",
+      "after_turn": 1
+    },
+    {
+      "phase": "political_state",
+      "receipt": {
+        "action_id": "state-control-and-Mississippi",
+        "rule_sections": [
+          "3.42.2",
+          "8.43",
+          "12.1.1-12.1.4",
+          "12.4",
+          "12.8"
+        ],
+        "implemented": true,
+        "details": {
+          "state_changes": [],
+          "border_pc_changes": [],
+          "conditions": [],
+          "mississippi": {
+            "status": "denied",
+            "witness": "Columbus, KY",
+            "source": "12.8 actualfort/ironclad"
+          },
+          "sw_transactions": {
+            "USA": [],
+            "CSA": []
+          },
+          "known_later_weariness_tail": {
+            "USA": [],
+            "CSA": []
+          },
+          "ordering_policy": "legal same-step groupedorders throughactualknownFalltail; notextraSW"
+        }
+      },
+      "after_phase": "political_weariness",
+      "after_turn": 1
+    },
+    {
+      "phase": "political_weariness",
+      "receipt": {
+        "action_id": "Fall-weariness-and-guilt",
+        "rule_sections": [
+          "3.42.3",
+          "12.9",
+          "12.4"
+        ],
+        "implemented": true,
+        "details": {
+          "transactions": []
+        }
+      },
+      "after_phase": "attrition",
+      "after_turn": 1
+    },
+    {
+      "phase": "attrition",
+      "receipt": {
+        "action_id": "normal-then-forage-attrition",
+        "rule_sections": [
+          "9.1",
+          "9.2",
+          "8.3",
+          "8.42"
+        ],
+        "implemented": true,
+        "details": {
+          "losses": [
+            {
+              "side": "CSA",
+              "space": "Manassas",
+              "initial_sp": 3,
+              "normal_loss": 1,
+              "after_normal": 2,
+              "forage_loss": 0,
+              "final_sp": 2,
+              "removed_infantry": 1,
+              "supply_evaluation": "not_queried: normalattritionleavesatmost2; forageoutcomeidentical"
+            },
+            {
+              "side": "USA",
+              "space": "Washington, DC",
+              "initial_sp": 5,
+              "normal_loss": 1,
+              "after_normal": 4,
+              "forage_loss": 0,
+              "final_sp": 4,
+              "removed_infantry": 1,
+              "supply_evaluation": "supplied"
+            }
+          ],
+          "supply_checks": [
+            {
+              "side": "USA",
+              "space": "Washington, DC",
+              "result": {
+                "status": "supplied",
+                "path": [
+                  "Washington, DC",
+                  "Annapolis"
+                ],
+                "source": "Annapolis",
+                "reason": "Actual positive LOC witness under8.1/8.2",
+                "evidence": {
+                  "rule_sections": [
+                    "8.1",
+                    "8.2",
+                    "8.12"
+                  ],
+                  "source_evidence": {
+                    "type": "coastal_sea_source",
+                    "rule": "6.11/6.61/8.2",
+                    "basis": "Union-controlled sea-facing port with its actual associated fort controlled;8.2"
+                  },
+                  "links": [
+                    {
+                      "from": "Washington, DC",
+                      "to": "Annapolis",
+                      "source_record_id": "east:0088",
+                      "mode": "land",
+                      "rule": "8.1/8.11/8.12",
+                      "reason": "Friendly/neutral unoccupied path space"
+                    }
+                  ],
+                  "coastal_OOS_immunity_used_as_LOC": false
+                }
+              }
+            }
+          ],
+          "coastal_forage_exempt": null,
+          "shenandoah_choice_resolved": false
+        }
+      },
+      "after_phase": "turn_end",
+      "after_turn": 1
+    },
+    {
+      "phase": "turn_end",
+      "receipt": {
+        "action_id": "actual-Spring1861-continues",
+        "rule_sections": [
+          "3.6",
+          "13.2",
+          "17.21-17.22"
+        ],
+        "implemented": true,
+        "details": {
+          "scenario_final_turn": 3,
+          "current_turn": 1,
+          "actual_no_automatic_win": {
+            "winner": null,
+            "result": "ongoing",
+            "source": "17.21-17.22",
+            "reason": "No supplied automatic victory condition"
+          },
+          "known_undestroyed_resource": "Selma"
+        }
+      },
+      "after_phase": "reinforcement_A_USA",
+      "after_turn": 2
+    }
+  ],
+  "next_required_blocker": {
+    "message": "Required phase handler is not implemented",
+    "subsystem": "phase_driver",
+    "details": {
+      "phase": "reinforcement_A_USA",
+      "turn": 2
+    }
+  },
+  "final": {
+    "turn": 2,
+    "phase": "reinforcement_A_USA",
+    "normal_round": {
+      "USA": 4,
+      "CSA": 4
+    },
+    "strategy_round": 8,
+    "infantry_totals": {
+      "USA": 18,
+      "CSA": 12
+    },
+    "infantry_positions": {
+      "USA": {
+        "Harpers Ferry": 2,
+        "Fort Monroe": 1,
+        "St. Louis": 2,
+        "Washington, DC": 4,
+        "Springfield, IL": 1,
+        "Cairo": 1,
+        "Indianapolis": 1,
+        "Frederick": 1,
+        "Cincinnati": 1,
+        "Columbus, OH": 1,
+        "Pittsburgh": 2,
+        "Philadelphia": 1
+      },
+      "CSA": {
+        "Mobile": 1,
+        "Fayetteville, AR": 1,
+        "Little Rock": 1,
+        "Fort Sumter": 1,
+        "Memphis": 1,
+        "Dover, TN": 1,
+        "Nashville": 1,
+        "Winchester, VA": 1,
+        "Manassas": 2,
+        "Richmond": 1,
+        "Columbus, KY": 1
+      }
+    },
+    "SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 100,
+        "direction": "+"
+      }
+    },
+    "state_control": {
+      "Alabama": "CSA",
+      "Arkansas": "CSA",
+      "Florida": "CSA",
+      "Georgia": "CSA",
+      "Louisiana": "CSA",
+      "Mississippi": "CSA",
+      "North Carolina": "CSA",
+      "South Carolina": "CSA",
+      "Tennessee": "CSA",
+      "Texas": "CSA",
+      "Virginia": "CSA",
+      "Kentucky": null,
+      "Missouri": null,
+      "West Virginia": null
+    },
+    "border_first_control": {
+      "Missouri": null,
+      "Kentucky": null,
+      "West Virginia": null
+    },
+    "hands": {
+      "USA": [],
+      "CSA": []
+    },
+    "draw_cards": 122,
+    "discard": [
+      35,
+      17,
+      66,
+      16,
+      64,
+      98,
+      58,
+      61
+    ],
+    "removed": [],
+    "strategy_draws": 8,
+    "strategy_shuffle_count": 1,
+    "game_over": false,
+    "result": null
+  },
+  "completed_kernel_turns": 1,
+  "completed_bot_turns": 0,
+  "complete_games": 0,
+  "complete_campaigns": 0,
+  "source_sha256": {
+    "src/simulation/state.py": "425ca7d89ea945438ea726660fc80b5863c0d062d08ed39617a4304bb3623a88",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "src/simulation/supply.py": "6f8924b7880daf9708aba96db065f4f2c00d15541e59c9ad46b4a91d3c2d56af",
+    "src/simulation/phases.py": "2a7db1c6e4a266f6dc9d676380a5f940083b5db9c7b0308182d95047716d3e73",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "af557e00883c4574086c9e89e7edae50116c5f8378747e82e16bf056cb5bf2ca",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "tests/simulation/test_turn_integration.py": "b81d406eeb4e6d587691d6cff8d20404993ef772a0f4fe2db2a1ff2a510137dc"
+  },
+  "limits": [
+    "Human script only: legal ordinary discards are deliberately noncompetitive; this does not execute the paper bot policy",
+    "One fixed seed and one no-battle/no-interrupt branch; no independent game-strength sample",
+    "A real positive Washington LOC witness is required for material attrition; three-SP forces lose one regardless of forage, with no invented supply certificate",
+    "Most normal actions, events, responses and reinforcements remain unsupported; the first required next phase blocks",
+    "Full current physical map/card parity remains a declared source-profile limit"
+  ]
+}

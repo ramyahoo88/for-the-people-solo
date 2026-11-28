@@ -1,0 +1,14 @@
+{
+  "accepted": false,
+  "halt": {
+    "message": "Defending Corps commander tie needs its owning choice",
+    "subsystem": "battle_commander",
+    "details": {
+      "choices": [
+        "Burnside",
+        "Buell"
+      ]
+    }
+  }
+}
+{"turn": 2, "phase": "attrition", "current_side": null, "normal_plays": 9, "accepted_operator_choices": 36, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

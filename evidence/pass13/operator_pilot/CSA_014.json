@@ -1,0 +1,19 @@
+{
+  "kind": "politics",
+  "side": "CSA",
+  "card_number": 78,
+  "use": "OC",
+  "purpose": "BORDER",
+  "target": "Missouri",
+  "payload": {
+    "targets": ["Greenville, MO", "Ironton", "Jefferson City"]
+  },
+  "public_view_hash": "86f25f18e02befd5fbf22dbf65330a7d750f8145dfb82b0588e0bdbfedb747d6",
+  "notes": [
+    "Fresh own-public view has two actual CSA cards78/103, one opposing card, CSA-24 with West/East/Center and ascending-name ties, Union102(+), CSA96(-), and the supplied capital Army intact. No compulsory play, immediate automatic victory or new capital/Army emergency overrides the approaching political check.",
+    "Main priority5 now applies: begin the finite two-play Missouri control objective before the Fall1861 political checkpoint. Missouri and Kentucky each currently have one CSA PC and need seven; Missouri wins the fresh West-first tie. This play raises Missouri from one to four CSA PCs, with no immediate state-control or SW award.",
+    "Under11.3, Greenville MO, Ironton and Jefferson City are actual neutral Border State spaces with no enemy infantry, PC or fort. They are the first three eligible Missouri names in ascending order. Place sequentially and recheck eligibility each time. No adjacent-PC chain, general movement, LOC placement requirement for these neutral Border State targets, or extra marker allowance is invented; the CSA capital is on the board.",
+    "Pay held3-OC78 for exactly these three PC placements. Personal Advisor's event and command-change effects do not fire. Keep actual103 available for a legal material response or a still-useful next normal choice after the opponent's final card; its potential three-OC follow-up is conditional, not a promise or an extra play.",
+    "State control and its SW change wait for the official political-phase check. Seven CSA PCs, if actually reached and retained, would complete this state's threshold; the unknown last Union action may change that. The1861 CSA victory condition still requires both MO and KY or Union SW below85, so this play is political progress rather than an immediate scenario victory. Reassess from the next actual own-public view and clear this objective after its second normal play or earlier if invalidated."
+  ]
+}

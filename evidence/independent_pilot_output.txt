@@ -1,0 +1,6 @@
+test_retained_turns_have_legal_card_accounting_and_printed_numeric_endpoints (__main__.RetainedPilotChecks.test_retained_turns_have_legal_card_accounting_and_printed_numeric_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

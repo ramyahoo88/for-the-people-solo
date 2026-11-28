@@ -1,0 +1,109 @@
+{
+  "scope": "Confirmed pre-correction 6.82 destination guard omission; component witness, not game",
+  "before_source_sha256": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+  "actual_initial_state_sha256": "a660d5c197d3dcb7ac37c9dc60df693283be982c4b013274a759321ba2d888d1",
+  "seed": 1,
+  "source_sections": [
+    "6.11",
+    "6.13",
+    "6.22",
+    "6.82"
+  ],
+  "guard": "Forts St. Philip/Jackson",
+  "guard_control": "CSA",
+  "routes": {
+    "New Orleans": {
+      "status": "allowed",
+      "path": [
+        "St. Louis",
+        "Cairo",
+        "Columbus, KY",
+        "New Madrid",
+        "Memphis",
+        "Vicksburg",
+        "Grand Gulf",
+        "Port Hudson",
+        "Baton Rouge",
+        "New Orleans"
+      ],
+      "stations": [
+        "St. Louis",
+        "Cairo",
+        "Columbus, KY",
+        "New Madrid",
+        "Memphis",
+        "@yazoo_north",
+        "@arkansas_mouth",
+        "@yazoo_south",
+        "Vicksburg",
+        "Grand Gulf",
+        "@red_mouth",
+        "Port Hudson",
+        "Baton Rouge",
+        "New Orleans"
+      ],
+      "running_guns": [
+        "Columbus, KY"
+      ],
+      "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+      "rule_sections": [
+        "6.11",
+        "6.22",
+        "6.23",
+        "6.3",
+        "6.5",
+        "8.11",
+        "8.12",
+        "10.23"
+      ]
+    },
+    "Forts St. Philip/Jackson": {
+      "status": "allowed",
+      "path": [
+        "St. Louis",
+        "Cairo",
+        "Columbus, KY",
+        "New Madrid",
+        "Memphis",
+        "Vicksburg",
+        "Grand Gulf",
+        "Port Hudson",
+        "Baton Rouge",
+        "New Orleans",
+        "Forts St. Philip/Jackson"
+      ],
+      "stations": [
+        "St. Louis",
+        "Cairo",
+        "Columbus, KY",
+        "New Madrid",
+        "Memphis",
+        "@yazoo_north",
+        "@arkansas_mouth",
+        "@yazoo_south",
+        "Vicksburg",
+        "Grand Gulf",
+        "@red_mouth",
+        "Port Hudson",
+        "Baton Rouge",
+        "New Orleans",
+        "Forts St. Philip/Jackson"
+      ],
+      "running_guns": [
+        "Columbus, KY"
+      ],
+      "reason": "Actual displayed water route; any listed running-guns procedure remains to resolve",
+      "rule_sections": [
+        "6.11",
+        "6.22",
+        "6.23",
+        "6.3",
+        "6.5",
+        "8.11",
+        "8.12",
+        "10.23"
+      ]
+    }
+  },
+  "finding": "New Orleans destination is incorrectly allowed while its guarding coastal fort is Confederate controlled. Transit through New Orleans to assault the coastal fort remains permitted by 6.22/6.13."
+}

@@ -1,0 +1,61 @@
+{
+  "accepted": true,
+  "index": 56,
+  "turn": 3,
+  "phase": "capital_relocation",
+  "receipt": {
+    "action_id": "normal-oc-political-placement",
+    "rule_sections": [
+      "4.1F",
+      "11.3A-C",
+      "8.1",
+      "6.7",
+      "6.84",
+      "12.2",
+      "12.4",
+      "12.11",
+      "17.21"
+    ],
+    "implemented": true,
+    "details": {
+      "adapter": "explicit_normal_oc_pc_v1",
+      "targets": [
+        "Kansas City",
+        "Lexington, MO",
+        "Rolla"
+      ],
+      "ops": 3,
+      "conversions": [
+        {
+          "space": "Kansas City",
+          "side": "CSA",
+          "eligibility": "neutral_border_11.3A",
+          "before_control": null,
+          "after_control": "CSA"
+        },
+        {
+          "space": "Lexington, MO",
+          "side": "CSA",
+          "eligibility": "neutral_border_11.3A",
+          "before_control": null,
+          "after_control": "CSA"
+        },
+        {
+          "space": "Rolla",
+          "side": "CSA",
+          "eligibility": "neutral_border_11.3A",
+          "before_control": null,
+          "after_control": "CSA"
+        }
+      ],
+      "resources_destroyed": [],
+      "coastal_captures": [],
+      "weapons_removed": [],
+      "sw_transactions": [],
+      "supply_checks": [],
+      "terminal_result": null,
+      "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+    }
+  }
+}
+{"turn": 3, "phase": "capital_relocation", "current_side": null, "normal_plays": 11, "accepted_operator_choices": 56, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

@@ -1,0 +1,40 @@
+======================================================================
+ERROR: test_actual_case20_selects_distinct_spaces_and_never_last_sp (tests.simulation.test_services.RuleServiceTests.test_actual_case20_selects_distinct_spaces_and_never_last_sp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_services.py", line 57, in test_actual_case20_selects_distinct_spaces_and_never_last_sp
+    losses=r.details['infantry_losses']
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'infantry_losses'
+
+======================================================================
+ERROR: test_actual_case31_distinct_and_real_actor_choice (tests.simulation.test_services.RuleServiceTests.test_actual_case31_distinct_and_real_actor_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_services.py", line 66, in test_actual_case31_distinct_and_real_actor_choice
+    self.assertEqual(len({x['space'] for x in r.details['infantry_losses']}),2)
+                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'infantry_losses'
+
+======================================================================
+ERROR: test_actual_case39_honors_printed_geographic_exhaustion (tests.simulation.test_services.RuleServiceTests.test_actual_case39_honors_printed_geographic_exhaustion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_services.py", line 73, in test_actual_case39_honors_printed_geographic_exhaustion
+    for x in r.details['infantry_losses']))
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'infantry_losses'
+
+======================================================================
+FAIL: test_political_assessment_never_spends_card_or_draws_die (tests.simulation.test_services.RuleServiceTests.test_political_assessment_never_spends_card_or_draws_die)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/tests/simulation/test_services.py", line 50, in test_political_assessment_never_spends_card_or_draws_die
+    self.assertTrue(a.legal);self.assertEqual(before,self.s.to_dict())
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.981s
+
+FAILED (failures=1, errors=3)

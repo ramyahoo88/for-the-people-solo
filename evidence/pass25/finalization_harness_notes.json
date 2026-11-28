@@ -1,0 +1,17 @@
+{
+  "scope": "Finalization-only command mistakes; no game, source or accepted-action failure.",
+  "notes": [
+    {
+      "step": "Candidate material-binding read",
+      "observed": "First ad hoc command used Path(\".\").parent without resolve and looked for the ZIP inside the project root, raising FileNotFoundError.",
+      "correction": "Use Path.cwd().parent; all142 material files then match actual candidate bytes and manifest.",
+      "code_or_game_change": false
+    },
+    {
+      "step": "Status documentation update",
+      "observed": "apply_patch rejected a delete/add of the same status path before any write.",
+      "correction": "Wrote the complete replacement text once with a Python Path operation.",
+      "code_or_game_change": false
+    }
+  ]
+}

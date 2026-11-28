@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-11-25T18:08:21.984419+00:00",
+  "raw_unit_log": "evidence/unit_test_output.txt",
+  "raw_log_copied_from": "evidence/pass14/all_project_unit_output.txt",
+  "raw_log_sha256": "1874d66011f521afabfa3ec4e4a1202644564c1a2fd38dc9a8fe9e16ceb28741",
+  "raw_run_methods": 711,
+  "raw_run_seconds": 80.293,
+  "fresh_isolated_run_summary": "evidence/pass15/clean_rebuild_output.txt",
+  "fresh_isolated_methods": 711,
+  "fresh_isolated_raw_log_retained": false,
+  "scope": "The root raw log is the actual earlier frozen-source711run, not the separate clean-run raw output. Fresh isolated JSON summary and material/source parity are retained; the clean temporary raw log was not copied by the existing verifier. Prior650raw log remains in baseline_v14."
+}

@@ -1,0 +1,44 @@
+test_actual_port_inventory_is_exactly64 (__main__.IndependentNavalContracts.test_actual_port_inventory_is_exactly64) ... ok
+test_all_eight_coastal_guard_associations_and_physical_pc (__main__.IndependentNavalContracts.test_all_eight_coastal_guard_associations_and_physical_pc) ... ok
+test_army_with_unranked_cavalry_can_detach_an_eligible_regular_naval_general (__main__.IndependentNavalContracts.test_army_with_unranked_cavalry_can_detach_an_eligible_regular_naval_general) ... ok
+test_dover_route_uses_two_actual_rivers_via_ohio (__main__.IndependentNavalContracts.test_dover_route_uses_two_actual_rivers_via_ohio) ... ok
+test_navigation_choice_does_not_depend_on_opposing_hand_or_future_deck (__main__.IndependentNavalContracts.test_navigation_choice_does_not_depend_on_opposing_hand_or_future_deck) ... ok
+test_opening_river_denials_from_printed_page28 (__main__.IndependentNavalContracts.test_opening_river_denials_from_printed_page28) ... ok
+test_potomac_fort_requires_actual_guns_both_origin_and_destination (__main__.IndependentNavalContracts.test_potomac_fort_requires_actual_guns_both_origin_and_destination) ... ok
+test_printed_columbus_vicksburg_bracket_cuts_arkansas_and_yazoo (__main__.IndependentNavalContracts.test_printed_columbus_vicksburg_bracket_cuts_arkansas_and_yazoo) ... ok
+test_printed_dover_fort_cuts_both_rivers (__main__.IndependentNavalContracts.test_printed_dover_fort_cuts_both_rivers) ... ok
+test_printed_paducah_fort_cuts_tennessee_but_not_cumberland (__main__.IndependentNavalContracts.test_printed_paducah_fort_cuts_tennessee_but_not_cumberland) ... ok
+test_printed_port_hudson_variant_also_cuts_all_red_ports (__main__.IndependentNavalContracts.test_printed_port_hudson_variant_also_cuts_all_red_ports) ... ok
+test_printed_st_louis_vincennes_louisville_bracket (__main__.IndependentNavalContracts.test_printed_st_louis_vincennes_louisville_bracket) ... ok
+test_real_gun_faces_with_actual_torpedo_and_foote_bonuses (__main__.IndependentNavalContracts.test_real_gun_faces_with_actual_torpedo_and_foote_bonuses) ... ok
+test_severe_storms_is_paid_removed_and_uses_no_navigation_roll (__main__.IndependentNavalContracts.test_severe_storms_is_paid_removed_and_uses_no_navigation_roll) ... ok
+test_single_vicksburg_blocker_permits_csa_crossing_at_itself (__main__.IndependentNavalContracts.test_single_vicksburg_blocker_permits_csa_crossing_at_itself) ... ERROR
+test_unconverted_union_coastal_occupation_cannot_originate_naval_move (__main__.IndependentNavalContracts.test_unconverted_union_coastal_occupation_cannot_originate_naval_move) ... ok
+test_unknown_reaction_after_actual_gun_roll_rolls_back_rng_and_payment (__main__.IndependentNavalContracts.test_unknown_reaction_after_actual_gun_roll_rolls_back_rng_and_payment) ... ok
+
+======================================================================
+ERROR: test_single_vicksburg_blocker_permits_csa_crossing_at_itself (__main__.IndependentNavalContracts.test_single_vicksburg_blocker_permits_csa_crossing_at_itself)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b132ae4dc0a2/for-the-people/research/pass13_naval_review.py", line 104, in test_single_vicksburg_blocker_permits_csa_crossing_at_itself
+    e=next(x for x in G.edges if {x['a'],x['b']}=={'Vicksburg','Monroe, LA'} and 'rail'in x['modes'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.516s
+
+FAILED (errors=1)
+{
+  "passed": false,
+  "methods": 17,
+  "failures": 0,
+  "errors": 1,
+  "source_hashes": {
+    "src/simulation/naval.py": "d03d1c574df21c2cb2171b3442b3478212687a4541b839010ce43413e223296d",
+    "src/simulation/naval_actions.py": "cdfd21fe81b91116f66193f023fae1f59a9f7682703e2a5eb5af1c459e90453d",
+    "data/simulation/naval_network.json": "efa26199e73de59c48b3e1900a1ed849bfd196ff6535e45353016b3767acfd0a",
+    "research/pass13_naval_review.py": "eeeef29625f27b9d148ef419d00a6d87a15c91f810ada7e5e4d2e7df43a1bcf9"
+  },
+  "scope": "Independent bounded source cases including24gun-face executions; no complete game, fullmapcertification or strength result"
+}

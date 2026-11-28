@@ -1,0 +1,18 @@
+{
+  "output": "/workspace/scratch/b132ae4dc0a2/for-the-people/evidence/pass02/turn_trace.json",
+  "checks": 95,
+  "passed": 95,
+  "final_USA_SP": 31,
+  "final_CSA_SP": 20,
+  "final_SW": {
+    "USA": [
+      108,
+      "+"
+    ],
+    "CSA": [
+      95,
+      "-"
+    ]
+  },
+  "eligible_reshuffle": 124
+}

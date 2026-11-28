@@ -1,0 +1,59 @@
+{
+  "audit": "USA009 exact93EC correction independent review",
+  "recorded_utc": "2026-11-25T20:39:41.657928+00:00",
+  "verdict": "Accepted for exact selected3inf/noGeneral93EC action; actual47 execution not yet reviewed.",
+  "scope": "Original face/official2024 rules and frozen own-public preaudit; static full diff/AST/consumer review plus5 synthetic-fixture methods. No actual pilot private state, journal, future plan or RNG was opened.",
+  "source_sha256": {
+    "evidence/pass23/baseline_v18/naval_actions.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "src/simulation/naval_actions.py": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+    "tests/simulation/test_strategy_board_naval.py": "a749d56bed2604e5708a92eedce54c9bfb32ffa1739c067c5708b0dc3727a1ee",
+    "research/pass22_USA009_naval_review.md": "b615f7c3bb3d5cba7e5e6c79249f8450facc7664ceb312b7c951042bb9739daf",
+    "evidence/pass22/USA009_naval_precheck.json": "20ed79d38045596fef5e4ac9b40fce6e5dd15cf08afd8e85b8db689cf6ad9e86",
+    "evidence/pass23/USA009_naval_static_review.json": "939b5b64e0e737f8584c5d5c0d708937de9e4ac15b905a48d389132bc0108873"
+  },
+  "ast_executable_diff_exact": {
+    "old_normal_ec_allowed": [
+      57,
+      58
+    ],
+    "new_normal_ec_allowed": [
+      57,
+      58,
+      93
+    ],
+    "old_normal_ec_bonus": 2,
+    "new_normal_ec_bonus": "2 only for57/58; otherwise0",
+    "all_other_executable_ast_unchanged": true,
+    "docstrings_excluded": true
+  },
+  "unchanged_consumer_hashes_match_frozen_static_review": true,
+  "original93_face_sha256": "282dcba1003565ca9c55208c3fe165d77c9644497c95e4224d3415cbac2798b5",
+  "conditional36_pairs": "Source-grounded pass22 all36 evidence remains applicable; src/combat.py and all DRM/casualty/PC/SW consumers unchanged. No actual seeded pair predicted.",
+  "independent_focused_run": {
+    "command": "python -B -m unittest tests.simulation.test_strategy_board_naval -v",
+    "methods": [
+      "test_operator_path_assault_pays_93_and_actual_two_dice_casualty",
+      "test_running_guns_keeps_93_ordinary_and_57_58_actual_bonus",
+      "test_one_optional_general_and_actual_source_force_guards",
+      "test_actual_payment_side_and_other_event_boundaries",
+      "test_real_battle_response_is_paid_and_missing_response_rolls_back"
+    ],
+    "run_count": 5,
+    "failures": 0,
+    "errors": 0,
+    "result": "OK",
+    "duration_seconds": 2.156,
+    "scope": "Only declared new_1861_state2393 fixtures and installed test dice prefixes; no pilot state or pilot RNG; no87/full-suite rerun."
+  },
+  "meaningful_test_boundaries": [
+    "Exact card93EC payment/discard and one normal clock; no extra draw or removal",
+    "NoGeneral3SP emptyFisher4/2 CRT; actual1USA casualty and exact2battle dice; PC/SW retained",
+    "Declared hostile112 cannot cancel93EC; normal EC response context preserved",
+    "93 guns0 distinct from real57/58+2; torpedo applies actual-1",
+    "One optional regular general; source commander/second-in-command,4SP,foreign-general guards retained",
+    "Wrong side/missing93/93OC underpayment/Farragut59/unchecked94 all remain rejected atomically",
+    "Actual legal hostile28 battle response is paid; missing provider rolls back"
+  ],
+  "constraints": "Reviewer changed only own reports/evidence; no production, tests, shared metadata or game files edited.",
+  "actual47_status": "Pending root execution and own-public after/played-action receipt."
+}

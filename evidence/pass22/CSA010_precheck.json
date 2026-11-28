@@ -1,0 +1,224 @@
+{
+  "status": "CSA010_BOTH_PUBLIC_DECISIONS_PRECHECK_PASS_SLOT1_CANCELLED_IN_WORK",
+  "input_sha256": {
+    "evidence/pass22/public_CSA_before046.json": "c63ec77647a98d6ec7f19a9e7b9ce8a9e49f31cffc7a71c1817e001e3408b718",
+    "evidence/pass13/operator_pilot/CSA_010.json": "8f661f61bdc8751cc629f2e4a0f84436212e545ca251c98b9cc029a50ef1f05a",
+    "evidence/pass13/operator_pilot/campaign_046/public_request_01.json": "32f4c4f64e909c5489d3562e4cdd5d8b9ce48243b296999102ee2eaaa305737e",
+    "evidence/pass13/operator_pilot/campaign_046/decision_01.json": "7cf3d1ea4e7067aac724520159b1b0443d03d754e2772f1018cb638f1b29100b",
+    "evidence/pass13/operator_pilot/campaign_046/public_request_02.json": "71bccf6623bbde483a7a813971b2ab5ed1a29f288f04f571b7346050da82b49b",
+    "evidence/pass13/operator_pilot/campaign_046/decision_02.json": "1d50bb892e303bae387ba317dce59e44a8e298cfd723996f76bd2a3dd982370c",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "src/simulation/campaign.py": "c33f69777faeba0699ffc2cf5db9784119ff0e06cdfade9af71bc9dc6f4d68ae",
+    "src/simulation/campaign_live.py": "18568cac21375d9a813175f65390fa528364800702576756abd242c1ec632f84",
+    "src/simulation/military.py": "feea80354df9ff7087840ccd0730352f05ea4bf6c2d176e69f7954479df8cdae",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75"
+  },
+  "outer_public_hash": "6c3596046c95c05931accb4db3a56c7307f452fbbd34ca9fa3cf78d2c6eafec4",
+  "slot1_public_hash": "045f0708325614bfff3e07807f3cca89a7e37b806438dbce79d0a570f6ce7198",
+  "slot1_ledger_hash": "571eab334e29f288496bdb47c1aaeae760f0faa17dec0ae25913da3ff2526a05",
+  "slot1_route": {
+    "path": [
+      "Richmond",
+      "Hanover",
+      "Fredericksburg",
+      "Manassas"
+    ],
+    "steps": [
+      {
+        "action": "move",
+        "destination": "Hanover",
+        "edge_id": "east:0036",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Fredericksburg",
+        "edge_id": "east:0040",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Manassas",
+        "edge_id": "east:0110",
+        "mode": "road"
+      }
+    ],
+    "movement_cost": 3,
+    "all_rail_bonus": false,
+    "movement_allowance": 8
+  },
+  "slot1_components": [
+    "infantry:Richmond:1",
+    "infantry:Richmond:2",
+    "infantry:Richmond:3",
+    "infantry:Richmond:4",
+    "infantry:Richmond:5",
+    "general:Van Dorn",
+    "general:Stuart",
+    "cavalry:Stuart"
+  ],
+  "slot1_enemy_adjacency": [
+    {
+      "origin": "Frederick",
+      "destination": "Manassas",
+      "edge_id": "east:0090",
+      "reason": "Destination already CSA occupied"
+    },
+    {
+      "origin": "Washington, DC",
+      "destination": "Manassas",
+      "edge_id": "east:0136",
+      "reason": "Destination already CSA occupied"
+    }
+  ],
+  "source_Richmond_expected_after": {
+    "infantry": 2,
+    "generals": [
+      "Pemberton"
+    ],
+    "fort": "CSA"
+  },
+  "Manassas_expected_after": {
+    "infantry": 7,
+    "cavalry_SP": 1,
+    "total_SP": 8,
+    "generals": 4
+  },
+  "ordinary_gate_ratio": {
+    "attacker_SP": 15,
+    "defender_SP": 8,
+    "at_least_2_to_1": false
+  },
+  "endpoint_LOC_to_Richmond": {
+    "path": [
+      "Manassas",
+      "Fredericksburg",
+      "Hanover",
+      "Richmond"
+    ],
+    "edge_ids": [
+      "east:0110",
+      "east:0040",
+      "east:0036"
+    ]
+  },
+  "Richmond_paired_resource_LOC": {
+    "path": [
+      "Richmond",
+      "Drewys Bluff",
+      "Suffolk",
+      "Weldon",
+      "Goldsboro",
+      "Fayetteville, NC"
+    ],
+    "edge_ids": [
+      "east:0117",
+      "east:0119",
+      "east:0045",
+      "east:0050",
+      "east:0126"
+    ]
+  },
+  "slot1_result_observed_only_in_fresh_own_public_request": {
+    "cancelled": true,
+    "Richmond_infantry": 7,
+    "Manassas_infantry": 2,
+    "lost_infantry": 0
+  },
+  "slot2_public_hash": "357ab1015099e8d723e981e82e4e5950ebade42bc0108aa5b8291468101178fd",
+  "slot2_ledger_hash": "0d640fad65c0be985376e1d91a3c73f4f9dcb1ab4925f878d3537f08f1ee1478",
+  "slot2_actual_selected_route": {
+    "path": [
+      "Charleston, WV",
+      "Lewisburg",
+      "Wytheville",
+      "Lynchburg",
+      "Appomattox Court House",
+      "Burkeville",
+      "Amelia C.H.",
+      "Richmond"
+    ],
+    "steps": [
+      {
+        "action": "move",
+        "destination": "Lewisburg",
+        "edge_id": "east:0103",
+        "mode": "road"
+      },
+      {
+        "action": "move",
+        "destination": "Wytheville",
+        "edge_id": "east:0104",
+        "mode": "road"
+      },
+      {
+        "action": "move",
+        "destination": "Lynchburg",
+        "edge_id": "east:0027",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Appomattox Court House",
+        "edge_id": "east:0030",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Burkeville",
+        "edge_id": "east:0031",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Amelia C.H.",
+        "edge_id": "east:0032",
+        "mode": "rail"
+      },
+      {
+        "action": "move",
+        "destination": "Richmond",
+        "edge_id": "east:0035",
+        "mode": "rail"
+      }
+    ],
+    "movement_cost": 7,
+    "all_rail_bonus": false,
+    "movement_allowance": 8
+  },
+  "slot2_components": [
+    "infantry:Charleston, WV:1",
+    "infantry:Charleston, WV:2",
+    "infantry:Charleston, WV:3",
+    "infantry:Charleston, WV:4",
+    "general:Smith",
+    "general:Beauregard"
+  ],
+  "slot2_expected_if_completed": {
+    "infantry_moved": 4,
+    "commander": "Smith",
+    "companion": "Beauregard",
+    "Richmond": {
+      "infantry": 11,
+      "cavalry_SP": 1,
+      "total_SP": 12,
+      "generals": 5
+    },
+    "Charleston_WV": {
+      "infantry": 0,
+      "generals": 0,
+      "PC": "CSA"
+    }
+  },
+  "boundary": "Own-public snapshots/fresh ledgers, exact own decisions and static sources only; first cancelled result visible in request02; no durable046 acceptance or live execution/response/hidden hand/RNG asserted."
+}

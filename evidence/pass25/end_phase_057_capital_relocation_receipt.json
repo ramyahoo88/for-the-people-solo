@@ -1,0 +1,15 @@
+{
+  "action_id": "national-capital-replacement",
+  "rule_sections": [
+    "3.41",
+    "11.23",
+    "12.4",
+    "12.6"
+  ],
+  "implemented": true,
+  "details": {
+    "placements": [],
+    "sw_transactions": [],
+    "supply_checks": []
+  }
+}

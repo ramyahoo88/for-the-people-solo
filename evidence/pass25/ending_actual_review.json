@@ -1,0 +1,1293 @@
+{
+  "status": "frozen_actual56_and_57_through62_nonambiguous_operator_draw",
+  "actual_indices_reviewed": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "checks": [
+    {
+      "name": "Canonical public wrapper evidence/pass24/public_CSA_after055.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass24/public_CSA_after056.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_before057.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_after057.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_before058.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_after058.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_before059.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_after059.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_before060.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_after060.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_before061.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_after061.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_before062.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_USA_after062.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_before057.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_after057.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_before058.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_after058.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_before059.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_after059.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_before060.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_after060.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_before061.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_after061.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_before062.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Canonical public wrapper evidence/pass25/public_CSA_after062.json",
+      "status": "confirmed"
+    },
+    {
+      "name": "Both public sides agree on all common before facts",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Both hands empty/no resolving card at before mandatory phase",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Both public sides agree on all common after facts",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Both hands empty/no resolving card at after mandatory phase",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Exact reached phase order and turn3 retained",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Actual accepted execution index/receipt binds supplied public transition",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Execution normal_plays is final-turn11, with legacy counters preserved",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Phase receipt is implemented",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Both public sides agree on all common before facts",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Both hands empty/no resolving card at before mandatory phase",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Both public sides agree on all common after facts",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Both hands empty/no resolving card at after mandatory phase",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Exact reached phase order and turn3 retained",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Actual accepted execution index/receipt binds supplied public transition",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Execution normal_plays is final-turn11, with legacy counters preserved",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Phase receipt is implemented",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "CSA/USA public phase chain is continuous",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Both public sides agree on all common before facts",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Both hands empty/no resolving card at before mandatory phase",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Both public sides agree on all common after facts",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Both hands empty/no resolving card at after mandatory phase",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Exact reached phase order and turn3 retained",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Actual accepted execution index/receipt binds supplied public transition",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Execution normal_plays is final-turn11, with legacy counters preserved",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Phase receipt is implemented",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "CSA/USA public phase chain is continuous",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Both public sides agree on all common before facts",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Both hands empty/no resolving card at before mandatory phase",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Both public sides agree on all common after facts",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Both hands empty/no resolving card at after mandatory phase",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Exact reached phase order and turn3 retained",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Actual accepted execution index/receipt binds supplied public transition",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Execution normal_plays is final-turn11, with legacy counters preserved",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Phase receipt is implemented",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "CSA/USA public phase chain is continuous",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Both public sides agree on all common before facts",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Both hands empty/no resolving card at before mandatory phase",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Both public sides agree on all common after facts",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Both hands empty/no resolving card at after mandatory phase",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Exact reached phase order and turn3 retained",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Actual accepted execution index/receipt binds supplied public transition",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Execution normal_plays is final-turn11, with legacy counters preserved",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Phase receipt is implemented",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "CSA/USA public phase chain is continuous",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Both public sides agree on all common before facts",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Both hands empty/no resolving card at before mandatory phase",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Both public sides agree on all common after facts",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Both hands empty/no resolving card at after mandatory phase",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Exact reached phase order and turn3 retained",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Actual accepted execution index/receipt binds supplied public transition",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Execution normal_plays is final-turn11, with legacy counters preserved",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Phase receipt is implemented",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "CSA/USA public phase chain is continuous",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Actual56 joins exact before057 CSA public position",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Last held103 is real3OC and opponent already has no cards",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Kansas City is an empty neutral unfortified Missouri11.3A target",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Lexington, MO is an empty neutral unfortified Missouri11.3A target",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Rolla is an empty neutral unfortified Missouri11.3A target",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Complete actual56 public diff is only threePCs/oneOC/oneclock/mandatory phase start",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Actual56 receipt confirms exact neutral-border targets and no SW/resource/fort/LOC effect",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "MO raw CSA PC4\u21927 without premature control/first-control/SW award",
+      "status": "confirmed",
+      "actual_index": 56
+    },
+    {
+      "name": "Only phase changes when no capital is displaced",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Both actual capitals remain controlled with no enemy SP",
+      "status": "confirmed",
+      "actual_index": 57
+    },
+    {
+      "name": "Exactly actual CharlestonWV and Weston infantry occupation conversions",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Charleston, WV contains actual USA infantry before conversion",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Charleston, WV independent positive LOC matches actual sequential query",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Weston contains actual USA infantry before conversion",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Weston independent positive LOC matches actual sequential query",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Complete step1 diff only two USA PCs and phase; no resource/coastal/SW bonus",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "WV raw PCs3USA/4CSA become5USA/2CSA before state check",
+      "status": "confirmed",
+      "actual_index": 58
+    },
+    {
+      "name": "Published border thresholds/SW and actual qualifying counts",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Actual MO firstCSA and WV CSA-first\u2192USA histories",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Only actual first-MO fill/removal list applied",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Springfield, MO has no enemy force/fort/general blocking first-control fill",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "St. Joseph has no enemy force/fort/general blocking first-control fill",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "St. Louis has no enemy force/fort/general blocking first-control fill",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "USA exact actual transaction causes/bases and legal same-step order",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "USA independent12.4 transaction convert CSA-first West Virginia",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "CSA exact actual transaction causes/bases and legal same-step order",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "CSA independent12.4 transaction lose CSA-first West Virginia",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "CSA independent12.4 transaction first control Missouri",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Step2 complete diff gives USA107plus and CSA103plus only",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "No originalCSA threshold or originalUnion threePC award qualifies",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Actual ColumbusKY CSAfort denies Mississippi bonus; no history/award change",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Final Missouri all10CSA PCs, Kentucky uncontrolled, WV firstCSA history retained",
+      "status": "confirmed",
+      "actual_index": 59
+    },
+    {
+      "name": "Only actual Fall USA weariness107plus\u219299minus; no EP guilt",
+      "status": "confirmed",
+      "actual_index": 60
+    },
+    {
+      "name": "Charleston, WV/USA actual infantry can pay normal loss without cavalry",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Richmond/CSA actual infantry can pay normal loss without cavalry",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Richmond/CSA actual post-normal positive LOC prevents forage",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Washington, DC/USA actual infantry can pay normal loss without cavalry",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Washington, DC/USA actual post-normal positive LOC prevents forage",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Winchester, VA/USA actual infantry can pay normal loss without cavalry",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Winchester, VA/USA actual post-normal positive LOC prevents forage",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Every actual attrition loss/choice/LOC receipt exactly matches independent derivation",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Complete attrition public diff is only paid infantry and phase",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "No material Valley/coastal-forage interpretation invoked",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Actual infantry26USA/24CSA\u219222/22 pays4USA+2CSA, cavalry preserved",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Fayetteville, AR/CSA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Forts St. Philip/Jackson/USA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Memphis/CSA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Nashville/CSA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Winchester, VA/USA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Manassas/CSA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Richmond/CSA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Fort Monroe/USA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Charleston, WV/USA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Washington, DC/USA actual postattrition organizational floor",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "No general/cavalry loss, Army elimination or return-track/SW consequence",
+      "status": "confirmed",
+      "actual_index": 61
+    },
+    {
+      "name": "Actual strict13.2 branches all false, not an ambiguous simultaneous ending",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Exact actual terminal transition is draw/stop, noTurn4 or extra effect",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Static13.2 scorer retains literal strict thresholds and both-true ambiguity guard",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "No material Campaign automatic-condition conflict in actual endpoint",
+      "status": "confirmed",
+      "actual_index": 62
+    },
+    {
+      "name": "Legacy CLI complete_games is hardcoded0 and normal_plays is current-turn sum",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_checks_confirmed": 139,
+  "final_CSA_public_hash": "a3fd5636c5147ecce255deacb7738714e58100ec727c7391971db8f7f14ffed4",
+  "actual56": {
+    "card": 103,
+    "use": "OC",
+    "targets": [
+      "Kansas City",
+      "Lexington, MO",
+      "Rolla"
+    ],
+    "Missouri_CSA_PC": [
+      4,
+      7
+    ],
+    "state_or_SW_award": false,
+    "both_hands_after": 0
+  },
+  "phase58_independent_LOC": [
+    {
+      "status": "supplied",
+      "path": [
+        "Charleston, WV"
+      ],
+      "source": "Charleston, WV",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    },
+    {
+      "status": "supplied",
+      "path": [
+        "Weston",
+        "Charleston, WV"
+      ],
+      "source": "Charleston, WV",
+      "reason": "Actual positive LOC witness under8.1/8.2",
+      "evidence": {
+        "rule_sections": [
+          "8.1",
+          "8.2",
+          "8.12"
+        ],
+        "source_evidence": {
+          "type": "naval_controlled_port",
+          "rule": "8.2"
+        },
+        "links": [
+          {
+            "from": "Weston",
+            "to": "Charleston, WV",
+            "source_record_id": "east:0101",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ],
+        "excluded_spaces": [],
+        "coastal_OOS_immunity_used_as_LOC": false
+      }
+    }
+  ],
+  "phase59": {
+    "MO_final_PC": {
+      "CSA": 10,
+      "USA": 0
+    },
+    "WV_final_PC": {
+      "CSA": 2,
+      "USA": 5
+    },
+    "original_CSA_USA_weighted_PC_counts": {
+      "Tennessee": 0,
+      "Arkansas": 0,
+      "Texas": 0,
+      "Louisiana": 1,
+      "Mississippi": 0,
+      "Alabama": 0,
+      "Georgia": 1,
+      "Florida": 1,
+      "North Carolina": 1,
+      "South Carolina": 0,
+      "Virginia": 4
+    },
+    "original_Union_CSA_PC_counts": {
+      "Illinois": 0,
+      "Indiana": 0,
+      "Ohio": 0,
+      "Maryland": 0,
+      "Pennsylvania": 0,
+      "New Jersey": 0,
+      "Delaware": 0
+    },
+    "SW_transactions": {
+      "USA": [
+        {
+          "cause": "convert CSA-first West Virginia",
+          "base": 5,
+          "before": {
+            "value": 102,
+            "direction": "+"
+          },
+          "after": {
+            "value": 107,
+            "direction": "+"
+          }
+        }
+      ],
+      "CSA": [
+        {
+          "cause": "lose CSA-first West Virginia",
+          "base": -5,
+          "before": {
+            "value": 96,
+            "direction": "-"
+          },
+          "after": {
+            "value": 91,
+            "direction": "-"
+          }
+        },
+        {
+          "cause": "first control Missouri",
+          "base": 10,
+          "before": {
+            "value": 91,
+            "direction": "-"
+          },
+          "after": {
+            "value": 103,
+            "direction": "+"
+          }
+        }
+      ]
+    }
+  },
+  "phase60": {
+    "transactions": [
+      {
+        "side": "USA",
+        "base": -5,
+        "cause": "Fall war weariness",
+        "before": {
+          "value": 107,
+          "direction": "+"
+        },
+        "after": {
+          "value": 99,
+          "direction": "-"
+        }
+      }
+    ]
+  },
+  "actual_attrition": {
+    "rows": [
+      {
+        "side": "USA",
+        "space": "Charleston, WV",
+        "initial_sp": 3,
+        "normal_loss": 1,
+        "after_normal": 2,
+        "forage_loss": 0,
+        "final_sp": 2,
+        "loss_choices": [
+          {
+            "side": "USA",
+            "space": "Charleston, WV",
+            "infantry_losses": 1,
+            "cavalry_losses": [],
+            "cause": "normal attrition9.1",
+            "sw_transactions": []
+          }
+        ],
+        "supply": "immaterial: new strength at most2"
+      },
+      {
+        "side": "CSA",
+        "space": "Richmond",
+        "initial_sp": 12,
+        "normal_loss": 2,
+        "after_normal": 10,
+        "forage_loss": 0,
+        "final_sp": 10,
+        "loss_choices": [
+          {
+            "side": "CSA",
+            "space": "Richmond",
+            "infantry_losses": 2,
+            "cavalry_losses": [],
+            "cause": "normal attrition9.1",
+            "sw_transactions": []
+          }
+        ],
+        "supply": "ordinary LOC"
+      },
+      {
+        "side": "USA",
+        "space": "Washington, DC",
+        "initial_sp": 12,
+        "normal_loss": 2,
+        "after_normal": 10,
+        "forage_loss": 0,
+        "final_sp": 10,
+        "loss_choices": [
+          {
+            "side": "USA",
+            "space": "Washington, DC",
+            "infantry_losses": 2,
+            "cavalry_losses": [],
+            "cause": "normal attrition9.1",
+            "sw_transactions": []
+          }
+        ],
+        "supply": "ordinary LOC"
+      },
+      {
+        "side": "USA",
+        "space": "Winchester, VA",
+        "initial_sp": 4,
+        "normal_loss": 1,
+        "after_normal": 3,
+        "forage_loss": 0,
+        "final_sp": 3,
+        "loss_choices": [
+          {
+            "side": "USA",
+            "space": "Winchester, VA",
+            "infantry_losses": 1,
+            "cavalry_losses": [],
+            "cause": "normal attrition9.1",
+            "sw_transactions": []
+          }
+        ],
+        "supply": "ordinary LOC"
+      }
+    ],
+    "independent_LOC": [
+      {
+        "side": "CSA",
+        "space": "Richmond",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Richmond"
+          ],
+          "source": "Richmond",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.11"
+            ],
+            "source_evidence": {
+              "type": "paired_confederate_resource",
+              "paired_source_path": [
+                "Richmond",
+                "Drewys Bluff",
+                "Suffolk",
+                "Weldon",
+                "Goldsboro",
+                "Fayetteville, NC"
+              ],
+              "links": [
+                {
+                  "from": "Richmond",
+                  "to": "Drewys Bluff",
+                  "source_record_id": "east:0117",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Drewys Bluff",
+                  "to": "Suffolk",
+                  "source_record_id": "east:0119",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Suffolk",
+                  "to": "Weldon",
+                  "source_record_id": "east:0045",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Weldon",
+                  "to": "Goldsboro",
+                  "source_record_id": "east:0050",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                },
+                {
+                  "from": "Goldsboro",
+                  "to": "Fayetteville, NC",
+                  "source_record_id": "east:0126",
+                  "mode": "land",
+                  "rule": "8.1/8.11/8.12",
+                  "reason": "Friendly/neutral unoccupied path space"
+                }
+              ]
+            },
+            "links": [],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      },
+      {
+        "side": "USA",
+        "space": "Washington, DC",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Washington, DC"
+          ],
+          "source": "Washington, DC",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.12"
+            ],
+            "source_evidence": {
+              "type": "naval_controlled_port",
+              "rule": "8.2"
+            },
+            "links": [],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      },
+      {
+        "side": "USA",
+        "space": "Winchester, VA",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Winchester, VA",
+            "Harpers Ferry",
+            "Chambersburg",
+            "Harrisburg"
+          ],
+          "source": "Harrisburg",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.12"
+            ],
+            "source_evidence": {
+              "type": "north_edge_union_rail",
+              "rule": "8.2"
+            },
+            "links": [
+              {
+                "from": "Winchester, VA",
+                "to": "Harpers Ferry",
+                "source_record_id": "east:0091",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Harpers Ferry",
+                "to": "Chambersburg",
+                "source_record_id": "east:0081",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              },
+              {
+                "from": "Chambersburg",
+                "to": "Harrisburg",
+                "source_record_id": "east:0004",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      }
+    ],
+    "infantry_before": {
+      "USA": 26,
+      "CSA": 24
+    },
+    "infantry_after": {
+      "USA": 22,
+      "CSA": 22
+    },
+    "infantry_paid": {
+      "USA": 4,
+      "CSA": 2
+    },
+    "CSA_cavalry_SP_after": 1,
+    "cavalry_general_loss": false,
+    "postattrition_density": [
+      {
+        "space": "Fayetteville, AR",
+        "side": "CSA",
+        "SP": 1,
+        "generals": 1,
+        "army": null
+      },
+      {
+        "space": "Forts St. Philip/Jackson",
+        "side": "USA",
+        "SP": 1,
+        "generals": 1,
+        "army": null
+      },
+      {
+        "space": "Memphis",
+        "side": "CSA",
+        "SP": 1,
+        "generals": 1,
+        "army": null
+      },
+      {
+        "space": "Nashville",
+        "side": "CSA",
+        "SP": 1,
+        "generals": 1,
+        "army": null
+      },
+      {
+        "space": "Winchester, VA",
+        "side": "USA",
+        "SP": 3,
+        "generals": 1,
+        "army": null
+      },
+      {
+        "space": "Manassas",
+        "side": "CSA",
+        "SP": 2,
+        "generals": 2,
+        "army": null
+      },
+      {
+        "space": "Richmond",
+        "side": "CSA",
+        "SP": 10,
+        "generals": 5,
+        "army": "Army of Northern Virginia"
+      },
+      {
+        "space": "Fort Monroe",
+        "side": "USA",
+        "SP": 1,
+        "generals": 1,
+        "army": null
+      },
+      {
+        "space": "Charleston, WV",
+        "side": "USA",
+        "SP": 2,
+        "generals": 2,
+        "army": null
+      },
+      {
+        "space": "Washington, DC",
+        "side": "USA",
+        "SP": 10,
+        "generals": 5,
+        "army": "Army of the Potomac"
+      }
+    ]
+  },
+  "actual_terminal": {
+    "turn": 3,
+    "phase": "game_over",
+    "state_control": {
+      "Missouri": "CSA",
+      "Kentucky": null,
+      "West Virginia": "USA"
+    },
+    "SW": {
+      "USA": {
+        "value": 99,
+        "direction": "-"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "union_control_condition": false,
+    "union_SW_condition": false,
+    "Confederate_control_condition": false,
+    "Confederate_SW_condition": false,
+    "ambiguous_simultaneous": false,
+    "result": {
+      "winner": "DRAW",
+      "rule": "13.2",
+      "checkpoint": "turn_end",
+      "reason": "Neither side meets its scenario victory conditions"
+    },
+    "Turn4_entered": false
+  },
+  "completion_accounting": {
+    "completed_operator_1861_scenarios_this_run": 1,
+    "automated_games": 0,
+    "full_Campaigns": 0,
+    "accepted_operator_records_reported_by_actual62_execution": 62,
+    "Fall_normal_plays_independently_visible": 11,
+    "Fall_by_side": {
+      "USA": 5,
+      "CSA": 6
+    },
+    "lifetime_normal_plays": 28,
+    "lifetime_count_basis": "Root's previously accepted17-normal-play prefix + independently visible11Fall normal plays; entire history not recounted from these bounded inputs",
+    "CLI_normal_plays11_scope": "Current-turn sum, not lifetime",
+    "CLI_complete_games0": "Known stale hardcoded report, not the reached terminal predicate",
+    "publication_gate": "Metrics reconciliation and coherent save remain separate owner tasks; not changed here",
+    "win_rate_or_balance_estimate": null
+  },
+  "source_profile_scope": "Named1861 end13.2 after attrition.3.6/17.2 short-scenario applicability question remains explicitly unchanged; actual supplied ending triggers no conflicting Campaign automatic condition",
+  "source_and_input_bindings": {
+    "evidence/pass24/public_CSA_after055.json": "c515d4876f51522103316ccf19f000de277672bb7df889e9ea4e87354e516e4e",
+    "evidence/pass24/public_CSA_after056.json": "af9b0de652a56e4472a56567410f52b54ca2a44f8dc25995251abd905b3a72b6",
+    "evidence/pass24/CSA015_actual_receipt.json": "fc30481dc8f7d4f7e6221aba62dd99951c94aafc18a73201de9cdcf74053b3dd",
+    "evidence/pass25/public_USA_before057.json": "ce1b2183c7d34445c76f3e1bfdd8be7a0b27e1bef600afc0880edfda37b937a2",
+    "evidence/pass25/public_USA_after057.json": "e889ab9a79698bb5d0bad22a3fd21424ac497448e21eac856252049a35ede026",
+    "evidence/pass25/public_USA_before058.json": "e889ab9a79698bb5d0bad22a3fd21424ac497448e21eac856252049a35ede026",
+    "evidence/pass25/public_USA_after058.json": "d3c4dbdc3eac6ee9197430c584e2f7389c13080e4c29ddddfc91a3f3e26ccd47",
+    "evidence/pass25/public_USA_before059.json": "d3c4dbdc3eac6ee9197430c584e2f7389c13080e4c29ddddfc91a3f3e26ccd47",
+    "evidence/pass25/public_USA_after059.json": "7e0813bde96ed7a48aba74fdb47576fc88b1deb273369d3c9d4dcb189c4c46a9",
+    "evidence/pass25/public_USA_before060.json": "7e0813bde96ed7a48aba74fdb47576fc88b1deb273369d3c9d4dcb189c4c46a9",
+    "evidence/pass25/public_USA_after060.json": "ed17abf6950127ac1c3620f300dd6108aff460960af5715d94dc71425e610a05",
+    "evidence/pass25/public_USA_before061.json": "ed17abf6950127ac1c3620f300dd6108aff460960af5715d94dc71425e610a05",
+    "evidence/pass25/public_USA_after061.json": "609a570be5578089742a94750ffe3724a6064a94806b46a15a5fd54a5ce95d2c",
+    "evidence/pass25/public_USA_before062.json": "609a570be5578089742a94750ffe3724a6064a94806b46a15a5fd54a5ce95d2c",
+    "evidence/pass25/public_USA_after062.json": "4684e070528d5221034b8af73d1955441605d4667070085faacafd5bfd15077b",
+    "evidence/pass25/public_CSA_before057.json": "af9b0de652a56e4472a56567410f52b54ca2a44f8dc25995251abd905b3a72b6",
+    "evidence/pass25/public_CSA_after057.json": "b65348400e13cc1f282be152801bfffad60772ff944f20383e23f62afd75ef44",
+    "evidence/pass25/public_CSA_before058.json": "b65348400e13cc1f282be152801bfffad60772ff944f20383e23f62afd75ef44",
+    "evidence/pass25/public_CSA_after058.json": "ad5f7cdc4bb6d5485f609d6f64c48ba88b3ebd5be47baee6d03747b642cd9928",
+    "evidence/pass25/public_CSA_before059.json": "ad5f7cdc4bb6d5485f609d6f64c48ba88b3ebd5be47baee6d03747b642cd9928",
+    "evidence/pass25/public_CSA_after059.json": "b434ea680a8e932dd65b72bf7bef7c3c3a3a41c30ec2c64072cd2d7dee9eef07",
+    "evidence/pass25/public_CSA_before060.json": "b434ea680a8e932dd65b72bf7bef7c3c3a3a41c30ec2c64072cd2d7dee9eef07",
+    "evidence/pass25/public_CSA_after060.json": "e3b906dd81b032ecf48e476c7fb2cd5765fdb81715f4498943a2a1e59596b731",
+    "evidence/pass25/public_CSA_before061.json": "e3b906dd81b032ecf48e476c7fb2cd5765fdb81715f4498943a2a1e59596b731",
+    "evidence/pass25/public_CSA_after061.json": "69f9db66ea2e6b79ac3f88552ce8565a67912e926b123d2ca1b4af5888caf68f",
+    "evidence/pass25/public_CSA_before062.json": "69f9db66ea2e6b79ac3f88552ce8565a67912e926b123d2ca1b4af5888caf68f",
+    "evidence/pass25/public_CSA_after062.json": "6e78be4725bf63cfbba6ef7ae9dfab42252f559e7322bb5090d8550540ebcbba",
+    "evidence/pass25/end_phase_057_capital_relocation_receipt.json": "6901a8627b5ac68c52baac49befa223660a9f44eea5b599e656d83f7422027a6",
+    "evidence/pass25/end_phase_057_capital_relocation_execution.txt": "05206b9697b9b295ab570c35227baeb64509c7f5ef0a007b2366bf8b164ff012",
+    "evidence/pass25/end_phase_058_political_pc_receipt.json": "2f92dc3182c827cf167307853aee585ed8d38c188a58b940e5cdfa293cb46ff8",
+    "evidence/pass25/end_phase_058_political_pc_execution.txt": "bf8aef091624751219e2f9976e397d4d449ae80799b83bde0bdbdc6179ff63f8",
+    "evidence/pass25/end_phase_059_political_state_receipt.json": "4f14bee6ec9c5523f5049d847c2db7b07ebc83ef006880ef1f1a30f832fb3523",
+    "evidence/pass25/end_phase_059_political_state_execution.txt": "d89c49936e7b742a866d925fcf1ac210c012d03444db93f5d70e60fb1d8d1674",
+    "evidence/pass25/end_phase_060_political_weariness_receipt.json": "7007aa26727ad20fff6000f0cdc3923c1cff2e7e604c75f305eefb77ad779b26",
+    "evidence/pass25/end_phase_060_political_weariness_execution.txt": "405f39dc010e3ccdd5603262fee9bd1eca4a54996acc2b3fe12bd6d69bb0a67f",
+    "evidence/pass25/end_phase_061_attrition_receipt.json": "d897ec1291341490f218d6f9cce655eeadfc1793835f2b6ff4c16d8aba427f05",
+    "evidence/pass25/end_phase_061_attrition_execution.txt": "e1ee026d98e9ba31176ab30a17b3f3a03dced53983de5aeccc3e8494a7c177fe",
+    "evidence/pass25/end_phase_062_turn_end_receipt.json": "9d8916c4883942a2c609c5c4f45ea956c24cf36c193a9752a06750abbe78ef7a",
+    "evidence/pass25/end_phase_062_turn_end_execution.txt": "cb19bc84ca94ac306feefd25667e93cb7f3cb8ffebf1e4ed6f07e57e7b4df9c3",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "research/official_rules_2024.pdf": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/simulation/administration.py": "977d242173090bcc529107ea3190b6fa3f3e7e56351045d75e78411623e58396",
+    "src/simulation/phases.py": "17b53deaeae0aabe54eaa6a43efad114e47bd083e2cfc940f3f953a6e6696490",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5"
+  },
+  "private_journal_other_hand_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false,
+  "source_test_package_or_metrics_edits": false,
+  "limits": [
+    "Only supplied final public transitions and receipts audited; not a re-audit of all62 historical records or a new full-source/test certification",
+    "Current physical-component parity and unresolved unused rules branches remain in declared profile",
+    "One supervised operator scenario is not an autonomous-game or difficulty/win-rate sample",
+    "No independent private-deck or RNG-state equality check claimed from public-only inputs"
+  ]
+}

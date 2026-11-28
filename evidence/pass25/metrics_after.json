@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T22:02:14.890713+00:00",
+  "passed": true,
+  "reporting_source_sha256": {
+    "scripts/run_operator_pilot.py": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+    "scripts/verify_pass13.py": "28a109a5b1123987b8769b93c4e729a4354f87bc7401eb2f9926a125cd965f1f",
+    "scripts/verify.py": "ba5e335a3e26ad4f2cf564ca9496437bd18aefcaaee078bca06a38c82bcdeaec",
+    "scripts/recheck_legacy84.py": "eb2616291ccfa0066f21577e85e3bdd52db86db2532f067d343d4d7ed8dc0a1d"
+  },
+  "full_recorded_replay": {
+    "accepted_records_replayed": 62,
+    "complete_games": 1,
+    "completed_operator_scenarios": 1,
+    "automated_games": 0,
+    "full_campaigns": 0,
+    "new_games_from_replay": 0,
+    "normal_plays_current_turn": 11,
+    "normal_plays_total": 28,
+    "final_state_hash": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19"
+  },
+  "legacy84": {
+    "checks_passed": 61,
+    "source_exceptions": [
+      {
+        "path": "src/simulation/naval_actions.py",
+        "historical_sha256": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+        "current_sha256": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+        "historical_source_copy": "evidence/pass23/baseline_v18/naval_actions.py",
+        "historical_copy_sha256": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+        "qualification": "Historical source remains bound to exact baseline; current source requires fresh exact-checker 61-contract replay"
+      },
+      {
+        "path": "scripts/run_operator_pilot.py",
+        "historical_sha256": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+        "current_sha256": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+        "historical_source_copy": "evidence/pass25/baseline_v19/run_operator_pilot.py",
+        "historical_copy_sha256": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+        "qualification": "Historical source remains bound to exact baseline; current source requires fresh exact-checker 61-contract replay"
+      }
+    ],
+    "isolated_replays": 1,
+    "new_games_from_replay": 0,
+    "receipt_sha256": "f96b015bf6790048dc7c6014e7a23e39aa1a9fff29794fe0f4fc98024acb9ff8"
+  },
+  "world_public_views_accepted_records_unchanged": true,
+  "accepted_records_canonical_sha256": "e5b16c1403d5b59023d0cfaa9fa9fa7584c19fcf0687e46cc5b380a34408628b",
+  "changed_history_top_metadata_keys": [
+    "complete_games",
+    "completed_operator_scenarios",
+    "full_campaigns",
+    "new_games_from_replay",
+    "normal_plays_current_turn",
+    "normal_plays_total"
+  ],
+  "metrics_validation_sha256": "fdd4216f7159c0d980685a12b4eb5c7900932ca116b5668fa1871e47c4b24eb9",
+  "legacy_verification_sha256": "52a014ffc6f1036f7f1b26aa205459a8c2c0406336c9f1720db00ba3d162f2a1",
+  "unit_methods_added": 0,
+  "scope": "Reporting reconciliation for the same independently adjudicated operator scenario. Replay61/62 adds no game or autonomous sample; root full verification/isolated rebuild remains next."
+}

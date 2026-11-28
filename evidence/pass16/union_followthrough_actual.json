@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-25T18:23:47.196776+00:00",
+  "scope": "Independent bounded source/accounting review of actual USA006/index26 only; one clone replay is the same recorded card, not a game/sample.",
+  "index": 26,
+  "choice": "USA_006",
+  "passed": true,
+  "checks": [
+    "immutable actual row26 matches the recorded own-public USA006 choice",
+    "actual Summer strategy position belongs to Union",
+    "actual action is only101OC with three ordered named targets",
+    "actual visually inspected101face and metadata bind3OC; CSA event is not played",
+    "after025 plus the required one normal Dispatch preparation equals exact row26 prehash",
+    "one required current normal face advancesUSA04toUSA12",
+    "normal preparation consumes exactly one Dispatch without a reshuffle",
+    "required normal Dispatch preparation changes no opposing Dispatch, Strategy zone or game RNG",
+    "normal Dispatch preparation is idempotent before the same actual action",
+    "actual own-public view hash matches selectedUSA006 input",
+    "own-public input contains no opposing hand or future deck/RNG",
+    "the real3OC payment is in the Union own hand",
+    "follow-through reads the actual currentUSA12face without another reveal",
+    "Union government remains at its supplied friendly capital; no11.3B capture gate",
+    "the existing objective has exactly one normal follow-through play left",
+    "Wheeling: actual hostile-PC space has required friendly infantry and no unresolved enemy force/fort/general",
+    "Wheeling: fresh nonmutating positive LOC witness before any placement",
+    "Parkersburg: actual hostile-PC space has required friendly infantry and no unresolved enemy force/fort/general",
+    "Parkersburg: fresh nonmutating positive LOC witness before any placement",
+    "Grafton: actual hostile-PC space has required friendly infantry and no unresolved enemy force/fort/general",
+    "Grafton: fresh nonmutating positive LOC witness before any placement",
+    "Ohio port endpoints have actual8.2naval-control supply sources",
+    "Grafton has independent pre-flip northern LOC via Uniontown/Pittsburgh",
+    "West Virginia remains the previously Confederate-controlled Border State before this OC",
+    "isolated same-card replay reproduces the full recorded receipt including ordered live LOC checks",
+    "isolated replay equals exact immutable026poststate and journal posthash",
+    "one normal3OCfunction pays exactly three placements",
+    "the only244space changes are the exact threeCSA-to-USA PC flips",
+    "each ordered conversion uses the actual11.3Ainfantry condition once",
+    "sequential recheck uses the new friendly Parkersburg source for final Grafton placement",
+    "armies: no unrelated change",
+    "generals: no unrelated change",
+    "cavalry: no unrelated change",
+    "capitals: no unrelated change",
+    "state_control: no unrelated change",
+    "border_first_control: no unrelated change",
+    "destroyed_resources: no unrelated change",
+    "event_flags: no unrelated change",
+    "available_forts: no unrelated change",
+    "fort_return_track: no unrelated change",
+    "army_return_track: no unrelated change",
+    "cavalry_sp_return_track: no unrelated change",
+    "blockade: no unrelated change",
+    "amphibious: no unrelated change",
+    "emancipation: no unrelated change",
+    "foreign_intervention: no unrelated change",
+    "used_strategic_infantry: no unrelated change",
+    "no premature state/resource/fort/battle SW or fortune adjustment",
+    "receipt grants no early state/fort/resource/weapon/terminal consequence",
+    "four-PC threshold position is present while actual state-control flag waits for Political phase",
+    "one101leaves Union hand for ordinary discard; no replacement/removal/reshuffle/opposing-hand change",
+    "exactly one normal/strategy round advances and play alternates to CSA",
+    "one Union objective tick expires follow-through without a state-control award",
+    "political effect itself reveals no extra Dispatch for its three markers",
+    "no die/general randomness or concealed selection is consumed",
+    "one normal101OC receipt is logged; no event/concentration or response activation"
+  ],
+  "source_author_overlap": "Reviewer authored responses/Campaign and related framework checks, not political_action.py or the USA006 actor choice. Same engine/runtime; not a second rules oracle.",
+  "future_CSA006_choice_read": false,
+  "pilot_mutated": false,
+  "isolated_same_card_replays": 1,
+  "completed_games": 0,
+  "new_games_from_replay": 0,
+  "private_opponent_hand_identities_written": false,
+  "finished_utc": "2026-11-25T18:23:47.599690+00:00",
+  "checks_passed": 56,
+  "observations": {
+    "card_face_sha256": "0852fec58ec407ffdb377d6a5cd511441bc313a97e0519fbd0fe236fb1e2d1f3",
+    "before_state": "27218f0828ea2cbda4040a94a1813a63a1c4d2ff96f358091ae43235706e99ab",
+    "after_state": "e33da569f1c029eddc3f55edb9c563aa6b26165134a58c397d45b6eed81adca2",
+    "own_public_hash": "33ea739ec11dc461557ea3e89b456a31a40a302602a69fddb353fc2dbf8a587f",
+    "normal_dispatch": {
+      "old": "USA-04",
+      "new": "USA-12",
+      "extra_during_effect": 0
+    },
+    "initial_positive_supply": {
+      "Wheeling": {
+        "status": "supplied",
+        "path": [
+          "Wheeling"
+        ],
+        "source": "Wheeling",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.12"
+          ],
+          "source_evidence": {
+            "type": "naval_controlled_port",
+            "rule": "8.2"
+          },
+          "links": [],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "Parkersburg": {
+        "status": "supplied",
+        "path": [
+          "Parkersburg"
+        ],
+        "source": "Parkersburg",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.12"
+          ],
+          "source_evidence": {
+            "type": "naval_controlled_port",
+            "rule": "8.2"
+          },
+          "links": [],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      },
+      "Grafton": {
+        "status": "supplied",
+        "path": [
+          "Grafton",
+          "Uniontown",
+          "Pittsburgh"
+        ],
+        "source": "Pittsburgh",
+        "reason": "Actual positive LOC witness under8.1/8.2",
+        "evidence": {
+          "rule_sections": [
+            "8.1",
+            "8.2",
+            "8.12"
+          ],
+          "source_evidence": {
+            "type": "north_edge_union_rail",
+            "rule": "8.2"
+          },
+          "links": [
+            {
+              "from": "Grafton",
+              "to": "Uniontown",
+              "source_record_id": "east:0079",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            },
+            {
+              "from": "Uniontown",
+              "to": "Pittsburgh",
+              "source_record_id": "east:0078",
+              "mode": "land",
+              "rule": "8.1/8.11/8.12",
+              "reason": "Friendly/neutral unoccupied path space"
+            }
+          ],
+          "excluded_spaces": [],
+          "coastal_OOS_immunity_used_as_LOC": false
+        }
+      }
+    },
+    "actual_sequential_supply": [
+      {
+        "side": "USA",
+        "space": "Wheeling",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Wheeling"
+          ],
+          "source": "Wheeling",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.12"
+            ],
+            "source_evidence": {
+              "type": "naval_controlled_port",
+              "rule": "8.2"
+            },
+            "links": [],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      },
+      {
+        "side": "USA",
+        "space": "Parkersburg",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Parkersburg"
+          ],
+          "source": "Parkersburg",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.12"
+            ],
+            "source_evidence": {
+              "type": "naval_controlled_port",
+              "rule": "8.2"
+            },
+            "links": [],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      },
+      {
+        "side": "USA",
+        "space": "Grafton",
+        "result": {
+          "status": "supplied",
+          "path": [
+            "Grafton",
+            "Parkersburg"
+          ],
+          "source": "Parkersburg",
+          "reason": "Actual positive LOC witness under8.1/8.2",
+          "evidence": {
+            "rule_sections": [
+              "8.1",
+              "8.2",
+              "8.12"
+            ],
+            "source_evidence": {
+              "type": "naval_controlled_port",
+              "rule": "8.2"
+            },
+            "links": [
+              {
+                "from": "Grafton",
+                "to": "Parkersburg",
+                "source_record_id": "east:0020",
+                "mode": "land",
+                "rule": "8.1/8.11/8.12",
+                "reason": "Friendly/neutral unoccupied path space"
+              }
+            ],
+            "excluded_spaces": [],
+            "coastal_OOS_immunity_used_as_LOC": false
+          }
+        }
+      }
+    ],
+    "changed_spaces": {
+      "Wheeling": {
+        "pc": [
+          "CSA",
+          "USA"
+        ]
+      },
+      "Grafton": {
+        "pc": [
+          "CSA",
+          "USA"
+        ]
+      },
+      "Parkersburg": {
+        "pc": [
+          "CSA",
+          "USA"
+        ]
+      }
+    },
+    "Union_WV_PC_spaces": [
+      "Charleston, WV",
+      "Grafton",
+      "Parkersburg",
+      "Wheeling"
+    ],
+    "state_control_WV": "CSA",
+    "normal_round": {
+      "USA": 2,
+      "CSA": 1
+    },
+    "strategy_round": 3,
+    "objective": {
+      "target": null,
+      "plays_remaining": 0
+    },
+    "sw": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "infantry": {
+      "USA": 35,
+      "CSA": 27
+    },
+    "hand_counts": {
+      "USA": 3,
+      "CSA": 4
+    },
+    "effect_receipt": {
+      "action_id": "normal-oc-political-placement",
+      "rule_sections": [
+        "4.1F",
+        "11.3A-C",
+        "8.1",
+        "6.7",
+        "6.84",
+        "12.2",
+        "12.4",
+        "12.11",
+        "17.21"
+      ],
+      "implemented": true,
+      "details": {
+        "adapter": "explicit_normal_oc_pc_v1",
+        "targets": [
+          "Wheeling",
+          "Parkersburg",
+          "Grafton"
+        ],
+        "ops": 3,
+        "conversions": [
+          {
+            "space": "Wheeling",
+            "side": "USA",
+            "eligibility": "own_supplied_infantry_11.3A",
+            "before_control": "CSA",
+            "after_control": "USA"
+          },
+          {
+            "space": "Parkersburg",
+            "side": "USA",
+            "eligibility": "own_supplied_infantry_11.3A",
+            "before_control": "CSA",
+            "after_control": "USA"
+          },
+          {
+            "space": "Grafton",
+            "side": "USA",
+            "eligibility": "own_supplied_infantry_11.3A",
+            "before_control": "CSA",
+            "after_control": "USA"
+          }
+        ],
+        "resources_destroyed": [],
+        "coastal_captures": [],
+        "weapons_removed": [],
+        "sw_transactions": [],
+        "supply_checks": [
+          {
+            "side": "USA",
+            "space": "Wheeling",
+            "result": {
+              "status": "supplied",
+              "path": [
+                "Wheeling"
+              ],
+              "source": "Wheeling",
+              "reason": "Actual positive LOC witness under8.1/8.2",
+              "evidence": {
+                "rule_sections": [
+                  "8.1",
+                  "8.2",
+                  "8.12"
+                ],
+                "source_evidence": {
+                  "type": "naval_controlled_port",
+                  "rule": "8.2"
+                },
+                "links": [],
+                "excluded_spaces": [],
+                "coastal_OOS_immunity_used_as_LOC": false
+              }
+            }
+          },
+          {
+            "side": "USA",
+            "space": "Parkersburg",
+            "result": {
+              "status": "supplied",
+              "path": [
+                "Parkersburg"
+              ],
+              "source": "Parkersburg",
+              "reason": "Actual positive LOC witness under8.1/8.2",
+              "evidence": {
+                "rule_sections": [
+                  "8.1",
+                  "8.2",
+                  "8.12"
+                ],
+                "source_evidence": {
+                  "type": "naval_controlled_port",
+                  "rule": "8.2"
+                },
+                "links": [],
+                "excluded_spaces": [],
+                "coastal_OOS_immunity_used_as_LOC": false
+              }
+            }
+          },
+          {
+            "side": "USA",
+            "space": "Grafton",
+            "result": {
+              "status": "supplied",
+              "path": [
+                "Grafton",
+                "Parkersburg"
+              ],
+              "source": "Parkersburg",
+              "reason": "Actual positive LOC witness under8.1/8.2",
+              "evidence": {
+                "rule_sections": [
+                  "8.1",
+                  "8.2",
+                  "8.12"
+                ],
+                "source_evidence": {
+                  "type": "naval_controlled_port",
+                  "rule": "8.2"
+                },
+                "links": [
+                  {
+                    "from": "Grafton",
+                    "to": "Parkersburg",
+                    "source_record_id": "east:0020",
+                    "mode": "land",
+                    "rule": "8.1/8.11/8.12",
+                    "reason": "Friendly/neutral unoccupied path space"
+                  }
+                ],
+                "excluded_spaces": [],
+                "coastal_OOS_immunity_used_as_LOC": false
+              }
+            }
+          }
+        ],
+        "terminal_result": null,
+        "scope": "One paid exact-OPS normal political operation; no EC, movement, full legal-menu or complete-game claim"
+      }
+    }
+  },
+  "source_hashes": {
+    "src/simulation/political_action.py": "809d5b412f538eceda12dd4c180338a16cdffbf45a2c180d948d2721497e16d7",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "src/simulation/naval.py": "671317e5d3740181128fea4dd1f1d495494ed388e0dd4e57944d6c17bb5652e7",
+    "src/simulation/graph.py": "42258de6055fd44f798f4026eefdc81a75aa8eed2bd2ec80b5b3387c27a98157",
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "docs/QUICK_REFERENCE.md": "a821c5e300f024340022731bc1f1d731b9f155f91e13ec24268a17fcc2483d06",
+    "evidence/pass13/operator_pilot/private_after_025.json": "48807ab151b37f675713ed9193576257912bb45c2a4ace10488343f0d7585dbb",
+    "evidence/pass13/operator_pilot/private_after_026.json": "0d14c6b2e5b659b141c94a39a29dc39ffc68d9bdb015fb5588b44aa8ec81cdbf",
+    "evidence/pass13/operator_pilot/USA_006.json": "384e3f1fd4f58b87e407ac5839dc9301851f861a3180ef1fa95f14ba9e2da070",
+    "evidence/pass16/union_followthrough_check.py": "deca5192d2c6bd6e256e497137e0dcdda3a91fff0a2d5f35b0f4dc03b819396e"
+  },
+  "source_stable": true,
+  "source_basis": {
+    "rules": "GMT2024",
+    "sections": [
+      "4.1F",
+      "8.1-8.2",
+      "11.3A-C",
+      "12.1.3-12.1.4"
+    ],
+    "official_pdf_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
+    "actual_face": "immutable module images/101.png, visually viewed3OC/CSAevent",
+    "paper_objective": "DESIGN_SPECIFICATION priority6 and two-own-normal-play limit"
+  },
+  "limits": [
+    "This is actual index26only, not another independent sample or full game.",
+    "Replay uses the same implementation/runtime; no full autonomous policy or exhaustive alternative proof.",
+    "No prospective CSA006 choice or later action inspected.",
+    "FourUnionPCs establish a later-check position; no guaranteed future control or SW.",
+    "One-SP garrisons retain their previously recorded baseline vulnerability."
+  ]
+}

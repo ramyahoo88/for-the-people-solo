@@ -1,0 +1,67 @@
+{
+  "checks_passed": 30,
+  "selected": "attack-with-15",
+  "final": {
+    "union_infantry": {
+      "Nashville TN": 5,
+      "Dover TN": 1
+    },
+    "confederate_infantry": {
+      "Murfreesboro TN": 1,
+      "Chattanooga TN": 1
+    },
+    "union_generals": {
+      "Nashville TN": [
+        "Grant",
+        "Sherman",
+        "Thomas"
+      ]
+    },
+    "confederate_generals": {
+      "Murfreesboro TN": [
+        "J. Johnston"
+      ]
+    },
+    "pc": {
+      "Nashville TN": "CSA",
+      "Clarksville TN": "USA",
+      "Dover TN": "USA",
+      "Murfreesboro TN": "CSA",
+      "Franklin TN": "USA",
+      "Bowling Green KY": "USA"
+    },
+    "sw": {
+      "USA": [
+        100,
+        "+"
+      ],
+      "CSA": [
+        100,
+        "-"
+      ]
+    },
+    "union_hand": [
+      12,
+      68
+    ],
+    "spent_cards": [
+      {
+        "number": 15,
+        "use": "OC",
+        "disposition": "discard"
+      }
+    ],
+    "opponent_cards_spent": 0,
+    "interception_attempts_used": 1,
+    "movement_points_spent": 1,
+    "nominal_movement_allowance_remaining": 5,
+    "activation_ended_by_battle_rule": true,
+    "resource_destroyed": false,
+    "army_conversion_performed": false,
+    "retreat_extra_losses": 0,
+    "general_casualty_rolls": 2,
+    "union_elite_markers": 1,
+    "blockade": 0
+  },
+  "scope": "One selected Union activation with a legal human Confederate interception, battle and forced stop; not a turn/game"
+}

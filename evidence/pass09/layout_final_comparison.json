@@ -1,0 +1,62 @@
+{
+  "For_the_People_Bot_Rules.pdf": {
+    "sha256": "61679699a98ef3b2fb9336fd2b6324db46ea69937caf196cc2c3312714703b13",
+    "pages": 19,
+    "changed_vs_frozen": [
+      {
+        "page": 2,
+        "diff_bbox_pixels": [
+          73,
+          753,
+          844,
+          1098
+        ],
+        "image": "tmp/pass09_layout/final_book_02.png"
+      },
+      {
+        "page": 3,
+        "diff_bbox_pixels": [
+          73,
+          75,
+          845,
+          1089
+        ],
+        "image": "tmp/pass09_layout/final_book_03.png"
+      },
+      {
+        "page": 4,
+        "diff_bbox_pixels": [
+          73,
+          75,
+          844,
+          1085
+        ],
+        "image": "tmp/pass09_layout/final_book_04.png"
+      }
+    ]
+  },
+  "For_the_People_Event_Guide.pdf": {
+    "sha256": "1d03e4fcc4e9a5b44a4b14a4b75bbf741600fe372c62e97d0069d13fd5f1a80f",
+    "pages": 14,
+    "changed_vs_frozen": [
+      {
+        "page": 1,
+        "diff_bbox_pixels": [
+          57,
+          107,
+          860,
+          1049
+        ],
+        "image": "tmp/pass09_layout/final_events_01.png"
+      }
+    ]
+  },
+  "For_the_People_Quick_Reference.pdf": {
+    "sha256": "921001d342a8da809251dae23d003c44f8f2d61139d396de28bb13067bddd1bc",
+    "pages": 1
+  },
+  "For_the_People_Print_and_Play.pdf": {
+    "sha256": "7dd74b8b92e92cc3112ee55d069488c8dd48e7c37faf85b30c0f5d012500752a",
+    "pages": 44
+  }
+}

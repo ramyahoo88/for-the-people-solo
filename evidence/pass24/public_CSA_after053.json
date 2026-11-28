@@ -1,0 +1,5498 @@
+{
+  "public_view_hash": "86f25f18e02befd5fbf22dbf65330a7d750f8145dfb82b0588e0bdbfedb747d6",
+  "view": {
+    "schema": 1,
+    "scenario": "1861",
+    "turn": 3,
+    "phase": "strategy",
+    "current_side": "CSA",
+    "normal_round": {
+      "USA": 4,
+      "CSA": 4
+    },
+    "strategy_round": 8,
+    "spaces": {
+      "Tuscumbia": {
+        "name": "Tuscumbia",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Decatur, AL": {
+        "name": "Decatur, AL",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Steven": {
+        "name": "Steven",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jacksonville, AL": {
+        "name": "Jacksonville, AL",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Talladega": {
+        "name": "Talladega",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Opelika": {
+        "name": "Opelika",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Montgomery": {
+        "name": "Montgomery",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Union Springs": {
+        "name": "Union Springs",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Selma": {
+        "name": "Selma",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 2,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Marion, AL": {
+        "name": "Marion, AL",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Demopolis": {
+        "name": "Demopolis",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Greenville, AL": {
+        "name": "Greenville, AL",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Pollard": {
+        "name": "Pollard",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Mobile": {
+        "name": "Mobile",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Morgan": {
+        "name": "Fort Morgan",
+        "state": "Alabama",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fayetteville, AR": {
+        "name": "Fayetteville, AR",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [
+          "Price"
+        ],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Clarksville, AR": {
+        "name": "Clarksville, AR",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Little Rock": {
+        "name": "Little Rock",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 1,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Gaineville": {
+        "name": "Gaineville",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Madison": {
+        "name": "Madison",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Elizabeth": {
+        "name": "Elizabeth",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Arkansas Post": {
+        "name": "Arkansas Post",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Washington, AR": {
+        "name": "Washington, AR",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Camden, AR": {
+        "name": "Camden, AR",
+        "state": "Arkansas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Tallahassee": {
+        "name": "Tallahassee",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Pensacola": {
+        "name": "Pensacola",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Monticello": {
+        "name": "Monticello",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Pickens": {
+        "name": "Fort Pickens",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Gadson": {
+        "name": "Fort Gadson",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Cedar Key": {
+        "name": "Cedar Key",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Live Oak": {
+        "name": "Live Oak",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fernandina": {
+        "name": "Fernandina",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "St. Augustine": {
+        "name": "St. Augustine",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Baldwin": {
+        "name": "Baldwin",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "St. Marks": {
+        "name": "St. Marks",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jacksonville, FL": {
+        "name": "Jacksonville, FL",
+        "state": "Florida",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Dalton": {
+        "name": "Dalton",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Kingston, GA": {
+        "name": "Kingston, GA",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Atlanta": {
+        "name": "Atlanta",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 5,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Union Pt.": {
+        "name": "Union Pt.",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Camack": {
+        "name": "Camack",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Warrenton": {
+        "name": "Warrenton",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Newnan": {
+        "name": "Newnan",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Barnesville": {
+        "name": "Barnesville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Milledgeville": {
+        "name": "Milledgeville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Macon": {
+        "name": "Macon",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 2,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Columbus, GA": {
+        "name": "Columbus, GA",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 3,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Smithville": {
+        "name": "Smithville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Georgetown": {
+        "name": "Georgetown",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Hawkinsville": {
+        "name": "Hawkinsville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Albany": {
+        "name": "Albany",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Thomasville": {
+        "name": "Thomasville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lantin": {
+        "name": "Lantin",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Tebeauville": {
+        "name": "Tebeauville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Brunswick": {
+        "name": "Brunswick",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Screvern": {
+        "name": "Screvern",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Walthourville": {
+        "name": "Walthourville",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Savannah": {
+        "name": "Savannah",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Pulaski": {
+        "name": "Fort Pulaski",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 1,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Millen": {
+        "name": "Millen",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Tennille": {
+        "name": "Tennille",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Augusta": {
+        "name": "Augusta",
+        "state": "Georgia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 4,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Shreveport": {
+        "name": "Shreveport",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Monroe": {
+        "name": "Monroe",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Grand Ecore": {
+        "name": "Grand Ecore",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Alexandria": {
+        "name": "Alexandria",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Port Hudson": {
+        "name": "Port Hudson",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Baton Rouge": {
+        "name": "Baton Rouge",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Springfield, LA": {
+        "name": "Springfield, LA",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "New Orleans": {
+        "name": "New Orleans",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": "CSA",
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Forts St. Philip/Jackson": {
+        "name": "Forts St. Philip/Jackson",
+        "state": "Louisiana",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 1,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [
+          "Fremont"
+        ],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Corinth": {
+        "name": "Corinth",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Panola": {
+        "name": "Panola",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Oxford": {
+        "name": "Oxford",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Tupelo": {
+        "name": "Tupelo",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Grenada": {
+        "name": "Grenada",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Artesia": {
+        "name": "Artesia",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Winona": {
+        "name": "Winona",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Gainesville Jct": {
+        "name": "Gainesville Jct",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Canton City": {
+        "name": "Canton City",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Yazoo City": {
+        "name": "Yazoo City",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Vicksburg": {
+        "name": "Vicksburg",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jackson, MS": {
+        "name": "Jackson, MS",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 4,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Forest": {
+        "name": "Forest",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Meridian": {
+        "name": "Meridian",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Grand Gulf": {
+        "name": "Grand Gulf",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Holmsville": {
+        "name": "Holmsville",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Winchester, MS": {
+        "name": "Winchester, MS",
+        "state": "Mississippi",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Morgantown": {
+        "name": "Morgantown",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Charlotte": {
+        "name": "Charlotte",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Salisbury": {
+        "name": "Salisbury",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Greensboro": {
+        "name": "Greensboro",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Hillsborough": {
+        "name": "Hillsborough",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Melvers": {
+        "name": "Melvers",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Old Hundred": {
+        "name": "Old Hundred",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Raleigh": {
+        "name": "Raleigh",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fayetteville, NC": {
+        "name": "Fayetteville, NC",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 3,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Weldon": {
+        "name": "Weldon",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Goldsboro": {
+        "name": "Goldsboro",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Strickland Depot": {
+        "name": "Strickland Depot",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lumberton": {
+        "name": "Lumberton",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Wilmington, NC": {
+        "name": "Wilmington, NC",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Fisher": {
+        "name": "Fort Fisher",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "New Bern": {
+        "name": "New Bern",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Morehead City": {
+        "name": "Morehead City",
+        "state": "North Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Greenville, SC": {
+        "name": "Greenville, SC",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Spartanburg": {
+        "name": "Spartanburg",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Alston": {
+        "name": "Alston",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Chester": {
+        "name": "Chester",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Columbia, SC": {
+        "name": "Columbia, SC",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Camden, SC": {
+        "name": "Camden, SC",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Florence": {
+        "name": "Florence",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Marion, SC": {
+        "name": "Marion, SC",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Kingston, SC": {
+        "name": "Kingston, SC",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Branchville": {
+        "name": "Branchville",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Charleston, SC": {
+        "name": "Charleston, SC",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 3,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Sumter": {
+        "name": "Fort Sumter",
+        "state": "South Carolina",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Memphis": {
+        "name": "Memphis",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [
+          "Polk"
+        ],
+        "army": null,
+        "fort": "CSA",
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 5,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Humboldt": {
+        "name": "Humboldt",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Grand Jct": {
+        "name": "Grand Jct",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "McKenzie": {
+        "name": "McKenzie",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lexington, TN": {
+        "name": "Lexington, TN",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Pittsburg Landing": {
+        "name": "Pittsburg Landing",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Dover, TN": {
+        "name": "Dover, TN",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": "CSA",
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Clarksville, TN": {
+        "name": "Clarksville, TN",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Waynesboro": {
+        "name": "Waynesboro",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Columbia, TN": {
+        "name": "Columbia, TN",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Franklin, TN": {
+        "name": "Franklin, TN",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Nashville": {
+        "name": "Nashville",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [
+          "A. Johnston"
+        ],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 5,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Murfreesboro": {
+        "name": "Murfreesboro",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Shelbyville": {
+        "name": "Shelbyville",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Tullahoma": {
+        "name": "Tullahoma",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "McMinnville": {
+        "name": "McMinnville",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Crossville": {
+        "name": "Crossville",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Clinton": {
+        "name": "Clinton",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Chattanooga": {
+        "name": "Chattanooga",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Missionary Ridge": {
+        "name": "Missionary Ridge",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Cleveland, TN": {
+        "name": "Cleveland, TN",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Knoxville": {
+        "name": "Knoxville",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Rodgersville": {
+        "name": "Rodgersville",
+        "state": "Tennessee",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Sabine City": {
+        "name": "Sabine City",
+        "state": "Texas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Nacodoches": {
+        "name": "Nacodoches",
+        "state": "Texas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Marshall": {
+        "name": "Marshall",
+        "state": "Texas",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 1,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Staunton": {
+        "name": "Staunton",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Strasburg": {
+        "name": "Strasburg",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Winchester, VA": {
+        "name": "Winchester, VA",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 4,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [
+          "Pope"
+        ],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Harpers Ferry": {
+        "name": "Harpers Ferry",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Manassas": {
+        "name": "Manassas",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 2
+        },
+        "pc": null,
+        "generals": [
+          "Bragg",
+          "J. Johnston"
+        ],
+        "army": null,
+        "fort": "CSA",
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Culpepper": {
+        "name": "Culpepper",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Wilderness": {
+        "name": "Wilderness",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fredericksburg": {
+        "name": "Fredericksburg",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Acquia Creek": {
+        "name": "Acquia Creek",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Saltville": {
+        "name": "Saltville",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Wytheville": {
+        "name": "Wytheville",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lynchburg": {
+        "name": "Lynchburg",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Charlottesville": {
+        "name": "Charlottesville",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Gordonsville": {
+        "name": "Gordonsville",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Appomattox Court House": {
+        "name": "Appomattox Court House",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Danville": {
+        "name": "Danville",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Burkeville": {
+        "name": "Burkeville",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Clarksville, VA": {
+        "name": "Clarksville, VA",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Hickford Jct": {
+        "name": "Hickford Jct",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Petersburg": {
+        "name": "Petersburg",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Amelia C.H.": {
+        "name": "Amelia C.H.",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Hanover": {
+        "name": "Hanover",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Williamsburg": {
+        "name": "Williamsburg",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Drewys Bluff": {
+        "name": "Drewys Bluff",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Richmond": {
+        "name": "Richmond",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 11
+        },
+        "pc": null,
+        "generals": [
+          "Stuart",
+          "Van Dorn",
+          "Pemberton",
+          "Smith",
+          "Beauregard"
+        ],
+        "army": "Army of Northern Virginia",
+        "fort": "CSA",
+        "coastal_fort": false,
+        "cavalry": [
+          "Stuart"
+        ],
+        "naval_weapons": {},
+        "resource_value": 12,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Urbanna": {
+        "name": "Urbanna",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Fort Monroe": {
+        "name": "Fort Monroe",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 1,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [
+          "Butler"
+        ],
+        "army": null,
+        "fort": null,
+        "coastal_fort": true,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Suffolk": {
+        "name": "Suffolk",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Norfolk": {
+        "name": "Norfolk",
+        "state": "Virginia",
+        "home_side": "CSA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Columbus, KY": {
+        "name": "Columbus, KY",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 1
+        },
+        "pc": "CSA",
+        "generals": [],
+        "army": null,
+        "fort": "CSA",
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Paducah": {
+        "name": "Paducah",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Bowling Green": {
+        "name": "Bowling Green",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lebanon": {
+        "name": "Lebanon",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Louisville": {
+        "name": "Louisville",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Frankfort": {
+        "name": "Frankfort",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lexington, KY": {
+        "name": "Lexington, KY",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Falmouth": {
+        "name": "Falmouth",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Somerset": {
+        "name": "Somerset",
+        "state": "Kentucky",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "St. Joseph": {
+        "name": "St. Joseph",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lexington, MO": {
+        "name": "Lexington, MO",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Kansas City": {
+        "name": "Kansas City",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jefferson City": {
+        "name": "Jefferson City",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "St. Louis": {
+        "name": "St. Louis",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Ironton": {
+        "name": "Ironton",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Rolla": {
+        "name": "Rolla",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Springfield, MO": {
+        "name": "Springfield, MO",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Greenville, MO": {
+        "name": "Greenville, MO",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "New Madrid": {
+        "name": "New Madrid",
+        "state": "Missouri",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "CSA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Wheeling": {
+        "name": "Wheeling",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 1,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Grafton": {
+        "name": "Grafton",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 4,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [
+          "Burnside",
+          "Buell"
+        ],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Franklin, WV": {
+        "name": "Franklin, WV",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "CSA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Parkersburg": {
+        "name": "Parkersburg",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 1,
+          "CSA": 0
+        },
+        "pc": "USA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Weston": {
+        "name": "Weston",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "CSA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lewisburg": {
+        "name": "Lewisburg",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "CSA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Charleston, WV": {
+        "name": "Charleston, WV",
+        "state": "West Virginia",
+        "home_side": null,
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": "CSA",
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Washington, DC": {
+        "name": "Washington, DC",
+        "state": "DC",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 12,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [
+          "McDowell",
+          "Rosecrans",
+          "Halleck",
+          "Banks",
+          "McClellan"
+        ],
+        "army": "Army of the Potomac",
+        "fort": "USA",
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Wilmington, DE": {
+        "name": "Wilmington, DE",
+        "state": "Delaware",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Dover, DE": {
+        "name": "Dover, DE",
+        "state": "Delaware",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Milford, DE": {
+        "name": "Milford, DE",
+        "state": "Delaware",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Peoria": {
+        "name": "Peoria",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Bloomington, IL": {
+        "name": "Bloomington, IL",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Urbana": {
+        "name": "Urbana",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Decatur, IL": {
+        "name": "Decatur, IL",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Springfield, IL": {
+        "name": "Springfield, IL",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jacksonville, IL": {
+        "name": "Jacksonville, IL",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Alton": {
+        "name": "Alton",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Pana": {
+        "name": "Pana",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Salem/Vandalia": {
+        "name": "Salem/Vandalia",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jonesborough": {
+        "name": "Jonesborough",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Cairo": {
+        "name": "Cairo",
+        "state": "Illinois",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "La Fayette": {
+        "name": "La Fayette",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Terre Haute": {
+        "name": "Terre Haute",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Greencastle": {
+        "name": "Greencastle",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Indianapolis": {
+        "name": "Indianapolis",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Vernon": {
+        "name": "Vernon",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Bloomington, IN": {
+        "name": "Bloomington, IN",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Vincennes": {
+        "name": "Vincennes",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Evansville": {
+        "name": "Evansville",
+        "state": "Indiana",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Frederick": {
+        "name": "Frederick",
+        "state": "Maryland",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 1,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Baltimore": {
+        "name": "Baltimore",
+        "state": "Maryland",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Annapolis": {
+        "name": "Annapolis",
+        "state": "Maryland",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Trenton": {
+        "name": "Trenton",
+        "state": "New Jersey",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Camden, NJ": {
+        "name": "Camden, NJ",
+        "state": "New Jersey",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Atlantic City": {
+        "name": "Atlantic City",
+        "state": "New Jersey",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Sidney": {
+        "name": "Sidney",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Dayton": {
+        "name": "Dayton",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Cincinnati": {
+        "name": "Cincinnati",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Washington, OH": {
+        "name": "Washington, OH",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Jackson, OH": {
+        "name": "Jackson, OH",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Columbus, OH": {
+        "name": "Columbus, OH",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Zanesville": {
+        "name": "Zanesville",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Coshocton": {
+        "name": "Coshocton",
+        "state": "Ohio",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Pittsburgh": {
+        "name": "Pittsburgh",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Uniontown": {
+        "name": "Uniontown",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Johnstown": {
+        "name": "Johnstown",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Lewistown": {
+        "name": "Lewistown",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Chambersburg": {
+        "name": "Chambersburg",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Gettysburg": {
+        "name": "Gettysburg",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Harrisburg": {
+        "name": "Harrisburg",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "York": {
+        "name": "York",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      },
+      "Philadelphia": {
+        "name": "Philadelphia",
+        "state": "Pennsylvania",
+        "home_side": "USA",
+        "infantry": {
+          "USA": 0,
+          "CSA": 0
+        },
+        "pc": null,
+        "generals": [],
+        "army": null,
+        "fort": null,
+        "coastal_fort": false,
+        "cavalry": [],
+        "naval_weapons": {},
+        "resource_value": 0,
+        "resource_destroyed": false,
+        "metadata_source": "supplied module; full current-physical parity unverified",
+        "unrevealed_general_count": 0
+      }
+    },
+    "sw": {
+      "USA": {
+        "value": 102,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 96,
+        "direction": "-"
+      }
+    },
+    "generals": {
+      "Banks": {
+        "name": "Banks",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 5,
+        "offense": 0,
+        "defense": 0,
+        "sprite_member": "images/Banks.png",
+        "sprite_sha256": "6f103eb79669e5a34eb56a38c1bee37ef6088bf4a335b0411af3119d6dfc590d",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Washington, DC",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "Buell": {
+        "name": "Buell",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 6,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/Buell.png",
+        "sprite_sha256": "f6a0606db7b05669bbcda4ebb3a22b22f0035cdf39f65de78598eb494f8c17d9",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Grafton",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "Burnside": {
+        "name": "Burnside",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 6,
+        "offense": 0,
+        "defense": 1,
+        "sprite_member": "images/Burnside.png",
+        "sprite_sha256": "5e984343d1b82777b4b193df39783944d28d55f3ee9cc74eecc80046b845d0e7",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Grafton",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "Butler": {
+        "name": "Butler",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 8,
+        "offense": 0,
+        "defense": 0,
+        "sprite_member": "images/Butler.png",
+        "sprite_sha256": "58424811a224c59a5605ec998aea63ef924c5eb7ca4b2f57db08f27121a7148e",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Fort Monroe",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Fremont": {
+        "name": "Fremont",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 8,
+        "offense": 0,
+        "defense": 0,
+        "sprite_member": "images/Fremont.png",
+        "sprite_sha256": "7f619e2454466bc54fd1c51fac984f962a784a9f1ee970b14b00de630085e21c",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Forts St. Philip/Jackson",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Halleck": {
+        "name": "Halleck",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 6,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/Halleck.png",
+        "sprite_sha256": "a7c87cdd83a532d166364b9a82d64b7e822ef19d4097b87787d80b65269f881b",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Washington, DC",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "McClellan": {
+        "name": "McClellan",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 10,
+        "offense": 0,
+        "defense": 2,
+        "sprite_member": "images/McClellan.png",
+        "sprite_sha256": "ea6401bb0d40118dab718e4c26c4c85ecbdc1d627530aa6a0210492900c153c5",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Washington, DC",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "McDowell": {
+        "name": "McDowell",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 6,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/McDowell.png",
+        "sprite_sha256": "6ea1eb85fe7b2f276d2f65f88e9910a498b95e8375b624e76a5bedc4f0fdbdbf",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Washington, DC",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Pope": {
+        "name": "Pope",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 4,
+        "offense": 1,
+        "defense": 0,
+        "sprite_member": "images/Pope.png",
+        "sprite_sha256": "97053beae2efba1a93f6f397ae2fe206d220d3acca123deab5289addeea3afa4",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Winchester, VA",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "Rosecrans": {
+        "name": "Rosecrans",
+        "side": "USA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 5,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/Rosecrans.png",
+        "sprite_sha256": "a539571b92c5a1cadb89c1cd64a54c84427b8554d25cfb89ff4161d4cf540784",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Washington, DC",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "A. Johnston": {
+        "name": "A. Johnston",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 10,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/AJohnston.png",
+        "sprite_sha256": "b7ff9e8bfa6fbea8e96ffb2cfa51a571aa7121ff39fe1e01c33073b83e384adc",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Nashville",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Beauregard": {
+        "name": "Beauregard",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 5,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/Beauregard.png",
+        "sprite_sha256": "f99fc0b97925ca8504ee4c45984dfc1f6fb1ee750a7d85e9f5a2551dd509b5e4",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Richmond",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Bragg": {
+        "name": "Bragg",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 8,
+        "offense": 1,
+        "defense": 0,
+        "sprite_member": "images/Bragg.png",
+        "sprite_sha256": "ee8e95f718556a38309e01e45cb6c5fb0b20929ebe9c80f8ffbdf95fcdcbd640",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Manassas",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "J. Johnston": {
+        "name": "J. Johnston",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 8,
+        "offense": 1,
+        "defense": 2,
+        "sprite_member": "images/JJohnston.png",
+        "sprite_sha256": "9cef63726c06c9e936d53061676a77c42293ce8c39cbf7d0cb01edf98d4a3c16",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Manassas",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Pemberton": {
+        "name": "Pemberton",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 3,
+        "offense": 0,
+        "defense": 1,
+        "sprite_member": "images/Pemberton.png",
+        "sprite_sha256": "c4c707a150a6cd33881df8d973167c9712148796b6c837060cc0ca8fbe5cf9d6",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Richmond",
+        "arrival_turn": 3,
+        "revealed": true
+      },
+      "Polk": {
+        "name": "Polk",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 3,
+        "political": 5,
+        "offense": 0,
+        "defense": 0,
+        "sprite_member": "images/Polk.png",
+        "sprite_sha256": "20cdb09bb30faf047b1de8b2e95937b427378b19efb4a34765ac7d3cd7bafaab",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Memphis",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Price": {
+        "name": "Price",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 4,
+        "offense": 0,
+        "defense": 1,
+        "sprite_member": "images/Price.png",
+        "sprite_sha256": "7f13df17bf2d8fa23e0e97c3cc35ddca8703bafe69121c76e7230b452d739720",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Fayetteville, AR",
+        "arrival_turn": 1,
+        "revealed": true
+      },
+      "Smith": {
+        "name": "Smith",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 2,
+        "political": 6,
+        "offense": 1,
+        "defense": 1,
+        "sprite_member": "images/Smith.png",
+        "sprite_sha256": "58e27d4e476800a645674fcc2c1eef4408b2f586044ebcb640f82b0621e3b323",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Richmond",
+        "arrival_turn": 2,
+        "revealed": true
+      },
+      "Van Dorn": {
+        "name": "Van Dorn",
+        "side": "CSA",
+        "cavalry": false,
+        "strategy": 1,
+        "political": 5,
+        "offense": 1,
+        "defense": 0,
+        "sprite_member": "images/VanDorn.png",
+        "sprite_sha256": "b4db22e95b437f39c968ad109cf10e127dbbfc1a6d1d2e2aef407f87a43d7f3c",
+        "strategy_political_source": "Static XML marks Strategy/Rank",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": true,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Richmond",
+        "arrival_turn": 3,
+        "revealed": true
+      },
+      "Stuart": {
+        "name": "Stuart",
+        "side": "CSA",
+        "cavalry": true,
+        "strategy": 1,
+        "political": null,
+        "offense": 2,
+        "defense": 2,
+        "sprite_member": "images/Stuart.png",
+        "sprite_sha256": "1b8ce54ca2e0b520e34e9bdcbb684b93a36131aa173d805c2863da5d20abf11e",
+        "strategy_political_source": "Rendered source sprite",
+        "battle_rating_source": "Manual visual transcription of rendered source sprite",
+        "module_conditional_commands": false,
+        "current_edition_verified": false,
+        "status": "map",
+        "space": "Richmond",
+        "arrival_turn": 2,
+        "revealed": true
+      }
+    },
+    "armies": {
+      "Army of the Potomac": {
+        "side": "USA",
+        "space": "Washington, DC",
+        "commander": "McDowell",
+        "subordinates": [
+          "Rosecrans",
+          "Halleck",
+          "Banks",
+          "McClellan"
+        ],
+        "cavalry": [],
+        "elite": 0
+      },
+      "Army of Northern Virginia": {
+        "side": "CSA",
+        "space": "Richmond",
+        "commander": "Smith",
+        "subordinates": [
+          "Stuart",
+          "Van Dorn",
+          "Pemberton",
+          "Beauregard"
+        ],
+        "cavalry": [
+          "Stuart"
+        ],
+        "elite": 0
+      }
+    },
+    "cavalry": {
+      "Stuart": {
+        "general": "Stuart",
+        "side": "CSA",
+        "space": "Richmond",
+        "sp": 1
+      }
+    },
+    "capitals": {
+      "USA": "Washington, DC",
+      "CSA": "Richmond"
+    },
+    "blockade": 0,
+    "amphibious": 0,
+    "emancipation": false,
+    "foreign_intervention": false,
+    "event_flags": {},
+    "own_special_eligibility": {
+      "81": false,
+      "82": false
+    },
+    "state_control": {
+      "Alabama": "CSA",
+      "Arkansas": "CSA",
+      "Florida": "CSA",
+      "Georgia": "CSA",
+      "Louisiana": "CSA",
+      "Mississippi": "CSA",
+      "North Carolina": "CSA",
+      "South Carolina": "CSA",
+      "Tennessee": "CSA",
+      "Texas": "CSA",
+      "Virginia": "CSA",
+      "Kentucky": null,
+      "Missouri": null,
+      "West Virginia": "CSA"
+    },
+    "border_first_control": {
+      "Missouri": null,
+      "Kentucky": null,
+      "West Virginia": "CSA"
+    },
+    "objectives": {
+      "CSA": {
+        "target": null,
+        "plays_remaining": 0
+      }
+    },
+    "own_hand": [
+      78,
+      103
+    ],
+    "opponent_card_count": 1,
+    "strategy_draw_count": 100,
+    "strategy_discard": [
+      58,
+      17,
+      66,
+      61,
+      64,
+      16,
+      35,
+      98,
+      84,
+      50,
+      101,
+      63,
+      13,
+      115,
+      107,
+      4,
+      27,
+      49,
+      1,
+      99,
+      93,
+      76,
+      56,
+      30,
+      130,
+      125
+    ],
+    "strategy_removed": [
+      90
+    ],
+    "resolving_cards": [],
+    "general_pool_counts": {
+      "USA": {
+        "regular": 0,
+        "cavalry": 0
+      },
+      "CSA": {
+        "regular": 0,
+        "cavalry": 0
+      }
+    },
+    "blind_arrivals": [],
+    "available_forts": {
+      "USA": 11,
+      "CSA": 0
+    },
+    "fort_return_track": [],
+    "army_return_track": [],
+    "cavalry_sp_return_track": [],
+    "destroyed_resources": [],
+    "mississippi_bonus_awarded": false,
+    "game_over": false,
+    "result": null,
+    "face_up_dispatch": {
+      "id": "CSA-24",
+      "side": "CSA",
+      "title": "No Empty Gestures",
+      "purposes": [
+        "COMMAND",
+        "POLITICS",
+        "SUPPORT",
+        "RAID",
+        "MANEUVER"
+      ],
+      "theatres": [
+        "WEST",
+        "EAST",
+        "CENTER"
+      ],
+      "goal": "Improve a useful command or turn a card into a measurable political improvement.",
+      "risk": "steady",
+      "normal_attack_wins_required": 24,
+      "tie_direction": "ascending",
+      "reminder": "Mandatory play, immediate victory and emergency defense come first. Spend one real Strategy card. Recheck legality after changes."
+    },
+    "dispatch_draw_count": 9,
+    "dispatch_discards": [
+      "CSA-08",
+      "CSA-09",
+      "CSA-18",
+      "CSA-01",
+      "CSA-19",
+      "CSA-20",
+      "CSA-12",
+      "CSA-11",
+      "CSA-14",
+      "CSA-04",
+      "CSA-15",
+      "CSA-13",
+      "CSA-06",
+      "CSA-10"
+    ]
+  }
+}

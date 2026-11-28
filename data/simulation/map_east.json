@@ -1,0 +1,4429 @@
+{
+  "region": "east",
+  "schema_version": "0.1",
+  "scope": "Visual transcription of all named module spaces in nine eastern state groups and their inspected printed connections; structural research input, not a complete legal-action engine.",
+  "source": {
+    "module_map_member": "images/FTP map-2014C BR.png",
+    "module_map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "map_edition": 2014,
+    "rules_edition_for_flags": 2024,
+    "node_names": "Exact data/module_spaces.json name; spelling differences retained in notes",
+    "rule_references": [
+      "2024 10.52 exact blockade-runner zone list",
+      "2024 6.2-6.26 blue-bar crossings",
+      "6.63 Potomac ports",
+      "6.82-6.84 coastal associations",
+      "8.1-8.2 LOC sources",
+      "10.24 B&O restrictions",
+      "5.93 dated rail"
+    ]
+  },
+  "state_control_parameters": {
+    "Virginia": {
+      "threshold": 14,
+      "printed_spaces": 29,
+      "sw": 15
+    },
+    "West Virginia": {
+      "threshold": 4,
+      "printed_spaces": 7,
+      "sw": 5
+    },
+    "North Carolina": {
+      "threshold": 10,
+      "printed_spaces": 17,
+      "sw": 7
+    },
+    "South Carolina": {
+      "threshold": 9,
+      "printed_spaces": 12,
+      "sw": 7
+    }
+  },
+  "nodes": [
+    {
+      "name": "Morgantown",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "Map label reads Morganton; preserve exact module point name Morgantown."
+      ]
+    },
+    {
+      "name": "Charlotte",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Salisbury",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Greensboro",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Hillsborough",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Melvers",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "Map label reads Melvers in this artwork; preserve exact module point name."
+      ]
+    },
+    {
+      "name": "Old Hundred",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Raleigh",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Fayetteville, NC",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 3,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Weldon",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Goldsboro",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Strickland Depot",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Lumberton",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Wilmington, NC",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": "Fort Fisher",
+        "blockade_runner": true,
+        "blockade_zone": "North Atlantic",
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Fort Fisher",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": "Wilmington, NC",
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "New Bern",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Morehead City",
+      "state": "North Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": true,
+        "blockade_zone": "North Atlantic",
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Greenville, SC",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Spartanburg",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Alston",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Chester",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Columbia, SC",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Camden, SC",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Florence",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Marion, SC",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Kingston, SC",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Branchville",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Charleston, SC",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 3,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": "Fort Sumter",
+        "blockade_runner": true,
+        "blockade_zone": "South Atlantic",
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Fort Sumter",
+      "state": "South Carolina",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": "Charleston, SC",
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Staunton",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Strasburg",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Winchester, VA",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Harpers Ferry",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Manassas",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Culpepper",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Wilderness",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Fredericksburg",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Acquia Creek",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": "P",
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "Map label reads Aquia Creek; preserve exact module point name Acquia Creek."
+      ]
+    },
+    {
+      "name": "Saltville",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Wytheville",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Lynchburg",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Charlottesville",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Gordonsville",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Appomattox Court House",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Danville",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Burkeville",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Clarksville, VA",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Hickford Jct",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Petersburg",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Amelia C.H.",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Hanover",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Williamsburg",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Drewys Bluff",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "Map label reads Drewrys Bluff; preserve exact module point name Drewys Bluff."
+      ]
+    },
+    {
+      "name": "Richmond",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 12,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": "CSA"
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Urbanna",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Fort Monroe",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": "Norfolk",
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "Ordinary land link to Williamsburg is separate from coastal association with Norfolk; do not infer a land link to Norfolk."
+      ]
+    },
+    {
+      "name": "Suffolk",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Norfolk",
+      "state": "Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": "Fort Monroe",
+        "blockade_runner": true,
+        "blockade_zone": "North Atlantic",
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Wheeling",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": "O",
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Grafton",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Franklin, WV",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Parkersburg",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": "O",
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Weston",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Lewisburg",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Charleston, WV",
+      "state": "West Virginia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": "O",
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Washington, DC",
+      "state": "DC",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": "P",
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": "USA"
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Wilmington, DE",
+      "state": "Delaware",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Dover, DE",
+      "state": "Delaware",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Milford, DE",
+      "state": "Delaware",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Frederick",
+      "state": "Maryland",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Baltimore",
+      "state": "Maryland",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Annapolis",
+      "state": "Maryland",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Trenton",
+      "state": "New Jersey",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_exit_rail": true,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "A printed rail line exits the north map edge; no synthetic off-map node created."
+      ]
+    },
+    {
+      "name": "Camden, NJ",
+      "state": "New Jersey",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Atlantic City",
+      "state": "New Jersey",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Pittsburgh",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": true,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "A printed rail line exits the north map edge; no synthetic off-map node created."
+      ]
+    },
+    {
+      "name": "Uniontown",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Johnstown",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Lewistown",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Chambersburg",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Gettysburg",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Harrisburg",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_exit_rail": true,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "A printed rail line exits the north map edge; no synthetic off-map node created."
+      ]
+    },
+    {
+      "name": "York",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_exit_rail": false,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": []
+    },
+    {
+      "name": "Philadelphia",
+      "state": "Pennsylvania",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_exit_rail": true,
+        "river_code": null,
+        "associated_port": null,
+        "guarding_coastal_fort": null,
+        "blockade_runner": false,
+        "blockade_zone": null,
+        "initial_national_capital": null
+      },
+      "reviewed": true,
+      "source": "2014 module map visual; resource values corroborated by module properties",
+      "notes": [
+        "White star differs graphically from blue state-capital star; official Q&A and rule12.10 treat both Philadelphia and Harrisburg as Union-state-capital targets.",
+        "A printed rail line exits the north map edge; no synthetic off-map node created."
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "a": "Pittsburgh",
+      "b": "Coshocton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pittsburgh": false,
+        "Coshocton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Pittsburgh",
+      "b": "Johnstown",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pittsburgh": false,
+        "Johnstown": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Johnstown",
+      "b": "Lewistown",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Johnstown": false,
+        "Lewistown": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Lewistown",
+      "b": "Harrisburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lewistown": false,
+        "Harrisburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Harrisburg",
+      "b": "Chambersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Harrisburg": false,
+        "Chambersburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Harrisburg",
+      "b": "York",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Harrisburg": false,
+        "York": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Harrisburg",
+      "b": "Philadelphia",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Harrisburg": false,
+        "Philadelphia": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "York",
+      "b": "Philadelphia",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "York": false,
+        "Philadelphia": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "York",
+      "b": "Baltimore",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "York": false,
+        "Baltimore": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Philadelphia",
+      "b": "Trenton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Philadelphia": false,
+        "Trenton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Philadelphia",
+      "b": "Camden, NJ",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Philadelphia": false,
+        "Camden, NJ": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Philadelphia",
+      "b": "Wilmington, DE",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Philadelphia": false,
+        "Wilmington, DE": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Trenton",
+      "b": "Camden, NJ",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Trenton": false,
+        "Camden, NJ": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, NJ",
+      "b": "Atlantic City",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, NJ": false,
+        "Atlantic City": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilmington, DE",
+      "b": "Baltimore",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilmington, DE": false,
+        "Baltimore": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilmington, DE",
+      "b": "Dover, DE",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilmington, DE": false,
+        "Dover, DE": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Frederick",
+      "b": "Baltimore",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Frederick": false,
+        "Baltimore": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Frederick",
+      "b": "Harpers Ferry",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Frederick": false,
+        "Harpers Ferry": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Washington, DC",
+      "b": "Baltimore",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Washington, DC": false,
+        "Baltimore": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wheeling",
+      "b": "Grafton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wheeling": false,
+        "Grafton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Parkersburg",
+      "b": "Grafton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Parkersburg": false,
+        "Grafton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Strasburg",
+      "b": "Manassas",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Strasburg": false,
+        "Manassas": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Culpepper",
+      "b": "Manassas",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Culpepper": false,
+        "Manassas": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Culpepper",
+      "b": "Gordonsville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Culpepper": false,
+        "Gordonsville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gordonsville",
+      "b": "Charlottesville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gordonsville": false,
+        "Charlottesville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charlottesville",
+      "b": "Staunton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charlottesville": false,
+        "Staunton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charlottesville",
+      "b": "Lynchburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charlottesville": false,
+        "Lynchburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Lynchburg",
+      "b": "Wytheville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lynchburg": false,
+        "Wytheville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wytheville",
+      "b": "Saltville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wytheville": false,
+        "Saltville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Saltville",
+      "b": "Rodgersville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Saltville": false,
+        "Rodgersville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Lynchburg",
+      "b": "Appomattox Court House",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lynchburg": false,
+        "Appomattox Court House": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Appomattox Court House",
+      "b": "Burkeville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Appomattox Court House": false,
+        "Burkeville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Burkeville",
+      "b": "Amelia C.H.",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Burkeville": false,
+        "Amelia C.H.": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Burkeville",
+      "b": "Danville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Burkeville": false,
+        "Danville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Burkeville",
+      "b": "Petersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Burkeville": false,
+        "Petersburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Amelia C.H.",
+      "b": "Richmond",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Amelia C.H.": false,
+        "Richmond": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Richmond",
+      "b": "Hanover",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Richmond": false,
+        "Hanover": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Richmond",
+      "b": "Petersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Richmond": false,
+        "Petersburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Richmond",
+      "b": "Williamsburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Richmond": false,
+        "Williamsburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gordonsville",
+      "b": "Hanover",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gordonsville": false,
+        "Hanover": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fredericksburg",
+      "b": "Hanover",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fredericksburg": false,
+        "Hanover": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fredericksburg",
+      "b": "Acquia Creek",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fredericksburg": false,
+        "Acquia Creek": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Petersburg",
+      "b": "Hickford Jct",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Petersburg": false,
+        "Hickford Jct": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Petersburg",
+      "b": "Suffolk",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Petersburg": false,
+        "Suffolk": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Suffolk",
+      "b": "Norfolk",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Suffolk": false,
+        "Norfolk": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Suffolk",
+      "b": "Weldon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Suffolk": false,
+        "Weldon": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Hickford Jct",
+      "b": "Weldon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Hickford Jct": false,
+        "Weldon": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Clarksville, VA",
+      "b": "Weldon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Clarksville, VA": false,
+        "Weldon": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Clarksville, VA",
+      "b": "Raleigh",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Clarksville, VA": false,
+        "Raleigh": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Weldon",
+      "b": "Raleigh",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Weldon": false,
+        "Raleigh": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Weldon",
+      "b": "Goldsboro",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Weldon": false,
+        "Goldsboro": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Raleigh",
+      "b": "Hillsborough",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Raleigh": false,
+        "Hillsborough": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Hillsborough",
+      "b": "Greensboro",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Hillsborough": false,
+        "Greensboro": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Greensboro",
+      "b": "Salisbury",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greensboro": false,
+        "Salisbury": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Salisbury",
+      "b": "Charlotte",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Salisbury": false,
+        "Charlotte": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charlotte",
+      "b": "Morgantown",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charlotte": false,
+        "Morgantown": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charlotte",
+      "b": "Chester",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charlotte": false,
+        "Chester": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Chester",
+      "b": "Columbia, SC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Chester": false,
+        "Columbia, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Spartanburg",
+      "b": "Alston",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Spartanburg": false,
+        "Alston": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Greenville, SC",
+      "b": "Alston",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greenville, SC": false,
+        "Alston": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Alston",
+      "b": "Columbia, SC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Alston": false,
+        "Columbia, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Columbia, SC",
+      "b": "Branchville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbia, SC": false,
+        "Branchville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Branchville",
+      "b": "Augusta",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Branchville": false,
+        "Augusta": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Branchville",
+      "b": "Charleston, SC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Branchville": false,
+        "Charleston, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charleston, SC",
+      "b": "Savannah",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charleston, SC": false,
+        "Savannah": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charleston, SC",
+      "b": "Kingston, SC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charleston, SC": false,
+        "Kingston, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Kingston, SC",
+      "b": "Florence",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Kingston, SC": false,
+        "Florence": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Florence",
+      "b": "Marion, SC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Florence": false,
+        "Marion, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Marion, SC",
+      "b": "Wilmington, NC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Marion, SC": false,
+        "Wilmington, NC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilmington, NC",
+      "b": "Strickland Depot",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilmington, NC": false,
+        "Strickland Depot": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Strickland Depot",
+      "b": "Goldsboro",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Strickland Depot": false,
+        "Goldsboro": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Goldsboro",
+      "b": "Raleigh",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Goldsboro": false,
+        "Raleigh": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Goldsboro",
+      "b": "New Bern",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Goldsboro": false,
+        "New Bern": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "New Bern",
+      "b": "Morehead City",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "New Bern": false,
+        "Morehead City": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fayetteville, NC",
+      "b": "Melvers",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fayetteville, NC": false,
+        "Melvers": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Old Hundred",
+      "b": "Lumberton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Old Hundred": false,
+        "Lumberton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Lumberton",
+      "b": "Wilmington, NC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lumberton": false,
+        "Wilmington, NC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wheeling",
+      "b": "Pittsburgh",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wheeling": false,
+        "Pittsburgh": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Pittsburgh",
+      "b": "Uniontown",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pittsburgh": false,
+        "Uniontown": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Uniontown",
+      "b": "Grafton",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Uniontown": false,
+        "Grafton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Chambersburg",
+      "b": "Gettysburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Chambersburg": false,
+        "Gettysburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Chambersburg",
+      "b": "Harpers Ferry",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Chambersburg": false,
+        "Harpers Ferry": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gettysburg",
+      "b": "Harrisburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gettysburg": false,
+        "Harrisburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gettysburg",
+      "b": "York",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gettysburg": false,
+        "York": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gettysburg",
+      "b": "Frederick",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gettysburg": false,
+        "Frederick": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Gettysburg",
+      "b": "Baltimore",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Gettysburg": false,
+        "Baltimore": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Dover, DE",
+      "b": "Milford, DE",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Dover, DE": false,
+        "Milford, DE": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Baltimore",
+      "b": "Annapolis",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Baltimore": false,
+        "Annapolis": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Washington, DC",
+      "b": "Annapolis",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Washington, DC": false,
+        "Annapolis": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Washington, DC",
+      "b": "Frederick",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Washington, DC": false,
+        "Frederick": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Manassas",
+      "b": "Frederick",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Manassas": false,
+        "Frederick": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Harpers Ferry",
+      "b": "Winchester, VA",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Harpers Ferry": false,
+        "Winchester, VA": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Winchester, VA",
+      "b": "Strasburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Winchester, VA": false,
+        "Strasburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Strasburg",
+      "b": "Staunton",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Strasburg": false,
+        "Staunton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Strasburg",
+      "b": "Culpepper",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Strasburg": false,
+        "Culpepper": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Strasburg",
+      "b": "Franklin, WV",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Strasburg": false,
+        "Franklin, WV": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Staunton",
+      "b": "Franklin, WV",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Staunton": false,
+        "Franklin, WV": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Franklin, WV",
+      "b": "Grafton",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Franklin, WV": false,
+        "Grafton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Franklin, WV",
+      "b": "Lewisburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Franklin, WV": false,
+        "Lewisburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Grafton",
+      "b": "Weston",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grafton": false,
+        "Weston": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Weston",
+      "b": "Lewisburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Weston": false,
+        "Lewisburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Weston",
+      "b": "Charleston, WV",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Weston": false,
+        "Charleston, WV": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Parkersburg",
+      "b": "Charleston, WV",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Parkersburg": false,
+        "Charleston, WV": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Charleston, WV",
+      "b": "Lewisburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Charleston, WV": false,
+        "Lewisburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Lewisburg",
+      "b": "Wytheville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lewisburg": false,
+        "Wytheville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Culpepper",
+      "b": "Wilderness",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Culpepper": false,
+        "Wilderness": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilderness",
+      "b": "Manassas",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilderness": false,
+        "Manassas": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilderness",
+      "b": "Gordonsville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilderness": false,
+        "Gordonsville": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilderness",
+      "b": "Fredericksburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilderness": false,
+        "Fredericksburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Wilderness",
+      "b": "Hanover",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Wilderness": false,
+        "Hanover": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Manassas",
+      "b": "Fredericksburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Manassas": false,
+        "Fredericksburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Manassas",
+      "b": "Acquia Creek",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Manassas": false,
+        "Acquia Creek": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Hanover",
+      "b": "Urbanna",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Hanover": false,
+        "Urbanna": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Hanover",
+      "b": "Williamsburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Hanover": false,
+        "Williamsburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Urbanna",
+      "b": "Williamsburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Urbanna": false,
+        "Williamsburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Williamsburg",
+      "b": "Fort Monroe",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Williamsburg": false,
+        "Fort Monroe": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Williamsburg",
+      "b": "Drewys Bluff",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Williamsburg": false,
+        "Drewys Bluff": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Richmond",
+      "b": "Drewys Bluff",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Richmond": false,
+        "Drewys Bluff": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Drewys Bluff",
+      "b": "Petersburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Drewys Bluff": false,
+        "Petersburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Drewys Bluff",
+      "b": "Suffolk",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Drewys Bluff": false,
+        "Suffolk": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Danville",
+      "b": "Clarksville, VA",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Danville": false,
+        "Clarksville, VA": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Danville",
+      "b": "Greensboro",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Danville": false,
+        "Greensboro": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Salisbury",
+      "b": "Melvers",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Salisbury": false,
+        "Melvers": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Salisbury",
+      "b": "Old Hundred",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Salisbury": false,
+        "Old Hundred": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Raleigh",
+      "b": "Fayetteville, NC",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Raleigh": false,
+        "Fayetteville, NC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fayetteville, NC",
+      "b": "Old Hundred",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fayetteville, NC": false,
+        "Old Hundred": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Goldsboro",
+      "b": "Fayetteville, NC",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Goldsboro": false,
+        "Fayetteville, NC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fayetteville, NC",
+      "b": "Lumberton",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fayetteville, NC": false,
+        "Lumberton": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Fayetteville, NC",
+      "b": "Strickland Depot",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Fayetteville, NC": false,
+        "Strickland Depot": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Chester",
+      "b": "Camden, SC",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Chester": false,
+        "Camden, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, SC",
+      "b": "Columbia, SC",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, SC": false,
+        "Columbia, SC": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, SC",
+      "b": "Florence",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, SC": false,
+        "Florence": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Camden, SC",
+      "b": "Old Hundred",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camden, SC": false,
+        "Old Hundred": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Greenville, SC",
+      "b": "Spartanburg",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greenville, SC": false,
+        "Spartanburg": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Branchville",
+      "b": "Savannah",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Branchville": false,
+        "Savannah": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "a": "Danville",
+      "b": "Greensboro",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Danville": false,
+        "Greensboro": false
+      },
+      "available_from_turn": 10,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed 1864 rail construction; the parallel road is separately recorded from turn1."
+      ]
+    },
+    {
+      "a": "Manassas",
+      "b": "Washington, DC",
+      "modes": [
+        "rail"
+      ],
+      "river": "Potomac",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Manassas": false,
+        "Washington, DC": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Blue bar lies only on the Washington west edge, at this rail entry. Apply actual directional6.24/6.25/6.63 rules separately."
+      ]
+    },
+    {
+      "a": "Zanesville",
+      "b": "Wheeling",
+      "modes": [
+        "rail"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Zanesville": false,
+        "Wheeling": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed rail enters Wheeling through its west blue bar."
+      ]
+    },
+    {
+      "a": "Jackson, OH",
+      "b": "Parkersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Jackson, OH": false,
+        "Parkersburg": true
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed rail enters Parkersburg through its west blue bar."
+      ]
+    },
+    {
+      "a": "Grafton",
+      "b": "Harpers Ferry",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grafton": false,
+        "Harpers Ferry": false
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": false,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed B&O railroad; Union Strategic Movement Only. Official10.24 additionally allows Union LOC and the named Chattanooga Operational Concentration exception."
+      ],
+      "restrictions": {
+        "side": "USA",
+        "ordinary_strategy_movement": false,
+        "strategic_movement": true,
+        "loc": true,
+        "ordinary_interception": false,
+        "ordinary_retreat": false,
+        "event_exception": "Chattanooga Operational Concentration under4.51/10.24"
+      }
+    },
+    {
+      "a": "Fort Monroe",
+      "b": "Norfolk",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Monroe": null,
+        "Norfolk": null
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": false,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed coastal-fort association, NOT an ordinary land movement connection. Actual naval/CSA one-SP rules must be handled separately."
+      ]
+    },
+    {
+      "a": "Fort Fisher",
+      "b": "Wilmington, NC",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Fisher": null,
+        "Wilmington, NC": null
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": false,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed coastal-fort association, NOT an ordinary land movement connection. Actual naval/CSA one-SP rules must be handled separately."
+      ]
+    },
+    {
+      "a": "Fort Sumter",
+      "b": "Charleston, SC",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Sumter": null,
+        "Charleston, SC": null
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": false,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed coastal-fort association, NOT an ordinary land movement connection. Actual naval/CSA one-SP rules must be handled separately."
+      ]
+    },
+    {
+      "a": "Washington, DC",
+      "b": "Acquia Creek",
+      "modes": [
+        "river"
+      ],
+      "river": "Potomac",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Washington, DC": null,
+        "Acquia Creek": null
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Riverine connection supported by matching P codes and official6.63: the only two Potomac riverine spaces. Not a land connection."
+      ]
+    },
+    {
+      "a": "Wheeling",
+      "b": "Parkersburg",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Wheeling": null,
+        "Parkersburg": null
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Confirmed navigable blue Ohio path between O-coded ports. River-pressure propagation and direction remain a separate incomplete layer."
+      ]
+    },
+    {
+      "a": "Parkersburg",
+      "b": "Charleston, WV",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio drainage",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Parkersburg": null,
+        "Charleston, WV": null
+      },
+      "available_from_turn": 1,
+      "ordinary_strategy_movement": true,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Confirmed navigable blue path between O-coded ports. River-pressure propagation and direction remain a separate incomplete layer."
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "2024-physical-parity",
+      "severity": "blocking_full_fidelity",
+      "detail": "All edges are hand-read from supplied2014 map artwork; full2024 physical-map equivalence remains unverified."
+    },
+    {
+      "id": "naval-pressure-network",
+      "severity": "blocking_full_fidelity",
+      "detail": "Riverine movement links are not a complete directional Union naval-pressure/origin graph. Do not derive pressure from this edge list alone."
+    },
+    {
+      "id": "special-rule-enforcement",
+      "severity": "blocking_full_fidelity",
+      "detail": "Per-endpoint blue bars, B&O restrictions, dated rail and coastal associations require actual rules handlers; structural paths are not legal-move certificates."
+    }
+  ],
+  "independently_audited": true,
+  "independent_review": {
+    "scope": "All84nodes and144pre-fixrecords of2014 map transcription; two source-confirmed road additions,146currentrecords. Not a full legal-action or2024 physical-component audit.",
+    "report": "research/simulation_map_east_review.md",
+    "receipt": "evidence/simulation/map_east_review_receipt.json",
+    "hash_pinned_check": "evidence/simulation/map_east_review_check.py"
+  }
+}

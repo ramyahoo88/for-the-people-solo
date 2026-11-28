@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-11-25T12:01:51.339870+00:00",
+  "scope": "Fresh independent design/scope and complete rendered player-PDF readthrough; production source frozen unless confirmed fix",
+  "source_hashes": {
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2",
+    "data/event_policy.json": "6d3be89b50d635d559cbd175e7ced197e4d1e824f5befe13217ae40c2fff0f4e",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_extraction_verification.json": "717fea824d29d99b1221638b7c6ebd16674f896d227c28c5fcfd14bb60834282",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/module_inventory.json": "437461c8e756db4faa984c4de872dd6f2701027484e5a647fc006a52591f3ebd",
+    "data/module_manifest_comparison.json": "a88b18d53f45575864814246a2557224e487baf5e0db8e88e98d7c7f3930f00b",
+    "data/module_properties.json": "e9a15f10cdb25dfcc6c9bc4ff8bdc2c41128e4e1b08d899a5646e07564dddd1b",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/rules_profile.json": "ec6edeb40f2df019ec58980be660deaadb00a224e6940d6f735372b66c175e17",
+    "docs/BATTLE_AID.md": "33573d1c0b270b8804331898a3edd7fd87876c881c0cbf4ccf5a5e22d3e0ebcc",
+    "docs/DESIGN_SPECIFICATION.md": "266932b6272dcda46a4f497bb959dabca707d9e100d0ed1d7c29a04a003fa6d3",
+    "docs/FORCE_PROCEDURE.md": "eef9cb3b0f550fee80fce79c1624e725dbed957ea890d0b3fae12d5090277937",
+    "docs/QUICK_REFERENCE.md": "fe3b97d3037d369c339a473c468c5463fe15241e5acb883751e74c93452dff2d",
+    "docs/REACTIONS.md": "344c28a66c445f16bb974bc6cd42949bf6457d0b65dccbe10b441b497c1039df",
+    "output/For_the_People_Battle_Aid.pdf": "3a7faf62a970bcc7a36d21437a35afc67ecdfc79b26478895bdcd7d527c2045f",
+    "output/For_the_People_Bot_Rules.pdf": "0eff655823937930a76561db7cb27c7455b09461c9dec0a03d737bcc819c0be0",
+    "output/For_the_People_Confederate_Dispatches.pdf": "f58288494da8d7d0acb6be94c6093301f5bf01853c503727baa2ad65cb5c12bf",
+    "output/For_the_People_Dispatch_Helper.html": "b5d288dc01e69a3e7f072b4a3cc43a0e14b62ac8ee4aac74c44d13e86ea6309b",
+    "output/For_the_People_Event_Guide.pdf": "eca6d9ae1308d94bcc3faa1dd48b0b3da5cb90e885cb9920477624c92f6e4766",
+    "output/For_the_People_Print_and_Play.pdf": "8a4e0fda2e779f7bc3c9e6afe13358e23706349a9d3bc755614cf814ad6e4df8",
+    "output/For_the_People_Quick_Reference.pdf": "221b8abe47e0d11b378e832673411f7cd64dcbf2eb6cbdf380f282904b8e79c8",
+    "output/For_the_People_Union_Dispatches.pdf": "58a356802b6bf6b636f04823c6a02e9633778e65fffa293d0e3c3c3e7ada8589",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/formation_search.py": "bee613621dceab8acf0c668a715c58e3d6750e7ff66595d7705ec7f1a1a9a3e9",
+    "src/helper.template.html": "c8d1e787781aa2c43d90da43606ea2c2fd32a46d7a0f8e16771a1275231e17a4",
+    "src/naval_choice.py": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566"
+  },
+  "commercial_originals_unchanged": true,
+  "full_campaigns": 0,
+  "owners": {
+    "root": "mainfiles/checkpoint/package",
+    "pass09_design_readthrough": "research/pass09_design*,evidence/pass09/design*",
+    "pass09_deck_scope": "research/pass09_scope*,scripts/pass09_scope*,evidence/pass09/scope*",
+    "pass09_layout": "research/pass09_layout*,evidence/pass09/layout*"
+  },
+  "amendments": [
+    {
+      "utc": "2026-11-25T12:07:31.363812+00:00",
+      "reason": "Confirmed CostlyMistake hierarchy conflict and EVENTfallback parity clarification",
+      "scope": "Four player-facing sources changed; policy.py/deckdata unchanged",
+      "post_hashes": {
+        "data/event_policy.json": "1a4b2c20b159322494731d39c6f0603171fa9e0cb114cca27fe3f8ef66ba95a2",
+        "docs/DESIGN_SPECIFICATION.md": "ca4c77641721425991e33af000e5da10d1b1e0e12cf71da9d1297900e3d89283",
+        "docs/QUICK_REFERENCE.md": "741edf2064cffb4533071bbc20e4cbda5f5cb69620c8090d7ba6590c17da2b51",
+        "src/helper.template.html": "d948bce96bd3ed6558b562ce2670d5524c6890cf1af3dc3fa5a500ce738732da"
+      }
+    },
+    {
+      "utc": "2026-11-25T12:10:07.621625+00:00",
+      "reason": "Align all130 fallback references and shared EventGuide intro to canonical main legal fallback; eligible includes any actually legal card/window with mandatory and Special restrictions first",
+      "post_hashes": {
+        "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+        "docs/DESIGN_SPECIFICATION.md": "b03d87d894874e62f9fe8d4ffd8942d7250040e5b515f5015bf184aced2ff7a3",
+        "docs/QUICK_REFERENCE.md": "a821c5e300f024340022731bc1f1d731b9f155f91e13ec24268a17fcc2483d06",
+        "src/helper.template.html": "3963367c8ea2443f6bdb52a9f542868237d9b1f8e0bd23eb334449658d9e81bf",
+        "scripts/build_printables.py": "d14206bc5df2edc5ab67bd924ff491a20b6c52b0b5f42693936f80635e81d8ff"
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "scope": "48 declared-legal candidate ranking fixtures, no board/game simulation",
+  "source_sha256": "4d3b12a91bac8061216ea7eb324b9e6855dfdf92318ef26c2cea6ff7236ffad7",
+  "cases": [
+    {
+      "dispatch": "USA-01",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-02",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-03",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-04",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-05",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-06",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-07",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-08",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-09",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-10",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-11",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-12",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-13",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-14",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-15",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-16",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-17",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-18",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-19",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-20",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-21",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-22",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-23",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "USA-24",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-01",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-02",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-03",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-04",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-05",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-06",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-07",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-08",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-09",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-10",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-11",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-12",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-13",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-14",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-15",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-16",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-17",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-18",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-19",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-20",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-21",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-22",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-23",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    },
+    {
+      "dispatch": "CSA-24",
+      "selected": "discard",
+      "expected": "useful",
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "public_view_hash": "4caa521f708248257fac1f116e3f507873bd44d0ecfaadfb7b9f7fe842c7b9e8",
+  "kind": "event",
+  "side": "USA",
+  "card_number": 84,
+  "use": "EC",
+  "purpose": "MANEUVER",
+  "target": "Grafton",
+  "objective": "West Virginia control (4 spaces)",
+  "payload": {
+    "choices": {
+      "campaign": {
+        "maximum_activations": 3,
+        "replan_after_each_resolved_activation": true,
+        "activations": [
+          {
+            "kind": "move",
+            "purpose": "MANEUVER",
+            "target": "Grafton",
+            "payload": {
+              "kind": "CORPS",
+              "origin": "Washington, DC",
+              "commander": "Burnside",
+              "infantry": 6,
+              "cavalry": [],
+              "companions": ["Buell"],
+              "steps": [
+                {"action": "move", "destination": "Baltimore", "edge_id": "east:0018", "mode": "rail"},
+                {"action": "move", "destination": "York", "edge_id": "east:0008", "mode": "rail"},
+                {"action": "move", "destination": "Harrisburg", "edge_id": "east:0005", "mode": "rail"},
+                {"action": "move", "destination": "Lewistown", "edge_id": "east:0003", "mode": "rail"},
+                {"action": "move", "destination": "Johnstown", "edge_id": "east:0002", "mode": "rail"},
+                {"action": "move", "destination": "Pittsburgh", "edge_id": "east:0001", "mode": "rail"},
+                {"action": "move", "destination": "Wheeling", "edge_id": "east:0077", "mode": "road"},
+                {"action": "drop", "infantry": 1},
+                {"action": "move", "destination": "Grafton", "edge_id": "east:0019", "mode": "rail"}
+              ]
+            }
+          },
+          {
+            "kind": "naval",
+            "purpose": "MANEUVER",
+            "target": "Parkersburg",
+            "payload": {
+              "origin": "Cairo",
+              "destination": "Parkersburg",
+              "infantry": 1,
+              "general": null,
+              "cavalry": null,
+              "path": ["Cairo", "Paducah", "Evansville", "Louisville", "Cincinnati", "Parkersburg"]
+            }
+          },
+          {
+            "kind": "move",
+            "purpose": "SUPPORT",
+            "target": "Washington, DC",
+            "payload": {
+              "kind": "DIVISION",
+              "origin": "Harpers Ferry",
+              "commander": null,
+              "infantry": 2,
+              "cavalry": [],
+              "companions": [],
+              "steps": [
+                {"action": "move", "destination": "Frederick", "edge_id": "east:0017", "mode": "rail"},
+                {"action": "move", "destination": "Washington, DC", "edge_id": "east:0089", "mode": "road"}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "policy_reason": {
+    "priority": "Own hand84/101/13/4/107contains no compulsory Special Event. No certified immediate victory, certain next-activation capital/automatic loss, threatened Army/essential-LOC emergency or active objective overrides the Dispatch. Washington15and its fort/LOC are intact; the enemy Manassas8has no Army marker and cannot cross directly into fortified Washington. With five cards each no expiring-gain shortcut applies. USA-04 begins MANEUVER, so take its useful legal play before ATTACK/SUPPORT/POLITICS/EVENT.",
+    "target_selection": "Select the WestVirginia4-space control threshold: a tier3political-check gain which actual held resources can establish before the check. Current USA CharlestonPCplus three additional supplied infantry occupations at Wheeling/Grafton/Parkersburg can provide the four required spaces at the actual Political Control Phase, if retained. The remaining held101can also pay a later real3OC political placement at those occupied spaces before the check. This is an achievable public plan, not a guaranteed state award against five unknown opposing plays. Among same-tier threshold plans, EAST WestVirginia precedes CENTER Kentucky and WEST Missouri under the printed theatre order. Virginia's14-space threshold additionally requires its resource/port conditions; no shorter presently secured Virginia state gain is asserted. Tier4resources such as Richmond do not displace this reachable higher-tier state objective. No new numerical score is invented.",
+    "bounded_formations": "For the state objective, initially consider the largest legal McDowell Army package14and the cheapest/greatest-progress Corps alternative6. The Army must use McDowell, retain McClellan as second-in-command and leave the capital guard. Its direct Manassas approach has conditional Large14vs8 final3/0 prospects24/36, but even victory ends the move because14is less than twice8; it places no new WV garrison this activation. A bypass through Frederick faces a credible Manassas interceptor; the longer safe northern Army route reaches at most Winchester within6MP. That larger formation therefore needs further normal movement to establish the state threshold. The6-SP Corps on the safe northern route can leave the two specifically recorded WV garrisons now, and one distinct naval move supplies the third. This establishes the desired four-space occupied/control position in one normal Campaign rather than the additional normal Army advance. No failure-only extra combat formation is inspected because a qualifying nonbattle plan already exists.",
+    "corps_choice": "Among equal6-SP unopposed Corps candidates, lowest ordinary payable activation cost is2for Burnside/Pope, then printed ascending general names select Burnside. McDowell is the Army commander and cannot be detached; McClellan is the unique highest-Pnoncommander and also cannot leave. Field-package companion preference for this escort/control move chooses available defensive1generals, then political rating: Buell and Halleck tie at defense1/P6, and ascending names choose Buell. BuellP6does not exceed active BurnsideP6; he is the single permitted companion. He supplies no extra Corps battle DRM. The alternative largest Army and this cheapest Corps exhaust the two initial formation assessments for this target; do not add a better-looking unrequired third Corps comparison.",
+    "corps_package_and_route": "Carry6infantry with Burnside/Buell, leaving9infantry and six generals including McDowell/McClellan in the Army at Washington. The unopposed control plan needs two recorded garrisons; a one-infantry light force cannot produce them and also fails the wider public enemy-reach screen. Take the field package. The shortest geometric route through Frederick/HarpersFerry/Winchester/Strasburg is rejected: even if its Winchester battle permits continuation, a legal6-SPManassas interceptor into Strasburg with commanding defense1and interception+2would produce an unacceptable Corps battle. Frederick itself is currently USA-SPoccupied and therefore is not an ordinary interception site for the enemy. The distinct northern route in the payload costs exactly8ordinary Corps movement points and currently has no adjacent legal enemy interceptor. Drop exactly1infantry at Wheeling and finish with5at Grafton and both generals. No pickup, Army conversion or rail bonus is used.",
+    "naval_component": "After the first move and responses, reassess before choosing the next actual activation. If its recorded conditions still hold, move Cairo's1unmoved infantry along the Ohio to Parkersburg. No general is required for the naval leadership permission. This is the only naval activation. Compared with taking Charleston's1infantry, Cairo retains the existing occupied Charleston control space and provides an additional distinct garrison; it does not vacate an already protected component of the same state objective. No capital/general floor applies at Cairo and no currently adjacent legal enemy land force makes it an essential-gate guard. The field package is only1because that is all actually present, not because a larger force was silently waived.",
+    "support_component": "After both objective moves and responses, the stated compatible third move restores2infantry to the capital Army just detached from, using HarpersFerry's two still-unmoved infantry. This is a concrete partial repair toward the already public15-SP Army goal, rising9to11rather than inventing a reserve. Initial equal2-SP completion sources HarpersFerry/Pittsburgh require no general; Harpers wins the ascending source tie and reaches the Army in2MPinstead of Pittsburgh's6. Zanesville's3cannot reach Washington on a single ordinary Division move even with the all-friendly rail bonus. HarpersFerry has no inactive general or Army and is not the essential LOC for the new Grafton force, which traces through Uniontown/Pittsburgh. Vacating this forward garrison is a real tradeoff, not free defense everywhere.",
+    "campaign_payment": "Card84's visually checked event says conduct up to three moves, different forces, no SP/general/Army marker twice. At least the Corps and naval moves are distinct useful components of the same state plan, satisfying its event policy. Spend84once as EC; do not spend3OCandECtogether. Remaining101/13/4/107are not additional payments for its submoves. None is a usable Union interrupt;101/13/107are CSA events that do not fire in Union's hand. Card4CostlyMistake has no eligible enemy Army now because the Manassas concentration has no Army marker. No SpecialArmy naval move or free command change is invoked.",
+    "adaptive_stopping": "The payload is a concrete initial plan, not permission to execute blindly across a changed board. Fully resolve each move, response and battle, mark every activated component spent even if cancelled, then reassess the same objective with the public result. Do not reveal another Dispatch, reset an interception opportunity at each space, reuse a dropped Corps infantry or move a general/Army twice. Up to three is optional: stop when no remaining useful legal compatible move survives the actual recheck. The objective is not achieved merely by the Campaign's final occupation: retain it for at most one further normal play while actual political control/threshold is outstanding, and clear it sooner if invalidated."
+  },
+  "source_checks": {
+    "information_boundary": "Used only current public_USA_current.json, actual own five-card hand and public general identities after the simultaneous reveal, public map/card/event/policy sources and official2024 rules. Opponent hand count5only; no opponent card identities, private state, future RNG, old attempts or test fixtures were inspected. All comparisons are counterfactual public plans, not claims about unknown enemy choices.",
+    "source_face": "Inspected immutable public module images/084.png. Actual text authorizes up to3moves or one special Army-size naval move; noSP/general/Army marker may move twice and each move must use a different force. Ordinary4.31/4.32allows only one naval move. This plan uses no special naval exception.",
+    "organization": "First departure: DC15minus6equals9, and8generals minusBurnside/Buell leaves6, within ArmyG<=S+3and above the capital soft floor. McDowell remains commander and McClellan remains second-in-command. Moving Corps has6SPand one active plus exactly one equal-Pcompanion. At Wheeling it leaves1nongeneral infantry; Grafton5supports its two generals. Planned third arrival would produce Army11with6generals, still legal and below15SP. No general is moved in the naval/Division components.",
+    "first_route_and_loc": "Source IDs are recorded in the payload and were confirmed by pure MapGraph queries. The6friendly rail steps to Pittsburgh followed by its road to Wheeling and rail to Grafton total8MP; neutral/friendly rail bonuses are not applied and B&O is not used. Enemy PCs do not bar a Corps under5.32. Wheeling is a Union-naval-controlled Ohio port. Grafton has a direct positive land LOC from its occupied endpoint through friendly Uniontown to Pittsburgh and its northern exit; that LOC does not pass through CSAFranklin or rely on immediate conversion of Wheeling. Both planned garrisons therefore end supplied before any phase PC is granted.",
+    "naval_route_and_loc": "Cairo-Paducah-Evansville-Louisville-Cincinnati-Parkersburg follows the actual Ohio route. River source IDs are center:0167,center:0168,center:0163,center:0164,center:0165. ColumbusKYis downstream on the Mississippi branch and Dover is on the Tennessee/Cumberland branch; neither lies on this route. There is no required gun roll, coastal-fort passage, ironclad or torpedo on the actual route. Parkersburg is a Union-naval-controlled Ohio port despite CSA PC, hence the occupying force has a positive8.2LOC at its own endpoint. Cairo's military evacuation does not remove its USA PC or the northern naval-pressure source.",
+    "division_route": "Third source HarpersFerry2has not moved in either prior component. HarpersFerry-Frederick-Washington uses east:0017rail and east:0089road,2MP. A Campaign Division may move up to3actual infantry; this one carries2and picks up none. Frederick currently contains a separate unmoved USA1and Washington a friendly Army, so an enemy ordinary interceptor cannot enter those already enemy-SP-occupied spaces under5.81. An actual printed interrupt or changed intervening position still requires a fresh recheck. The receiving infantry joins the existing Army without an Army-marker merger or elimination.",
+    "no_planned_battle": "None of the selected initial Corps/Ohio/Division entries is currently enemy-SP-occupied, and no current enemy force is road/rail-adjacent to an interceptable unoccupied selected entry. No CRT die or automatic battle success is being claimed for the selected moves. The largest Army comparison's Manassas input was14USAvs8CSA, Large ordinary, Army commander1plus two legal subordinate offense1ratings givesA3; current inactive Confederate highest-Pregular Bragg givesD0in the non-Army force. That conditional ordinary tally is24/36surviving formal wins, but it does not certify whole-operation victory or continuation.",
+    "public_risks": "This does not guarantee that four spaces survive five opposing card plays. One-SPWheeling/Parkersburg/Charleston remain exposed to real future attacks/removal events, and the Cairo naval light-package threat test is not certified. The field-package common screen has no adjacent automatic10:1overrun or certain Army attrition at those endpoints; do not retrofit a stronger safety policy into this baseline. Grafton's5withBurnside/Buell and the remaining fortified Army9/11are actual forces, not phantom protection for every garrison. HarpersFerry becomes empty after the third move and may be entered by a future legal enemy activation.",
+    "control_and_sw": "Corps/naval/Division entry grants no PC. Existing CharlestonUSA PC remains, while the three prospective new occupations initially retain CSA PC until an actual OC/phase conversion. To gain WV after CSA first control, Union needs4actual controlled spaces at the official check under12.1.3/12.1.4. If still legal next normal play, actual held101OC3could place the three required markers at supplied occupied spaces; it cannot cause the Chickamauga event for USA. No state SW, resource SW, Army loss, reinforcement or additional Strategy draw is booked now.",
+    "executor_requirement": "The proper selected action is a MajorCampaign with a recorded Corps drop, one Ohio naval move and a conditional Division support move. Halt for faithful adaptive event/response execution if any needed handler is missing. Do not replace it with a supported ordinary3OCactivation or easier event, and do not continue a prewritten static plan after public responses alter its inputs.",
+    "references": [
+      "docs/DESIGN_SPECIFICATION.md sections3-6 and CAMPAIGN purpose",
+      "docs/FORCE_PROCEDURE.md sectionsB-F",
+      "docs/REACTIONS.md per-move response accounting",
+      "data/event_policy.json cards84,101,13,4,107",
+      "research/rules_2024_layout.txt rules4.31-4.32,5.22-5.36,5.41-5.44,5.81,6.11-6.22,6.6,7.43-7.44,8.1-8.2,11.1/11.3,12.1.3-12.1.4",
+      "data/simulation/map_east.json and map_center.json; pure MapGraph source-ID queries"
+    ]
+  }
+}

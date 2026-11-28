@@ -1,0 +1,300 @@
+{
+  "status": "frozen_independent_reporting_only_postfix_review",
+  "checks": [
+    {
+      "name": "Exact root-approved new operator source",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exact saved-v19 old four script baselines retained",
+      "status": "confirmed"
+    },
+    {
+      "name": "Every v19 game/input source pin except approved reporting runner unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Entire apply_choice and write functions AST-identical",
+      "status": "confirmed"
+    },
+    {
+      "name": "All replay game reconstruction/checks before reporting result unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Main initialization/actions/phase execution/rollback/public export AST unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Only new runner function is reporting operator_metrics",
+      "status": "confirmed"
+    },
+    {
+      "name": "Whole current private world bytes and source-canonical hash unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "All62 accepted rows/receipts/choices/source pins exact opaque equality",
+      "status": "confirmed"
+    },
+    {
+      "name": "Journal changes restricted to top-level derived metric fields",
+      "status": "confirmed"
+    },
+    {
+      "name": "USA public bytes/hash/keyset unchanged with no metrics fields",
+      "status": "confirmed"
+    },
+    {
+      "name": "CSA public bytes/hash/keyset unchanged with no metrics fields",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual valid13.2 operator draw derives1/auto0/Campaign0/current11/total28",
+      "status": "confirmed"
+    },
+    {
+      "name": "Reporting helper idempotent and pure on public/count-only facade and history",
+      "status": "confirmed"
+    },
+    {
+      "name": "First four missing commands remain absent and count as normal play",
+      "status": "confirmed"
+    },
+    {
+      "name": "Partial14 retained public and opaque world unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Partial14 derives0 completion despite stale-top1; current-turn0 and correct lifetime",
+      "status": "confirmed"
+    },
+    {
+      "name": "Partial38 retained public and opaque world unchanged",
+      "status": "confirmed"
+    },
+    {
+      "name": "Partial38 derives0 completion despite stale-top1; current-turn0 and correct lifetime",
+      "status": "confirmed"
+    },
+    {
+      "name": "Seven malformed/ambiguous/unrecorded terminal claims rejected",
+      "status": "confirmed"
+    },
+    {
+      "name": "Actual journal top-derived counts equal pure actual metrics",
+      "status": "confirmed"
+    },
+    {
+      "name": "Fresh replay metadata reports same completed trace and0new samples",
+      "status": "confirmed"
+    },
+    {
+      "name": "Legacy exceptions pin exact old/new runner and old/new naval copies",
+      "status": "confirmed"
+    },
+    {
+      "name": "Exactly two qualified historical source exceptions; all other pins enforced",
+      "status": "confirmed"
+    },
+    {
+      "name": "Fresh61 paths use Pass25 and cannot restamp Pass15/Pass23",
+      "status": "confirmed"
+    },
+    {
+      "name": "Fresh same61 receipt validates exact source/check identity with0new samples",
+      "status": "confirmed"
+    },
+    {
+      "name": "Historical AST redirect changes one output literal only",
+      "status": "confirmed"
+    },
+    {
+      "name": "Reversing output literal recovers entire frozen checker AST",
+      "status": "confirmed"
+    },
+    {
+      "name": "Eight current/old-baseline/artifact/nonexception hash mismatches rejected",
+      "status": "confirmed"
+    },
+    {
+      "name": "Both historical old-source pins fail closed when changed",
+      "status": "confirmed"
+    },
+    {
+      "name": "Entire Pass15 and Pass23 historical artifact sets/bytes untouched",
+      "status": "confirmed"
+    },
+    {
+      "name": "Post-audit all four source files and complete world/public/accepted rows unchanged",
+      "status": "confirmed"
+    }
+  ],
+  "bounded_checks_confirmed": 32,
+  "approved_operator_sha256": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+  "old_four_source_sha256": {
+    "scripts/run_operator_pilot.py": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+    "scripts/verify_pass13.py": "c4bac6c8443073bfd5020104c128c492d7de1473bd07f43699017835de8c688f",
+    "scripts/verify.py": "3f24f003e1ea77a05d1cb2e557abebe405331b4d37c08491cd752ac94d152907",
+    "scripts/recheck_legacy84.py": "21da694255c088d93ae828cabc760741563be2a20f9333be23bb13d16e5fbed2"
+  },
+  "new_four_source_sha256": {
+    "scripts/run_operator_pilot.py": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+    "scripts/verify_pass13.py": "28a109a5b1123987b8769b93c4e729a4354f87bc7401eb2f9926a125cd965f1f",
+    "scripts/verify.py": "ba5e335a3e26ad4f2cf564ca9496437bd18aefcaaee078bca06a38c82bcdeaec",
+    "scripts/recheck_legacy84.py": "eb2616291ccfa0066f21577e85e3bdd52db86db2532f067d343d4d7ed8dc0a1d"
+  },
+  "actual_metrics": {
+    "complete_games": 1,
+    "completed_operator_scenarios": 1,
+    "automated_games": 0,
+    "full_campaigns": 0,
+    "new_games_from_replay": 0,
+    "normal_plays_current_turn": 11,
+    "normal_plays_total": 28
+  },
+  "partial_metrics": {
+    "14": {
+      "complete_games": 0,
+      "completed_operator_scenarios": 0,
+      "automated_games": 0,
+      "full_campaigns": 0,
+      "new_games_from_replay": 0,
+      "normal_plays_current_turn": 0,
+      "normal_plays_total": 8
+    },
+    "38": {
+      "complete_games": 0,
+      "completed_operator_scenarios": 0,
+      "automated_games": 0,
+      "full_campaigns": 0,
+      "new_games_from_replay": 0,
+      "normal_plays_current_turn": 0,
+      "normal_plays_total": 17
+    }
+  },
+  "invalid_terminal_claims_rejected": [
+    "false_winner",
+    "wrong_scenario_turn",
+    "unreached_endpoint",
+    "bare_terminal",
+    "simultaneous_conditions",
+    "missing_accepted_final",
+    "wrong_accepted_final_hash"
+  ],
+  "historical_hash_mismatches_rejected": [
+    "scripts/run_operator_pilot.py",
+    "evidence/pass25/baseline_v19/run_operator_pilot.py",
+    "src/simulation/naval_actions.py",
+    "evidence/pass23/baseline_v18/naval_actions.py",
+    "evidence/pass15/operator_review_USA005_actual.py",
+    "evidence/pass15/operator_review_USA005_actual.json",
+    "evidence/pass15/operator_review_verification.json",
+    "src/simulation/campaign_live.py"
+  ],
+  "historical_old_pins_rejected": [
+    "scripts/run_operator_pilot.py",
+    "src/simulation/naval_actions.py"
+  ],
+  "source_exceptions": [
+    {
+      "path": "src/simulation/naval_actions.py",
+      "historical_sha256": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+      "current_sha256": "a18b476522d658f13b5033a2c1d2f4dd08b9d1aab836775c313de043f1eca179",
+      "historical_source_copy": "evidence/pass23/baseline_v18/naval_actions.py",
+      "historical_copy_sha256": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+      "qualification": "Historical source remains bound to exact baseline; current source requires fresh exact-checker 61-contract replay"
+    },
+    {
+      "path": "scripts/run_operator_pilot.py",
+      "historical_sha256": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+      "current_sha256": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+      "historical_source_copy": "evidence/pass25/baseline_v19/run_operator_pilot.py",
+      "historical_copy_sha256": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+      "qualification": "Historical source remains bound to exact baseline; current source requires fresh exact-checker 61-contract replay"
+    }
+  ],
+  "fresh_same61_verification_path": "evidence/pass25/legacy84_recheck.json",
+  "fresh_same61_file_sha256": "52a014ffc6f1036f7f1b26aa205459a8c2c0406336c9f1720db00ba3d162f2a1",
+  "fresh_same61_checks": 61,
+  "opaque_world_bytes_sha256": "74ab1dd2a7dbf47b0623f14a148a47e7b75d5da583e8d5b87171be1192358f39",
+  "opaque_world_source_canonical_sha256": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19",
+  "accepted_record_list_sha256": "e5b16c1403d5b59023d0cfaa9fa9fa7584c19fcf0687e46cc5b380a34408628b",
+  "public_view_hashes": {
+    "USA": "8882eda97d85393cbbdff0c56e49f7e160e44eede17c175b668ea393238c3128",
+    "CSA": "a3fd5636c5147ecce255deacb7738714e58100ec727c7391971db8f7f14ffed4"
+  },
+  "journal_top_only_derived_fields": true,
+  "same62_rows_and_receipts": true,
+  "public_policy_fields_unchanged": true,
+  "protected_Pass15_and_Pass23_files": {
+    "evidence/pass15/REPORT.md": "916b2e21cbb83b1dd68d591bb6a74307beb8621a81104ae0840426aeb167602a",
+    "evidence/pass15/automation_status.json": "0d36d1dc1335df8318cd098ee05c48ba5ccaf473fe22f81eb6142b213607177e",
+    "evidence/pass15/clean_rebuild.json": "8fac80f54102c66703b3425bde1df999d73ce41c49e655ee3cd4c1ba9cceaf9a",
+    "evidence/pass15/clean_rebuild_output.txt": "d774fc60cc322db57162d0641d11e10ff1a463a19c677751d50411a3a040043b",
+    "evidence/pass15/clean_source_parity.json": "5f230780fdad6c0ebf8f5f0b18f4caf4dcbd0a914a25fca442422f362e76beff",
+    "evidence/pass15/coverage_addendum.json": "4423926281d89946f661be8c7162bb0bad5bee166603d8404ea363c13693f51f",
+    "evidence/pass15/operator_review_084.png": "b4f514ae223c69641d0eb784f02ed99d72d9f675ba709741db5a45e5d61e052d",
+    "evidence/pass15/operator_review_USA005_actual.json": "8149c476ab2968c4451101a3f18740ced1563daccc78a5e29f91132917b3b1ac",
+    "evidence/pass15/operator_review_USA005_actual.py": "840c20ac4d7f9f01f83117166a8637f921863e38b16ffcede87c1340410444bf",
+    "evidence/pass15/operator_review_USA005_preplan.json": "086754bb21cd1e53f6604d6a9413eafb35750c0bde3450a9a8c9127d07c82a80",
+    "evidence/pass15/operator_review_USA005_preplan.py": "19c48a71e2be197f39cf3725e873be2960eb1d28a2be5a3d8fd409d90fd7e9a0",
+    "evidence/pass15/operator_review_verification.json": "8ad362e8845470b3d1881eeaf929604ce195ebe76028195d7ec0ec11135be30d",
+    "evidence/pass15/release_claims_review.json": "7fb913078439ca0d517d8ccedf7000041e4dcc0b9e13cc19efc91c7ece7ec03d",
+    "evidence/pass15/unit_output_provenance.json": "4967a6d9e8791caa25c4c9250143a379d8a1a7d6ba0afd86fe2cdb3978c9f8c3",
+    "evidence/pass23/REPORT.md": "9722294724d112c89e79c304277fad44f43dddd0957380b55b279f915ff1cf45",
+    "evidence/pass23/USA009_actual_receipt.json": "6afc0e7d2afa341bd338e4ad1551aa5e91961c1583ffae234e715e2d0d91908b",
+    "evidence/pass23/USA009_after_fix_execution.txt": "fa561259d4dae32377fdde6e31f9cd2f8160fdb6e884117c22fbd784c0aefe8e",
+    "evidence/pass23/USA009_before_fix_execution.txt": "8e4cf61e3089db7a2d4838204d15f546e280bead77e4f07d6176c3ec3a9bf297",
+    "evidence/pass23/USA009_naval_actual_review.json": "da5b00e4a1be02dca6ecf1778fb55ce3ae06d46b204baeab8e957bd18d219963",
+    "evidence/pass23/USA009_naval_postfix_review.json": "2a9c6bb485122de8ae028a9d5eef7ced5a2d4bea08e990d78c6f4c9e234dbfa5",
+    "evidence/pass23/USA009_naval_static_review.json": "939b5b64e0e737f8584c5d5c0d708937de9e4ac15b905a48d389132bc0108873",
+    "evidence/pass23/baseline_v18/CHECKPOINT.json": "6d95a3191811fa29a6b8ddf51e5a3c4b8fd766d9bfc12b9e21836e8d5fad6840",
+    "evidence/pass23/baseline_v18/CONTINUATION.md": "a4e31b408a76735ccc48a6f503ffc845c9ee70f043b76b0e08ec9a339118b4a4",
+    "evidence/pass23/baseline_v18/PROVENANCE.json": "7e5c8317fcada1f08255a068330f3489dbf2aabd0ffb9c6655611b659298ba2c",
+    "evidence/pass23/baseline_v18/README.md": "525e3bf1e6c31d70d9ab0d0fee41375c9489afc691d9790dc0c3461b089c49a9",
+    "evidence/pass23/baseline_v18/SIMULATION_STATUS.md": "150696301bbad013846408b3d16ce4b733b5927bd8bf288365f333925ef98539",
+    "evidence/pass23/baseline_v18/SNAPSHOT_VERIFICATION.json": "7215b0dad51c540bcc469a2469b2271494fff17f8e34b43899c3e056033da4b3",
+    "evidence/pass23/baseline_v18/current_verification.json": "e2512082061df2ec93b3613af32949f3e1e4751b3afd1f43a3abe37a2fe2c3e1",
+    "evidence/pass23/baseline_v18/journal.json": "aa43e7f8e0f714cd89ac3379db72e3732f531047b7ac3ff6a3286c15a941925d",
+    "evidence/pass23/baseline_v18/naval_actions.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "evidence/pass23/baseline_v18/private_state.json": "e9d31c2a248ba9c46037de443f886a23f3d7617eb64b408bed4e36bedd698ab2",
+    "evidence/pass23/baseline_v18/replay_current.json": "32eb7e076ca71454037258bba879460faebbd25ae10103ac1c6d663cc4f004a1",
+    "evidence/pass23/baseline_v18/unit_test_output.txt": "60cdc4d744b4381ba43dd9c8f6f705d1bb9a712d8fe3e873a09038c219ed8b95",
+    "evidence/pass23/baseline_v18/verify_pass13.py": "b8634c2dedb2f4e9d6673e38efd5c91dd707eec6f908748f642b610f8a559b9c",
+    "evidence/pass23/clean_rebuild.json": "9cbc3d4be3e344d29698d32987eca116af31567b2fa38db8f192ba9f82692c64",
+    "evidence/pass23/clean_rebuild_driver_output.txt": "ce3c9bc95a15793852906add93401ce829b318635baec716d39b920517ba8ca2",
+    "evidence/pass23/clean_rebuild_driver_stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/pass23/clean_rebuild_output.txt": "88971fdf96729527a021fedc4d71547a9ddcb896d73fca3046d551fce5541879",
+    "evidence/pass23/clean_source_parity.json": "432fab99a6a01b39cdb82a5d302511d7e6588e8f33dfbc46452989b59bc19baf",
+    "evidence/pass23/clean_unit_test_output.txt": "a9bd44c3f7029dc78a43f6cc0eca66bcba55ca2a3b3801e404eb09f9b7344c92",
+    "evidence/pass23/full_verification_output.txt": "88971fdf96729527a021fedc4d71547a9ddcb896d73fca3046d551fce5541879",
+    "evidence/pass23/full_verification_stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/pass23/legacy84_current_receipt.json": "73bf6bc6b00a6a5a6fb33c939a9482efe35be887806a4adb85e8d3250088a45a",
+    "evidence/pass23/legacy84_first46_current_receipt.json": "1ca9614b4121a8fd45f1a93d7f9a93ee7d75f66fb3a1539d29196866dfdf9151",
+    "evidence/pass23/legacy84_first46_output.txt": "c3be6624bd64b3d31449cf0c32a82ad5ec63016d8f934e0c3c636b8236172f6a",
+    "evidence/pass23/legacy84_first46_recheck.json": "d0e846cea2ffa3b54b4bccb1a5adbda698b692def724ee12f2cfca0557acf9b0",
+    "evidence/pass23/legacy84_integration_output.txt": "c9a82da00ca7e94cb9c4949dff91b89f39feee52d98257bfa7b095ec1585c9d1",
+    "evidence/pass23/legacy84_recheck.json": "59a7352691092272e614dabac763bc52b24b259a21928f025e6d833a3bd18fe7",
+    "evidence/pass23/legacy84_recheck_output.txt": "c3be6624bd64b3d31449cf0c32a82ad5ec63016d8f934e0c3c636b8236172f6a",
+    "evidence/pass23/naval93_actions_before.py": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+    "evidence/pass23/naval93_engine_receipt.json": "a3217fb86c6e08e797d37abe38aca89596129b897290a00754d8dd192f2611eb",
+    "evidence/pass23/naval93_engine_verify.py": "8c9249dadfffb2eee008f33317432cac7e0ce99fd3e40e804d9a2fad62bf3794",
+    "evidence/pass23/naval93_prefail_final_output.txt": "f2d4cc0713b9798fdf4c84b7210da27a313ddfb824a328d7e4baaee71e3d2065",
+    "evidence/pass23/naval93_prefail_output.txt": "4c5695caad02366f2f76602fc0c967b514cd3d53358a0c06be7815c2a9606052",
+    "evidence/pass23/naval93_source.diff": "9a14eb507746035231f63e172d333248c4f8c44983191df2cb249be918654c93",
+    "evidence/pass23/naval93_targeted_initial_output.txt": "381ad5263f5b271361dcfd39124f923f79740b3cdd299dc507015d8b55ab864c",
+    "evidence/pass23/naval93_targeted_output.txt": "bccc7789af755acf1bcd7b658b5c66849bb95c9a0c433b920334fc23eca9459c",
+    "evidence/pass23/public_CSA_before048.json": "6e5cf29eea6709abe83703271becab18ebfeb24b40a4cb0c993768d2e36011df",
+    "evidence/pass23/public_USA_after047.json": "1ee8e5154acfd4b375035f7fb7b8ce1bbfdcf17daa0389c1b6bf34b024fffdb1",
+    "evidence/pass23/root_unit_test_output.txt": "6a6cc34f72b04d7b2ae1e70fd3a0f5cd9b25d5e1b7ad045addc2268df6423c23",
+    "evidence/pass23/source_delta.json": "3af4bb368529b0e347566343c43cec5949331c534c9ec2b9e4ae08a941d66546"
+  },
+  "game_phase_action_or_replay_execution_by_reviewer": false,
+  "full_unit_rerun_by_reviewer": false,
+  "private_hand_deck_or_future_RNG_values_inspected": false,
+  "private_access_scope": "Opaque bytes/canonical hashes plus normal-log kind/turn count fields only",
+  "new_scenario_or_sample_created": false,
+  "source_edits_by_reviewer": false,
+  "limits": "Reporting helper and strict guard checks only; root full720/clean verification and coherent save remain separate. No new independent rules/game/strength sample"
+}

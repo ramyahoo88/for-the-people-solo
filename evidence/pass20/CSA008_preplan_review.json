@@ -1,0 +1,296 @@
+{
+  "schema": "a-house-divided.public-source-preplan-review.v1",
+  "created_utc": "2026-11-25T19:10:34.773816+00:00",
+  "passed": true,
+  "checks_passed": 38,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "frozen own-public content matches actor choice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "own hand only and public opposing count1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normalCSA strategy current public clocks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "expiring-gain public count window and EVENT first",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual selected27EC no identity or index choice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Charleston occupation achieved but new political objective not pre-awarded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visually viewed actual face27 matches original immutable member and metadata",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visually viewed actual face49 matches original immutable member and metadata",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "27printedCSA random discard ordinary disposition",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "49actualseparateCSA3OCcard retained not a replacement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FIpublicthreshold unmet103below110",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "opponentEPqualification absent from ownpublic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ownSpecialflag is owner-specific not enemyproof",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "random branch accepts no actor selection keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prepare checks real held card side and normal timing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normaleventpreparation reservesbeforedeferredvalidation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preparation does not invoke RNGselection or consume identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual effect validates reservation then permits random branch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual choice is uniform index of actual nonempty hand",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Special eligibility only after real selection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "qualifiedSpecial resolves real response and remove event",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unqualifiedSpecial forces explicitfalse and ordinarydiscard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unqualifiedSpecial marks later reshuffle no immediate draw",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "EPqualifiedbranchrequiresactuallosschoiceandrealSW",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Specialpermanentremoval enforced by deck finish",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "outer event atomicclone reservation then effect then commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal remaining-hand rule keepsCSA49owed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "onlynormalcardadvancesround no forcedSpecialnormaltick",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public hypotheticalBurnside5Buell package legalfromGrafton",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FranklinemptyCSApcaccessiblebyoneordinaryCorpsroad",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no actualCSAordinaryinterceptoradjacentFranklin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hypotheticalFranklinoccupation has positivefriendlynextphaseLOC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hypotheticalcounterdoesnotasserthiddencardcanpay",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actualCharleston5SP2generals supplied by intactresourceLOC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "currentWVfourUSAthreeCSAstatealreadyCSA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "conditionaloccupationphasegivesUSA3CSA4withnofirstcontrolaward",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "publiccountercouldrestoreUSA4atproperoccupationphase",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Specialunknownsacknowledgedbeforefuture49andphase",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "choice": "CSA008 proposed only",
+  "public_view_hash": "706f81c78c95dc486a3981d5b89ac252e08bd9dbf606119b9be23c60a5aea3b4",
+  "live_card_payments": 0,
+  "game_or_RNG_executions": 0,
+  "simulated_draws": 0,
+  "new_games": 0,
+  "current_input_boundary": "Frozen CSA008 choice and current own-publicCSA only, actual original27/49 faces, static primary rules/source/map. No opposing hand/private state/RNG/currentUSAview used in this verification.",
+  "reviewer_history_provenance": "Reviewer previously encountered the remaining opposing identity during authorized USA008 actual accounting, and Dispatch internals in an acknowledged diagnostic error. Reviewer is not globally blind. The separate CSA actor selected this choice from its own public view before review and has not received opposing identity. No known hidden identity conditions this contract assessment or appears in this output.",
+  "source_author_overlap": "Reviewer authored responses/Campaign source, not board_events.py, state.py or turns.py; this is static contract review, not independent runtime validation of every branch.",
+  "actual_faces_sha256": {
+    "27": "67d3b037fb5914d26dafaee2889746a748fd919a07717af44fab06ba73abd0bc",
+    "49": "10c9653ee9849f1596c767624c31c0fdc3331b633eea6a5596c1a28e2029b752"
+  },
+  "uniformity_basis": "randrange(actual_hand_length) then actual hand[index], performed only after reservation on actual play; no simulated draw or empirical randomness test. A public hand count1 guarantees one card is removed regardless of its undisclosed identity.",
+  "conditional_special_branches_source_reviewed_not_executed": [
+    {
+      "selected_type": "ordinary",
+      "scope": "Force-discard only; selected ordinary event does not execute; no replacement."
+    },
+    {
+      "selected_type": "unqualifiedSpecial",
+      "scope": "Discard and mark reshuffle before next turn; no Special event effect."
+    },
+    {
+      "selected_type": "qualifiedEP",
+      "scope": "Actual hidden while-held qualification is unknown here; if true, execute real forced response,3CSAinfantry choice/SW/flags/consequences and remove Special before outer play completes. No exact finalSW/SP forecast is certified."
+    },
+    {
+      "selected_type": "FI",
+      "scope": "Current publicCSA103<110 means not qualified at this selection window; no ForeignIntervention effect. A different eligible-state branch is outside this actual position and was not executed/tested here."
+    }
+  ],
+  "normal_transition_contract": "Outer27 completes oneCSA normal play. With opposing hand emptied and real49stillheld, CSA retains the next normal decision under3.32; mandatory Special/terminal effects precede it. No free49execution, replacement, invented opposing pass card or premature phase award.",
+  "public_counter_example": {
+    "move": [
+      "Grafton",
+      "Franklin, WV"
+    ],
+    "positive_LOC_after_occupation": [
+      "Franklin, WV",
+      "Grafton",
+      "Uniontown",
+      "Pittsburgh"
+    ],
+    "ordinary_interceptors": [],
+    "assumes_hidden_OC_available": false
+  },
+  "conditional_Charleston_LOC": [
+    "Charleston, WV",
+    "Lewisburg",
+    "Wytheville",
+    "Lynchburg",
+    "Charlottesville",
+    "Gordonsville",
+    "Hanover",
+    "Richmond"
+  ],
+  "conditional_WV_PC_counts": {
+    "now": {
+      "USA": 4,
+      "CSA": 3
+    },
+    "after_Charleston_conversion_without_counter": {
+      "USA": 3,
+      "CSA": 4
+    },
+    "with_hypothetical_Franklin_counter": {
+      "USA": 4,
+      "CSA": 3
+    }
+  },
+  "preexecution_material_corrections": [],
+  "audit_harness_errors": [
+    "Attempted source-image base64 transport exceeded text output limit and failed JSON parsing; viewed the already existing actual27/49PNG files instead. No game state/RNG or source file was modified."
+  ],
+  "limitations": [
+    "No live preparation/payment/execution or RNG evaluation",
+    "No actual selected discard identity predicted or reported",
+    "Hypothetical Special branches are source-reviewed only, not claimed runtime-tested",
+    "No all-alternatives optimality proof, automatic finalWV/SW/scenario result or completed game"
+  ],
+  "source_bindings_sha256": {
+    "evidence/pass20/CSA008_preplan_public.json": "96b45c7d251676ea52fd17a7c4eb7c02d268b07f82fef47eb906d018504627de",
+    "evidence/pass20/CSA008_preplan_choice.json": "a4bbc8e344b2ae428bd48fd4753a62817ff86ab19624231964c1fa2795d34899",
+    "evidence/pass20/CSA008_preplan_check.py": "e6f83e998abceafbb564af782f93e665ca60a68ef1b0ac71744e6b909f2b2f20",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "src/simulation/turns.py": "9a77a4902efecb211957281825b7ba1464f754801baa1df71257d001ab938d75",
+    "src/simulation/services.py": "47fcdbe79601a221ad1e2b28797f1e9c1ebf19238a3da7be47a0aef99eac651a",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/event_policy.json": "65ee676db49398c929a1dca19bcf3e3601b6adcb3d1c17a69eb9fededd36eea1",
+    "research/rules_2024_layout.txt": "5151983c13e30a28f4f4a83a88d931ea2b4cfc331e7499c48a73f5c9e5c31fba",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392"
+  }
+}

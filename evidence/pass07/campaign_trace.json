@@ -1,0 +1,259 @@
+{
+  "scope": "One complete selected Confederate Minor Campaign with a legal human Union interrupt; not a turn or game",
+  "candidate_count": 4,
+  "selected": {
+    "id": "minor85-two-forces",
+    "purpose": "CAMPAIGN",
+    "card_number": 85,
+    "use": "EC",
+    "target": "Culpeper VA",
+    "theatre": "EAST",
+    "legal": true,
+    "minimum_ops": 1,
+    "tier": 5,
+    "urgency": 5,
+    "plays_to_benefit": 1,
+    "known_sw_benefit": 0,
+    "infantry_exposed": 0,
+    "meaningful": true,
+    "favorable_pairs": 36,
+    "prospect_outcome": "capture_and_survive",
+    "requires_battle": true,
+    "attack_is_forced": false,
+    "leaves_immediate_defeat": false,
+    "future_victory_certain": false,
+    "event_legal": true,
+    "event_usefulness": 2,
+    "preserve_for_objective": false,
+    "campaign_moves": [
+      [
+        "Army-ANV",
+        "Lee",
+        "Longstreet",
+        "ANV-i1",
+        "ANV-i2",
+        "ANV-i3",
+        "ANV-i4",
+        "ANV-i5",
+        "ANV-i6"
+      ],
+      [
+        "Ewell",
+        "Richmond-i1",
+        "Richmond-i2",
+        "Richmond-i3"
+      ]
+    ],
+    "naval_activations": 0,
+    "special_army_naval": false,
+    "ops_wasted": 0,
+    "payment_group": null
+  },
+  "selection_trace": {
+    "accepted": [
+      "minor85-two-forces",
+      "Lee15-ordinary",
+      "Ewell12-support",
+      "Cabinet12-event"
+    ],
+    "rejected": {},
+    "unavoidable_exposure_fallback": false,
+    "deferred_for_critical_response": [],
+    "scope": "Ranking externally checked legal candidates; not full game simulation"
+  },
+  "public_policy_context": {
+    "side": "CSA",
+    "own_hand": [
+      85,
+      12,
+      15
+    ],
+    "mandatory_event_ids": [],
+    "special_event_eligible": [],
+    "strategy_round": 1,
+    "cards_left": 3,
+    "opponent_cards_left": 2,
+    "objective": null,
+    "objective_plays_remaining": 0,
+    "critical_response_ids": []
+  },
+  "planned_conditional_battle": {
+    "model_version": "0.1.0",
+    "scope": "Conditional one-battle CRT prospects with immediate SP/occupation exceptions; not a legal-action generator or full battle/game engine. All survivors are before retreat and leader-casualty effects.",
+    "inputs": {
+      "attacker_sp": 6,
+      "defender_sp": 1,
+      "attacker_drm": 11,
+      "defender_drm": 0,
+      "resource_or_capital": false,
+      "defender_fort": false,
+      "defender_general": false,
+      "naval": false,
+      "attacker_force": "army",
+      "land_fort_mutual_elimination_profile": "fort_survives"
+    },
+    "battle_size": "medium",
+    "die_pairs": 36,
+    "battle_win_pairs": 36,
+    "capture_pairs": 36,
+    "attacker_alive_pairs": 36,
+    "defender_alive_pairs": 0,
+    "attacker_continuation_pairs": 36,
+    "mutual_rescue_pairs": 0,
+    "general_casualty_window_pairs": 36,
+    "battle_win_fraction": "1",
+    "capture_fraction": "1",
+    "mean_attacker_sp_loss_before_retreat": "1",
+    "mean_defender_sp_loss_before_retreat": "1",
+    "omissions": [
+      "legality of the attack, participating force, route or final DRMs",
+      "interception, retreat before battle and event-card effects before rolls",
+      "retreat destination, extra retreat losses and surrender",
+      "general casualties, including a killed Army commander stopping movement",
+      "elite-unit removal, cavalry/general identity and Army organizational effects",
+      "Strategic Will, PC placement, Emancipation qualification and campaign timing",
+      "remaining movement allowance and other permissions to continue movement",
+      "events changing resolution beyond the supplied final DRMs"
+    ],
+    "interpretation": {
+      "land_fort_mutual_elimination": "Default fort_survives profile extends the surviving zero-SP fort principle from glossary/6.81 and the explicit amphibious cases in 18 to land battles. This is a documented inference, not a designer ruling. The alternate mutual_rescue profile permits sensitivity checks. Naval fort cases follow the explicit section18 result in both profiles."
+    }
+  },
+  "human_response": "Legal human choice to spend actual #1; no claim of optimized Union response",
+  "cancelled_army_retry_rejection": "A component is activated twice by one Campaign",
+  "final": {
+    "army": {
+      "space": "Manassas VA",
+      "commander": "Lee",
+      "subordinates": [
+        "Longstreet",
+        "Ewell"
+      ],
+      "infantry_ids": [
+        "ANV-i1",
+        "ANV-i2",
+        "ANV-i3",
+        "ANV-i4",
+        "ANV-i5",
+        "ANV-i6",
+        "Richmond-i1",
+        "Richmond-i2",
+        "Richmond-i3"
+      ]
+    },
+    "Richmond_guard_ids": [
+      "Richmond-i4"
+    ],
+    "Union_Culpeper_infantry": 1,
+    "CSA_hand": [
+      12,
+      15
+    ],
+    "human_private_remaining_hand_for_accounting": [
+      68
+    ],
+    "discarded": [
+      {
+        "side": "CSA",
+        "card": 85,
+        "use": "EC"
+      },
+      {
+        "side": "USA",
+        "card": 1,
+        "use": "interrupt_EC"
+      }
+    ],
+    "replacement_draws": 0,
+    "actual_battles": 0,
+    "actual_dice": [],
+    "PC_changed": [],
+    "SW": {
+      "CSA": [
+        100,
+        "+"
+      ],
+      "USA": [
+        100,
+        "-"
+      ]
+    },
+    "ordinary_bot_Strategy_plays": 1,
+    "normal_reveals_for_this_bot_round": 1,
+    "extra_Campaign_reveals": 0,
+    "completed_Campaign_activation_slots": 2,
+    "first_activation_cancelled": true,
+    "second_route": [
+      "Richmond VA",
+      "Hanover VA",
+      "Fredericksburg VA",
+      "Manassas VA"
+    ],
+    "components_used": [
+      "ANV-i1",
+      "ANV-i2",
+      "ANV-i3",
+      "ANV-i4",
+      "ANV-i5",
+      "ANV-i6",
+      "Army-ANV",
+      "Ewell",
+      "Lee",
+      "Longstreet",
+      "Richmond-i1",
+      "Richmond-i2",
+      "Richmond-i3"
+    ],
+    "human_normal_round_after_Campaign_preserved": true,
+    "objective": {
+      "target": "Culpeper VA",
+      "normal_plays_remaining": 1
+    }
+  },
+  "checks_passed": 27,
+  "checks": [
+    "actual Army command and support ratings",
+    "actual Corps commander printed profile",
+    "first force components represent six infantry and two generals",
+    "second force contains only distinct eligible new components",
+    "Richmond retains actual infantry guard",
+    "six-to-one is not ten-to-one overrun",
+    "planned attack accounts for mandatory ratio and OOS",
+    "conditional planned occupation meets real gate",
+    "actual CSA policy selects held Minor Campaign",
+    "Campaign event validates actual two distinct forces",
+    "human identities absent from policy context",
+    "same public count leaves selection invariant under private hand replacement",
+    "one actual Campaign card spent without replacement",
+    "actual human response is Union eligible printed card",
+    "cancelled first-force components all remain used",
+    "first force stays in Manassas with all original infantry",
+    "retrying cancelled Army rejected by component ledger",
+    "second original rendezvous is no longer fulfilled",
+    "recomputed equal-cost route uses actual printed ascending tie",
+    "Corps route fits actual eight-space allowance without rail bonus",
+    "second movement does not reactivate original Army components",
+    "joining Army preserves all actual infantry identities",
+    "Army final capacity and general density",
+    "existing commander and second in command remain lawful",
+    "remaining human Strategy card and normal round preserved",
+    "exactly two event activation slots consumed",
+    "no battle PC SW or free draw after cancelled threat"
+  ],
+  "source_hashes": {
+    "scripts/pass07_campaign_trace.py": "7d1b7086c724debb7fc4e1d6a6093fb5b0b6b0b47febf12401116a8ee57d5377",
+    "evidence/pass07/campaign_plan.json": "7efc0e50ae6e84b6fee673953a3c26af26cf607612b7488075930901383068f7",
+    "src/policy.py": "3a6c08aae91f1cc1e38b248e498fd2e44dfb5e110d8589d779f16c6309fbd566",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/dispatch_decks.json": "962755f7e779e99db722e1c5fb67c3edf3d930a4989af3ea3bbfadddd85b19c2"
+  },
+  "limits": [
+    "Complete two-slot Campaign, not turn/campaign game",
+    "Actual map, LOC, absence of other interceptors and response windows checked manually, not generated from graph",
+    "Human hand retained only for action-economy reproduction, not passed to policy",
+    "No actual battle or dice after cancellation; forecast is planning-only",
+    "No complete-history reachability or calibrated strategic-strength claim"
+  ]
+}

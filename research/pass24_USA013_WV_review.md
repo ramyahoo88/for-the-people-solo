@@ -1,0 +1,25 @@
+# USA013 observed actual55 WV corps audit
+
+**Accepted for the selected move and bounded phase forecast.** Actual124OC2 activates Burnside's Corps, carries all four Grafton infantry plus Buell, follows roads east:0099 to Weston and east:0101 to Charleston,WV, and leaves one infantry at Weston/three at Charleston. No battle, PC, SW or state award occurs. USA's fifth normal play empties its hand; CSA still has one unresolved card and is next to act.
+
+I used only authorized own-USA after054/after055 views, frozen own USA013 choice, played receipt and static primary/source evidence. Both public hashes recompute and the choice matches before`8b674a8ae7ebd9c78b38c9df7c3378184e9d2d5baa3ec9312e1a5fa1fed54362`; after is`1cb9be65ad27ea4cba22b8de4787c67b6c1fa825b782dfd26deca8369139e475`. No private state, journal, other hand/unplayed plan, RNG or game query/execution was read or run. No unit test or earlier49/51/53 audit file was changed.
+
+## Force, roads, transfer and payment
+
+Official5.14/5.32 make Burnside's actual Strategy2 payable by real2 OC. Both regular generals have political6, so Buell is a legal equal-ranked companion. With no Army at Grafton this is a Corps;5.13/5.33 allow six SPs and one additional general/eight spaces. Actual four infantry/two generals fit. Under FORCE B/C/D, Grafton has no Army/fort/anchor requiring a guard and no adjacent public enemy force; all four are the field package. Carrying Buell avoids leaving an inactive general at an empty unfortified source. This adds no general or free command action.
+
+I freshly viewed the original module #124 face and matched hash`c18fb66d0ff16407a2f8990a3ed804a9420faf9c7f2d778e83ebbda8db4888f5`: Confederate Desertions is Union2 OC; attrition/forage and removal apply to its event. Actual use isOC. The played receipt and full public delta show no Confederate infantry loss;124 appends once to discard, removed remains90 and draw count remains100. No EC, permanent removal or replacement is combined with the move.
+
+I also viewed the original WV map and checked both exact road records, available since turn1 with no blue-bar crossing. The receipt executes move→recorded transfer/drop1→move. Under5.15 the transfer costs no added movement: two points of eight are spent, with no rail bonus or invented third edge. The activated Burnside and companion Buell both finish at Charleston. Grafton ends0 infantry/0 generals; Weston1/0; Charleston3/2 satisfies5.34(2≤3+1). All four moving infantry are conserved, with total board infantry unchanged at USA26/CSA24.
+
+Both hostile-PC destinations start empty of enemy SP/general/fort. Corps entry is permitted under5.3/5.7; the Division restriction is not substituted. There is no public adjacent Confederate general for either ordinary interception, and five actual response windows record no played response. No battle, casualty, Army/cavalry change or extra general is recorded. The prewritten Weston drop serves the PC-chain/state-margin plan under FORCE E, rather than adding a garrison at every space.
+
+## Actual stopping and conditional WV forecast
+
+Only fourteen expected public paths change. Every PC, resource, other unit, SW marker and state-control value is retained. Weston and Charleston remain CSA-PC; WV remains CSA-controlled and SW stays USA102(+)/CSA96(−). USA normal4→5 and strategy9→10 advance once, own hand is empty and CSA's count1/normal5 remain unchanged. The game stays in Strategy with CSA to act. The recorded WV objective/1 grants no additional action.
+
+The unchanged public position supports the later11.1 fixed point positively: Weston's own occupied space can trace through USA-PC Grafton and Wheeling to Pittsburgh's northern rail exit. After Weston's conversion, Charleston also has the land path Charleston→Weston→Grafton→Wheeling→Pittsburgh. Independently, Charleston is a printed Ohio-drainage port reached by unblocked northern Ohio naval pressure; the public Pittsburgh/Wheeling/Parkersburg/Charleston reach has no Confederate fort or ironclad. This is an8.2 source with8.1's own-origin exception, not a coastal/Division immunity assertion. I read the unchanged repeated-PC eligibility loop; no future phase handler was executed.
+
+If the necessary occupations/control/LOC survive the final CSA play,11.1 can convert Weston and Charleston. Added to Wheeling/Grafton/Parkersburg, that gives **five prospective USA PC spaces against WV's four-space threshold**, a one-point margin. Official12.1.3/12.1.4 then provide the proper state-step five-SW gain/loss, not an award during this movement. The margin does not guarantee retention against the unknown final action, event, battle or LOC change. No enemy held identity, final result, new hand or post-scenario continuation is presumed.
+
+This review covers the selected force/transfer/route and conditional public-state chain; it does not independently certify the alternate Pope calculation or exhaustive global target selection. Detailed hashes, actual public changes, original card/map observations and positive supply witnesses are frozen in `evidence/pass24/USA013_WV_actual_review.json`.

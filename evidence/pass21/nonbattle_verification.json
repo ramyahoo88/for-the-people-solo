@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-11-25T19:30:32.398203+00:00",
+  "targeted_suites": [
+    {
+      "log": "nonbattle_after_test.txt",
+      "methods": 4,
+      "seconds": 0.348,
+      "status": "passed"
+    },
+    {
+      "log": "battle_after_test.txt",
+      "methods": 36,
+      "seconds": 1.738,
+      "status": "passed"
+    },
+    {
+      "log": "phase_actions_after_test.txt",
+      "methods": 13,
+      "seconds": 0.443,
+      "status": "passed"
+    }
+  ],
+  "targeted_methods_passed": 53,
+  "new_regression_methods": 4,
+  "before_regression_result": {
+    "methods": 4,
+    "errors": 3,
+    "passes": 1,
+    "log": "nonbattle_before_test.txt"
+  },
+  "before_source_sha256": "c5d6e475df9cd8784c541440bf4af9daf47e7ec419f04a7b2f16c5a8472e8797",
+  "after_source_sha256": "cc4efe714ee2aa4b3372a9120ca2af0436474b9cc2dc825200b6bea6afff665c",
+  "test_sha256": "56dc7875da6fd65286208903ad2bbb210694550f633cac5bfd8541a5a37f904d",
+  "actual036_hash": "e13f4cfd0d9749b296851ccde42985cf1a61501bbc82eccdf4f68bc0590548c9",
+  "full_project_suite_run_by_this_worker": false,
+  "actual_live_pilot_mutated": false,
+  "scope": "Onlyapply_force_lossactualSPvalidation; cavalry/Army/densityeffects andcombatcommanderchoiceunchanged",
+  "completed_games": 0
+}

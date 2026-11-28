@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:17.046935+00:00",
+  "accepted_actual_index": 21,
+  "phase": "general_reveal",
+  "checks_passed": 22,
+  "checks": [
+    "actualreveal fullbeforeafter hashes",
+    "exactanonymous prerequisitepublichash",
+    "actualsimultaneousrevealafterbothCsteps thenundealtphase",
+    "all10actualprerevealtokens nowrevealedtogether",
+    "no newidentity drawn duringreveal",
+    "exactphysicalStuartinfantryconversiononly",
+    "onlyoneboardinfantrytocavalry representationchanges",
+    "actualtotalSPconserved notnewcavalrySP",
+    "sevenUSAgenerals revealedasactualsubordinates",
+    "McDowell stillcommander nofree relief/promote",
+    "CSAstillnoArmyandManassas8SPfourgenerals",
+    "postrevealgeneralcapacitybothactualforceslegal",
+    "USAall10nowpublicafteractualreveal",
+    "CSAall10nowpublicafteractualreveal",
+    "Strategydeckremains122 zeroSummercardsdrawn",
+    "nostrategyactionorSWPCfortresourcecapitalchange",
+    "realcompletedBtokensonlyclearafterbothBstepsandreveal",
+    "nospuriousreturnedfortArmyorSP",
+    "actualsourcebindingoperatorandpaperdocs index20",
+    "actualsourcebindingoperatorandpaperdocs index21",
+    "actualpostrevealstateinvariants",
+    "reinforcementcompletedbutSummerturnscenarioCampaignnotcomplete"
+  ],
+  "after_state": "a552a1ab2b2b0984a058104390e6433bd0b3dacb74c08f65e3ef691c504ef6ae",
+  "public_revealed_generals": [
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 1,
+      "first_for_leaderless_army": false,
+      "general": "Buell"
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 2,
+      "first_for_leaderless_army": false,
+      "general": "Pope"
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 3,
+      "first_for_leaderless_army": false,
+      "general": "Burnside"
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 4,
+      "first_for_leaderless_army": false,
+      "general": "Rosecrans"
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 5,
+      "first_for_leaderless_army": false,
+      "general": "Halleck"
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 6,
+      "first_for_leaderless_army": false,
+      "general": "Banks"
+    },
+    {
+      "side": "USA",
+      "pool": "regular",
+      "space": "Washington, DC",
+      "slot": 7,
+      "first_for_leaderless_army": false,
+      "general": "McClellan"
+    },
+    {
+      "side": "CSA",
+      "pool": "regular",
+      "space": "Manassas",
+      "slot": 8,
+      "first_for_leaderless_army": false,
+      "general": "Bragg"
+    },
+    {
+      "side": "CSA",
+      "pool": "regular",
+      "space": "Manassas",
+      "slot": 9,
+      "first_for_leaderless_army": false,
+      "general": "Smith"
+    },
+    {
+      "side": "CSA",
+      "pool": "cavalry",
+      "space": "Manassas",
+      "slot": 10,
+      "first_for_leaderless_army": false,
+      "general": "Stuart"
+    }
+  ],
+  "physical_result": {
+    "USA_infantry": 35,
+    "CSA_infantry": 27,
+    "CSA_cavalry_SP": 1,
+    "CSA_total_SP": 28,
+    "Manassas_infantry": 7,
+    "Manassas_cavalry_SP": 1,
+    "Armycommander": "McDowell",
+    "SW": {
+      "USA": {
+        "value": 103,
+        "direction": "+"
+      },
+      "CSA": {
+        "value": 103,
+        "direction": "+"
+      }
+    },
+    "next_phase": "deal"
+  },
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "scripts/run_operator_pilot.py": "37360dfad8aec923b6eadad1744fbfee9181e4809573a4c90be1d646f3a93a3f",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "docs/DESIGN_SPECIFICATION.md": "617d380a9069007d7ea92ffe95cfc694fdce63b9cb00c6296ad4c17b2c2e10c7",
+    "evidence/pass13/operator_pilot/private_after_020.json": "55fd62c606de4d0f075f2d7d59cddee1579304b90bfd07b31b2950ba766eaa1f",
+    "evidence/pass13/operator_pilot/private_after_021.json": "f48d4c844a9e0e3c3742356ae4339b9fda46cc3ee3071d553c0d5f95f82a83a6"
+  },
+  "checker_correction": "Initial privacy assertion used substring search, falsely matching hidden Smith in public map Smithville. Exact identity-token traversal finds zero identity disclosures in either prior public view; no engine privacy bug was found.",
+  "limits": [
+    "Actualmandatorysimultaneousreveal,notnewnormalactionsorgames",
+    "Currentbindingsincludeoperatorandpaperdocs; olderfrozenPass13prefixisnotrewrittentoretroactivelyinventmissingbindings",
+    "NoStrategydealornewSummercardselectionhasoccurred",
+    "CurrentpaperpilotcontainsrecordedLouisianatiefailureandSpringoneSPweakness"
+  ]
+}

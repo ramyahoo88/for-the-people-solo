@@ -1,0 +1,11 @@
+{
+  "scope": "Initial authored Campaign-naval checker run, including normal regressions; not game results",
+  "methods": 28,
+  "failures": 1,
+  "errors": 0,
+  "normal_naval_methods_passed": 18,
+  "campaign_methods_passed": 9,
+  "source_sha256": "10a151a71e00d5b3cc2724a0cbf92c278a70b9e8c038ed02f0a43a34ab698125",
+  "test_source_sha256": "bd2a1233431d0e11bfeaba07c4523719614139c2b8e1093b6a73ea3bfbf06131",
+  "failure": "Exact-route checker compared Dispatch RNG tuples to clone-restored JSON lists directly; canonical representation is identical. Checker needs JSON-normalized equality, not an engine change."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "frozen_final_Memphis_precheck_with_retired_unexecuted_concepts",
+  "view_hash": "587cfd00225b0abc2c53a67e974fd97d6d47ac789159341c832eaca0805445d8",
+  "final_choice": {
+    "kind": "fort",
+    "side": "CSA",
+    "card_number": 130,
+    "use": "OC",
+    "purpose": "FORT",
+    "target": "Memphis",
+    "payload": {
+      "space": "Memphis"
+    }
+  },
+  "bounded_checks_confirmed": 19,
+  "source_and_input_bindings_unchanged": true,
+  "artifacts": {
+    "research/pass24_CSA013_fort_review.md": "e4643253e7bad5ad1ac7edec8c275239fb5e20401e5bc285e14dc0f5c235ba5c",
+    "research/pass24_CSA013_Monroe_review.md": "412b5ec10e3e28d539dfc4e6d1eab3598ad7392e02e6c798d463a4faac2e9c0c",
+    "evidence/pass24/CSA013_precheck.py": "6a2899701df98ca9ee53da08f95093fdf2c03609c0568ca8997162527f229727",
+    "evidence/pass24/CSA013_Memphis_precheck.json": "97ea22a24a7e9274ea5b54ac00e8bbaa4f3429f0b28e3c50f4e39eaf064fe787",
+    "evidence/pass24/CSA013_Monroe_unexecuted_concept.json": "f673beb6a7f8f0cb95c625e27048ffa3653ccf7bfe338b284a4cd9815dbed1b8",
+    "evidence/pass24/CSA013_Nashville_unexecuted_concept.json": "9b939d499c5c1e71a5ac071d7a33231c249c94ac75671915bb93dcf8f23f7e04"
+  },
+  "Monroe_and_Nashville_executed": false,
+  "D_extra_general_omission_adopted": false,
+  "D_policy_source_changed": false,
+  "actual52_inspected_or_executed_by_reviewer": false,
+  "private_journal_other_hand_future_RNG_read": false,
+  "game_phase_action_or_test_execution": false
+}

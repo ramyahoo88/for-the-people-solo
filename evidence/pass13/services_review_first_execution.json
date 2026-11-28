@@ -1,0 +1,51 @@
+{
+  "scope": "Actual first independent execution after root had applied reported source corrections; no games",
+  "label_correction": "The recorder originally called this pre-fix, but every observed probe passed and the retained hashes identify the corrected sources. No executed pre-fix failure is claimed. Only this scope label was corrected; cases and source hashes are unchanged.",
+  "hashes": {
+    "src/simulation/services.py": "d10b55dff97d1c9efc8797d9b867b6d7dad2a0b0e273567c2e7d57f3b9effcfa",
+    "src/simulation/reorganization.py": "811225366653b8c59f7205293b619bc8394b4eefabbfdad943ec7770c25d6006",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "research/pass13_services_review.py": "d319858aaa6d6dd383b99a719aedbdcb5fed8bb31b6c57f1598e8ec27f6110e3"
+  },
+  "cases": [
+    {
+      "case": "5.66 legal road departure from enemy-PC origin",
+      "expected": "Thomas may leave Manassas for friendly Wilderness",
+      "observed": {
+        "accepted": true
+      },
+      "actual_state_unchanged": true
+    },
+    {
+      "case": "actual card20 chooser constraints",
+      "selected": [
+        "Washington, DC",
+        "Harpers Ferry"
+      ],
+      "observed": {
+        "accepted": true
+      }
+    },
+    {
+      "case": "actual card31 chooser constraints",
+      "selected": [
+        "Richmond",
+        "Columbus, KY"
+      ],
+      "observed": {
+        "accepted": true
+      }
+    },
+    {
+      "case": "actual card39 chooser constraints",
+      "selected": [
+        "Frederick",
+        "Philadelphia",
+        "Pittsburgh"
+      ],
+      "observed": {
+        "accepted": true
+      }
+    }
+  ]
+}

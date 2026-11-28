@@ -1,0 +1,233 @@
+{
+  "created_utc": "2026-11-25T19:00:09.309312+00:00",
+  "passed": false,
+  "checks_run": 40,
+  "checks_passed": 39,
+  "checks_failed": 1,
+  "checks": [
+    {
+      "name": "Audit is only the frozen accepted29 play",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual choice exactly equals its sealed pre-plan payload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Frozen own public content binds wrapper and actual choice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Policy view contains no private other hand or randomness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Source028 is the actual nextCSAstrategy round",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "One normal Dispatch reconstruction binds exact before-state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reconstructed CSA own view exactly equals sealed actor input",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Immutable029 binds exact accepted after-state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Exactly one actual battle occurs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual twoOC115 Galveston face matches immutable module registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Real115 pays only the selected ordinaryOC activation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual selected force is Corps Smith6 and sole companion Beauregard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Real Smith and Beauregard strategy political offense ratings are correct",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Only one actual origin-eligible companion is carried",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Source really has7infantry/four regulars and noArmy/cavalry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Political8 origin generals are not smuggled as Smith companions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Detachment leaves exact literal2generals/1infantry support floor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Target is realUSA1 without leaders cavalryArmyfort or protected capital/resource",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route1 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route2 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route3 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route4 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route5 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route6 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual route7 uses its reviewed available ordinary nonriver edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Seven exact moves never pickup drop convert or create a loop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "SevenMP uses ordinary Corps8 allowance and no mixed-route rail bonus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Culpepper",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Gordonsville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Charlottesville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Lynchburg",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Wytheville",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Lewisburg",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No actual legal ordinary USA interceptor at Charleston, WV",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Grafton credible-interceptor location Franklin is not in selected route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All16 actual response windows run in exact legal sequence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Every window invokes implemented source-backed response service",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "LeaderlessUSA Division gets no actual prebattle retreat roll or move",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No response/card/ordinary interception changes the actual battle modifiers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "IndependentCSA battle approach LOC reaches intact Lynchburg resource",
+      "passed": false,
+      "detail": [
+        "Lewisburg",
+        "Wytheville",
+        "Lynchburg"
+      ]
+    }
+  ],
+  "error": {
+    "type": "AssertionError",
+    "message": "IndependentCSA battle approach LOC reaches intact Lynchburg resource"
+  },
+  "isolated_same_choice_replays": 0,
+  "checker_sha256": "05fc1f6012382bdcf4eea6a946f462c68af5b37ee15a963f34a043a3854c8353",
+  "author_overlap": {
+    "military.py": "Reviewer authored military.py; movement/source is overlapping-author audit",
+    "battle.py": "Separate battle_engine author",
+    "combat.py": "Separate legacy author; literal primary CRT checked"
+  },
+  "new_historical_actions": 0,
+  "complete_games": 0,
+  "limits": [
+    "Accepted29actual combat/accounting audit, not a full game or strategy-optimality result",
+    "One isolated replay verifies the same sample",
+    "Actual no-general-window trace does not exercise general-casualty exemptions or death",
+    "No current or future USA decision/view inspected",
+    "No source or live pilot mutation; prior evidence retained"
+  ]
+}

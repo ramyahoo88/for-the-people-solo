@@ -1,0 +1,39 @@
+{
+  "scope": "Observedterminal62andfullold-sourceexactreplaybeforebookkeepingfix; legacycomplete_games0isahardcodedreportingfield, nottheterminalresult",
+  "records": 62,
+  "historical_normal_plays": 28,
+  "normal_plays_by_completed_turn": {
+    "1": {
+      "USA": 4,
+      "CSA": 4
+    },
+    "2": {
+      "USA": 4,
+      "CSA": 5
+    },
+    "3": {
+      "USA": 5,
+      "CSA": 6
+    }
+  },
+  "normal_count_legacy_default": "Missingcommandonrecords1\u20134meansplayperoriginalreplayer; no accepted-row edits",
+  "game_over": true,
+  "result": {
+    "winner": "DRAW",
+    "rule": "13.2",
+    "checkpoint": "turn_end",
+    "reason": "Neither side meets its scenario victory conditions"
+  },
+  "final_canonical_hash": "d06592bfd707e058d740a2429ae8d43f4805ea1212b6d70836550f7d6f411a19",
+  "files": {
+    "private_state.json": "74ab1dd2a7dbf47b0623f14a148a47e7b75d5da583e8d5b87171be1192358f39",
+    "journal.json": "c0f7c042674b29fe113ce9186abbc04cb4cae8e68004e90afb9a069eeb529222",
+    "replay_current.json": "dcc262a090c54587872a32be310ad16eeddcfd55ffc2a28d392329e1cc794c42",
+    "public_USA_current.json": "4684e070528d5221034b8af73d1955441605d4667070085faacafd5bfd15077b",
+    "public_CSA_current.json": "6e78be4725bf63cfbba6ef7ae9dfab42252f559e7322bb5090d8550540ebcbba"
+  },
+  "record_list_canonical_sha256": "e5b16c1403d5b59023d0cfaa9fa9fa7584c19fcf0687e46cc5b380a34408628b",
+  "old_operator_source_sha256": "c9d53f73c797c8ed68529fa17b33e4e99e656061a33e1e454e9465674a7613f5",
+  "automated_games": 0,
+  "full_campaigns": 0
+}

@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T17:15:17.003757+00:00",
+  "accepted_actual_index": 20,
+  "choice": "SUMMER_C_CSA",
+  "checks_passed": 27,
+  "checks": [
+    "exact actualCSAblind beforeafter journal hashes",
+    "exact ownpublic input hash",
+    "noopponenthand orrandomfuture inactorview",
+    "actualSummerCSACphase thenmandatoryreveal",
+    "exact2regular1cavalry precommittedslots",
+    "noactualCSA Army oractiveobjective changespriority",
+    "actuallargestCSAinfantryformationManassas8nocavalry",
+    "positive actualManassas placementLOC",
+    "everycount2threefour withinactual8SPcap",
+    "oneexistinginfantry reservedonceforcavalry notconsumedyet",
+    "actualpublictokens noidentityorfakecommand",
+    "old7UnionarrivalsstillfaceDownunchanged",
+    "actualall10blindarrivals uniquelyplacedunrevealed",
+    "scheduledactualpooltypes2regular1cavalry",
+    "nohiddenCSAidentityinprecommitteddestinationchoice",
+    "USAall10unrevealedidentitynamesabsent",
+    "USAonlyknownManassasgeneralBeauregard",
+    "USAall10publicslotsanonymous",
+    "CSAall10unrevealedidentitynamesabsent",
+    "CSAonlyknownManassasgeneralBeauregard",
+    "CSAall10publicslotsanonymous",
+    "exact3alreadyusedgeneralrandomdraws",
+    "noBattleorblockadeRNG duringgeneralplacement",
+    "onlyCSAprivateblindroster changes noSPPCmovement",
+    "allothergeneralsunchanged bothpools exhausted",
+    "nocommandArmycavalrySWcardchange",
+    "actualCSAblindstateinvariants"
+  ],
+  "public_view_hash": "f4175513401b060f90920b87cb775e933487ce1306bfce69238e7fc8a7d557ef",
+  "positive_LOC": {
+    "status": "supplied",
+    "path": [
+      "Manassas",
+      "Fredericksburg",
+      "Hanover",
+      "Richmond"
+    ],
+    "source": "Richmond",
+    "reason": "Actual positive LOC witness under8.1/8.2",
+    "evidence": {
+      "rule_sections": [
+        "8.1",
+        "8.2",
+        "8.11"
+      ],
+      "source_evidence": {
+        "type": "paired_confederate_resource",
+        "paired_source_path": [
+          "Richmond",
+          "Drewys Bluff",
+          "Suffolk",
+          "Weldon",
+          "Goldsboro",
+          "Fayetteville, NC"
+        ],
+        "links": [
+          {
+            "from": "Richmond",
+            "to": "Drewys Bluff",
+            "source_record_id": "east:0117",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Drewys Bluff",
+            "to": "Suffolk",
+            "source_record_id": "east:0119",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Suffolk",
+            "to": "Weldon",
+            "source_record_id": "east:0045",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Weldon",
+            "to": "Goldsboro",
+            "source_record_id": "east:0050",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          },
+          {
+            "from": "Goldsboro",
+            "to": "Fayetteville, NC",
+            "source_record_id": "east:0126",
+            "mode": "land",
+            "rule": "8.1/8.11/8.12",
+            "reason": "Friendly/neutral unoccupied path space"
+          }
+        ]
+      },
+      "links": [
+        {
+          "from": "Manassas",
+          "to": "Fredericksburg",
+          "source_record_id": "east:0110",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        },
+        {
+          "from": "Fredericksburg",
+          "to": "Hanover",
+          "source_record_id": "east:0040",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        },
+        {
+          "from": "Hanover",
+          "to": "Richmond",
+          "source_record_id": "east:0036",
+          "mode": "land",
+          "rule": "8.1/8.11/8.12",
+          "reason": "Friendly/neutral unoccupied path space"
+        }
+      ],
+      "excluded_spaces": [],
+      "coastal_OOS_immunity_used_as_LOC": false
+    }
+  },
+  "public_placements": [
+    {
+      "side": "CSA",
+      "pool": "regular",
+      "space": "Manassas",
+      "slot": 8,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "CSA",
+      "pool": "regular",
+      "space": "Manassas",
+      "slot": 9,
+      "first_for_leaderless_army": false
+    },
+    {
+      "side": "CSA",
+      "pool": "cavalry",
+      "space": "Manassas",
+      "slot": 10,
+      "first_for_leaderless_army": false
+    }
+  ],
+  "tenidentitynames_private_before_reveal": true,
+  "completed_games": 0,
+  "source_hashes": {
+    "src/simulation/reinforcements.py": "f15fb142b658581d1aa2b9514ee8f7030c21219dcff889d8006cac6d94e3568a",
+    "src/simulation/state.py": "e573fd5c6eba22dc1ed94f120204a6dbe93c99af16f292eb3f4e0edbcd99e4ef",
+    "docs/FORCE_PROCEDURE.md": "09bb9043489abb853a4b28bc99d65f5d4d6a1047e873a73f0d8728c8a4378d76",
+    "evidence/pass13/operator_pilot/private_after_019.json": "b46cd33c80326ee6eb420ade1862023a219fdccdfd6d6b2f2647fb7a1c12fb61",
+    "evidence/pass13/operator_pilot/private_after_020.json": "55fd62c606de4d0f075f2d7d59cddee1579304b90bfd07b31b2950ba766eaa1f"
+  }
+}

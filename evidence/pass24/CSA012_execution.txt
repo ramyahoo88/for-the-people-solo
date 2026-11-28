@@ -1,0 +1,73 @@
+{
+  "accepted": true,
+  "index": 50,
+  "turn": 3,
+  "phase": "strategy",
+  "receipt": {
+    "action_id": "normal-event-90",
+    "rule_sections": [
+      "4.21",
+      "Strategy card 90",
+      "12.4"
+    ],
+    "implemented": true,
+    "details": {
+      "adapter": "supported_normal_event_v1",
+      "event_plan": {
+        "card_number": 90,
+        "side": "CSA",
+        "disposition": "removed",
+        "effects": [
+          {
+            "kind": "set_sw",
+            "side": "USA",
+            "before": {
+              "value": 104,
+              "direction": "+"
+            },
+            "after": {
+              "value": 99,
+              "direction": "-"
+            },
+            "ordinary_delta": -2
+          }
+        ],
+        "requirements": [
+          {
+            "path": [
+              "phase"
+            ],
+            "equals": "strategy"
+          },
+          {
+            "path": [
+              "current_side"
+            ],
+            "equals": "CSA"
+          },
+          {
+            "path": [
+              "sw",
+              "USA"
+            ],
+            "equals": {
+              "value": 104,
+              "direction": "+"
+            }
+          }
+        ],
+        "pending_randomness": null,
+        "resolution": null,
+        "notes": [
+          "TurnDriver must authorize mandatory timing, consume the real card and apply disposition; no free action or replacement is granted."
+        ]
+      },
+      "source_face_sha256": "678171d8a66da489910a3400979fc4b7c44077d5ff36541456b0cc822ac4d9b5",
+      "card_disposition": "removed",
+      "checkpoint_status": "1861_13.2_end_turn_scoring_pending",
+      "terminal_result": null,
+      "scope": "One paid normal event and Campaign instant SW check; no OC movement, response, Campaign-card or complete-game claim"
+    }
+  }
+}
+{"turn": 3, "phase": "strategy", "current_side": "USA", "normal_plays": 5, "accepted_operator_choices": 50, "complete_games": 0, "automated_games": 0, "game_over_flag": false}

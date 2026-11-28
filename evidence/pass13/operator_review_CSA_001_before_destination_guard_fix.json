@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-11-25T16:09:44.603457+00:00",
+  "accepted_actual_play": "CSA_001",
+  "checks_passed": 34,
+  "checks": [
+    "exact actorpublic input replayed",
+    "actual beforestate matches journal",
+    "snapshot withholds opponent hand/future randomness",
+    "actual own hand and opposite public count",
+    "current Dispatch COMMAND then SUPPORT",
+    "no actual CSA Army and no fiveSPcreation stack",
+    "actual printed event payment",
+    "three distinct ports exactly oneSPeach",
+    "New Orleans friendlyCSAport",
+    "New Orleans associatedguardstillCSAcontrolled",
+    "New Orleans actualLOCtoanotherundestroyedresource",
+    "New Orleans actual10.52openport",
+    "New Orleans actualoneSPincrement",
+    "Mobile friendlyCSAport",
+    "Mobile associatedguardstillCSAcontrolled",
+    "Mobile actualLOCtoanotherundestroyedresource",
+    "Mobile actual10.52openport",
+    "Mobile actualoneSPincrement",
+    "Savannah friendlyCSAport",
+    "Savannah associatedguardstillCSAcontrolled",
+    "Savannah actualLOCtoanotherundestroyedresource",
+    "Savannah actual10.52openport",
+    "Savannah actualoneSPincrement",
+    "Mobile changedonlyprintedinfantry",
+    "Savannah changedonlyprintedinfantry",
+    "New Orleans changedonlyprintedinfantry",
+    "no unlisted board change",
+    "actualSPtotals18USA16CSA",
+    "no generalArmycavalryfortcapitalmovement",
+    "no SWortrackeffect",
+    "oneprintedcarddiscardnoextra draw",
+    "oneCSA normalplaynextUSA",
+    "no sourceclaimcompletegame",
+    "occupiedhostileguardnotyetlegalUnionnavalorigin"
+  ],
+  "public_view_hash": "3d5c902f8cef6aa3465bc2412cedb7187646321ceb66a42ce635615fe1ef56b9",
+  "actual_outcome": {
+    "placements": {
+      "New Orleans": 1,
+      "Mobile": 1,
+      "Savannah": 1
+    },
+    "union_infantry": 18,
+    "confederate_infantry": 16,
+    "draw_count": 122,
+    "discard": [
+      58,
+      17
+    ],
+    "completed_games": 0
+  },
+  "policy_note": "Selectedevent/portplacementslegalandconsistentwithSUPPORTafterunavailableArmycreation. DirectFremontnavalthreatrequirescoastalPCconversionfirst; reinforcementcanaddressalaterpublicthreat.",
+  "rejected_hypothesis": "AuditorinitiallywonderedwhetherFortPJtoNOLAnavalguardwasmissing. Actualprobeshowsgenericfriendly-origincheckalreadyblocks; noenginebugattributed.",
+  "source_hashes": {
+    "src/simulation/naval.py": "4b80447b606454a51df986cb1c2a48580a5c12571be460a988717fa85dbb7814",
+    "src/simulation/board_events.py": "5fb4179b06b65ff3f1acf5f802a013346adb7be37287e74c4caca2568023874d",
+    "src/simulation/supply.py": "28aba23195fbcefce6de5349c78bd94cfb5923eafd8f90c59b37f591417d5240",
+    "evidence/pass13/operator_pilot/CSA_001.json": "01378c47a98304770320fd82470b887af1c64959ceee4092d81828641c62583c",
+    "evidence/pass13/operator_pilot/private_after_001.json": "f432a698f8b292eef03948dcb18d453c40402af7643ed0dffeccabaddc7d0ade",
+    "evidence/pass13/operator_pilot/private_after_002.json": "91a584b038f647ea4fc89e5a37fc2273bbee3abd0bfbb12f6ec2f27f6fcab22d"
+  },
+  "limits": [
+    "Oneactualoperatorplay,notfullturn/game",
+    "Privateauditstateusedafterdecision; noopposinghandorfutureRNGsuppliedtoactors",
+    "Thisdoesnotcertifyfullautonomouscandidategenerationorstrength"
+  ]
+}

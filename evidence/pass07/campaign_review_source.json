@@ -1,0 +1,42 @@
+{
+  "scope": "Manual source prep for one Campaign trace, not executedgame",
+  "source_members_sha256": {
+    "images/FTP map-2014C BR.png": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "images/1.png": "0c491f22c76a976811c8e58cb2573f282349c4c4d34a05d28958ec50570d7805",
+    "images/085.png": "e06de3703f8cdab76193a071339517644620dd8afcc6ad364bfcd31ee18f3a2a"
+  },
+  "map_crop": [
+    5450,
+    600,
+    6110,
+    1490
+  ],
+  "observed_path": [
+    {
+      "from": "Richmond VA",
+      "to": "Hanover VA",
+      "type": "rail"
+    },
+    {
+      "from": "Hanover VA",
+      "to": "Fredericksburg VA",
+      "type": "road"
+    },
+    {
+      "from": "Fredericksburg VA",
+      "to": "Manassas VA",
+      "type": "road"
+    }
+  ],
+  "source_rules": [
+    "4.25",
+    "4.31",
+    "4.32",
+    "5.35"
+  ],
+  "limits": [
+    "Localrouteinspectiononly",
+    "No sourceimagesincludedasdeliverables",
+    "No generalCampaignengine"
+  ]
+}

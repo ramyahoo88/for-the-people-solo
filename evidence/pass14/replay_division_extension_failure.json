@@ -1,0 +1,107 @@
+{
+  "failure": "First actual current-source replay after Campaign Division extension",
+  "record": 5,
+  "diffs": [
+    {
+      "path": "receipt/rule_sections/length",
+      "current": 12,
+      "saved": 11
+    },
+    {
+      "path": "receipt/rule_sections/2",
+      "current": "4.31",
+      "saved": "5.11-5.15"
+    },
+    {
+      "path": "receipt/rule_sections/3",
+      "current": "5.11-5.15",
+      "saved": "5.29"
+    },
+    {
+      "path": "receipt/rule_sections/4",
+      "current": "5.29",
+      "saved": "5.34"
+    },
+    {
+      "path": "receipt/rule_sections/5",
+      "current": "5.34",
+      "saved": "5.41-5.44"
+    },
+    {
+      "path": "receipt/rule_sections/6",
+      "current": "5.41-5.44",
+      "saved": "5.7-5.9"
+    },
+    {
+      "path": "receipt/rule_sections/7",
+      "current": "5.7-5.9",
+      "saved": "6.24-6.26"
+    },
+    {
+      "path": "receipt/rule_sections/8",
+      "current": "6.24-6.26",
+      "saved": "6.81"
+    },
+    {
+      "path": "receipt/rule_sections/9",
+      "current": "6.81",
+      "saved": "11.22"
+    },
+    {
+      "path": "receipt/rule_sections/10",
+      "current": "11.22",
+      "saved": "12.7"
+    },
+    {
+      "path": "state/logs/28/rule_sections/length",
+      "current": 12,
+      "saved": 11
+    },
+    {
+      "path": "state/logs/28/rule_sections/2",
+      "current": "4.31",
+      "saved": "5.11-5.15"
+    },
+    {
+      "path": "state/logs/28/rule_sections/3",
+      "current": "5.11-5.15",
+      "saved": "5.29"
+    },
+    {
+      "path": "state/logs/28/rule_sections/4",
+      "current": "5.29",
+      "saved": "5.34"
+    },
+    {
+      "path": "state/logs/28/rule_sections/5",
+      "current": "5.34",
+      "saved": "5.41-5.44"
+    },
+    {
+      "path": "state/logs/28/rule_sections/6",
+      "current": "5.41-5.44",
+      "saved": "5.7-5.9"
+    },
+    {
+      "path": "state/logs/28/rule_sections/7",
+      "current": "5.7-5.9",
+      "saved": "6.24-6.26"
+    },
+    {
+      "path": "state/logs/28/rule_sections/8",
+      "current": "6.24-6.26",
+      "saved": "6.81"
+    },
+    {
+      "path": "state/logs/28/rule_sections/9",
+      "current": "6.81",
+      "saved": "11.22"
+    },
+    {
+      "path": "state/logs/28/rule_sections/10",
+      "current": "11.22",
+      "saved": "12.7"
+    }
+  ],
+  "complete_games": 0
+}

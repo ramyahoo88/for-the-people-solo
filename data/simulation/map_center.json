@@ -1,0 +1,5132 @@
+{
+  "region": "center",
+  "source": {
+    "map_member": "images/FTP map-2014C BR.png",
+    "map_sha256": "be7186329e0abb06d2fee0258449f893bbc3aa69d812756fa82253c7151b5a99",
+    "module_sha256": "a0ce1251e7858f48f68e2274ddb1a508a2557f77540681946d64e21fc3455224",
+    "coordinate_catalog_sha256": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "rules_profile": "2024 core; original2014 map art; full2024 physical parity unverified"
+  },
+  "owned_states": [
+    "Kentucky",
+    "Tennessee",
+    "Alabama",
+    "Georgia",
+    "Ohio",
+    "Indiana",
+    "Illinois",
+    "Michigan"
+  ],
+  "nodes": [
+    {
+      "name": "Tuscumbia",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "T"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Decatur, AL",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "T"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Steven",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Jacksonville, AL",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Talladega",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Opelika",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Montgomery",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Union Springs",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Selma",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 2,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Marion, AL",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Demopolis",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Greenville, AL",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Pollard",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Mobile",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Fort Morgan",
+      "state": "Alabama",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Dalton",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Kingston, GA",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Atlanta",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 5,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Union Pt.",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Camack",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Warrenton",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Newnan",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Barnesville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Milledgeville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Macon",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 2,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Columbus, GA",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 3,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Smithville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Georgetown",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Hawkinsville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Albany",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Thomasville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Lantin",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Tebeauville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Brunswick",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Screvern",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Walthourville",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Savannah",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Fort Pulaski",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": true,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Millen",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Tennille",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Augusta",
+      "state": "Georgia",
+      "properties": {
+        "resource_value": 4,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Memphis",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 5,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "M"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Humboldt",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Grand Jct",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "McKenzie",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Lexington, TN",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Pittsburg Landing",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "T"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Dover, TN",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "T",
+          "C"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Clarksville, TN",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "C"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Waynesboro",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Columbia, TN",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Franklin, TN",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Nashville",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 5,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "C"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Murfreesboro",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Shelbyville",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Tullahoma",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "McMinnville",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Crossville",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Clinton",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": true,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Chattanooga",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Missionary Ridge",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Cleveland, TN",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": true,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Knoxville",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": true,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Rodgersville",
+      "state": "Tennessee",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": true,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Columbus, KY",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "M"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Paducah",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "O",
+          "T"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Bowling Green",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Lebanon",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Louisville",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "O"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Frankfort",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Lexington, KY",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Falmouth",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Somerset",
+      "state": "Kentucky",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Peoria",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": true,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Bloomington, IL",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": true,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Urbana",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Decatur, IL",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Springfield, IL",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Jacksonville, IL",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Alton",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "M"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Pana",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Salem/Vandalia",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Jonesborough",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Cairo",
+      "state": "Illinois",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "M",
+          "O"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "La Fayette",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": true,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Terre Haute",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "W"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Greencastle",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Indianapolis",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Vernon",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Bloomington, IN",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Vincennes",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "W"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Evansville",
+      "state": "Indiana",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "O"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Sidney",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": true,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Dayton",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Cincinnati",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": true,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": [
+          "O"
+        ]
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Washington, OH",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Jackson, OH",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Columbus, OH",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": true,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Zanesville",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    },
+    {
+      "name": "Coshocton",
+      "state": "Ohio",
+      "properties": {
+        "resource_value": 0,
+        "port": false,
+        "coastal_fort": false,
+        "union_state_capital": false,
+        "north_edge_rail_exit": false,
+        "unionist_space": false,
+        "river_port_codes": []
+      },
+      "reviewed": true,
+      "notes": [
+        "Printed node attributes visually reviewed on 2014 map."
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "center-001",
+      "a": "Peoria",
+      "b": "Springfield, IL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Peoria": false,
+        "Springfield, IL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-002",
+      "a": "Bloomington, IL",
+      "b": "Springfield, IL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Bloomington, IL": false,
+        "Springfield, IL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-003",
+      "a": "Bloomington, IL",
+      "b": "Decatur, IL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Bloomington, IL": false,
+        "Decatur, IL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-004",
+      "a": "Springfield, IL",
+      "b": "Jacksonville, IL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Springfield, IL": false,
+        "Jacksonville, IL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-005",
+      "a": "Springfield, IL",
+      "b": "Decatur, IL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Springfield, IL": false,
+        "Decatur, IL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-006",
+      "a": "Jacksonville, IL",
+      "b": "Alton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jacksonville, IL": false,
+        "Alton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-007",
+      "a": "Urbana",
+      "b": "Decatur, IL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Urbana": false,
+        "Decatur, IL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-008",
+      "a": "Urbana",
+      "b": "La Fayette",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Urbana": false,
+        "La Fayette": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-009",
+      "a": "Decatur, IL",
+      "b": "Pana",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Decatur, IL": false,
+        "Pana": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-010",
+      "a": "Pana",
+      "b": "Salem/Vandalia",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pana": false,
+        "Salem/Vandalia": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-011",
+      "a": "Salem/Vandalia",
+      "b": "Jonesborough",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Salem/Vandalia": false,
+        "Jonesborough": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-012",
+      "a": "Salem/Vandalia",
+      "b": "Terre Haute",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Salem/Vandalia": false,
+        "Terre Haute": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Rail enters the Wabash port through its west-side printed blue bar."
+      ]
+    },
+    {
+      "id": "center-013",
+      "a": "Salem/Vandalia",
+      "b": "Vincennes",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Salem/Vandalia": false,
+        "Vincennes": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Rail enters the Wabash port through its west-side printed blue bar."
+      ]
+    },
+    {
+      "id": "center-014",
+      "a": "Jonesborough",
+      "b": "Cairo",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jonesborough": false,
+        "Cairo": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-015",
+      "a": "La Fayette",
+      "b": "Greencastle",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "La Fayette": false,
+        "Greencastle": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-016",
+      "a": "Greencastle",
+      "b": "Terre Haute",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greencastle": false,
+        "Terre Haute": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-017",
+      "a": "Greencastle",
+      "b": "Indianapolis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greencastle": false,
+        "Indianapolis": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-018",
+      "a": "Greencastle",
+      "b": "Bloomington, IN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greencastle": false,
+        "Bloomington, IN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-019",
+      "a": "Greencastle",
+      "b": "Vincennes",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greencastle": false,
+        "Vincennes": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-020",
+      "a": "Indianapolis",
+      "b": "Dayton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Indianapolis": false,
+        "Dayton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-021",
+      "a": "Indianapolis",
+      "b": "Vernon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Indianapolis": false,
+        "Vernon": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-022",
+      "a": "Bloomington, IN",
+      "b": "Vernon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Bloomington, IN": false,
+        "Vernon": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-023",
+      "a": "Bloomington, IN",
+      "b": "Vincennes",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Bloomington, IN": false,
+        "Vincennes": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-024",
+      "a": "Vernon",
+      "b": "Cincinnati",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Vernon": false,
+        "Cincinnati": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-025",
+      "a": "Vincennes",
+      "b": "Evansville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Vincennes": false,
+        "Evansville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-026",
+      "a": "Sidney",
+      "b": "Dayton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Sidney": false,
+        "Dayton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-027",
+      "a": "Sidney",
+      "b": "Columbus, OH",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Sidney": false,
+        "Columbus, OH": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-028",
+      "a": "Dayton",
+      "b": "Columbus, OH",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Dayton": false,
+        "Columbus, OH": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-029",
+      "a": "Dayton",
+      "b": "Cincinnati",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Dayton": false,
+        "Cincinnati": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-030",
+      "a": "Cincinnati",
+      "b": "Columbus, OH",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Cincinnati": false,
+        "Columbus, OH": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-031",
+      "a": "Columbus, OH",
+      "b": "Coshocton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, OH": false,
+        "Coshocton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-032",
+      "a": "Columbus, OH",
+      "b": "Zanesville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, OH": false,
+        "Zanesville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-033",
+      "a": "Coshocton",
+      "b": "Zanesville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Coshocton": false,
+        "Zanesville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-034",
+      "a": "Cincinnati",
+      "b": "Washington, OH",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Cincinnati": false,
+        "Washington, OH": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-035",
+      "a": "Washington, OH",
+      "b": "Zanesville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Washington, OH": false,
+        "Zanesville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-036",
+      "a": "Washington, OH",
+      "b": "Jackson, OH",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Washington, OH": false,
+        "Jackson, OH": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-037",
+      "a": "Coshocton",
+      "b": "Pittsburgh",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Coshocton": false,
+        "Pittsburgh": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-038",
+      "a": "Louisville",
+      "b": "Frankfort",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Louisville": false,
+        "Frankfort": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-039",
+      "a": "Louisville",
+      "b": "Lebanon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Louisville": false,
+        "Lebanon": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-040",
+      "a": "Frankfort",
+      "b": "Lexington, KY",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Frankfort": false,
+        "Lexington, KY": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-041",
+      "a": "Lexington, KY",
+      "b": "Falmouth",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lexington, KY": false,
+        "Falmouth": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-042",
+      "a": "Lebanon",
+      "b": "Bowling Green",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lebanon": false,
+        "Bowling Green": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-043",
+      "a": "Columbus, KY",
+      "b": "Humboldt",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, KY": false,
+        "Humboldt": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-044",
+      "a": "Columbus, KY",
+      "b": "McKenzie",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, KY": false,
+        "McKenzie": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-045",
+      "a": "Bowling Green",
+      "b": "Clarksville, TN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Bowling Green": false,
+        "Clarksville, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-046",
+      "a": "Nashville",
+      "b": "Murfreesboro",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Nashville": false,
+        "Murfreesboro": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-047",
+      "a": "Nashville",
+      "b": "Franklin, TN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Nashville": false,
+        "Franklin, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-048",
+      "a": "Franklin, TN",
+      "b": "Columbia, TN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Franklin, TN": false,
+        "Columbia, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-049",
+      "a": "Columbia, TN",
+      "b": "Decatur, AL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbia, TN": false,
+        "Decatur, AL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-050",
+      "a": "Murfreesboro",
+      "b": "Tullahoma",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Murfreesboro": false,
+        "Tullahoma": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-051",
+      "a": "Tullahoma",
+      "b": "McMinnville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tullahoma": false,
+        "McMinnville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-052",
+      "a": "Tullahoma",
+      "b": "Steven",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tullahoma": false,
+        "Steven": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-053",
+      "a": "Clinton",
+      "b": "Knoxville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Clinton": false,
+        "Knoxville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-054",
+      "a": "Knoxville",
+      "b": "Rodgersville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Knoxville": false,
+        "Rodgersville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-055",
+      "a": "Rodgersville",
+      "b": "Saltville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Rodgersville": false,
+        "Saltville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-056",
+      "a": "Cleveland, TN",
+      "b": "Knoxville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Cleveland, TN": false,
+        "Knoxville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-057",
+      "a": "Missionary Ridge",
+      "b": "Cleveland, TN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Missionary Ridge": false,
+        "Cleveland, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-058",
+      "a": "Chattanooga",
+      "b": "Missionary Ridge",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Chattanooga": false,
+        "Missionary Ridge": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-059",
+      "a": "Missionary Ridge",
+      "b": "Dalton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Missionary Ridge": false,
+        "Dalton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-060",
+      "a": "Cleveland, TN",
+      "b": "Dalton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Cleveland, TN": false,
+        "Dalton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-061",
+      "a": "Steven",
+      "b": "Chattanooga",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Steven": false,
+        "Chattanooga": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-062",
+      "a": "Steven",
+      "b": "Decatur, AL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Steven": false,
+        "Decatur, AL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-063",
+      "a": "Tuscumbia",
+      "b": "Corinth",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tuscumbia": false,
+        "Corinth": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-064",
+      "a": "Tuscumbia",
+      "b": "Decatur, AL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tuscumbia": false,
+        "Decatur, AL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-065",
+      "a": "Humboldt",
+      "b": "McKenzie",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Humboldt": false,
+        "McKenzie": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-066",
+      "a": "Humboldt",
+      "b": "Memphis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Humboldt": false,
+        "Memphis": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-067",
+      "a": "Humboldt",
+      "b": "Grand Jct",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Humboldt": false,
+        "Grand Jct": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-068",
+      "a": "Memphis",
+      "b": "Grand Jct",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Memphis": false,
+        "Grand Jct": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-069",
+      "a": "Memphis",
+      "b": "Panola",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Memphis": false,
+        "Panola": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-070",
+      "a": "Grand Jct",
+      "b": "Corinth",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grand Jct": false,
+        "Corinth": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-071",
+      "a": "Grand Jct",
+      "b": "Oxford",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Grand Jct": false,
+        "Oxford": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-072",
+      "a": "Dalton",
+      "b": "Kingston, GA",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Dalton": false,
+        "Kingston, GA": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-073",
+      "a": "Kingston, GA",
+      "b": "Atlanta",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Kingston, GA": false,
+        "Atlanta": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-074",
+      "a": "Atlanta",
+      "b": "Union Pt.",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Atlanta": false,
+        "Union Pt.": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-075",
+      "a": "Union Pt.",
+      "b": "Camack",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Union Pt.": false,
+        "Camack": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-076",
+      "a": "Camack",
+      "b": "Warrenton",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camack": false,
+        "Warrenton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-077",
+      "a": "Warrenton",
+      "b": "Augusta",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Warrenton": false,
+        "Augusta": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-078",
+      "a": "Augusta",
+      "b": "Millen",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Augusta": false,
+        "Millen": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-079",
+      "a": "Augusta",
+      "b": "Branchville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Augusta": false,
+        "Branchville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-080",
+      "a": "Millen",
+      "b": "Tennille",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Millen": false,
+        "Tennille": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-081",
+      "a": "Tennille",
+      "b": "Milledgeville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tennille": false,
+        "Milledgeville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-082",
+      "a": "Milledgeville",
+      "b": "Macon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Milledgeville": false,
+        "Macon": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-083",
+      "a": "Macon",
+      "b": "Barnesville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Macon": false,
+        "Barnesville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-084",
+      "a": "Barnesville",
+      "b": "Atlanta",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Barnesville": false,
+        "Atlanta": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-085",
+      "a": "Atlanta",
+      "b": "Newnan",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Atlanta": false,
+        "Newnan": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-086",
+      "a": "Newnan",
+      "b": "Opelika",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Newnan": false,
+        "Opelika": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-087",
+      "a": "Opelika",
+      "b": "Columbus, GA",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Opelika": false,
+        "Columbus, GA": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-088",
+      "a": "Columbus, GA",
+      "b": "Macon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, GA": false,
+        "Macon": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-089",
+      "a": "Columbus, GA",
+      "b": "Union Springs",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, GA": false,
+        "Union Springs": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-091",
+      "a": "Smithville",
+      "b": "Macon",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Smithville": false,
+        "Macon": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-092",
+      "a": "Smithville",
+      "b": "Georgetown",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Smithville": false,
+        "Georgetown": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-093",
+      "a": "Smithville",
+      "b": "Albany",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Smithville": false,
+        "Albany": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-094",
+      "a": "Macon",
+      "b": "Hawkinsville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Macon": false,
+        "Hawkinsville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-095",
+      "a": "Thomasville",
+      "b": "Lantin",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Thomasville": false,
+        "Lantin": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-096",
+      "a": "Lantin",
+      "b": "Tebeauville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lantin": false,
+        "Tebeauville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-097",
+      "a": "Tebeauville",
+      "b": "Brunswick",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tebeauville": false,
+        "Brunswick": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-098",
+      "a": "Tebeauville",
+      "b": "Screvern",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tebeauville": false,
+        "Screvern": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-099",
+      "a": "Screvern",
+      "b": "Walthourville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Screvern": false,
+        "Walthourville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-100",
+      "a": "Walthourville",
+      "b": "Savannah",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Walthourville": false,
+        "Savannah": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-101",
+      "a": "Savannah",
+      "b": "Millen",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Savannah": false,
+        "Millen": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-102",
+      "a": "Savannah",
+      "b": "Charleston, SC",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Savannah": false,
+        "Charleston, SC": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-103",
+      "a": "Lantin",
+      "b": "Live Oak",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lantin": false,
+        "Live Oak": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-104",
+      "a": "Talladega",
+      "b": "Selma",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Talladega": false,
+        "Selma": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-105",
+      "a": "Selma",
+      "b": "Marion, AL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Selma": false,
+        "Marion, AL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-106",
+      "a": "Marion, AL",
+      "b": "Demopolis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Marion, AL": false,
+        "Demopolis": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-107",
+      "a": "Selma",
+      "b": "Montgomery",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Selma": false,
+        "Montgomery": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-108",
+      "a": "Montgomery",
+      "b": "Opelika",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Montgomery": false,
+        "Opelika": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-109",
+      "a": "Montgomery",
+      "b": "Greenville, AL",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Montgomery": false,
+        "Greenville, AL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-110",
+      "a": "Greenville, AL",
+      "b": "Pollard",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Greenville, AL": false,
+        "Pollard": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-111",
+      "a": "Pollard",
+      "b": "Mobile",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pollard": false,
+        "Mobile": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-112",
+      "a": "Pollard",
+      "b": "Pensacola",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pollard": false,
+        "Pensacola": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-113",
+      "a": "Mobile",
+      "b": "Winchester, MS",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Mobile": false,
+        "Winchester, MS": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-114",
+      "a": "Alton",
+      "b": "St. Louis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Alton": true,
+        "St. Louis": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Alton bottom blue bar; St. Louis northern rail entry has no blue bar."
+      ]
+    },
+    {
+      "id": "center-115",
+      "a": "Salem/Vandalia",
+      "b": "St. Louis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Salem/Vandalia": false,
+        "St. Louis": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "St. Louis eastern blue bar."
+      ]
+    },
+    {
+      "id": "center-116",
+      "a": "Bloomington, IN",
+      "b": "Louisville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Bloomington, IN": false,
+        "Louisville": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Louisville northern blue bar."
+      ]
+    },
+    {
+      "id": "center-117",
+      "a": "Cincinnati",
+      "b": "Falmouth",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Cincinnati": true,
+        "Falmouth": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Cincinnati southern blue bar."
+      ]
+    },
+    {
+      "id": "center-118",
+      "a": "Jackson, OH",
+      "b": "Parkersburg",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Jackson, OH": false,
+        "Parkersburg": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Parkersburg western blue bar."
+      ]
+    },
+    {
+      "id": "center-119",
+      "a": "Zanesville",
+      "b": "Wheeling",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Zanesville": false,
+        "Wheeling": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Wheeling western blue bar."
+      ]
+    },
+    {
+      "id": "center-120",
+      "a": "Bowling Green",
+      "b": "Nashville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Bowling Green": false,
+        "Nashville": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Nashville northern blue bar."
+      ]
+    },
+    {
+      "id": "center-121",
+      "a": "McKenzie",
+      "b": "Dover, TN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "McKenzie": false,
+        "Dover, TN": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Dover western blue bar; apply actual 6.24-6.26 restrictions."
+      ]
+    },
+    {
+      "id": "center-122",
+      "a": "Dover, TN",
+      "b": "Clarksville, TN",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Dover, TN": false,
+        "Clarksville, TN": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Clarksville western blue bar; Cumberland crossing."
+      ]
+    },
+    {
+      "id": "center-123",
+      "a": "Clarksville, TN",
+      "b": "Nashville",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Clarksville, TN": false,
+        "Nashville": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Black rail with ties is above the blue Cumberland; this is a confirmed LAND rail edge, not only river. Nashville western blue bar."
+      ]
+    },
+    {
+      "id": "center-124",
+      "a": "Memphis",
+      "b": "Madison",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Memphis": true,
+        "Madison": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Tight crop confirms rail, Memphis western blue bar and no Madison blue bar."
+      ]
+    },
+    {
+      "id": "center-125",
+      "a": "Ironton",
+      "b": "Cairo",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Ironton": false,
+        "Cairo": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Cairo western blue bar."
+      ]
+    },
+    {
+      "id": "center-126",
+      "a": "Cairo",
+      "b": "Paducah",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Cairo": false,
+        "Paducah": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Separate printed road arc leaves Cairo east and enters Paducah north blue bar; must not collapse with lower arc. Actual 6.26 applies."
+      ],
+      "route_variant": "upper_arc_crossing_at_Paducah"
+    },
+    {
+      "id": "center-127",
+      "a": "Cairo",
+      "b": "Paducah",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Cairo": true,
+        "Paducah": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Separate printed road arc leaves Cairo south blue bar and enters Paducah west; actual 6.26 applies."
+      ],
+      "route_variant": "lower_arc_crossing_at_Cairo"
+    },
+    {
+      "id": "center-128",
+      "a": "Columbus, KY",
+      "b": "Paducah",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbus, KY": false,
+        "Paducah": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-129",
+      "a": "Paducah",
+      "b": "Dover, TN",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Paducah": false,
+        "Dover, TN": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Paducah southern road curves into Dover western blue bar. Special 6.26 remains necessary."
+      ]
+    },
+    {
+      "id": "center-130",
+      "a": "Lebanon",
+      "b": "Somerset",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lebanon": false,
+        "Somerset": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-131",
+      "a": "Lexington, KY",
+      "b": "Somerset",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lexington, KY": false,
+        "Somerset": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-132",
+      "a": "Somerset",
+      "b": "Clinton",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Somerset": false,
+        "Clinton": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-133",
+      "a": "Clinton",
+      "b": "Crossville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Clinton": false,
+        "Crossville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-134",
+      "a": "Crossville",
+      "b": "McMinnville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Crossville": false,
+        "McMinnville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-135",
+      "a": "Tullahoma",
+      "b": "Chattanooga",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tullahoma": false,
+        "Chattanooga": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-136",
+      "a": "Tullahoma",
+      "b": "Shelbyville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Tullahoma": false,
+        "Shelbyville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-137",
+      "a": "Shelbyville",
+      "b": "Murfreesboro",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Shelbyville": false,
+        "Murfreesboro": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-138",
+      "a": "Shelbyville",
+      "b": "Columbia, TN",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Shelbyville": false,
+        "Columbia, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-139",
+      "a": "Columbia, TN",
+      "b": "Waynesboro",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Columbia, TN": false,
+        "Waynesboro": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-140",
+      "a": "Franklin, TN",
+      "b": "Murfreesboro",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Franklin, TN": false,
+        "Murfreesboro": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-141",
+      "a": "Franklin, TN",
+      "b": "Dover, TN",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Franklin, TN": false,
+        "Dover, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-142",
+      "a": "Humboldt",
+      "b": "New Madrid",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Humboldt": false,
+        "New Madrid": true
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-143",
+      "a": "Humboldt",
+      "b": "Lexington, TN",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Humboldt": false,
+        "Lexington, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-144",
+      "a": "McKenzie",
+      "b": "Lexington, TN",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "McKenzie": false,
+        "Lexington, TN": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-145",
+      "a": "Lexington, TN",
+      "b": "Corinth",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Lexington, TN": false,
+        "Corinth": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-146",
+      "a": "Pittsburg Landing",
+      "b": "Corinth",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Pittsburg Landing": false,
+        "Corinth": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-147",
+      "a": "Jacksonville, AL",
+      "b": "Talladega",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jacksonville, AL": false,
+        "Talladega": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-148",
+      "a": "Talladega",
+      "b": "Opelika",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Talladega": false,
+        "Opelika": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-149",
+      "a": "Montgomery",
+      "b": "Union Springs",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Montgomery": false,
+        "Union Springs": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-150",
+      "a": "Camack",
+      "b": "Tennille",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Camack": false,
+        "Tennille": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-151",
+      "a": "Warrenton",
+      "b": "Tennille",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Warrenton": false,
+        "Tennille": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-152",
+      "a": "Albany",
+      "b": "Thomasville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Albany": false,
+        "Thomasville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-153",
+      "a": "Savannah",
+      "b": "Branchville",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Savannah": false,
+        "Branchville": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": []
+    },
+    {
+      "id": "center-154",
+      "a": "Meridian",
+      "b": "Demopolis",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Meridian": false,
+        "Demopolis": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "2024 5.93: road before Spring1864 (turn10); automatic rail construction regardless of control."
+      ],
+      "available_through_turn": 9
+    },
+    {
+      "id": "center-155",
+      "a": "Meridian",
+      "b": "Demopolis",
+      "modes": [
+        "rail"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Meridian": false,
+        "Demopolis": false
+      },
+      "available_from_turn": 10,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "2024 5.93: rail from Spring1864 turn10. Same physical connection, not an extra land action."
+      ]
+    },
+    {
+      "id": "center-156",
+      "a": "Jacksonville, AL",
+      "b": "Decatur, AL",
+      "modes": [
+        "special_path"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jacksonville, AL": false,
+        "Decatur, AL": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed dotted Northeast Alabama path. Not an ordinary unrestricted road or rail."
+      ],
+      "restrictions": {
+        "sides": [
+          "CSA"
+        ],
+        "requires_general": true,
+        "activation": [
+          "3OC",
+          "Campaign"
+        ],
+        "LOC": false,
+        "interception": false,
+        "retreat": false,
+        "source_rule": "2024 5.10"
+      }
+    },
+    {
+      "id": "center-157",
+      "a": "Jacksonville, AL",
+      "b": "Kingston, GA",
+      "modes": [
+        "special_path"
+      ],
+      "river": null,
+      "naval_control_crossing": false,
+      "blue_bar_at_endpoints": {
+        "Jacksonville, AL": false,
+        "Kingston, GA": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed dotted Northeast Alabama path. Not an ordinary unrestricted road or rail."
+      ],
+      "restrictions": {
+        "sides": [
+          "CSA"
+        ],
+        "requires_general": true,
+        "activation": [
+          "3OC",
+          "Campaign"
+        ],
+        "LOC": false,
+        "interception": false,
+        "retreat": false,
+        "source_rule": "2024 5.10"
+      }
+    },
+    {
+      "id": "center-158",
+      "a": "Alton",
+      "b": "St. Louis",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Alton": null,
+        "St. Louis": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-159",
+      "a": "St. Louis",
+      "b": "Cairo",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "St. Louis": null,
+        "Cairo": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-160",
+      "a": "Cairo",
+      "b": "Columbus, KY",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Cairo": null,
+        "Columbus, KY": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-161",
+      "a": "Columbus, KY",
+      "b": "New Madrid",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Columbus, KY": null,
+        "New Madrid": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-162",
+      "a": "New Madrid",
+      "b": "Memphis",
+      "modes": [
+        "river"
+      ],
+      "river": "Mississippi",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "New Madrid": null,
+        "Memphis": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-164",
+      "a": "Terre Haute",
+      "b": "Vincennes",
+      "modes": [
+        "river"
+      ],
+      "river": "Wabash",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Terre Haute": null,
+        "Vincennes": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-165",
+      "a": "Vincennes",
+      "b": "Evansville",
+      "modes": [
+        "river"
+      ],
+      "river": "Wabash/Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Vincennes": null,
+        "Evansville": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-167",
+      "a": "Evansville",
+      "b": "Louisville",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Evansville": null,
+        "Louisville": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-168",
+      "a": "Louisville",
+      "b": "Cincinnati",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Louisville": null,
+        "Cincinnati": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-169",
+      "a": "Cincinnati",
+      "b": "Parkersburg",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Cincinnati": null,
+        "Parkersburg": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-170",
+      "a": "Parkersburg",
+      "b": "Wheeling",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Parkersburg": null,
+        "Wheeling": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-171",
+      "a": "Cairo",
+      "b": "Paducah",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Cairo": null,
+        "Paducah": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology.",
+        "Do not infer a land move from this water connection."
+      ]
+    },
+    {
+      "id": "center-172",
+      "a": "Paducah",
+      "b": "Evansville",
+      "modes": [
+        "river"
+      ],
+      "river": "Ohio",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Paducah": null,
+        "Evansville": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-173",
+      "a": "Paducah",
+      "b": "Dover, TN",
+      "modes": [
+        "river"
+      ],
+      "river": "Tennessee",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Paducah": null,
+        "Dover, TN": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-174",
+      "a": "Dover, TN",
+      "b": "Pittsburg Landing",
+      "modes": [
+        "river"
+      ],
+      "river": "Tennessee",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Dover, TN": null,
+        "Pittsburg Landing": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-175",
+      "a": "Pittsburg Landing",
+      "b": "Tuscumbia",
+      "modes": [
+        "river"
+      ],
+      "river": "Tennessee",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Pittsburg Landing": null,
+        "Tuscumbia": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-176",
+      "a": "Tuscumbia",
+      "b": "Decatur, AL",
+      "modes": [
+        "river"
+      ],
+      "river": "Tennessee",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Tuscumbia": null,
+        "Decatur, AL": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-177",
+      "a": "Dover, TN",
+      "b": "Clarksville, TN",
+      "modes": [
+        "river"
+      ],
+      "river": "Cumberland",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Dover, TN": null,
+        "Clarksville, TN": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-178",
+      "a": "Clarksville, TN",
+      "b": "Nashville",
+      "modes": [
+        "river"
+      ],
+      "river": "Cumberland",
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Clarksville, TN": null,
+        "Nashville": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Navigable-water route visually traced between named port spaces; this is reachability geometry, not certified naval-control pressure or permission. River junctions may require explicit topology."
+      ]
+    },
+    {
+      "id": "center-179",
+      "a": "Fort Morgan",
+      "b": "Mobile",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Morgan": null,
+        "Mobile": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed coastal-fort to guarded-port association arrow. This is NOT a land edge; actual 6.13/6.53/6.82 permissions apply."
+      ]
+    },
+    {
+      "id": "center-180",
+      "a": "Fort Pulaski",
+      "b": "Savannah",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Pulaski": null,
+        "Savannah": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed coastal-fort to guarded-port association arrow. This is NOT a land edge; actual 6.13/6.53/6.82 permissions apply."
+      ]
+    },
+    {
+      "id": "center-181",
+      "a": "Fort Gadson",
+      "b": "Columbus, GA",
+      "modes": [
+        "coastal"
+      ],
+      "river": null,
+      "naval_control_crossing": null,
+      "blue_bar_at_endpoints": {
+        "Fort Gadson": null,
+        "Columbus, GA": null
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Printed coastal-fort to guarded-port association arrow. This is NOT a land edge; actual 6.13/6.53/6.82 permissions apply."
+      ]
+    },
+    {
+      "id": "center-Pittsburg-Waynesboro-road",
+      "a": "Pittsburg Landing",
+      "b": "Waynesboro",
+      "modes": [
+        "road"
+      ],
+      "river": null,
+      "naval_control_crossing": true,
+      "blue_bar_at_endpoints": {
+        "Pittsburg Landing": true,
+        "Waynesboro": false
+      },
+      "available_from_turn": 1,
+      "source": "2014map visual",
+      "reviewed": true,
+      "notes": [
+        "Tight crop confirms gray road into the east blue bar of Pittsburg Landing."
+      ]
+    }
+  ],
+  "graph_complete": false,
+  "unresolved": [
+    {
+      "kind": "pressure_topology",
+      "detail": "River junction positions and directional naval pressure require a separate topology; river-port reachability edges are not legal naval-control permissions."
+    },
+    {
+      "kind": "special_crossings",
+      "detail": "Cairo-Paducah has two separate road arcs; retain route_variant and endpoint blue bars. Actual directional exceptions in6.24-6.26 are not implemented in this data."
+    },
+    {
+      "kind": "cross_region_audit",
+      "detail": "Cross-region duplicate/conflicting edges require independent merge audit; node ownership does not certify all omitted cross-region routes."
+    },
+    {
+      "kind": "graph_fidelity",
+      "detail": "Source-grounded transcription is not yet independently audited or asserted complete; all simulation admission must remain fail-closed."
+    },
+    {
+      "kind": "river_branches",
+      "detail": "Cumberland/Ohio and Wabash/Ohio junction semantics require virtual pressure junctions or equivalent rule-aware river topology. This file does not add speculative bypass edges. River reachability records alone are not complete naval legality."
+    }
+  ],
+  "review_amendments": [
+    {
+      "finding": "CENTER-01",
+      "prior_sha256": "3ab487bd46ef167c3886993a0c9294827cbc466a97a053baaf1daf9190ba309d",
+      "correction": "Removed false Columbus, GA\u2013Georgetown rail. Original crop(3480,3010,3930,3450) shows no land connection; actual curve joins Georgetown\u2013Smithville.",
+      "source": "Independent source visual review; author also checked the original southern Georgia panel."
+    }
+  ]
+}
