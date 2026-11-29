@@ -98,7 +98,7 @@ class AutoServices(RulesServices):
                      if not q.startswith(self._GLOBAL_LOC_QUESTIONS)]
         if questions:
             seen = self.deviations.__dict__.setdefault('_loc_seen', set())
-            key = (self._state.turn, side, space, tuple(questions))
+            key = (self._state.turn, side, tuple(questions))
             if key not in seen:
                 seen.add(key)
                 self.deviations.add('loc_uncertain_link_assumed_blocked', turn=self._state.turn,
@@ -766,6 +766,98 @@ class _ApproximateNorthEdge:
         return False
 
 
+class _ApproximateCoastalRecapture:
+    """Confederate recapture of a coastal fort at the Political Control Phase.
+
+    The engine stops because 12.11 gives SW effects only for removal of a
+    Confederate fort or capture of a coastal fort, read as a Union capture. In
+    approximate mode the fort changes sides with no SW change (logged).
+    """
+
+    def __init__(self, deviations):
+        self.deviations = deviations
+
+    def __enter__(self):
+        from . import phases
+        self.original = phases._capture_coastal
+        original, deviations = self.original, self.deviations
+
+        def patched(state, name, side, transactions, captures):
+            space = state.spaces[name]
+            if side == 'CSA' and space.control == 'USA':
+                space.pc = 'CSA'
+                captures.append(name)
+                deviations.add('coastal_recapture_without_sw', turn=state.turn, space=name)
+                return
+            return original(state, name, side, transactions, captures)
+        phases._capture_coastal = patched
+        return self
+
+    def __exit__(self, *exc):
+        from . import phases
+        phases._capture_coastal = self.original
+        return False
+
+
+class _ApproximateOwnerChoices:
+    """Owning-side choices the engine leaves open, with fixed conventions.
+
+    * A defending Corps with tied commanders: highest political rating, then
+      the owner's face-up Dispatch name order.
+    * A loss larger than the stack's infantry: the engine's own casualty
+      default (surviving cavalry are lost only after all infantry).
+    """
+
+    def __init__(self, deviations):
+        self.deviations = deviations
+
+    def __enter__(self):
+        from . import battle
+        self.original_defending = battle.defending_formation
+        self.original_loss = battle.apply_force_loss
+        original_defending, original_loss = self.original_defending, self.original_loss
+
+        def defending(state, side, space, *, commander=None, elite=0):
+            if commander is None:
+                commander = AutoServices.defender_commander(state, side, space)
+            return original_defending(state, side, space, commander=commander, elite=elite)
+
+        def loss(state, side, space, count, *, cavalry_losses=(), cause='event', context=None):
+            stack = state.spaces[space]
+            if not cavalry_losses and count > stack.infantry[side]:
+                cavalry = [c for c in stack.cavalry if state.cavalry[c]['side'] == side]
+                cavalry_losses = tuple(cavalry[:count - stack.infantry[side]])
+            return original_loss(state, side, space, count, cavalry_losses=cavalry_losses,
+                                 cause=cause, context=context)
+        battle.defending_formation = defending
+        battle.apply_force_loss = loss
+        return self
+
+    def __exit__(self, *exc):
+        from . import battle
+        battle.defending_formation = self.original_defending
+        battle.apply_force_loss = self.original_loss
+        return False
+
+
+class _Approximations:
+    """All approximate-mode engine conventions, active for a whole game."""
+
+    def __init__(self, deviations, enabled):
+        self.parts = [_ApproximateNorthEdge(deviations), _ApproximateCoastalRecapture(deviations),
+                      _ApproximateOwnerChoices(deviations)] if enabled else []
+
+    def __enter__(self):
+        for part in self.parts:
+            part.__enter__()
+        return self
+
+    def __exit__(self, *exc):
+        for part in reversed(self.parts):
+            part.__exit__(*exc)
+        return False
+
+
 def _register_phases(services, driver):
     from .administration import resolve_capital_relocation
     services.register_phases(driver)
@@ -820,6 +912,36 @@ def _objective_after(state, side):
         state.objectives[side] = {'target': None, 'plays_remaining': 0}
 
 
+GRAND_ECORE = 'Grand Ecore'
+
+
+def play_red_river_oc(state, graph, deviations):
+    """Union #14 as its required OC when no executable OC plan exists.
+
+    The engine has no Red River adapter for an actual operation, so the card's
+    OC is spent without an operation and its printed end-of-movement test is
+    applied: unless a Union SP is on or adjacent to Grand Ecore, LA, the Union
+    loses 5 SW. The optional objective-space PC conversion is not taken.
+    """
+    from .phases import _sw
+    from .turns import CardAuthorization, EffectReceipt
+
+    def effect(work):
+        names = [GRAND_ECORE] + [n for n, _e in graph.structural_neighbors(GRAND_ECORE, mode='land', turn=work.turn)]
+        present = any(work.spaces[n].infantry['USA'] or any(work.cavalry[c]['side'] == 'USA'
+                      for c in work.spaces[n].cavalry) for n in names if n in work.spaces)
+        transactions = []
+        if not present:
+            _sw(work, 'USA', -5, 'Red River Campaign: no Union SP on or adjacent to Grand Ecore', transactions)
+        return EffectReceipt('red-river-oc-no-operation', ('Strategy card 14', '4.23'),
+                             details={'union_sp_on_or_adjacent': present, 'sw_transactions': transactions,
+                                      'approximation': 'OC spent without an operation; optional PC not taken'})
+    receipt = TurnDriver(state).play_normal('USA', 14, 'OC', effect,
+        authorization=CardAuthorization(minimum_ops=1, red_river_consequence_resolved=True))
+    deviations.add('red_river_oc_without_operation', turn=state.turn)
+    return receipt
+
+
 def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
     """Plan and execute the bot's next normal Strategy round."""
     side = state.current_side
@@ -844,6 +966,12 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
         services.assess = assess
         decision = plan_normal(view, graph, services, dispatch, approximate=(mode == 'approximate'))
         threatening = decision.diagnostics.get('unresolved_precedence', [])
+        if decision.blocked and mode == 'approximate' and side == 'USA' and 14 in state.hands['USA'] \
+                and decision.reason.startswith('No certified legal action'):
+            play_red_river_oc(state, graph, deviations)
+            return {'side': side, 'turn': state.turn, 'dispatch': current, 'kind': 'red_river_oc',
+                    'purpose': 'FALLBACK', 'card': 14, 'use': 'OC', 'target': GRAND_ECORE,
+                    'attempts': attempt + 1, 'urgency': None, 'favorable_pairs': None, 'formation': None}
         if decision.blocked:
             raise RulesBlocked('Planner blocked: ' + decision.reason, subsystem='autoplay_planner',
                                details={'side': side, 'turn': state.turn, 'threatening': threatening[:10]})
@@ -896,6 +1024,8 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
     halt = None
     classification = 'completed_game'
     driver = TurnDriver(state)
+    approximations = _Approximations(deviations, mode == 'approximate')
+    approximations.__enter__()
     try:
         for _ in range(max_steps):
             if state.game_over:
@@ -912,11 +1042,7 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
                 services = AutoServices(state, graph, mode=mode, deviations=deviations)
                 driver = TurnDriver(state)
                 _register_phases(services, driver)
-                if mode == 'approximate':
-                    with _ApproximateNorthEdge(deviations):
-                        driver.advance_phase()
-                else:
-                    driver.advance_phase()
+                driver.advance_phase()
         else:
             classification, halt = 'truncated', {'message': 'step budget exhausted'}
     except RulesBlocked as exc:
@@ -925,6 +1051,8 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
         classification, halt = ('illegal_transition', {'message': str(exc)})
     except Exception as exc:  # noqa: BLE001 - every failure is reported, never hidden
         classification, halt = ('engine_error', {'message': f'{type(exc).__name__}: {exc}'})
+    finally:
+        approximations.__exit__(None, None, None)
     completed = classification == 'completed_game' and state.game_over
     if classification == 'completed_game' and not completed:
         classification = 'truncated'
