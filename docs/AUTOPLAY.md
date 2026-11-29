@@ -50,6 +50,9 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
    - A tied defending-Corps commander: highest political rating, then the owner's Dispatch name order.
    - A loss larger than the stack's infantry: surviving cavalry are lost only after all infantry, the engine's own default.
 7. **Interceptions at 10:1** are not attempted. 5.72 describes a moving force only, and the engine has no CRT battle for that ratio.
+8. **Returned Cavalry Brigade SP (5.54).** The SP of a killed Cavalry General returns at the next Reinforcement Phase; the engine stops there. Autoplay places it after the side's Step A arrivals (or just before the general reveal on a turn with no Step A).
+   - Confederacy: the 10.43 exception — a space with a LOC in a CSA-controlled original state, in a state that received no SP this phase when possible, otherwise any Confederate-controlled space with a LOC.
+   - Union: 10.3 gives no placement for this SP, so it goes to an ordinary Union arrival site, chosen by the engine's arrival order. Logged as `returned_cavalry_sp_placement_convention`, as is any SP with no legal site.
 
 ## Engine changes made for autoplay
 

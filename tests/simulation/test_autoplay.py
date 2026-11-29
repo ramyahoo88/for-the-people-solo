@@ -108,6 +108,31 @@ class CampaignFinalTests(unittest.TestCase):
         self.assertEqual(campaign_final(**counts, union_sw=100, confederate_sw=100).winner, 'CSA')
         self.assertEqual(campaign_final(**counts, union_sw=126, confederate_sw=100).winner, 'USA')
 
+    def test_returned_cavalry_sp_is_placed_not_blocked(self):
+        for side in ('USA', 'CSA'):
+            state = new_1861_state(1, 'campaign')
+            attach_known_map_properties(state, GRAPH)
+            initialize_dispatches(state)
+            state.turn, state.phase = 2, f'reinforcement_A_{side}'
+            state.cavalry_sp_return_track = [{'side': side, 'return_turn': 2, 'general': 'X',
+                                              'cause': '5.54 cavalry-general casualty', 'sp': 1}]
+            deviations = ap.Deviations()
+            services = ap.AutoServices(state, GRAPH, mode='approximate', deviations=deviations)
+            driver = TurnDriver(state)
+            before = state.total_infantry(side)
+            with ap._Approximations(deviations, True):
+                ap._register_phases(services, driver, deviations)
+                receipt = driver.advance_phase()
+            rows = receipt.details['returned_cavalry_sp']
+            self.assertEqual(len(rows), 1)
+            self.assertIsNotNone(rows[0]['space'])
+            self.assertEqual(state.cavalry_sp_return_track, [])
+            arrivals = sum(p.get('infantry', 0) for p in receipt.details.get('placements', ()))
+            self.assertEqual(state.total_infantry(side), before + arrivals + 1)
+            if side == 'CSA':
+                space = rows[0]['space']
+                self.assertEqual(state.control_of(space), 'CSA')
+
 
 if __name__ == '__main__':
     unittest.main()

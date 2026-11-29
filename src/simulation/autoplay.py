@@ -41,11 +41,11 @@ from .controller import DISPATCHES, initialize_dispatches, policy_view, prepare_
 from .graph import MapGraph
 from .planner import Assessment, plan_normal, _tier, _sp as view_sp, _control as view_control
 from .services import RulesServices
-from .state import RulesBlocked, WorldState, new_1861_state
+from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.1.1'
+AUTOPLAY_VERSION = '0.1.2'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -874,12 +874,97 @@ class _Approximations:
         return False
 
 
-def _register_phases(services, driver):
+def _returned_cavalry_sp_sites(work, graph, loc, side, used_states):
+    """Legal sites for a 5.54 returned Cavalry Brigade SP.
+
+    Confederate: 10.42/10.43 and the 10.43 exception — a CSA-controlled space
+    with a LOC in a CSA-controlled original state, staying one SP per state
+    when possible, otherwise any Confederate-controlled space with a LOC.
+    Union: 10.3 states no placement for this SP, so the convention is an
+    ordinary Union arrival site (any region, or Washington when its northern
+    rail LOC is proved), picked by the engine's arrival order.
+    """
+    from . import reinforcements as R
+    if side == 'CSA':
+        legal = [n for n, s in work.spaces.items()
+                 if s.state in R.CONFEDERATE_STATES and work.state_control.get(s.state) == 'CSA'
+                 and R._arrival_legal(work, graph, 'CSA', n, loc) is True]
+        fresh = [n for n in legal if work.spaces[n].state not in used_states]
+        if fresh or legal:
+            return fresh or legal
+        return [n for n in work.spaces if R._arrival_legal(work, graph, 'CSA', n, loc) is True]
+    sites = []
+    if R._arrival_legal(work, graph, 'USA', 'Washington, DC', loc, needs_north=True, rail_north=True) is True:
+        sites.append('Washington, DC')
+    for region in ('EAST', 'CENTRAL', 'WEST'):
+        legal, _unknown = R._region_eligible(work, graph, region, loc, False)
+        sites.extend(n for n in legal if n not in sites)
+    return sites
+
+
+def _place_returned_cavalry_sp(work, graph, loc, deviations, sides, details):
+    """Place every due 5.54 returned SP for `sides`; the engine blocks on it."""
+    from . import reinforcements as R
+    due = [r for r in work.cavalry_sp_return_track if r['side'] in sides and r['return_turn'] <= work.turn]
+    if not due:
+        return
+    used_states = {work.spaces[p['space']].state for p in details.get('placements', ())
+                   if isinstance(p, dict) and p.get('space') in work.spaces}
+    rows = []
+    for entry in due:
+        side = entry['side']
+        sites = _returned_cavalry_sp_sites(work, graph, loc, side, used_states)
+        space = R._pick(work, side, sites) if sites else None
+        if space is not None:
+            work.spaces[space].infantry[side] += entry.get('sp', 1)
+            used_states.add(work.spaces[space].state)
+        rows.append({'side': side, 'general': entry.get('general'), 'space': space})
+        if side == 'USA' or space is None:
+            deviations.add('returned_cavalry_sp_placement_convention', turn=work.turn, side=side,
+                           general=entry.get('general'), space=space)
+        work.cavalry_sp_return_track.remove(entry)
+    details['returned_cavalry_sp'] = rows
+
+
+def _register_returned_cavalry_sp(services, driver, deviations):
+    """Approximate mode: resolve 5.54 returned SPs at Step A (or before the reveal)."""
+    for side in SIDES:
+        key = f'reinforcement_A_{side}'
+        original = driver.phase_handlers.get(key)
+        if original is None:
+            continue
+
+        def step_a(work, side=side, original=original):
+            due = [r for r in work.cavalry_sp_return_track if r['side'] == side and r['return_turn'] <= work.turn]
+            work.cavalry_sp_return_track = [r for r in work.cavalry_sp_return_track if r not in due]
+            receipt = original(work)
+            work.cavalry_sp_return_track.extend(due)
+            if not work.game_over:
+                _place_returned_cavalry_sp(work, services.graph, services.supply, deviations, {side}, receipt.details)
+            else:
+                work.cavalry_sp_return_track = [r for r in work.cavalry_sp_return_track if r not in due]
+            return receipt
+        driver.register_phase(key, step_a)
+    reveal = driver.phase_handlers.get('general_reveal')
+    if reveal is not None:
+        def general_reveal(work, reveal=reveal):
+            extra = {}
+            _place_returned_cavalry_sp(work, services.graph, services.supply, deviations, set(SIDES), extra)
+            receipt = reveal(work)
+            if extra:
+                receipt.details['returned_cavalry_sp'] = extra['returned_cavalry_sp']
+            return receipt
+        driver.register_phase('general_reveal', general_reveal)
+
+
+def _register_phases(services, driver, deviations=None):
     from .administration import resolve_capital_relocation
     services.register_phases(driver)
     chooser = AutoCapitalChoices(services)
     driver.register_phase('capital_relocation',
                           lambda work: resolve_capital_relocation(work, services.supply, chooser(work)))
+    if deviations is not None and services.mode == 'approximate':
+        _register_returned_cavalry_sp(services, driver, deviations)
 
 
 def _choose_initiative(state, deviations, graph=None, mode='approximate'):
@@ -1063,7 +1148,7 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
             else:
                 services = AutoServices(state, graph, mode=mode, deviations=deviations)
                 driver = TurnDriver(state)
-                _register_phases(services, driver)
+                _register_phases(services, driver, deviations)
                 driver.advance_phase()
         else:
             classification, halt = 'truncated', {'message': 'step budget exhausted'}
