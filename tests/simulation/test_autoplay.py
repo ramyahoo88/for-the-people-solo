@@ -329,5 +329,26 @@ class UnionPriorityTests(unittest.TestCase):
         self.assertEqual(soft_guard(self.state, GRAPH, 'USA', name), 1)
 
 
+    def test_union_first_border_state_is_cleared_late_in_the_campaign(self):
+        state = opening(scenario='campaign')
+        prepare_normal_dispatch(state)
+        dispatch = DISPATCHES[state.dispatch_state['USA']['deck']['current']]
+        kentucky = sorted(n for n, s in state.spaces.items() if s.state == 'Kentucky' and s.pc is None
+                          and s.home_side is None and not s.infantry['USA'] and not s.infantry['CSA']
+                          and not s.fort)
+        state.border_first_control['Kentucky'] = 'USA'
+        state.state_control['Kentucky'] = 'USA'
+        for name in kentucky[:2]:
+            state.spaces[name].pc = 'CSA'
+        for name in kentucky[2:9]:
+            state.spaces[name].pc = 'USA'
+        self.assertFalse(ap._clearing_urgent(policy_view(state, 'USA'), kentucky[0]))
+        state.turn = 11
+        view = policy_view(state, 'USA')
+        self.assertTrue(ap._clearing_urgent(view, kentucky[0]))
+        from src.simulation.planner import _tier
+        self.assertEqual(_tier(view, GRAPH, 'USA', kentucky[0]), 3)
+
+
 if __name__ == '__main__':
     unittest.main()

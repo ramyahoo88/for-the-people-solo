@@ -41,14 +41,14 @@ import time
 from .controller import DISPATCHES, initialize_dispatches, policy_view, prepare_normal_dispatch
 from .graph import MapGraph
 from .planner import Assessment, plan_normal, _tier, _sp as view_sp, _control as view_control, \
-    union_state_pressure, ORIGINAL_UNION as UNION_STATES
+    union_state_pressure, cancellation_states, ORIGINAL_UNION as UNION_STATES
 from .autoplay_functions import NAVAL_EC_CARDS
 from .services import RulesServices
 from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.3.0'
+AUTOPLAY_VERSION = '0.3.1'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -312,11 +312,10 @@ class AutoServices(RulesServices):
             fields['urgency'] = 2 if threats[target] == 'capital' else 3
             fields['meaningful'] = True
         elif side == 'USA' and proposal.kind in {'move', 'naval'} and proposal.payload.get('infantry', 0) > 0 \
-                and target in view['spaces'] and view['spaces'][target]['state'] in UNION_STATES \
-                and view_control(view['spaces'][target]) == 'CSA' \
-                and union_state_pressure(view, view['spaces'][target]['state']) >= 2:
+                and _clearing_urgent(view, target):
             # Design Specification 3, item 4: supplied Union infantry in the space
-            # removes the Confederate PC at Step 1, before 12.1.2 counts them.
+            # removes the Confederate PC at Step 1, before 12.1.2 or the 17.3
+            # count can use it.
             fields['urgency'] = 3
             fields['meaningful'] = True
         if proposal.kind == 'politics':
@@ -701,6 +700,31 @@ class AutoServices(RulesServices):
                            'campaign_moves': moves, 'naval_activations': naval}, True,
                           {'planned': [p for p, _ in planned]})
 
+
+
+CAMPAIGN_FINAL_TURN = 13       # the 17.3 count follows Spring 1865
+CLEARING_WINDOW = 3            # Union-first Border States are cleared in the last three turns
+
+
+def _clearing_urgent(view, target):
+    """A Confederate-held space the Union should clear now (Design Specification 3, item 4).
+
+    In an original Union state, two Confederate PCs are one short of the 12.1.2
+    penalty, charged every Political Phase. In a Union-first Border State they
+    matter only at the 17.3 count, where three cancel a Union state, so the
+    emergency there applies in the Campaign's last three turns.
+    """
+    if target not in view['spaces']:
+        return False
+    space = view['spaces'][target]
+    state = space['state']
+    if view_control(space) != 'CSA' or state not in cancellation_states(view):
+        return False
+    if union_state_pressure(view, state) < 2:
+        return False
+    if state in UNION_STATES:
+        return True
+    return view.get('scenario') == 'campaign' and view['turn'] > CAMPAIGN_FINAL_TURN - CLEARING_WINDOW
 
 
 def _border_race_state(view, side, proposal):

@@ -111,6 +111,12 @@ def _objective(view,side):
 ORIGINAL_UNION=('Illinois','Indiana','Ohio','Maryland','Pennsylvania','New Jersey','Delaware')
 
 
+def cancellation_states(view):
+    """States where three Confederate PCs cancel a Union state at the 17.3 count."""
+    first=view.get('border_first_control',{})
+    return ORIGINAL_UNION+tuple(b for b in BORDERS if first.get(b)=='USA')
+
+
 def union_state_pressure(view,state_name):
     """Confederate-controlled spaces in an original Union state (12.1.2 charges 5 SW at three)."""
     return sum(1 for x in view['spaces'].values() if x['state']==state_name and _control(x)=='CSA')
@@ -124,8 +130,10 @@ def _tier(view,graph,side,name,*,political=False):
     if side=='USA' and s['state'] in BORDERS and control!=side and \
             view.get('border_first_control',{}).get(s['state']) is None:return 3
     # Union-state pressure: two Confederate PCs in an original Union state are
-    # one short of the 12.1.2 penalty of 5 SW every Political Phase.
-    if side=='USA' and s['state'] in ORIGINAL_UNION and control=='CSA' and \
+    # one short of the 12.1.2 penalty of 5 SW every Political Phase. A
+    # Union-first Border State with two is one short of cancelling a Union
+    # state at the 17.3 count.
+    if side=='USA' and s['state'] in cancellation_states(view) and control=='CSA' and \
             union_state_pressure(view,s['state'])>=2:return 3
     if political and s['state'] in BORDERS:
         own=sum(_control(x)==side for x in view['spaces'].values() if x['state']==s['state'])
