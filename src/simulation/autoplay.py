@@ -1564,6 +1564,26 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
                        details={'side': side, 'turn': state.turn})
 
 
+def _state_progress(state, graph):
+    """Per-state 12.1.1/17.3 facts at the end of the game, for analysis."""
+    from .state_control import STATE_PARAMETERS, BORDERS as BORDER_STATES
+    from .supply import BR_PORTS, COASTAL_GUARDS
+    out = {}
+    for name, p in STATE_PARAMETERS.items():
+        spaces = [n for n, x in state.spaces.items() if x.state == name]
+        row = {'threshold': p['threshold'], 'union': sum(state.spaces[n].control == 'USA' for n in spaces),
+               'confederate_pcs': sum(state.spaces[n].pc == 'CSA' for n in spaces)}
+        if name not in BORDER_STATES:
+            row['resources_left'] = sorted(n for n in spaces
+                                           if (graph.nodes.get(n, {}).get('properties', {}).get('resource_value') or 0) > 0
+                                           and not state.spaces[n].resource_destroyed)
+            row['ports_held'] = sorted(n for n in spaces if n in BR_PORTS and (
+                state.spaces[n].control == 'CSA' or (COASTAL_GUARDS.get(n) in state.spaces
+                                                     and state.spaces[COASTAL_GUARDS[n]].control == 'CSA')))
+        out[name] = row
+    return out
+
+
 def _step(state, driver, graph, mode, deviations, plays, snapshot_dir, scenario, seed):
     """Advance one deal, initiative, normal round or phase."""
     if state.phase == 'deal':
@@ -1643,6 +1663,7 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
         'deviations': deviations.summary(), 'deviation_rows': deviations.rows,
         'final': {'sw': {s: state.sw[s]['value'] for s in ('USA', 'CSA')},
                   'state_control': deepcopy(state.state_control),
+                  'state_progress': _state_progress(state, graph),
                   'infantry': {s: state.total_infantry(s) for s in ('USA', 'CSA')}},
         'plays': plays, 'sw_steps': sw_steps, 'seconds': round(time.time() - started, 2),
         'final_state_hash': state.canonical_hash(),
