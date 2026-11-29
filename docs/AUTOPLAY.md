@@ -30,7 +30,7 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 | Reorganization (5.65–5.66) | Sends a spare regular general (never an Army commander, the 5.36 second or the only leader of a large stack) to a leaderless Army or to a stack of 4+ infantry with no general. Route: friendly-controlled rail, else road of at most 10 spaces avoiding enemy control, SPs and forts. Best attacking general first. Executed on a private clone. |
 | Strategic movement (Step B, 10.21–10.23) | Force Procedure I: needs are a threatened capital, threatened Armies, then other Armies up to 15 SP. Donors are lower-priority locations, keeping the 5.29/5.34 floors and the capital's soft guard, largest surplus first. Routes come from the engine's `strategic_route` (friendly rail, Union port-to-port, or the 10.21 Army-LOC receipt), within the 15/7 capacity. |
 | Campaign cards | Greedy activations from the live position after each one: Dispatch purpose order, ATTACK only at its gate, then tier, theatre and name. Components are never reused (named as the Campaign ledger names them). Any general may activate. At most one activation is an ordinary naval move (4.32), chosen and screened like a normal naval play. Planned activations feed the ranking as `campaign_moves`. |
-| Priority scan | Heuristic, public only. A capital is threatened when the adjacent enemy SP is at least its own SP (+2 for a fort). An Army is threatened when the adjacent enemy SP is at least 1.5× its own. Moves that add infantry there get urgency 2 (capital) or 3 (Army). A political play at ≤ 2 bot cards and ≤ 1 opponent card gets urgency 4. There is no certified immediate-win scan (urgency 1). |
+| Priority scan | Heuristic, public only. A capital is threatened when the adjacent enemy SP is at least its own SP (+2 for a fort). An Army is threatened when the adjacent enemy SP is at least 1.5× its own. Moves that add infantry there get urgency 2 (capital) or 3 (Army). A political play at ≤ 2 bot cards and ≤ 1 opponent card gets urgency 4. Union (0.3): a political placement or infantry entry in a Border State with no first controller gets urgency 3 while the Union's controlled spaces there plus its held OPS reach the threshold, closest state first; an infantry entry into a Confederate-held space of an original Union state where the Confederacy holds two or more gets urgency 3 (Design Specification 3, items 4–5). There is no certified immediate-win scan (urgency 1). |
 | Objective clock | Starts with a chosen play whose target is tier ≤ 5 when no objective is live. Cleared once the target is friendly and free of enemy infantry. The engine counts the two plays. |
 | 3.31 initiative | A Confederate bot goes first only when a planned Campaign activation answers a public capital or Army threat. The win and expiring-objective branches are not evaluated (logged). |
 | Responses | The existing `ResponsePolicy`: interception, retreat before battle and interrupt decisions use the printed defense limit. |
@@ -112,6 +112,32 @@ Where the SW went (the `sw_steps` record, seeds 201, 202 and 204):
 - Confederate gains: +22 to +29 from first control of the Border States.
 
 The Union lands about 20 times a game, mostly at blockade-runner ports (Morehead City, Sabine City, Pensacola, Norfolk, St. Marks). It often lands again at the same port after the first force has been driven out. These landings do not turn into state control: a Confederate state needs its threshold of spaces, no undestroyed resource and no open blockade-runner port (12.1.1). The Campaign is decided by the Border State race and by the Union never converting a Confederate state.
+
+### Union priorities: autoplay 0.3.0 against 0.2.2, Campaign seeds 201–210
+
+0.3.0 adds the Union Border State race and the Union-state pressure rule (Design Specification 3, items 4–5; tier 3). Strategic movement and naval packages also keep the last garrison in exposed Union-state spaces. Both arms ran the same ten seeds.
+
+| Measure | 0.2.2 | 0.3.0 |
+| --- | --- | --- |
+| Confederate wins | 10 of 10 | 10 of 10 |
+| Ended early by 17.21 (Confederate SW over twice the Union's) | 3 | 0 |
+| Mean final SW, Union–Confederacy | 65.3–105.8 | 92.5–78.9 |
+| Union ahead on SW at the end | 0 of 10 | 9 of 10 |
+| Final Union control: Kentucky / Missouri / West Virginia | 0 / 2 / 5 | 9 / 9 / 8 |
+| Florida converted to the Union | 1 | 4 |
+| Union effective states at the 17.3 count (10 needed) | 0–2 | 1–3 |
+| States cancelled at the count | 0–1 | 1–3 |
+| Political-phase SW per game: Union gains / losses | +4.8 / −5.3 | +24.1 / 0 |
+| Political-phase SW per game: Confederacy | +27.3 | +1.4 |
+
+Paired by seed, final Union SW rose in all ten games (+11 to +42, mean +27.2), and Confederate SW fell by 26.9 on average.
+
+The Union still loses every game, because 17.3 counts states, not SW. It needs 10 and reached at most 3, and each 25 SW of lead adds only one. Two levers remain:
+
+- **Cancellations.** The Union now first-controls the Border States, but the Confederacy keeps three or more PCs inside them, and each such state cancels one Union state at the count.
+- **Confederate states.** Only Florida converts. Every other Confederate state needs its threshold of spaces, no undestroyed resource and no open blockade-runner port.
+
+Game lengths (54 and 73 minutes on average) are not comparable, because the arms shared two CPUs unevenly.
 
 ### Earlier builds (0.1.x)
 
