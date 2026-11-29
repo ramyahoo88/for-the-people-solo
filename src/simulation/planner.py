@@ -372,6 +372,7 @@ def generate_proposals(view,graph,dispatch,services):
     hand=sorted(view['own_hand']);names=list(view['spaces'])
     pc_pool,pc_unknown=_pc_targets(view,graph,dispatch,services)
     route_cache={}
+    functions=_query(services,'function_proposals',view,dispatch)
     for card in hand:
         ops=CARDS[card]['ops']
         if card not in {81,82} and not(side=='USA' and card==14):
@@ -435,8 +436,20 @@ def generate_proposals(view,graph,dispatch,services):
         # A paid reorganization/relief and ordinary naval operation are whole
         # game functions. Their missing complete target construction is visible,
         # rather than implying that no useful legal such function exists.
-        for kind,purpose in [('relief','COMMAND'),('reorganize','COMMAND')]+([('naval','NAVAL')] if ops>=3 else []):
-            out.append(_proposal(view,graph,kind,card,'OC',purpose,'',{'selection_unresolved':True}))
+        if functions is None:
+            for kind,purpose in [('relief','COMMAND'),('reorganize','COMMAND')]+([('naval','NAVAL')] if ops>=3 else []):
+                out.append(_proposal(view,graph,kind,card,'OC',purpose,'',{'selection_unresolved':True}))
+            continue
+        # A rules service that constructs concrete relief, reorganization and
+        # naval choices replaces the frontier placeholders. Each spec names its
+        # own payment restriction; the service still assesses every proposal.
+        for spec in functions:
+            use=spec.get('use','OC')
+            if spec.get('cards') is not None and card not in spec['cards']:continue
+            if use=='OC' and ops<spec.get('minimum_ops',1):continue
+            if use=='OC' and spec.get('exact_ops') is not None and ops!=spec['exact_ops']:continue
+            if use=='EC' and spec.get('cards') is None:continue
+            out.append(_proposal(view,graph,spec['kind'],card,use,spec['purpose'],spec['target'],deepcopy(spec['payload'])))
     return out
 
 

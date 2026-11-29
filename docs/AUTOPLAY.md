@@ -25,20 +25,23 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 | Safety screen | Force Procedure F.4: the endpoint must have a real LOC; a cavalry raid that removes a PC is exempt. F.5: no endpoint next to an enemy stack ten times the mover. |
 | Politics | The real `prepare_political_oc` on the constructor's supplied/Border State targets, at the full OPS value. |
 | Fort, Army creation | Executed on a private clone (deterministic, no dice). A fort counts as useful only at a threatened space, the capital or a tier ≤ 5 target. |
-| Campaign cards | Greedy activations from the live position after each one: Dispatch purpose order, ATTACK only at its gate, then tier, theatre and name. Components are never reused. Any general may activate. Planned activations feed the ranking as `campaign_moves`. |
+| Naval movement (`autoplay_functions.naval_specs`) | Union: from a Union-controlled port with infantry, up to 3 SP and one general (6.11–6.12), paid by a 3-OPS OC or the Foote, Porter or Strategy Board event. Confederacy: one infantry on a riverine route. Destinations are any port the real `NavalResolver` route reaches. A landing on enemy or neutral ground is a NAVAL proposal (Union) and also ATTACK or MANEUVER; a port-to-port move into friendly ground is SUPPORT, and only to an Army, the objective or a threatened space. Packages follow Force Procedure D: the best attacking general with the most infantry for an opposed landing, the most infantry when an enemy force is within five spaces, otherwise one infantry. The real `prepare_naval_move` checks legality. An opposed landing is forecast as an amphibious battle (`naval=True`), discounted by the chance of running the guns. F.4, F.5 and the 5.29/5.34 floors apply, and so does F.6: conditional on the largest legal interceptor reaching the landing space, the battle must still meet the Dispatch gate. |
+| Relief (5.61–5.64) | Only for a named gain: no held card can activate the Army under its commander but another held card can under the replacement, or the Army faces an enemy force and the replacement attacks better. The SW cost (political rating, +2 per bypassed general) must leave more than 5 SW. Executed on a private clone. |
+| Reorganization (5.65–5.66) | Sends a spare regular general (never an Army commander, the 5.36 second or the only leader of a large stack) to a leaderless Army or to a stack of 4+ infantry with no general. Route: friendly-controlled rail, else road of at most 10 spaces avoiding enemy control, SPs and forts. Best attacking general first. Executed on a private clone. |
+| Strategic movement (Step B, 10.21–10.23) | Force Procedure I: needs are a threatened capital, threatened Armies, then other Armies up to 15 SP. Donors are lower-priority locations, keeping the 5.29/5.34 floors and the capital's soft guard, largest surplus first. Routes come from the engine's `strategic_route` (friendly rail, Union port-to-port, or the 10.21 Army-LOC receipt), within the 15/7 capacity. |
+| Campaign cards | Greedy activations from the live position after each one: Dispatch purpose order, ATTACK only at its gate, then tier, theatre and name. Components are never reused (named as the Campaign ledger names them). Any general may activate. At most one activation is an ordinary naval move (4.32), chosen and screened like a normal naval play. Planned activations feed the ranking as `campaign_moves`. |
 | Priority scan | Heuristic, public only. A capital is threatened when the adjacent enemy SP is at least its own SP (+2 for a fort). An Army is threatened when the adjacent enemy SP is at least 1.5× its own. Moves that add infantry there get urgency 2 (capital) or 3 (Army). A political play at ≤ 2 bot cards and ≤ 1 opponent card gets urgency 4. There is no certified immediate-win scan (urgency 1). |
 | Objective clock | Starts with a chosen play whose target is tier ≤ 5 when no objective is live. Cleared once the target is friendly and free of enemy infantry. The engine counts the two plays. |
 | 3.31 initiative | A Confederate bot goes first only when a planned Campaign activation answers a public capital or Army threat. The win and expiring-objective branches are not evaluated (logged). |
 | Responses | The existing `ResponsePolicy`: interception, retreat before battle and interrupt decisions use the printed defense limit. |
-| Phases | Engine defaults for arrivals, general placement and attrition. No discretionary strategic movement. Capital replacement takes the first legal site: the Union in the printed 11.23 order, the Confederacy by highest resource then name. |
+| Phases | Engine defaults for arrivals, general placement and attrition; strategic movement as above. Capital replacement takes the first legal site: the Union in the printed 11.23 order, the Confederacy by highest resource then name. |
 | Execution fallback | If the engine rejects the chosen play, the state is restored and the next-ranked play is chosen (logged). |
 
 ## Approximate-mode conventions (each one is logged or documented)
 
 1. **No adapter, no option.** These options are excluded:
-   - the 38 events with no effect adapter;
-   - relief and reorganization selectors;
-   - ordinary naval OC selectors, and naval or special-Army naval Campaign activations;
+   - the events with no effect adapter (including the naval events other than Foote, Porter and Strategy Board);
+   - special-Army naval moves (6.15), cavalry-only naval moves and transfer relief (5.62);
    - battles whose prospect the engine cannot compute.
 
    Deviation `unsupported_option_could_outrank` records when one of them could have outranked the chosen play. The deviation rows list the option kinds.
@@ -49,14 +52,16 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 6. **Owner choices the engine leaves open.**
    - A tied defending-Corps commander: highest political rating, then the owner's Dispatch name order.
    - A loss larger than the stack's infantry: surviving cavalry are lost only after all infantry, the engine's own default.
-7. **Interceptions at 10:1** are not attempted. 5.72 describes a moving force only, and the engine has no CRT battle for that ratio.
-8. **Returned Cavalry Brigade SP (5.54).** The SP of a killed Cavalry General returns at the next Reinforcement Phase; the engine stops there. Autoplay places it after the side's Step A arrivals (or just before the general reveal on a turn with no Step A).
+7. **Credible interception (F.6)** is screened for naval landings only. Land moves still rely on the live response policy at execution.
+8. **Interceptions at 10:1** are not attempted. 5.72 describes a moving force only, and the engine has no CRT battle for that ratio.
+9. **Returned Cavalry Brigade SP (5.54).** The SP of a killed Cavalry General returns at the next Reinforcement Phase; the engine stops there. Autoplay places it after the side's Step A arrivals (or just before the general reveal on a turn with no Step A).
    - Confederacy: the 10.43 exception — a space with a LOC in a CSA-controlled original state, in a state that received no SP this phase when possible, otherwise any Confederate-controlled space with a LOC.
    - Union: 10.3 gives no placement for this SP, so it goes to an ordinary Union arrival site, chosen by the engine's arrival order. Logged as `returned_cavalry_sp_placement_convention`, as is any SP with no legal site.
 
 ## Engine changes made for autoplay
 
 - `planner.plan_normal(..., approximate=True)` ranks the known plays while still reporting unresolved options that could precede them. Strict behaviour is unchanged.
+- `planner.generate_proposals` asks the rules service for `function_proposals(view, dispatch)`. A service that answers replaces the relief, reorganization and naval placeholders with concrete proposals; one that does not keeps the placeholders, as before.
 - Emancipation (#81) proposals carry no selector, as its effect needs none.
 - Cavalry generals without a political rating no longer crash the formation constructor.
 - `response_policy`: 10:1 interception forecasts return the 5.72 outcome instead of raising.
@@ -93,7 +98,7 @@ All five games completed, and **the Confederacy won all five**.
 | 204 | 0.1.1 | CSA, 17.21 at the end of Turn 12 | 57–126 | — |
 | 205 | 0.1.1 | CSA, 17.21 at the end of Turn 12 | 50–120 | — |
 
-The Union finished every game with more infantry (mean 86 vs 50) but made only 9–11 attacks per game and never came near the ten states 17.3 requires. A Campaign game takes 36–47 minutes. On 0.1.1, seed 203 stopped at Turn 11 on a returned cavalry SP (convention 8); the table shows its 0.1.3 rerun.
+The Union finished every game with more infantry (mean 86 vs 50) but made only 9–11 attacks per game and never came near the ten states 17.3 requires. A Campaign game takes 36–47 minutes. On 0.1.1, seed 203 stopped at Turn 11 on a returned cavalry SP (convention 9); the table shows its 0.1.3 rerun.
 
 ### How far to trust these numbers
 

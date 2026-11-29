@@ -33,7 +33,8 @@ class AutoplayTests(unittest.TestCase):
         self.assertNotEqual(before, state.canonical_hash())
         self.assertEqual(play['side'], 'USA')
         self.assertEqual(state.normal_round['USA'], 1)
-        self.assertIn(play['kind'], {'move', 'politics', 'event', 'fort', 'army', 'discard'})
+        self.assertIn(play['kind'], {'move', 'politics', 'event', 'fort', 'army', 'discard', 'naval',
+                                     'relief', 'reorganization'})
         self.assertIn(play['card'], [entry['card'] for entry in state.logs if entry.get('kind') == 'normal'])
 
     def test_assessment_never_changes_the_real_state(self):
@@ -149,6 +150,107 @@ class CampaignFinalTests(unittest.TestCase):
         both = {**corps, 'generals': ('g1', 'g2'), 'infantry': 1}
         view['spaces']['A']['infantry']['USA'] = 1
         self.assertIn('Endpoint', ap._floor_violation(view, 'USA', both, 'A', 'B'))
+
+
+class FunctionSelectorTests(unittest.TestCase):
+    """Naval, relief, reorganization and strategic-movement choices (autoplay 0.2)."""
+
+    def setUp(self):
+        self.state = opening()
+        prepare_normal_dispatch(self.state)
+        self.dispatch = DISPATCHES[self.state.dispatch_state['USA']['deck']['current']]
+        self.services = ap.AutoServices(self.state, GRAPH)
+        self.view = policy_view(self.state, 'USA')
+
+    def test_concrete_proposals_replace_the_placeholders(self):
+        proposals = generate_proposals(self.view, GRAPH, self.dispatch, self.services)
+        self.assertFalse([p for p in proposals if p.payload.get('selection_unresolved')])
+        naval = [p for p in proposals if p.kind == 'naval']
+        self.assertTrue(naval)
+        for p in naval:
+            self.assertEqual(set(p.payload), {'origin', 'destination', 'infantry', 'general', 'cavalry', 'path'})
+            self.assertTrue(p.use == 'EC' or ap.CARDS[p.card_number]['ops'] == 3)
+
+    def test_naval_assessment_is_read_only_and_a_legal_landing_executes(self):
+        proposals = [p for p in generate_proposals(self.view, GRAPH, self.dispatch, self.services)
+                     if p.kind == 'naval']
+        before = self.state.canonical_hash()
+        verdicts = [(p, self.services.assess(self.view, self.dispatch, p)) for p in proposals]
+        self.assertEqual(before, self.state.canonical_hash())
+        legal = [p for p, v in verdicts if v.legal is True]
+        self.assertTrue(legal)
+        landing = next(p for p in legal if p.purpose in {'NAVAL', 'MANEUVER', 'ATTACK'})
+        work = deepcopy(self.state)
+        runner = ap.AutoServices(work, GRAPH)
+        runner.enable_responses()
+        receipt = runner.execute(landing)
+        self.assertEqual(receipt.details['plan']['destination'], landing.target)
+        self.assertIn(landing.card_number, [e['card'] for e in work.logs if e.get('kind') == 'normal'])
+
+    def test_unsupplied_landing_is_rejected_by_screen_f4(self):
+        proposals = [p for p in generate_proposals(self.view, GRAPH, self.dispatch, self.services)
+                     if p.kind == 'naval']
+        reasons = {self.services.assess(self.view, self.dispatch, p).reason for p in proposals}
+        self.assertTrue(any('F.4' in r for r in reasons), reasons)
+
+    def test_relief_needs_a_named_command_gain(self):
+        from src.simulation.autoplay_functions import relief_specs
+        army = next(a for a, r in self.state.armies.items() if r['side'] == 'USA')
+        space = self.state.armies[army]['space']
+        commander = self.state.armies[army]['commander']
+        other = next(g for g, r in self.state.generals.items() if r['side'] == 'USA' and not r['cavalry']
+                     and r.get('status') == 'map' and r['space'] != space)
+        origin = self.state.generals[other]['space']
+        self.state.spaces[origin].generals.remove(other)
+        self.state.spaces[space].generals.append(other)
+        self.state.generals[other]['space'] = space
+        self.state.generals[other]['strategy'] = 1
+        self.assertEqual(relief_specs(self.services, policy_view(self.state, 'USA')), [])
+        self.state.generals[commander]['strategy'] = 4      # no held card can activate the Army now
+        specs = relief_specs(self.services, policy_view(self.state, 'USA'))
+        self.assertEqual([(s['payload']['army'], s['payload']['commander']) for s in specs], [(army, other)])
+
+    def test_reorganization_leads_a_large_leaderless_stack(self):
+        from src.simulation.autoplay_functions import reorganization_specs
+        target = 'Pittsburgh'
+        self.assertFalse([g for g in self.state.spaces[target].generals])
+        self.state.spaces[target].infantry['USA'] = 4
+        specs = reorganization_specs(self.services, policy_view(self.state, 'USA'))
+        self.assertTrue(specs)
+        transfer = specs[0]['payload']['transfers'][0]
+        self.assertEqual(transfer['route'][-1], target)
+        work = deepcopy(self.state)
+        proposal = next(p for p in generate_proposals(policy_view(self.state, 'USA'), GRAPH, self.dispatch,
+                                                      self.services) if p.kind == 'reorganization')
+        ap.AutoServices(work, GRAPH).execute(proposal)
+        self.assertIn(transfer['general'], work.spaces[target].generals)
+
+    def test_strategic_movement_fills_an_army_from_low_priority_donors(self):
+        from src.simulation.autoplay_functions import strategic_transfers
+        from src.simulation.reinforcements import resolve_strategic_movement
+        state = new_1861_state(1, 'campaign')
+        attach_known_map_properties(state, GRAPH)
+        initialize_dispatches(state)
+        state.turn, state.phase = 2, 'reinforcement_B_USA'
+        services = ap.AutoServices(state, GRAPH)
+        army_space = next(r['space'] for r in state.armies.values() if r['side'] == 'USA')
+        before = state.spaces[army_space].infantry['USA']
+        transfers = strategic_transfers(state, GRAPH, 'USA', services.supply, services.naval(state))
+        self.assertTrue(transfers)
+        self.assertTrue(all(t.destination == army_space for t in transfers))
+        self.assertLessEqual(sum(t.infantry for t in transfers), 15)
+        total = state.total_infantry('USA')
+        resolve_strategic_movement(state, GRAPH, 'USA', transfers, services.supply, naval=services.naval(state))
+        self.assertEqual(state.total_infantry('USA'), total)
+        self.assertLessEqual(state.spaces[army_space].infantry['USA'], 15)
+        self.assertGreater(state.spaces[army_space].infantry['USA'], before)
+
+    def test_campaign_components_use_the_ledger_names(self):
+        corps = {'kind': 'CORPS', 'commander': 'Grant', 'companions': ('Sherman',), 'cavalry': ('X',),
+                 'army': None}
+        self.assertEqual(ap._components(corps), ['general:Grant', 'general:Sherman', 'cavalry:X'])
+        naval = {'kind': 'DIVISION', 'movement_mode': 'naval', 'origin': 'Cairo', 'general': None}
+        self.assertEqual(ap._components(naval), ['naval:Cairo'])
 
 
 if __name__ == '__main__':
