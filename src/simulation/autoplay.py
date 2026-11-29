@@ -47,7 +47,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.2.0'
+AUTOPLAY_VERSION = '0.2.1'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -1258,6 +1258,56 @@ def _register_phases(services, driver, deviations=None):
     if deviations is not None and services.mode == 'approximate':
         _register_returned_cavalry_sp(services, driver, deviations)
     _register_strategic_movement(services, driver, deviations)
+    _register_state_conditions(services, driver, deviations)
+
+
+def _register_state_conditions(services, driver, deviations):
+    """12.1.1 facts for a Confederate state the Union has reached the threshold in.
+
+    No undestroyed resource space and no open blockade-runner port (10.52: an
+    open port is Confederate-controlled, its coastal fort too, with a LOC to
+    another resource). The engine registers the step without these facts.
+    """
+    from .state_control import resolve_state_control
+    from .reinforcements import blockade_port_open
+    from .supply import BR_PORTS
+    graph = services.graph
+
+    def resources_clear(work, state_name):
+        answer = True
+        for name, space in work.spaces.items():
+            if space.state != state_name:
+                continue
+            value = space.resource_value if space.resource_value is not None else \
+                graph.nodes.get(name, {}).get('properties', {}).get('resource_value')
+            if value is None:
+                answer = None
+            elif value > 0 and not space.resource_destroyed and name not in work.destroyed_resources:
+                return False
+        return answer
+
+    def ports_closed(work, state_name):
+        naval = services.naval(work)
+        answer = True
+        for name in sorted(BR_PORTS):
+            if name not in work.spaces or work.spaces[name].state != state_name:
+                continue
+            is_open = blockade_port_open(work, graph, name, naval)
+            if is_open is True:
+                return False
+            if is_open is None:
+                if services.mode == 'strict':
+                    answer = None
+                elif deviations is not None:
+                    # Same convention as LOC: no positive path to another
+                    # resource through the transcribed map counts as none.
+                    deviations.add('blockade_port_without_proved_loc_counted_closed', turn=work.turn,
+                                   state=state_name, port=name)
+        return answer
+
+    driver.register_phase('political_state', lambda work: resolve_state_control(
+        work, resources_clear=resources_clear, ports_closed=ports_closed,
+        mississippi_control=lambda w: services.naval(w).mississippi_control()))
 
 
 def _register_strategic_movement(services, driver, deviations):

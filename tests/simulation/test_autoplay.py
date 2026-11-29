@@ -253,5 +253,29 @@ class FunctionSelectorTests(unittest.TestCase):
         self.assertEqual(ap._components(naval), ['naval:Cairo'])
 
 
+    def test_state_conversion_has_its_12_1_1_facts(self):
+        state = new_1861_state(1, 'campaign')
+        attach_known_map_properties(state, GRAPH)
+        initialize_dispatches(state)
+        florida = [n for n, sp in state.spaces.items() if sp.state == 'Florida']
+        for name in florida:
+            space = state.spaces[name]
+            space.pc = None if space.home_side == 'USA' else 'USA'
+            if (space.resource_value or 0) > 0:
+                space.resource_destroyed = True
+                state.destroyed_resources.append(name)
+        for name, space in state.spaces.items():
+            if space.coastal_fort and any(state.spaces[p].state == 'Florida' for p in florida if p == name):
+                space.pc = 'USA'
+        state.turn, state.phase = 2, 'political_state'
+        deviations = ap.Deviations()
+        services = ap.AutoServices(state, GRAPH, deviations=deviations)
+        driver = TurnDriver(state)
+        with ap._Approximations(deviations, True):
+            ap._register_phases(services, driver, deviations)
+            driver.advance_phase()
+        self.assertEqual(state.state_control['Florida'], 'USA')
+
+
 if __name__ == '__main__':
     unittest.main()
