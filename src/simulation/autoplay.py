@@ -1210,10 +1210,11 @@ def _place_returned_cavalry_sp(work, graph, loc, deviations, sides, details):
         if space is not None:
             work.spaces[space].infantry[side] += entry.get('sp', 1)
             used_states.add(work.spaces[space].state)
-        rows.append({'side': side, 'general': entry.get('general'), 'space': space})
-        if side == 'USA' or space is None:
-            deviations.add('returned_cavalry_sp_placement_convention', turn=work.turn, side=side,
-                           general=entry.get('general'), space=space)
+        rows.append({'side': side, 'general': entry.get('general'), 'space': space,
+                     'ruling': '10.43 exception' if side == 'CSA' else 'ordinary Union arrival site'})
+        if space is None:
+            deviations.add('returned_cavalry_sp_without_legal_site', turn=work.turn, side=side,
+                           general=entry.get('general'))
         work.cavalry_sp_return_track.remove(entry)
     details['returned_cavalry_sp'] = rows
 
