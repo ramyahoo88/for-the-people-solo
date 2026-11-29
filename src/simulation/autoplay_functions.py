@@ -221,45 +221,85 @@ def naval_specs(services, view):
 
 # --------------------------------------------------------------- relief ----
 
-def relief_specs(services, view):
-    """Relieve an Army commander only for a named command or battle gain."""
+def _army_attack_pairs(services, state, side, army, commander, target):
+    """Capture-and-survive pairs for the whole Army attacking ``target`` under ``commander``."""
+    from .battle import prepare_land_battle
+    space = state.armies[army]['space']
+    s = state.spaces[space]
+    raw = {'side': side, 'kind': 'ARMY', 'space': space, 'infantry': min(15, s.infantry[side]),
+           'generals': tuple(g for g in s.generals if state.generals[g]['side'] == side),
+           'cavalry': tuple(c for c in s.cavalry if state.cavalry[c]['side'] == side),
+           'army': army, 'commander': commander, 'elite': 0}
+    clone = state.clone()
+    clone.armies[army]['commander'] = commander
+    try:
+        ctx = services.battle_context(clone)
+        defender = services.defender_commander(clone, _enemy(side), target)
+        if defender is not None:
+            ctx['defender_commander'] = defender
+        return prepare_land_battle(clone, raw, space, target, ctx).forecast()['capture_pairs']
+    except Exception:       # an attack the engine cannot forecast gives no named gain
+        return None
+
+
+def relief_specs(services, view, dispatch):
+    """Relieve an Army commander only for a named command or battle gain.
+
+    COMMAND (Design Specification 5): relief must let the Army do something
+    its present command cannot. Either no held card can activate the Army
+    under its commander while another held card can under the replacement, or
+    an attack on an adjacent enemy force fails the Dispatch gate under the
+    commander and passes under the replacement. Political rank is obeyed, so
+    no general is promoted over a senior (5.64).
+    """
     state, graph = services._state, services.graph
     side = view['current_side']
+    enemy = _enemy(side)
     hand = list(view['own_hand'])
     if len(hand) < 2:
         return []      # the new commander needs a later play to matter
+    gate = dispatch['normal_attack_wins_required']
     specs = []
     for army, record in sorted(state.armies.items()):
         if record['side'] != side or not record.get('space') or record.get('commander') is None:
             continue
         space = record['space']
         old = record['commander']
-        facing = _adjacent_enemy_sp(state, graph, side, space) > 0
+        targets = [n for n, _e in graph.structural_neighbors(space, mode='land', turn=state.turn)
+                   if n in state.spaces and _sp(state, enemy, n)]
+        old_pairs = {}
         for new in _regulars(state, side, space):
             if new == old:
                 continue
             g_old, g_new = state.generals[old], state.generals[new]
-            bypassed = [g for g in _regulars(state, side, space) if g not in {old, new}
-                        and (state.generals[g]['political'] or 0) > (g_new['political'] or 0)]
-            cost = (g_old['political'] or 0) + 2 * len(bypassed)
+            if any(g not in {old, new} and (state.generals[g]['political'] or 0) > (g_new['political'] or 0)
+                   for g in _regulars(state, side, space)):
+                continue
+            cost = g_old['political'] or 0
             if state.sw[side]['value'] - cost <= 5:
                 continue
-            # A named gain. Either no held card can activate the Army under its
-            # present commander while another held card can under the new one,
-            # or the Army faces the enemy and the new commander attacks better.
             whole = max(CARDS[c]['ops'] for c in hand)
-            cards = []
-            for pay in hand:
-                best = max((CARDS[c]['ops'] for c in hand if c != pay), default=0)
-                if best < g_new['strategy']:
-                    continue
-                if whole < g_old['strategy'] or (facing and (g_new['offense'] or 0) > (g_old['offense'] or 0)):
-                    cards.append(pay)
-            if not cards:
+            command_gain = whole < g_old['strategy']
+            battle_gain = False
+            if not command_gain and (g_new['offense'] or 0) > (g_old['offense'] or 0):
+                for target in targets:
+                    if target not in old_pairs:
+                        old_pairs[target] = _army_attack_pairs(services, state, side, army, old, target)
+                    before = old_pairs[target]
+                    if before is None or before >= gate:
+                        continue
+                    after = _army_attack_pairs(services, state, side, army, new, target)
+                    if after is not None and after >= gate:
+                        battle_gain = True
+                        break
+            if not (command_gain or battle_gain):
                 continue
-            specs.append({'kind': 'relief', 'use': 'OC', 'cards': cards, 'purpose': 'COMMAND',
-                          'target': space,
-                          'payload': {'army': army, 'commander': new, 'disposition': 'demote'}})
+            cards = [pay for pay in hand
+                     if max((CARDS[c]['ops'] for c in hand if c != pay), default=0) >= g_new['strategy']]
+            if cards:
+                specs.append({'kind': 'relief', 'use': 'OC', 'cards': cards, 'purpose': 'COMMAND',
+                              'target': space,
+                              'payload': {'army': army, 'commander': new, 'disposition': 'demote'}})
     return specs
 
 

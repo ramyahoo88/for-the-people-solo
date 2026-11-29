@@ -47,7 +47,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.2.1'
+AUTOPLAY_VERSION = '0.2.2'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -98,7 +98,7 @@ class AutoServices(RulesServices):
         if self.__dict__.get('skip_functions'):
             return []
         from .autoplay_functions import naval_specs, relief_specs, reorganization_specs
-        return naval_specs(self, view) + relief_specs(self, view) + reorganization_specs(self, view)
+        return naval_specs(self, view) + relief_specs(self, view, dispatch) + reorganization_specs(self, view)
 
     # --------------------------------------------------------------- supply
     _GLOBAL_LOC_QUESTIONS = ('Source graph has missing node records', 'Unreviewed source node',
@@ -1492,6 +1492,29 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
                        details={'side': side, 'turn': state.turn})
 
 
+def _step(state, driver, graph, mode, deviations, plays, snapshot_dir, scenario, seed):
+    """Advance one deal, initiative, normal round or phase."""
+    if state.phase == 'deal':
+        TurnDriver(state).deal()
+    elif state.phase == 'initiative':
+        _choose_initiative(state, deviations, graph, mode)
+    elif state.phase == 'strategy':
+        if snapshot_dir is not None and not state.deck.resolving:
+            path = os.path.join(snapshot_dir, f'{scenario}_seed_{seed}_t{state.turn:02d}_'
+                                f'r{state.strategy_round:02d}_{state.current_side}.json')
+            if not os.path.exists(path):
+                with open(path, 'w') as fh:
+                    json.dump(state.to_dict(), fh)
+        if state.deck.resolving:
+            raise RulesBlocked('A normal round left an unresolved card', subsystem='autoplay_loop')
+        plays.append(play_normal_round(state, graph, mode=mode, deviations=deviations))
+    else:
+        services = AutoServices(state, graph, mode=mode, deviations=deviations)
+        phase_driver = TurnDriver(state)
+        _register_phases(services, phase_driver, deviations)
+        phase_driver.advance_phase()
+
+
 def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps=2000, snapshot_dir=None,
              start_state=None):
     """Play one complete unattended bot-versus-bot game, or halt with a reason."""
@@ -1511,29 +1534,19 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
     driver = TurnDriver(state)
     approximations = _Approximations(deviations, mode == 'approximate')
     approximations.__enter__()
+    sw_steps = []
     try:
         for _ in range(max_steps):
             if state.game_over:
                 break
-            if state.phase == 'deal':
-                driver.deal()
-            elif state.phase == 'initiative':
-                _choose_initiative(state, deviations, graph, mode)
-            elif state.phase == 'strategy':
-                if snapshot_dir is not None and not state.deck.resolving:
-                    path = os.path.join(snapshot_dir, f'{scenario}_seed_{seed}_t{state.turn:02d}_'
-                                        f'r{state.strategy_round:02d}_{state.current_side}.json')
-                    if not os.path.exists(path):
-                        with open(path, 'w') as fh:
-                            json.dump(state.to_dict(), fh)
-                if state.deck.resolving:
-                    raise RulesBlocked('A normal round left an unresolved card', subsystem='autoplay_loop')
-                plays.append(play_normal_round(state, graph, mode=mode, deviations=deviations))
-            else:
-                services = AutoServices(state, graph, mode=mode, deviations=deviations)
-                driver = TurnDriver(state)
-                _register_phases(services, driver, deviations)
-                driver.advance_phase()
+            before = (state.turn, state.phase, state.sw['USA']['value'], state.sw['CSA']['value'], len(plays))
+            _step(state, driver, graph, mode, deviations, plays, snapshot_dir, scenario, seed)
+            after = (state.sw['USA']['value'], state.sw['CSA']['value'])
+            if after != before[2:4]:
+                step = before[1] if len(plays) == before[4] else \
+                    f"{plays[-1]['side']}:{plays[-1]['kind']}:{plays[-1]['purpose']}"
+                sw_steps.append({'turn': before[0], 'step': step, 'USA': after[0] - before[2],
+                                 'CSA': after[1] - before[3]})
         else:
             classification, halt = 'truncated', {'message': 'step budget exhausted'}
     except RulesBlocked as exc:
@@ -1559,7 +1572,7 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
         'final': {'sw': {s: state.sw[s]['value'] for s in ('USA', 'CSA')},
                   'state_control': deepcopy(state.state_control),
                   'infantry': {s: state.total_infantry(s) for s in ('USA', 'CSA')}},
-        'plays': plays, 'seconds': round(time.time() - started, 2),
+        'plays': plays, 'sw_steps': sw_steps, 'seconds': round(time.time() - started, 2),
         'final_state_hash': state.canonical_hash(),
         'source_hashes': input_hashes(),
     }

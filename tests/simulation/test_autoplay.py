@@ -205,9 +205,9 @@ class FunctionSelectorTests(unittest.TestCase):
         self.state.spaces[space].generals.append(other)
         self.state.generals[other]['space'] = space
         self.state.generals[other]['strategy'] = 1
-        self.assertEqual(relief_specs(self.services, policy_view(self.state, 'USA')), [])
+        self.assertEqual(relief_specs(self.services, policy_view(self.state, 'USA'), self.dispatch), [])
         self.state.generals[commander]['strategy'] = 4      # no held card can activate the Army now
-        specs = relief_specs(self.services, policy_view(self.state, 'USA'))
+        specs = relief_specs(self.services, policy_view(self.state, 'USA'), self.dispatch)
         self.assertEqual([(s['payload']['army'], s['payload']['commander']) for s in specs], [(army, other)])
 
     def test_reorganization_leads_a_large_leaderless_stack(self):
