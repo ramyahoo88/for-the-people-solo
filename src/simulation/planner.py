@@ -122,9 +122,51 @@ def union_state_pressure(view,state_name):
     return sum(1 for x in view['spaces'].values() if x['state']==state_name and _control(x)=='CSA')
 
 
+_FOCUS_CACHE={}
+
+
+def conversion_focus(view,graph):
+    """The Confederate state the Union bot works to convert (Design Specification 4, tier 3).
+
+    12.1.1 needs the threshold of Union-controlled spaces, no undestroyed
+    resource space and no open blockade-runner port. The focus is the
+    Confederate state with the fewest outstanding requirements (spaces short
+    of the threshold, plus undestroyed resources, plus Confederate-held
+    blockade-runner ports or guarding forts), then the higher SW value, then
+    name. Returns {'state', 'guards'} or None.
+    """
+    spaces=view['spaces']
+    cached=_FOCUS_CACHE.get('key')
+    if cached is not None and cached[0] is spaces:
+        return cached[1]
+    from .state_control import STATE_PARAMETERS,VALLEY
+    from .supply import COASTAL_GUARDS
+    best=None
+    for state,p in sorted(STATE_PARAMETERS.items()):
+        if state in BORDERS or view['state_control'].get(state)=='USA':continue
+        names=[n for n,x in spaces.items() if x['state']==state]
+        union=sum((2 if state=='Virginia' and n in VALLEY else 1) for n in names if _control(spaces[n])=='USA')
+        short=max(0,p['threshold']-union)
+        resources=sum(1 for n in names if (_props(graph,n).get('resource_value') or 0)>0 and not spaces[n]['resource_destroyed'])
+        ports=sum(1 for n in names if n in BR_PORTS and (_control(spaces[n])=='CSA' or
+                  (COASTAL_GUARDS.get(n) in spaces and _control(spaces[COASTAL_GUARDS[n]])=='CSA')))
+        key=(short+resources+ports,-p['sw'],state)
+        if best is None or key<best[0]:
+            guards=tuple(COASTAL_GUARDS[n] for n in names if n in BR_PORTS and n in COASTAL_GUARDS)
+            best=(key,{'state':state,'guards':guards})
+    focus=best[1] if best else None
+    _FOCUS_CACHE['key']=(spaces,focus)
+    return focus
+
+
 def _tier(view,graph,side,name,*,political=False):
     s=view['spaces'][name];enemy=_enemy(side);control=_control(s)
     if name==_objective(view,side):return 3
+    # Union conversion focus (Design Specification 4, tier 3): the Confederate
+    # state closest to meeting all three 12.1.1 conditions.
+    if side=='USA' and view.get('scenario')=='campaign' and control!='USA':
+        focus=conversion_focus(view,graph)
+        if focus and (s['state']==focus['state'] or name in focus['guards']):return 3
     # Union Border State race (Design Specification 4, tier 3): until a Border State
     # has its first controller (12.1.3), its spaces are a known SW effect.
     if side=='USA' and s['state'] in BORDERS and control!=side and \

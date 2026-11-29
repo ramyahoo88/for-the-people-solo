@@ -350,5 +350,16 @@ class UnionPriorityTests(unittest.TestCase):
         self.assertEqual(_tier(view, GRAPH, 'USA', kentucky[0]), 3)
 
 
+    def test_conversion_focus_is_the_state_with_fewest_outstanding_conditions(self):
+        from src.simulation.planner import conversion_focus, _tier
+        state = opening(scenario='campaign')
+        view = policy_view(state, 'USA')
+        focus = conversion_focus(view, GRAPH)
+        self.assertEqual(focus['state'], 'Texas')       # 3 spaces + Marshall + Sabine City
+        self.assertEqual(_tier(view, GRAPH, 'USA', 'Nacodoches'), 3)
+        state.state_control['Texas'] = 'USA'
+        self.assertNotEqual(conversion_focus(policy_view(state, 'USA'), GRAPH)['state'], 'Texas')
+
+
 if __name__ == '__main__':
     unittest.main()
