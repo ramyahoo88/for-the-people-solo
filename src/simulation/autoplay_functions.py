@@ -118,11 +118,32 @@ def _floor_ok(state, side, name, sp_leaving, generals_leaving, *, guard=0):
     return len(stay) <= remaining + 1
 
 
+UNION_STATES = ('Illinois', 'Indiana', 'Ohio', 'Maryland', 'Pennsylvania', 'New Jersey', 'Delaware')
+
+
+def _union_state_exposed(state, graph, name):
+    """An original Union state space with an enemy force within two spaces, or in a state
+    that already holds a Confederate PC (12.1.2 counts them)."""
+    s = state.spaces[name]
+    if s.state not in UNION_STATES:
+        return False
+    if any(x.state == s.state and x.control == 'CSA' for x in state.spaces.values()):
+        return True
+    return _enemy_within(state, graph, 'USA', name, 2)
+
+
 def soft_guard(state, graph, side, name):
-    """Force Procedure B: capital keeps 1 infantry, 2 if an enemy land force is adjacent."""
-    if state.capitals.get(side) != name:
-        return 0
-    return 2 if _adjacent_enemy_sp(state, graph, side, name) else 1
+    """Force Procedure B soft guards for the moves autoplay builds itself.
+
+    The capital keeps 1 infantry, 2 if an enemy land force is adjacent. A
+    Union garrison in an exposed original Union state keeps its last infantry.
+    """
+    guard = 0
+    if state.capitals.get(side) == name:
+        guard = 2 if _adjacent_enemy_sp(state, graph, side, name) else 1
+    if side == 'USA' and state.spaces[name].infantry['USA'] and _union_state_exposed(state, graph, name):
+        guard = max(guard, 1)
+    return guard
 
 
 # ---------------------------------------------------------------- naval ----

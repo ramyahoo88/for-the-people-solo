@@ -277,5 +277,57 @@ class FunctionSelectorTests(unittest.TestCase):
         self.assertEqual(state.state_control['Florida'], 'USA')
 
 
+class UnionPriorityTests(unittest.TestCase):
+    """Autoplay 0.3: the Union Border State race and Union-state pressure."""
+
+    def setUp(self):
+        self.state = opening()
+        prepare_normal_dispatch(self.state)
+        self.dispatch = DISPATCHES[self.state.dispatch_state['USA']['deck']['current']]
+        self.services = ap.AutoServices(self.state, GRAPH)
+
+    def test_border_state_spaces_are_tier_3_until_first_control(self):
+        from src.simulation.planner import _tier
+        view = policy_view(self.state, 'USA')
+        neutral = next(n for n, s in view['spaces'].items() if s['state'] == 'Kentucky' and s['pc'] is None
+                       and s['home_side'] is None)
+        self.assertEqual(_tier(view, GRAPH, 'USA', neutral), 3)
+        self.state.border_first_control['Kentucky'] = 'CSA'
+        self.state.state_control['Kentucky'] = 'CSA'
+        self.assertNotEqual(_tier(policy_view(self.state, 'USA'), GRAPH, 'USA', neutral), 3)
+
+    def test_reachable_border_politics_is_urgent(self):
+        view = policy_view(self.state, 'USA')
+        politics = [p for p in generate_proposals(view, GRAPH, self.dispatch, self.services)
+                    if p.kind == 'politics' and view['spaces'][p.target]['state'] in {'Kentucky', 'Missouri', 'West Virginia'}]
+        self.assertTrue(politics)
+        verdicts = [self.services.assess(view, self.dispatch, p) for p in politics]
+        urgent = [v for v in verdicts if v.legal and v.candidate_fields.get('urgency') == 3]
+        self.assertTrue(urgent)
+        self.assertTrue(all(v.candidate_fields.get('known_sw_benefit') in {5, 10} for v in urgent))
+
+    def test_two_confederate_pcs_in_ohio_make_an_entry_urgent(self):
+        ohio = sorted(n for n, s in self.state.spaces.items() if s.state == 'Ohio' and not s.infantry['USA']
+                      and not s.generals and not s.fort)
+        for name in ohio[:2]:
+            self.state.spaces[name].pc = 'CSA'
+        view = policy_view(self.state, 'USA')
+        services = ap.AutoServices(self.state, GRAPH)
+        entries = [p for p in generate_proposals(view, GRAPH, self.dispatch, services)
+                   if p.kind == 'move' and p.target in ohio[:2] and p.payload.get('infantry', 0) > 0]
+        self.assertTrue(entries)
+        verdicts = [services.assess(view, self.dispatch, p) for p in entries]
+        self.assertTrue(any(v.legal and v.candidate_fields.get('urgency') == 3 for v in verdicts),
+                        {v.reason for v in verdicts})
+
+    def test_exposed_union_garrison_keeps_its_last_infantry(self):
+        from src.simulation.autoplay_functions import soft_guard
+        name = next(n for n, s in self.state.spaces.items() if s.state == 'Ohio' and s.infantry['USA'] > 0)
+        other = next(n for n, s in self.state.spaces.items() if s.state == 'Ohio' and n != name
+                     and not s.infantry['USA'] and not s.fort)
+        self.state.spaces[other].pc = 'CSA'
+        self.assertEqual(soft_guard(self.state, GRAPH, 'USA', name), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

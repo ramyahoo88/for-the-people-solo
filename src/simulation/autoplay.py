@@ -40,14 +40,15 @@ import time
 
 from .controller import DISPATCHES, initialize_dispatches, policy_view, prepare_normal_dispatch
 from .graph import MapGraph
-from .planner import Assessment, plan_normal, _tier, _sp as view_sp, _control as view_control
+from .planner import Assessment, plan_normal, _tier, _sp as view_sp, _control as view_control, \
+    union_state_pressure, ORIGINAL_UNION as UNION_STATES
 from .autoplay_functions import NAVAL_EC_CARDS
 from .services import RulesServices
 from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.2.2'
+AUTOPLAY_VERSION = '0.3.0'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -310,10 +311,28 @@ class AutoServices(RulesServices):
                 and view_sp(view, _enemy(side), target) == 0:
             fields['urgency'] = 2 if threats[target] == 'capital' else 3
             fields['meaningful'] = True
+        elif side == 'USA' and proposal.kind in {'move', 'naval'} and proposal.payload.get('infantry', 0) > 0 \
+                and target in view['spaces'] and view['spaces'][target]['state'] in UNION_STATES \
+                and view_control(view['spaces'][target]) == 'CSA' \
+                and union_state_pressure(view, view['spaces'][target]['state']) >= 2:
+            # Design Specification 3, item 4: supplied Union infantry in the space
+            # removes the Confederate PC at Step 1, before 12.1.2 counts them.
+            fields['urgency'] = 3
+            fields['meaningful'] = True
         if proposal.kind == 'politics':
             hand = len(view['own_hand'])
             if hand <= 2 and view['opponent_card_count'] <= 1 and proposal.target_tier <= 3:
                 fields['urgency'] = 4
+        race = _border_race_state(view, side, proposal)
+        if race is not None and fields.get('urgency', 5) > 3:
+            # Design Specification 3, item 5: the Union can still reach this Border
+            # State's threshold before the coming Political Phase. Work on the
+            # state closest to its threshold first, then the larger SW value.
+            from .planner import BORDERS
+            own = sum(1 for x in view['spaces'].values() if x['state'] == race and view_control(x) == side)
+            fields.update(urgency=3, meaningful=True,
+                          plays_to_benefit=max(1, -(-(BORDERS[race] - own) // 3)),
+                          known_sw_benefit=5 if race == 'West Virginia' else 10)
         if fields != result.candidate_fields:
             result = Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
         return result
@@ -682,6 +701,34 @@ class AutoServices(RulesServices):
                            'campaign_moves': moves, 'naval_activations': naval}, True,
                           {'planned': [p for p, _ in planned]})
 
+
+
+def _border_race_state(view, side, proposal):
+    """The Border State a Union play races for, if it can still be first controlled this turn.
+
+    12.1.3 awards the first controller of Missouri or Kentucky 10 SW (West
+    Virginia 5). A play counts when it adds Union control there: a political
+    placement, or infantry entering a space the Union does not control. The
+    race is live while the state has no first controller and the Union's
+    controlled spaces plus the OPS of every held card reach the threshold.
+    """
+    from .planner import BORDERS
+    if side != 'USA' or proposal.kind not in {'politics', 'move', 'naval'}:
+        return None
+    target = proposal.target
+    if target not in view['spaces']:
+        return None
+    space = view['spaces'][target]
+    state = space['state']
+    if state not in BORDERS or view.get('border_first_control', {}).get(state) is not None:
+        return None
+    if view_control(space) == side:
+        return None
+    if proposal.kind != 'politics' and (proposal.payload.get('infantry', 0) <= 0 or view_sp(view, 'CSA', target)):
+        return None
+    own = sum(1 for x in view['spaces'].values() if x['state'] == state and view_control(x) == side)
+    reach = own + sum(CARDS[c]['ops'] for c in view['own_hand'])
+    return state if reach >= BORDERS[state] else None
 
 
 def _floor_violation(view, side, formation, origin, target):

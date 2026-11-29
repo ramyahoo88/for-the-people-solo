@@ -108,9 +108,25 @@ def _objective(view,side):
     return value.get('target') if value.get('plays_remaining',0)>0 else None
 
 
+ORIGINAL_UNION=('Illinois','Indiana','Ohio','Maryland','Pennsylvania','New Jersey','Delaware')
+
+
+def union_state_pressure(view,state_name):
+    """Confederate-controlled spaces in an original Union state (12.1.2 charges 5 SW at three)."""
+    return sum(1 for x in view['spaces'].values() if x['state']==state_name and _control(x)=='CSA')
+
+
 def _tier(view,graph,side,name,*,political=False):
     s=view['spaces'][name];enemy=_enemy(side);control=_control(s)
     if name==_objective(view,side):return 3
+    # Union Border State race (Design Specification 4, tier 3): until a Border State
+    # has its first controller (12.1.3), its spaces are a known SW effect.
+    if side=='USA' and s['state'] in BORDERS and control!=side and \
+            view.get('border_first_control',{}).get(s['state']) is None:return 3
+    # Union-state pressure: two Confederate PCs in an original Union state are
+    # one short of the 12.1.2 penalty of 5 SW every Political Phase.
+    if side=='USA' and s['state'] in ORIGINAL_UNION and control=='CSA' and \
+            union_state_pressure(view,s['state'])>=2:return 3
     if political and s['state'] in BORDERS:
         own=sum(_control(x)==side for x in view['spaces'].values() if x['state']==s['state'])
         if own+max((CARDS[n]['ops'] for n in view['own_hand']),default=0)>=BORDERS[s['state']]:return 3
