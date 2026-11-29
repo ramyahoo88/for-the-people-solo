@@ -45,7 +45,7 @@ from .state import RulesBlocked, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.1.0'
+AUTOPLAY_VERSION = '0.1.1'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -403,6 +403,22 @@ class AutoServices(RulesServices):
         enemy_fort = ts['fort'] == enemy or (ts['coastal_fort'] and view_control(ts) == enemy)
         formation = plan.formation()
         moving_sp = formation['infantry'] + len(formation['cavalry'])
+        # 5.29/5.34 at departure: never strand generals without SP (unless a
+        # friendly fort holds them) and never leave an Army marker with no SP.
+        origin_view = view['spaces'][route[0]]
+        stay_inf = origin_view['infantry'][side] - formation['infantry']
+        stay_cav = [c for c in origin_view['cavalry'] if view['cavalry'][c]['side'] == side
+                    and c not in formation['cavalry']]
+        stay_gen = [g for g in origin_view['generals'] if view['generals'][g]['side'] == side
+                    and g not in formation['generals']]
+        stay_sp = stay_inf + len(stay_cav)
+        origin_army = origin_view['army'] if origin_view['army'] and \
+            view['armies'][origin_view['army']]['side'] == side and formation.get('army') is None else None
+        own_fort_origin = origin_view['fort'] == side or (origin_view['coastal_fort'] and view_control(origin_view) == side)
+        if origin_army and (stay_sp == 0 or len(stay_gen) > stay_sp + 3):
+            return Assessment(False, 'Departure would break the remaining Army (5.29)')
+        if not origin_army and stay_gen and stay_sp == 0 and not own_fort_origin:
+            return Assessment(False, 'Departure strands generals (5.34)')
         # Force Procedure F.4: an infantry force normally ends with an actual LOC;
         # a cavalry raid may end out of supply only when it removes a PC.
         raid = p['kind'] == 'CAVALRY' and any(x.action == 'remove_pc' for x in steps)
@@ -915,6 +931,11 @@ def _objective_after(state, side):
 GRAND_ECORE = 'Grand Ecore'
 
 
+def _action_key(proposal):
+    """The same action paid by a different card (excluded together after a rejection)."""
+    return 'action:' + _hash({'kind': proposal.kind, 'use': proposal.use, 'payload': proposal.payload})
+
+
 def play_red_river_oc(state, graph, deviations):
     """Union #14 as its required OC when no executable OC plan exists.
 
@@ -958,7 +979,7 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
         committed = state.initiative_campaign if side == 'CSA' else None
 
         def assess(v, d, p, _orig=original_assess):
-            if p.id in excluded:
+            if p.id in excluded or _action_key(p) in excluded:
                 return Assessment(False, 'execution rejected earlier this round')
             if committed is not None and not (p.card_number == committed and p.use == 'EC'):
                 return Assessment(False, '3.31: the committed Campaign must be played first')
@@ -993,6 +1014,7 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
             if mode == 'strict':
                 raise
             excluded.add(proposal.id)
+            excluded.add(_action_key(proposal))
             deviations.add('execution_rejected', turn=state.turn, side=side, action=proposal.kind,
                            card=proposal.card_number, reason=str(exc)[:200])
             continue

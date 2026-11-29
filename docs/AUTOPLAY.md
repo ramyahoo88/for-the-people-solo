@@ -1,0 +1,64 @@
+# Unattended bot-versus-bot autoplay
+
+`src/simulation/autoplay.py` plays complete games with both A House Divided bots and no operator. It joins pieces that already existed: the proposal constructor (`planner.py`), the live rules services, the phase handlers and the response policy. On top of them it adds the assessments, choices and conventions the paper procedure leaves to an operator.
+
+```
+python3 scripts/autoplay.py --scenario 1861 --start 1 --count 20 --workers 2
+python3 scripts/autoplay.py --scenario campaign --seeds 7 8
+```
+
+Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal play, final Strategic Will, state control and infantry, a deviation log and source hashes. The runner also writes one summary per scenario and mode.
+
+## Modes
+
+- **strict** keeps the project's fail-closed contract. A normal round halts when an option the engine cannot assess could outrank the chosen play. Any execution failure also halts the game.
+- **approximate** (the default) treats every option the engine cannot assess or execute as unavailable and plays the best remaining legal choice. It logs a deviation whenever an excluded option could have outranked the chosen play. These games are labelled approximate and are never pooled with strict results.
+
+## What is automated, and how
+
+| Decision | Method |
+| --- | --- |
+| Normal round | `plan_normal` with the face-up Dispatch. Purpose order, target tiers, ties and the payment ladder all come from `src/policy.py`. |
+| Movement legality | The real `prepare_military_move` / `prepare_division_move` (source pieces, payment, edges, allowance) and the 6.24–6.26 river-crossing rules. Movement may not pass through an enemy force or fort before its target. |
+| Battle prospect | The real `prepare_land_battle` inputs and a 36-pair forecast before any die exists. ATTACK uses the Dispatch gate on capture-and-survive. A 10:1 entry is a 5.72 overrun, with no CRT battle. |
+| Usefulness of a move | Enters enemy-controlled ground; or supports an Army or the objective; or reaches a tier ≤ 4 target; or reinforces a threatened space. |
+| Safety screen | Force Procedure F.4: the endpoint must have a real LOC; a cavalry raid that removes a PC is exempt. F.5: no endpoint next to an enemy stack ten times the mover. |
+| Politics | The real `prepare_political_oc` on the constructor's supplied/Border State targets, at the full OPS value. |
+| Fort, Army creation | Executed on a private clone (deterministic, no dice). A fort counts as useful only at a threatened space, the capital or a tier ≤ 5 target. |
+| Campaign cards | Greedy activations from the live position after each one: Dispatch purpose order, ATTACK only at its gate, then tier, theatre and name. Components are never reused. Any general may activate. Planned activations feed the ranking as `campaign_moves`. |
+| Priority scan | Heuristic, public only. A capital is threatened when the adjacent enemy SP is at least its own SP (+2 for a fort). An Army is threatened when the adjacent enemy SP is at least 1.5× its own. Moves that add infantry there get urgency 2 (capital) or 3 (Army). A political play at ≤ 2 bot cards and ≤ 1 opponent card gets urgency 4. There is no certified immediate-win scan (urgency 1). |
+| Objective clock | Starts with a chosen play whose target is tier ≤ 5 when no objective is live. Cleared once the target is friendly and free of enemy infantry. The engine counts the two plays. |
+| 3.31 initiative | A Confederate bot goes first only when a planned Campaign activation answers a public capital or Army threat. The win and expiring-objective branches are not evaluated (logged). |
+| Responses | The existing `ResponsePolicy`: interception, retreat before battle and interrupt decisions use the printed defense limit. |
+| Phases | Engine defaults for arrivals, general placement and attrition. No discretionary strategic movement. Capital replacement takes the first legal site: the Union in the printed 11.23 order, the Confederacy by highest resource then name. |
+| Execution fallback | If the engine rejects the chosen play, the state is restored and the next-ranked play is chosen (logged). |
+
+## Approximate-mode conventions (each one is logged or documented)
+
+1. **No adapter, no option.** These options are excluded:
+   - the 38 events with no effect adapter;
+   - relief and reorganization selectors;
+   - ordinary naval OC selectors, and naval or special-Army naval Campaign activations;
+   - battles whose prospect the engine cannot compute.
+
+   Deviation `unsupported_option_could_outrank` records when one of them could have outranked the chosen play. The deviation rows list the option kinds.
+2. **LOC.** No positive LOC through the transcribed map counts as out of supply; the engine itself answers "unknown" until the map is certified complete. Deviation `loc_uncertain_link_assumed_blocked` records cases where a specific link was uncertain, not just the global map certificate.
+3. **Washington's northern rail (10.31).** An unproved connection counts as blocked: East gets 4 arrivals, not 8. Logged as `north_edge_unproved_assumed_blocked`.
+4. **Confederate coastal-fort recapture.** The fort changes sides with no SW change, because 12.11 states SW effects only for removal of a Confederate fort and capture of a coastal fort. Logged as `coastal_recapture_without_sw`.
+5. **Union Red River (#14).** When no executable OC plan exists, the card's OC is spent without an operation. Its printed test then applies: −5 Union SW unless a Union SP is on or adjacent to Grand Ecore. The optional PC conversion is not taken. Logged as `red_river_oc_without_operation`.
+6. **Owner choices the engine leaves open.**
+   - A tied defending-Corps commander: highest political rating, then the owner's Dispatch name order.
+   - A loss larger than the stack's infantry: surviving cavalry are lost only after all infantry, the engine's own default.
+7. **Interceptions at 10:1** are not attempted. 5.72 describes a moving force only, and the engine has no CRT battle for that ratio.
+
+## Engine changes made for autoplay
+
+- `planner.plan_normal(..., approximate=True)` ranks the known plays while still reporting unresolved options that could precede them. Strict behaviour is unchanged.
+- Emancipation (#81) proposals carry no selector, as its effect needs none.
+- Cavalry generals without a political rating no longer crash the formation constructor.
+- `response_policy`: 10:1 interception forecasts return the 5.72 outcome instead of raising.
+- 17.3 Campaign final adjudication at the end of Spring 1865 (`administration.campaign_final_counts`, `WorldState.validate_terminal`).
+
+## Reading the results
+
+These are bot-versus-bot games under the conventions above. They show how the two bots fare against each other and where the engine still lacks rules. They do not measure difficulty against a human, and they are not paper-procedure parity. Compare games only within the same autoplay version, scenario and mode.
