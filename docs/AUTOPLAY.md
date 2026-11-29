@@ -65,3 +65,40 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 ## Reading the results
 
 These are bot-versus-bot games under the conventions above. They show how the two bots fare against each other and where the engine still lacks rules. They do not measure difficulty against a human, and they are not paper-procedure parity. Compare games only within the same autoplay version, scenario and mode.
+
+## Results (approximate mode, November 2026)
+
+### 1861 scenario: seeds 101–140
+
+40 of 40 games completed: **39 draws and 1 Confederate win** (seed 109, Border State or Union SW condition). The batch ran on autoplay 0.1.0. Seeds 101–116 were replayed on 0.1.3 and reached the same final state hash in all 16 games, so these figures stand for the current build.
+
+| Measure | Union | Confederacy |
+| --- | --- | --- |
+| Final SW, mean (range) | 94.8 (73–104) | 104.0 (85–120) |
+| Final infantry, mean | 24.2 | 21.4 |
+| Attacks per game | 1.2 | 1.9 |
+| Leading purposes | Maneuver 26%, Support 25%, Politics 22% | Maneuver 36%, Politics 33%, Attack 13% |
+
+Final Border State control: Missouri uncontrolled 28, CSA 9, USA 3; Kentucky uncontrolled 32, CSA 8; West Virginia CSA 20, USA 9, uncontrolled 11. A game takes about 2.4 minutes.
+
+### Campaign: seeds 201–205
+
+All five games completed, and **the Confederacy won all five**.
+
+| Seed | Build | Result | Final SW (USA–CSA) | Union states at 17.3 |
+| --- | --- | --- | --- | --- |
+| 201 | 0.1.0 | CSA, 17.3 final count | 71–90 | 0 of 10 |
+| 202 | 0.1.1 | CSA, 17.3 final count | 72–95 | 1 (2 controlled, 1 cancelled) |
+| 203 | 0.1.3 | CSA, 17.3 final count | 77–91 | 0 |
+| 204 | 0.1.1 | CSA, 17.21 at the end of Turn 12 | 57–126 | — |
+| 205 | 0.1.1 | CSA, 17.21 at the end of Turn 12 | 50–120 | — |
+
+The Union finished every game with more infantry (mean 86 vs 50) but made only 9–11 attacks per game and never came near the ten states 17.3 requires. A Campaign game takes 36–47 minutes. On 0.1.1, seed 203 stopped at Turn 11 on a returned cavalry SP (convention 8); the table shows its 0.1.3 rerun.
+
+### How far to trust these numbers
+
+- An excluded option could have outranked the chosen play in 37% of 1861 plays and 43–54% of Campaign plays. Most were relief and reorganization, followed by unassessed attacks, missing event adapters and naval operations.
+- The missing pieces fall hardest on the Union: no naval OC or naval Campaign activations, no discretionary strategic movement, and the F.4 endpoint-LOC screen against deep moves. The Campaign result therefore says more about what the engine cannot yet do for the Union than about the printed Union bot.
+- Execution rejections still occur (0.2 per 1861 game; 4–31 per Campaign game before 0.1.3, 5 on 0.1.3). Each one is retried with the next-ranked play and logged.
+- These are bot-versus-bot games. They do not measure difficulty against a human player.
+
