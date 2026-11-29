@@ -176,8 +176,8 @@ def _floor(view,graph,side,name,leaving):
 def _second(view,dispatch,army):
     s=view['spaces'][army['space']];names=[g for g in s['generals'] if g!=army['commander']]
     if not names:return None
-    highest=max(view['generals'][g]['political'] for g in names)
-    return sorted((g for g in names if view['generals'][g]['political']==highest),key=lambda n:_name(n,dispatch['tie_direction']=='descending'))[0]
+    highest=max((view['generals'][g]['political'] or 0) for g in names)
+    return sorted((g for g in names if (view['generals'][g]['political'] or 0)==highest),key=lambda n:_name(n,dispatch['tie_direction']=='descending'))[0]
 
 
 def _formations(view,graph,dispatch,card):
@@ -201,7 +201,7 @@ def _formations(view,graph,dispatch,card):
                     if full>1:forms.append({**forms[-1],'infantry':1,'package':'light'})
             elif g not in protected:
                 others=[n for n in own_regular if n!=g and n not in protected and view['generals'][n]['political']<=general['political']]
-                optional_cav=[c for c in own_cav if view['cavalry'][c]['general'] not in protected and view['generals'][view['cavalry'][c]['general']]['political']<=general['political']]
+                optional_cav=[c for c in own_cav if view['cavalry'][c]['general'] not in protected and (view['generals'][view['cavalry'][c]['general']]['political'] or 0)<=(general['political'] or 0)]
                 cavalry=tuple(optional_cav[:1]);companions=()
                 if not cavalry and others:
                     companions=(sorted(others,key=lambda n:(-view['generals'][n]['offense'],-view['generals'][n]['defense'],-view['generals'][n]['political'],_name(n,dispatch['tie_direction']=='descending')))[0],)
@@ -251,7 +251,7 @@ def _event_choices(view,graph,dispatch,services,number):
     Remaining selectors yield a proposal marked selector_unresolved.
     """
     side=_side(view);enemy=_enemy(side);event=EVENTS[number];family=event['event_family'];spaces=view['spaces']
-    if family in {'own_sw','enemy_sw','enemy_sw_blockade_scaled','sw_side_dependent','blockade','blockade_reduction','amphibious','amphibious_reduction','random_amphibious_reduction','blockade_and_optional_pc','permanent_supply_denial','random_hand_loss','special_foreign_intervention'}:
+    if family in {'own_sw','enemy_sw','enemy_sw_blockade_scaled','sw_side_dependent','blockade','blockade_reduction','amphibious','amphibious_reduction','random_amphibious_reduction','blockade_and_optional_pc','permanent_supply_denial','random_hand_loss','special_foreign_intervention','special_emancipation'}:
         return [('',{})]
     if number in {69,71}:return [('',{'branch':'blockade'}),('',{'branch':'amphibious'})]
     if number==2:
@@ -534,7 +534,7 @@ def _bounded_known_candidates(view,dispatch,context,candidates,by_id,assessments
     return chosen,report
 
 
-def plan_normal(view:Mapping,graph:MapGraph,services,dispatch=None)->ActionDecision:
+def plan_normal(view:Mapping,graph:MapGraph,services,dispatch=None,*,approximate=False)->ActionDecision:
     """Return a real public-information proposal or the first unresolved frontier.
 
     ``dispatch`` may be explicit or services.dispatch. All actual execution
@@ -585,9 +585,9 @@ def plan_normal(view:Mapping,graph:MapGraph,services,dispatch=None)->ActionDecis
             'Current construction is not yet accepted as complete paper-policy parity'])
     if not scan:
         return ActionDecision(None,None,diagnostics,True,'Complete public immediate-win/defeat/Army priority scan is not certified')
-    if any(v.get('rescue_unresolved') for v in bounds.values()):
+    if any(v.get('rescue_unresolved') for v in bounds.values()) and not approximate:
         return ActionDecision(None,None,diagnostics,True,'Failure-only third-formation offensive comparison remains unresolved')
-    if threatening:
+    if threatening and not approximate:
         return ActionDecision(None,None,diagnostics,True,'Unresolved legal/policy candidates could precede the selected action')
     if selected is None:return ActionDecision(None,None,diagnostics,True,'No certified legal action and no legal discard')
     p=by_id[selected.id]

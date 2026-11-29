@@ -1,0 +1,946 @@
+"""Autonomous bot-versus-bot games for A House Divided.
+
+This module turns the existing proposal constructor (planner.py), the live
+rules services and the phase handlers into a complete unattended game loop.
+
+Two modes:
+
+* ``strict`` keeps the project's fail-closed contract. A normal round halts
+  whenever an option the engine cannot assess could outrank the chosen play.
+* ``approximate`` treats every option the engine cannot assess or execute as
+  unavailable, chooses the best remaining legal play by the same Dispatch
+  ranking, and records a deviation whenever an excluded option could have
+  outranked the chosen play. Approximate games are labelled as such and are
+  never mixed into strict results.
+
+What this module adds (see docs/AUTOPLAY.md):
+
+* movement assessment: route/source legality by the real prepare_* functions,
+  intermediate-stop rules, battle prospects from the real prepare_land_battle
+  forecast (no future dice), and a usefulness test;
+* fort and Army-creation assessment by executing on a private clone (both are
+  deterministic and roll no dice);
+* a heuristic public priority scan (capital and Army threats, expiring
+  political gains) that sets the paper bot's urgency levels;
+* automatic capital-replacement choices, and a game loop with objective
+  bookkeeping, execution fallback and a per-game deviation log.
+
+It does not claim paper-policy parity. Every simplification is listed in
+docs/AUTOPLAY.md and counted in each game record.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from copy import deepcopy
+from dataclasses import asdict
+from hashlib import sha256
+import json
+import time
+
+from .controller import DISPATCHES, initialize_dispatches, policy_view, prepare_normal_dispatch
+from .graph import MapGraph
+from .planner import Assessment, plan_normal, _tier, _sp as view_sp, _control as view_control
+from .services import RulesServices
+from .state import RulesBlocked, WorldState, new_1861_state
+from .turns import TurnDriver, CAMPAIGNS, CARDS
+
+MODES = ('strict', 'approximate')
+AUTOPLAY_VERSION = '0.1.0'
+import os as _os
+_DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
+UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
+                           'Indianapolis', 'Springfield, IL', 'Philadelphia')
+
+
+def _enemy(side):
+    return 'CSA' if side == 'USA' else 'USA'
+
+
+def _hash(value):
+    return sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), default=str).encode()).hexdigest()
+
+
+class Deviations:
+    """Per-game record of every place the approximate bot left the paper bot."""
+
+    def __init__(self):
+        self.rows = []
+
+    def add(self, kind, **details):
+        self.rows.append({'kind': kind, **details})
+
+    def summary(self):
+        return dict(Counter(r['kind'] for r in self.rows))
+
+
+class AutoServices(RulesServices):
+    """Rules services with the assessments the unattended planner needs."""
+
+    def __init__(self, state, graph, *, mode='approximate', deviations=None, **kwargs):
+        if mode not in MODES:
+            raise ValueError('mode must be strict or approximate')
+        super().__init__(state, graph, local_connectivity_complete=True, **kwargs)
+        self.mode = mode
+        self.deviations = deviations if deviations is not None else Deviations()
+        self.unresolved = []          # (proposal, reason) assessed unknown this decision
+        self._scan_cache = {}
+        self._forecast_cache = {}
+
+    # --------------------------------------------------------------- supply
+    _GLOBAL_LOC_QUESTIONS = ('Source graph has missing node records', 'Unreviewed source node',
+                             'Unknown source properties at', 'Unreviewed source edge records')
+
+    def _negative_loc(self, result, side, space):
+        from .supply import SupplyResult
+        if self.mode != 'approximate' or getattr(result, 'status', None) != 'unknown':
+            return result
+        questions = [q for q in result.evidence.get('unresolved', [])
+                     if not q.startswith(self._GLOBAL_LOC_QUESTIONS)]
+        if questions:
+            seen = self.deviations.__dict__.setdefault('_loc_seen', set())
+            key = (self._state.turn, side, space, tuple(questions))
+            if key not in seen:
+                seen.add(key)
+                self.deviations.add('loc_uncertain_link_assumed_blocked', turn=self._state.turn,
+                                    side=side, space=space, questions=questions[:4])
+        return SupplyResult('out_of_supply', (), None,
+                            'approximate: no positive LOC through the transcribed map',
+                            {'approximate': True, 'unresolved': questions})
+
+    def supply(self, work, side, space, *, excluded_space=None):
+        return self._negative_loc(super().supply(work, side, space, excluded_space=excluded_space), side, space)
+
+    def valley_loc(self, work, side, space):
+        return self._negative_loc(super().valley_loc(work, side, space), side, space)
+
+    # ----------------------------------------------------------------- scan
+    def global_context(self, view, dispatch):
+        context = super().global_context(view, dispatch)
+        context['public_priority_scan_complete'] = True
+        context['priority_scan_mode'] = 'autoplay_heuristic'
+        return context
+
+    def _threats(self, view, side):
+        """Public one-activation threats to the capital and to own Armies."""
+        key = (_hash(view['spaces']), side)
+        if key in self._scan_cache:
+            return self._scan_cache[key]
+        enemy = _enemy(side)
+        turn = view['turn']
+
+        def adjacent_enemy_sp(name):
+            total = 0
+            for other, _edge in self.graph.structural_neighbors(name, mode='land', turn=turn):
+                total += view_sp(view, enemy, other)
+            return total
+
+        threatened = {}
+        capital = view['capitals'].get(side)
+        if capital:
+            own = view_sp(view, side, capital)
+            fort = view['spaces'][capital]['fort'] == side or view['spaces'][capital]['coastal_fort']
+            danger = adjacent_enemy_sp(capital)
+            if danger and danger >= own + (2 if fort else 0):
+                threatened[capital] = 'capital'
+        for name, army in view['armies'].items():
+            if army['side'] != side or not army.get('space'):
+                continue
+            here = army['space']
+            own = view_sp(view, side, here)
+            danger = adjacent_enemy_sp(here)
+            if danger and danger * 2 >= own * 3:
+                threatened.setdefault(here, 'army')
+        self._scan_cache[key] = threatened
+        return threatened
+
+    # ------------------------------------------------------------ assessing
+    def _validate_view(self, view, side):
+        key = (id(view), side)
+        cache = self.__dict__.setdefault('_validated_views', {})
+        if cache.get(key) is view:
+            return
+        super()._validate_view(view, side)
+        cache[key] = view
+
+    @staticmethod
+    def _min_ops(proposal, view):
+        p = proposal.payload
+        if proposal.kind == 'move':
+            if p['kind'] == 'DIVISION':
+                return p['infantry']
+            return view['generals'][p['commander']]['strategy']
+        if proposal.kind == 'fort':
+            return 1 if proposal.side == 'USA' else 3
+        if proposal.kind == 'army':
+            return 2
+        return None
+
+    def assess(self, view, dispatch, proposal):
+        # Card-independent actions are assessed once per decision; only the
+        # payment differs between the copies the constructor emits per card.
+        minimum = self._min_ops(proposal, view) if proposal.kind in {'move', 'fort', 'army'} else None
+        if minimum is not None:
+            if proposal.card_number not in view['own_hand']:
+                return Assessment(False, 'Real held payment required')
+            if CARDS[proposal.card_number]['ops'] < minimum:
+                return Assessment(False, 'Insufficient OPS for this action')
+            if proposal.card_number in {81, 82} or (proposal.side == 'USA' and proposal.card_number == 14):
+                return self._assess_uncached(view, dispatch, proposal)
+            key = (proposal.kind, _hash({k: v for k, v in asdict(proposal).items()
+                                          if k not in {'id', 'card_number'}}))
+            cache = self.__dict__.setdefault('_assess_cache', {})
+            if key not in cache:
+                cache[key] = self._assess_uncached(view, dispatch, proposal)
+            result = cache[key]
+            if result.legal is None:
+                self.unresolved.append((proposal, result.reason))
+            return result
+        if proposal.kind == 'politics' and proposal.card_number not in {14, 81, 82} \
+                and proposal.card_number in view['own_hand']:
+            # The same ordered placements with the same OPS value are one
+            # action; only the paying card differs.
+            key = ('politics', CARDS[proposal.card_number]['ops'], tuple(proposal.payload['targets']))
+            cache = self.__dict__.setdefault('_assess_cache', {})
+            if key not in cache:
+                cache[key] = self._assess_uncached(view, dispatch, proposal)
+            return cache[key]
+        return self._assess_uncached(view, dispatch, proposal)
+
+    def _assess_uncached(self, view, dispatch, proposal):
+        kind = proposal.kind
+        try:
+            if kind == 'move':
+                result = self._assess_move(view, dispatch, proposal)
+            elif kind in {'fort', 'army'}:
+                result = self._assess_by_clone(view, proposal)
+            elif kind == 'politics':
+                result = self._assess_politics(view, proposal)
+            elif kind == 'event' and proposal.card_number in CAMPAIGNS:
+                result = self._assess_campaign(view, dispatch, proposal)
+            elif proposal.payload.get('selection_unresolved'):
+                result = Assessment(None, f'No automatic {kind} selector', execution_supported=False)
+            else:
+                result = super().assess(view, dispatch, proposal)
+        except RulesBlocked as exc:
+            result = Assessment(None, str(exc), execution_supported=False, details=exc.to_dict())
+        if result.legal is True:
+            result = self._apply_urgency(view, dispatch, proposal, result)
+        # Unknown stays unknown: plan_normal ranks it optimistically, so a
+        # strict game halts and an approximate game records a deviation
+        # whenever such an option could outrank the chosen play.
+        return result
+
+    @staticmethod
+    def defender_commander(work, side, space):
+        """Owning side's tie choice for a defending Corps (highest political, Dispatch name order)."""
+        regulars = [g for g in work.spaces[space].generals
+                    if work.generals[g]['side'] == side and not work.generals[g]['cavalry']]
+        if not regulars or (work.spaces[space].army and work.armies[work.spaces[space].army]['side'] == side):
+            return None
+        best = max(work.generals[g]['political'] or 0 for g in regulars)
+        tied = sorted(g for g in regulars if (work.generals[g]['political'] or 0) == best)
+        current = work.dispatch_state.get(side, {}).get('deck', {}).get('current')
+        descending = DISPATCHES.get(current, {}).get('tie_direction') == 'descending'
+        tied.sort(key=lambda g: g.casefold(), reverse=descending)
+        return tied[0]
+
+    def battle(self, work, formation, origin, destination, context=None):
+        context = dict(context or {})
+        if 'defender' not in context and 'defender_commander' not in context:
+            commander = self.defender_commander(work, _enemy(formation['side']), destination)
+            if commander is not None:
+                context['defender_commander'] = commander
+        return super().battle(work, formation, origin, destination, context)
+
+    def _endpoint_supplied(self, side, target):
+        cache = self.__dict__.setdefault('_endpoint_cache', {})
+        key = (side, target)
+        if key not in cache:
+            clone = self.__dict__.get('_screen_clone')
+            if clone is None:
+                clone = self._screen_clone = self._state.clone()
+            space = clone.spaces[target]
+            enemy = _enemy(side)
+            saved_infantry = space.infantry[enemy]
+            saved_cavalry = list(space.cavalry)
+            space.infantry[enemy] = 0
+            space.cavalry[:] = [c for c in space.cavalry if clone.cavalry[c]['side'] != enemy]
+            try:
+                result = self.supply(clone, side, target)
+                cache[key] = getattr(result, 'status', None) == 'supplied'
+            finally:
+                space.infantry[enemy] = saved_infantry
+                space.cavalry[:] = saved_cavalry
+        return cache[key]
+
+    def _apply_urgency(self, view, dispatch, proposal, result):
+        side = proposal.side
+        threats = self._threats(view, side)
+        fields = dict(result.candidate_fields)
+        target = proposal.target
+        if proposal.kind == 'move' and target in threats and proposal.payload.get('infantry', 0) > 0 \
+                and view_sp(view, _enemy(side), target) == 0:
+            fields['urgency'] = 2 if threats[target] == 'capital' else 3
+            fields['meaningful'] = True
+        if proposal.kind == 'politics':
+            hand = len(view['own_hand'])
+            if hand <= 2 and view['opponent_card_count'] <= 1 and proposal.target_tier <= 3:
+                fields['urgency'] = 4
+        if fields != result.candidate_fields:
+            result = Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
+        return result
+
+    def _assess_politics(self, view, proposal):
+        """Bind the ordered placements with the real preparation (11.3).
+
+        The constructor already limits targets to supplied-infantry and neutral
+        Border State spaces. Sequential LOC is rechecked by the real execution;
+        a rejected execution falls back to the next-ranked play.
+        """
+        from .political_action import prepare_political_oc
+        self._validate_view(view, proposal.side)
+        state = self._state
+        if '_planning_hash' not in self.__dict__:
+            self._planning_hash = state.canonical_hash()
+        try:
+            _fast_prepare(state, True, self._planning_hash)
+            prepare_political_oc(state, proposal.side, proposal.card_number, proposal.payload['targets'])
+        except (ValueError, KeyError, TypeError) as exc:
+            return Assessment(False, str(exc))
+        finally:
+            _fast_prepare(state, False)
+        return Assessment(True, 'Prepared ordered political placements', {'meaningful': True}, True)
+
+    def _assess_by_clone(self, view, proposal):
+        """Fort and Army creation are deterministic: run them on a private clone."""
+        self._validate_view(view, proposal.side)
+        if proposal.card_number not in view['own_hand']:
+            return Assessment(False, 'Real held payment required')
+        target = proposal.target
+        tier = _tier(view, self.graph, proposal.side, target) if target in view['spaces'] else 6
+        threats = self._threats(view, proposal.side)
+        meaningful = proposal.kind == 'army' or target in threats or tier <= 5 or \
+            target == view['capitals'].get(proposal.side)
+        if not meaningful:
+            # Same verdict the Dispatch ranking would give (no useful effect),
+            # without paying for a private execution.
+            return Assessment(True, 'Legal check skipped: no useful effect', {'meaningful': False}, True)
+        clone = self._state.clone()
+        shadow = AutoServices(clone, self.graph, mode=self.mode, deviations=Deviations())
+        try:
+            shadow.execute(proposal)
+        except RulesBlocked as exc:
+            return Assessment(None, str(exc), execution_supported=False, details=exc.to_dict())
+        except (ValueError, KeyError) as exc:
+            return Assessment(False, str(exc))
+        return Assessment(True, 'Deterministic action executed on a private clone',
+                          {'meaningful': meaningful}, True)
+
+    def _assess_move(self, view, dispatch, proposal):
+        from .military import MilitaryStep, prepare_military_move, relocate_formation
+        from .division_live import prepare_division_move
+        from .battle import prepare_land_battle
+        from src.combat import UnsupportedEncounter
+        self._validate_view(view, proposal.side)
+        side = proposal.side
+        enemy = _enemy(side)
+        p = proposal.payload
+        if proposal.card_number not in view['own_hand']:
+            return Assessment(False, 'Real held payment required')
+        state = self._state
+        steps = tuple(s if isinstance(s, MilitaryStep) else MilitaryStep(**s) for s in p['steps'])
+        route = tuple(p['route'])
+        # Cheap screens first: movement allowance and intermediate stops.
+        allowance = {'ARMY': 6, 'CORPS': 8, 'CAVALRY': 10, 'DIVISION': 5}[p['kind']] + 2
+        if len(route) - 1 > allowance:
+            return Assessment(False, 'Route exceeds the largest possible allowance')
+        for name in route[1:-1]:
+            s = view['spaces'][name]
+            if view_sp(view, enemy, name) or s['fort'] == enemy or (s['coastal_fort'] and view_control(s) == enemy):
+                return Assessment(False, 'Route enters an enemy force or fort before its target')
+        # 1. Real source, payment and route preparation (no dice, no state change).
+        try:
+            if '_planning_hash' not in self.__dict__:
+                self._planning_hash = state.canonical_hash()
+            _fast_prepare(state, True, self._planning_hash)
+            if p['kind'] == 'DIVISION':
+                plan = prepare_division_move(state, self.graph, side, proposal.card_number, p['origin'],
+                                             p['infantry'], steps, use='OC')
+            else:
+                values = {k: p[k] for k in ('kind', 'commander', 'infantry', 'cavalry', 'companions',
+                                            'army', 'second_in_command') if k in p}
+                values['cavalry'] = tuple(values.get('cavalry', ()))
+                values['companions'] = tuple(values.get('companions', ()))
+                plan = prepare_military_move(state, self.graph, side, proposal.card_number,
+                                             steps=steps, **values)
+        except (ValueError, KeyError, TypeError) as exc:
+            return Assessment(False, str(exc))
+        finally:
+            _fast_prepare(state, False)
+        # 2. River crossings: no crossing into an enemy fort; Confederate
+        # crossings need the bar-specific naval-control answer (6.24-6.26).
+        edges = self.__dict__.setdefault('_edges', {e['source_record_id']: e for e in self.graph.edges})
+        moving = plan.formation()
+        location = route[0]
+        for step in steps:
+            if step.action != 'move':
+                continue
+            edge = edges[step.edge_id]
+            bars = edge.get('blue_bar_at_endpoints', {})
+            dest = state.spaces[step.destination]
+            if bars.get(step.destination) and (dest.fort == enemy or (dest.coastal_fort and dest.control == enemy)):
+                return Assessment(False, 'No river crossing into an enemy fort')
+            if side == 'CSA' and any(bars.values()):
+                allowed = self.crossing(state, side, location, step.destination, deepcopy(edge), deepcopy(moving))
+                if allowed is None:
+                    return Assessment(None, 'Confederate river crossing remains unknown', execution_supported=False)
+                if not allowed:
+                    return Assessment(False, 'Confederate river crossing forbidden by Union naval control')
+            location = step.destination
+        target = route[-1]
+        ts = view['spaces'][target]
+        enemy_sp = view_sp(view, enemy, target)
+        enemy_fort = ts['fort'] == enemy or (ts['coastal_fort'] and view_control(ts) == enemy)
+        formation = plan.formation()
+        moving_sp = formation['infantry'] + len(formation['cavalry'])
+        # Force Procedure F.4: an infantry force normally ends with an actual LOC;
+        # a cavalry raid may end out of supply only when it removes a PC.
+        raid = p['kind'] == 'CAVALRY' and any(x.action == 'remove_pc' for x in steps)
+        if not raid and not self._endpoint_supplied(side, target):
+            return Assessment(False, 'Endpoint has no LOC (Force Procedure F.4)')
+        # F.5: no trivial sacrifice to a neighbouring 10:1 overrun.
+        own_fort = ts['fort'] == side or (ts['coastal_fort'] and view_control(ts) == side)
+        if not own_fort:
+            for other, _edge in self.graph.structural_neighbors(target, mode='land', turn=view['turn']):
+                if moving_sp and view_sp(view, enemy, other) >= 10 * moving_sp:
+                    return Assessment(False, 'Endpoint exposed to a 10:1 overrun (Force Procedure F.5)')
+        fields = {}
+        details = {}
+        # 3. Battle prospect from the real CRT inputs, before any die exists.
+        if enemy_sp or (enemy_fort and len(route) > 1):
+            if len(route) < 2:
+                return Assessment(False, 'A battle needs an approach space')
+            approach = route[-2]
+            key = _hash([formation, route[0], approach, target])
+            if key not in self._forecast_cache:
+                clone = state.clone()
+                moving = deepcopy(formation)
+                moving['space'] = route[0]
+                try:
+                    if approach != route[0]:
+                        relocate_formation(clone, moving, route[0], approach)
+                    ctx = self.battle_context(clone)
+                    commander = self.defender_commander(clone, enemy, target)
+                    if commander is not None:
+                        ctx['defender_commander'] = commander
+                    prepared = prepare_land_battle(clone, moving, approach, target, ctx)
+                    forecast = prepared.forecast()
+                    value = {'capture': forecast['capture_pairs'], 'offense': prepared.inputs.attacker_drm}
+                except UnsupportedEncounter as exc:
+                    if '10:1' in str(exc):
+                        # 5.72: the smaller force is eliminated without a battle.
+                        # The engine executes the mover-larger case directly.
+                        value = ({'capture': 36, 'offense': 0, 'no_crt': True} if moving_sp >= 10 * enemy_sp
+                                 else {'illegal': 'Entry at 1:10 would eliminate the moving force (5.72)'})
+                    else:
+                        # Ungarrisoned fort entered by land (6.81): no CRT battle.
+                        value = {'capture': 36, 'offense': 0, 'no_crt': True}
+                except (ValueError, RulesBlocked) as exc:
+                    value = {'error': str(exc)}
+                self._forecast_cache[key] = value
+            value = self._forecast_cache[key]
+            if 'error' in value:
+                return Assessment(None, 'Battle prospect: ' + value['error'], execution_supported=False)
+            if 'illegal' in value:
+                return Assessment(False, value['illegal'])
+            if value.get('no_crt'):
+                fields.update(meaningful=True, requires_battle=False)
+            else:
+                fields.update(requires_battle=True, favorable_pairs=value['capture'],
+                              prospect_outcome='capture_and_survive', meaningful=True)
+                details['offensive_total'] = value['offense']
+        else:
+            own_control = view_control(ts) == side
+            support = ts['infantry'][side] > 0 and (ts['army'] is not None or
+                                                    target == view.get('objectives', {}).get(side, {}).get('target'))
+            tier = proposal.target_tier
+            fields['meaningful'] = (not own_control) or support or tier <= 4 or \
+                target in self._threats(view, side)
+        return Assessment(True, 'Prepared route and public prospect; no future draw', fields, True, details)
+
+
+    def _assess_campaign(self, view, dispatch, proposal):
+        """Plan up to the card's activations on a private reserved clone."""
+        self._validate_view(view, proposal.side)
+        if proposal.card_number not in view['own_hand']:
+            return Assessment(False, 'Real held payment required')
+        clone = self._state.clone()
+        try:
+            clone.deck.reserve(proposal.side, proposal.card_number, 'EC', kind='normal')
+        except ValueError as exc:
+            return Assessment(False, str(exc))
+        maximum = 3 if proposal.card_number in {83, 84} else 2
+        planned = plan_campaign_activations(clone, self.graph, proposal.side, proposal.card_number,
+                                            dispatch, used=set(), slots=maximum, mode=self.mode)
+        if not planned:
+            return Assessment(True, 'No useful legal Campaign activation', {'meaningful': False,
+                              'event_legal': True}, True)
+        moves = tuple(tuple(_components(p)) for p, _score in planned)
+        return Assessment(True, 'Planned Campaign activations on a reserved private clone',
+                          {'meaningful': True, 'event_legal': True, 'event_usefulness': 1,
+                           'campaign_moves': moves}, True,
+                          {'planned': [p for p, _ in planned]})
+
+
+def _crossings_allowed(services, state, side, route, steps, formation):
+    """True, False or None (unknown) for every river crossing on the route."""
+    enemy = _enemy(side)
+    edges = services.__dict__.setdefault('_edges', {e['source_record_id']: e for e in services.graph.edges})
+    location = route[0]
+    for step in steps:
+        if step.action != 'move':
+            continue
+        edge = edges[step.edge_id]
+        bars = edge.get('blue_bar_at_endpoints', {})
+        dest = state.spaces[step.destination]
+        if bars.get(step.destination) and (dest.fort == enemy or (dest.coastal_fort and dest.control == enemy)):
+            return False
+        if side == 'CSA' and any(bars.values()):
+            allowed = services.crossing(state, side, location, step.destination, deepcopy(edge), deepcopy(formation))
+            if not allowed:
+                return allowed
+        location = step.destination
+    return True
+
+
+def _components(payload):
+    if payload['kind'] == 'DIVISION':
+        return [f"division:{payload['origin']}:{payload['infantry']}"]
+    names = [payload['commander'], *payload.get('companions', ())]
+    names += [f'cavalry:{c}' for c in payload.get('cavalry', ())]
+    return names
+
+
+_THREE_OPS_CARD = min(n for n, c in CARDS.items() if c['ops'] == 3)
+
+
+def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used, slots, mode,
+                              ledger=None):
+    """Rank ordinary land activations for a Campaign already reserved in ``work``.
+
+    Activations follow the Dispatch purpose order (ATTACK only at its prospect
+    gate), then target tier, theatre and name, and never reuse a component.
+    Returns up to ``slots`` (payload, score) rows from the current position.
+    """
+    from .planner import generate_proposals
+    from .military import MilitaryStep, prepare_campaign_military_move, relocate_formation
+    from .division_live import prepare_campaign_division_move
+    from .battle import prepare_land_battle
+    from src.combat import UnsupportedEncounter
+    view = work.public_view(side)
+    view['own_hand'] = [_THREE_OPS_CARD]   # formation constructor: any general may activate
+    services = AutoServices(work, graph, mode=mode)
+    # The constructor's own hand is replaced by a 3-OPS stand-in, so the usual
+    # "exact current own view" guard does not apply to these read-only queries.
+    services._validate_view = lambda _view, _side: None
+    proposals = [p for p in generate_proposals(view, graph, dispatch, services) if p.kind == 'move']
+    threats = services._threats(work.public_view(side), side)
+    enemy = _enemy(side)
+    gate = dispatch['normal_attack_wins_required']
+    order = [x for x in dispatch['purposes']]
+    available = {}
+    if ledger is not None:
+        for token, location in ledger['infantry_positions'].items():
+            if location is not None and token not in ledger['used_components']:
+                available[location] = available.get(location, 0) + 1
+    scored = []
+    seen = set()
+    planning_hash = work.canonical_hash()
+    # Paper workload bound: work through targets in priority order and stop
+    # once a few targets have produced usable activations.
+    proposals.sort(key=lambda p: (p.target not in threats, p.target_tier,
+                                  dispatch['theatres'].index(_theatre_of(work, p.target)), p.target))
+    targets_with_plans = set()
+    for p in proposals:
+        if len(targets_with_plans) >= 3 * slots and p.target not in targets_with_plans:
+            continue
+        payload = deepcopy(p.payload)
+        if any(c in used for c in _components(payload)):
+            continue
+        if ledger is not None:
+            free = available.get(payload['origin'], 0)
+            if payload['infantry'] > free:
+                payload['infantry'] = free
+            if payload['kind'] == 'DIVISION' and payload['infantry'] < 1:
+                continue
+            if payload['kind'] == 'CORPS' and payload['infantry'] == 0 and not payload.get('cavalry'):
+                continue
+        key = _hash({k: v for k, v in payload.items() if k not in {'objective_target', 'expected_enemy_entry'}})
+        if key in seen:
+            continue
+        seen.add(key)
+        route = tuple(payload['route'])
+        if len(route) - 1 > {'ARMY': 8, 'CORPS': 10, 'CAVALRY': 12, 'DIVISION': 7}[payload['kind']]:
+            continue
+        if any(view_sp(view, enemy, n) or view['spaces'][n]['fort'] == enemy for n in route[1:-1]):
+            continue
+        steps = tuple(MilitaryStep(**x) if isinstance(x, dict) else x for x in payload['steps'])
+        try:
+            _fast_prepare(work, True, planning_hash)
+            if payload['kind'] == 'DIVISION':
+                plan = prepare_campaign_division_move(work, graph, side, card_number, payload['origin'],
+                                                      payload['infantry'], steps)
+            else:
+                choices = {k: payload[k] for k in ('commander', 'infantry', 'cavalry', 'companions',
+                                                   'army', 'second_in_command') if k in payload}
+                choices['cavalry'] = tuple(choices.get('cavalry', ()))
+                choices['companions'] = tuple(choices.get('companions', ()))
+                plan = prepare_campaign_military_move(work, graph, side, card_number, kind=payload['kind'],
+                                                      steps=steps, **choices)
+        except (ValueError, KeyError, TypeError, RulesBlocked):
+            continue
+        finally:
+            _fast_prepare(work, False)
+        if _crossings_allowed(services, work, side, route, steps, plan.formation()) is not True:
+            continue
+        target = route[-1]
+        ts = work.spaces[target]
+        enemy_sp = ts.infantry[enemy] + sum(work.cavalry[c]['side'] == enemy for c in ts.cavalry)
+        purpose = p.purpose
+        capture = None
+        if enemy_sp or ts.fort == enemy:
+            formation = plan.formation()
+            moving = deepcopy(formation)
+            moving['space'] = route[0]
+            clone = work.clone()
+            try:
+                if len(route) > 2:
+                    relocate_formation(clone, moving, route[0], route[-2])
+                ctx = services.battle_context(clone)
+                commander = AutoServices.defender_commander(clone, enemy, target)
+                if commander is not None:
+                    ctx['defender_commander'] = commander
+                capture = prepare_land_battle(clone, moving, route[-2], target, ctx).forecast()['capture_pairs']
+            except UnsupportedEncounter as exc:
+                capture = 36 if '10:1' not in str(exc) or formation['infantry'] + len(formation['cavalry']) >= 10 * enemy_sp else None
+            except (ValueError, RulesBlocked, KeyError):
+                capture = None
+            if capture is None or capture < gate:
+                continue
+        else:
+            own = work.control_of(target) == side
+            support = ts.infantry[side] > 0 and ts.army is not None
+            if own and not support and target not in threats:
+                continue
+        urgency = 2 if threats.get(target) == 'capital' else 3 if target in threats else 5
+        rank = order.index(purpose) if purpose in order else len(order)
+        theatre = dispatch['theatres'].index(_theatre_of(work, target))
+        score = (urgency, rank, p.target_tier, theatre, target if dispatch['tie_direction'] != 'descending' else
+                 ''.join(chr(0x10FFFF - ord(ch)) for ch in target), -(capture or 0))
+        scored.append((payload, score))
+        targets_with_plans.add(target)
+    scored.sort(key=lambda row: row[1])
+    chosen, taken = [], set(used)
+    for payload, score in scored:
+        parts = _components(payload)
+        if any(c in taken for c in parts):
+            continue
+        chosen.append((payload, score))
+        taken.update(parts)
+        if len(chosen) == slots:
+            break
+    return chosen
+
+
+def _theatre_of(work, name):
+    from .planner import EAST, CENTER
+    state = work.spaces[name].state
+    return 'EAST' if state in EAST else 'CENTER' if state in CENTER else 'WEST'
+
+
+class AutoCampaignSelector:
+    """Choose each Campaign activation from the live position after the last one."""
+
+    def __init__(self, graph, dispatch, mode):
+        self.graph, self.dispatch, self.mode = graph, dispatch, mode
+        self.records = []
+
+    def __call__(self, view, ledger):
+        import inspect
+        # play_campaign_land passes only views; its live work clone sits in the
+        # calling frame. The engine re-hashes that state after selection, so a
+        # selector that changed it would be rejected.
+        frame = inspect.currentframe().f_back
+        work = frame.f_locals.get('work')
+        if not isinstance(work, WorldState):
+            raise RulesBlocked('Campaign selector could not reach the live position', subsystem='autoplay_campaign')
+        used = set(ledger['used_components'])
+        planned = plan_campaign_activations(work, self.graph, ledger['side'], ledger['card_number'],
+                                            self.dispatch, used=used, slots=1, mode=self.mode, ledger=ledger)
+        if not planned:
+            self.records.append({'stop': True})
+            return {'stop': True, 'reason': 'No further useful legal activation for this Dispatch'}
+        payload = planned[0][0]
+        self.records.append({'payload_kind': payload['kind'], 'target': payload['route'][-1]})
+        allowed = {'kind', 'commander', 'infantry', 'steps', 'cavalry', 'companions', 'army',
+                   'second_in_command', 'origin'}
+        out = {k: deepcopy(v) for k, v in payload.items() if k in allowed}
+        if out['kind'] == 'DIVISION':
+            out = {k: out[k] for k in ('kind', 'origin', 'infantry', 'steps')}
+        out['steps'] = [asdict(x) if not isinstance(x, dict) else x for x in out['steps']]
+        return out
+
+
+class _ReservedShadow:
+    """Stand-in for the clone prepare_* builds only to hash a reserved deck."""
+
+    def __init__(self, state):
+        self.deck = deepcopy(state.deck)
+
+    def canonical_hash(self):
+        return ''
+
+
+def _fast_prepare(state, enable, cached=None):
+    """Assessment only: skip the full-state clone/hash that prepare_* records.
+
+    The prepared plan is discarded after assessment; execution prepares again
+    against the real state, with real hashes.
+    """
+    if enable:
+        state.__dict__['clone'] = lambda: _ReservedShadow(state)
+        state.__dict__['canonical_hash'] = lambda: cached
+    else:
+        state.__dict__.pop('clone', None)
+        state.__dict__.pop('canonical_hash', None)
+
+
+class AutoCapitalChoices:
+    """11.23 replacement site: the first legal site in a fixed public order."""
+
+    def __init__(self, services):
+        self.services = services
+
+    def __call__(self, work):
+        from .administration import legal_capital_sites
+        choices = {}
+        for side in ('USA', 'CSA'):
+            if work.capitals[side] is not None:
+                continue
+            legal, unknown, _checks = legal_capital_sites(work, side, self.services.supply)
+            if not legal:
+                continue
+            if side == 'USA':
+                ordered = [n for n in UNION_REPLACEMENT_ORDER if n in legal] + sorted(n for n in legal if n not in UNION_REPLACEMENT_ORDER)
+            else:
+                ordered = sorted(legal, key=lambda n: (-(work.spaces[n].resource_value or 0), n.casefold()))
+            choices[side] = ordered[0]
+        return choices
+
+
+class _ApproximateNorthEdge:
+    """10.31 northern rail proof: in approximate mode no positive path = blocked."""
+
+    def __init__(self, deviations):
+        self.deviations = deviations
+        self.original = None
+
+    def __enter__(self):
+        from . import reinforcements
+        self.original = reinforcements.north_edge_connection
+        original, deviations = self.original, self.deviations
+
+        def patched(state, graph, origin, *, rail_only=False):
+            proof = original(state, graph, origin, rail_only=rail_only)
+            if proof.status == 'unknown':
+                deviations.add('north_edge_unproved_assumed_blocked', turn=state.turn, space=origin,
+                               reason=proof.reason)
+                return reinforcements.RouteProof('blocked', reason='approximate: ' + proof.reason)
+            return proof
+        reinforcements.north_edge_connection = patched
+        return self
+
+    def __exit__(self, *exc):
+        from . import reinforcements
+        reinforcements.north_edge_connection = self.original
+        return False
+
+
+def _register_phases(services, driver):
+    from .administration import resolve_capital_relocation
+    services.register_phases(driver)
+    chooser = AutoCapitalChoices(services)
+    driver.register_phase('capital_relocation',
+                          lambda work: resolve_capital_relocation(work, services.supply, chooser(work)))
+
+
+def _choose_initiative(state, deviations, graph=None, mode='approximate'):
+    """3.31 Confederate bot initiative.
+
+    The Confederacy goes first only by committing a held Campaign event. The
+    bot does so when a planned activation answers a public capital or Army
+    threat (the crisis branch). Immediate-win and expiring-objective branches
+    are not evaluated; each skipped evaluation is logged.
+    """
+    held = sorted(CAMPAIGNS.intersection(state.hands['CSA']))
+    if held and graph is not None:
+        current = state.dispatch_state['CSA']['deck']['current']
+        dispatch = DISPATCHES[current]
+        services = AutoServices(state, graph, mode=mode)
+        threats = services._threats(state.public_view('CSA'), 'CSA')
+        if threats:
+            for card in held:
+                clone = state.clone()
+                clone.phase, clone.current_side = 'strategy', 'CSA'
+                clone.deck.reserve('CSA', card, 'EC', kind='normal')
+                planned = plan_campaign_activations(clone, graph, 'CSA', card, dispatch, used=set(),
+                                                    slots=3 if card in {83, 84} else 2, mode=mode)
+                if any(p['route'][-1] in threats for p, _score in planned):
+                    TurnDriver(state).choose_first('CSA', campaign_card=card)
+                    return
+        deviations.add('initiative_win_and_objective_branches_not_evaluated', turn=state.turn, held=held)
+    TurnDriver(state).choose_first('USA')
+
+
+def _objective_before(state, side, proposal, candidate):
+    objective = state.objectives[side]
+    if objective.get('target') and objective.get('plays_remaining', 0) > 0:
+        return
+    if proposal.use == 'DISCARD' or not proposal.target or proposal.target not in state.spaces:
+        return
+    if candidate is not None and candidate.tier <= 5:
+        state.objectives[side] = {'target': proposal.target, 'plays_remaining': 2}
+
+
+def _objective_after(state, side):
+    objective = state.objectives[side]
+    target = objective.get('target')
+    if target and target in state.spaces and state.control_of(target) == side and \
+            not any(state.spaces[target].infantry[_enemy(side)] for _ in [0]):
+        state.objectives[side] = {'target': None, 'plays_remaining': 0}
+
+
+def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
+    """Plan and execute the bot's next normal Strategy round."""
+    side = state.current_side
+    current = prepare_normal_dispatch(state)
+    dispatch = DISPATCHES[current]
+    excluded = set()
+    for attempt in range(max_retries):
+        services = AutoServices(state, graph, mode=mode, deviations=deviations,
+                                campaign_selector=AutoCampaignSelector(graph, dispatch, mode))
+        services.enable_responses()
+        view = policy_view(state, side)
+        original_assess = services.assess
+
+        committed = state.initiative_campaign if side == 'CSA' else None
+
+        def assess(v, d, p, _orig=original_assess):
+            if p.id in excluded:
+                return Assessment(False, 'execution rejected earlier this round')
+            if committed is not None and not (p.card_number == committed and p.use == 'EC'):
+                return Assessment(False, '3.31: the committed Campaign must be played first')
+            return _orig(v, d, p)
+        services.assess = assess
+        decision = plan_normal(view, graph, services, dispatch, approximate=(mode == 'approximate'))
+        threatening = decision.diagnostics.get('unresolved_precedence', [])
+        if decision.blocked:
+            raise RulesBlocked('Planner blocked: ' + decision.reason, subsystem='autoplay_planner',
+                               details={'side': side, 'turn': state.turn, 'threatening': threatening[:10]})
+        proposal, candidate = decision.proposal, decision.candidate
+        if threatening:
+            deviations.add('unsupported_option_could_outrank', turn=state.turn, side=side,
+                           chosen=proposal.kind, purpose=proposal.purpose, card=proposal.card_number,
+                           options=sorted({(t['kind'], t['purpose']) for t in threatening})[:8])
+        snapshot = state.to_dict()
+        try:
+            _objective_before(state, side, proposal, candidate)
+            receipt = services.execute(proposal)
+        except (RulesBlocked, ValueError, KeyError, TypeError) as exc:
+            if _DEBUG:
+                import traceback
+                traceback.print_exc()
+                print('PROPOSAL', proposal.kind, proposal.target, json.dumps(proposal.payload, default=str)[:600])
+            state.replace_with(WorldState.from_dict(snapshot))
+            if mode == 'strict':
+                raise
+            excluded.add(proposal.id)
+            deviations.add('execution_rejected', turn=state.turn, side=side, action=proposal.kind,
+                           card=proposal.card_number, reason=str(exc)[:200])
+            continue
+        _objective_after(state, side)
+        return {'side': side, 'turn': state.turn, 'dispatch': current, 'kind': proposal.kind,
+                'purpose': proposal.purpose, 'card': proposal.card_number, 'use': proposal.use,
+                'target': proposal.target, 'attempts': attempt + 1,
+                'urgency': getattr(candidate, 'urgency', None),
+                'favorable_pairs': getattr(candidate, 'favorable_pairs', None),
+                'formation': ({'kind': proposal.payload.get('kind'), 'origin': proposal.payload.get('origin'),
+                               'commander': proposal.payload.get('commander'),
+                               'infantry': proposal.payload.get('infantry'),
+                               'route': list(proposal.payload.get('route', ()))}
+                              if proposal.kind == 'move' else None)}
+    raise RulesBlocked('No executable play found within the retry budget', subsystem='autoplay_execution',
+                       details={'side': side, 'turn': state.turn})
+
+
+def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps=2000):
+    """Play one complete unattended bot-versus-bot game, or halt with a reason."""
+    from .runner import attach_known_map_properties, input_hashes
+    started = time.time()
+    graph = graph or MapGraph.load()
+    state = new_1861_state(seed, scenario)
+    attach_known_map_properties(state, graph)
+    initialize_dispatches(state)
+    deviations = Deviations()
+    plays = []
+    halt = None
+    classification = 'completed_game'
+    driver = TurnDriver(state)
+    try:
+        for _ in range(max_steps):
+            if state.game_over:
+                break
+            if state.phase == 'deal':
+                driver.deal()
+            elif state.phase == 'initiative':
+                _choose_initiative(state, deviations, graph, mode)
+            elif state.phase == 'strategy':
+                if state.deck.resolving:
+                    raise RulesBlocked('A normal round left an unresolved card', subsystem='autoplay_loop')
+                plays.append(play_normal_round(state, graph, mode=mode, deviations=deviations))
+            else:
+                services = AutoServices(state, graph, mode=mode, deviations=deviations)
+                driver = TurnDriver(state)
+                _register_phases(services, driver)
+                if mode == 'approximate':
+                    with _ApproximateNorthEdge(deviations):
+                        driver.advance_phase()
+                else:
+                    driver.advance_phase()
+        else:
+            classification, halt = 'truncated', {'message': 'step budget exhausted'}
+    except RulesBlocked as exc:
+        classification, halt = ('unsupported_rule', exc.to_dict())
+    except ValueError as exc:
+        classification, halt = ('illegal_transition', {'message': str(exc)})
+    except Exception as exc:  # noqa: BLE001 - every failure is reported, never hidden
+        classification, halt = ('engine_error', {'message': f'{type(exc).__name__}: {exc}'})
+    completed = classification == 'completed_game' and state.game_over
+    if classification == 'completed_game' and not completed:
+        classification = 'truncated'
+    result = state.result or {}
+    return {
+        'schema': 1, 'autoplay_version': AUTOPLAY_VERSION, 'mode': mode, 'scenario': scenario, 'seed': seed,
+        'classification': classification, 'completed': completed,
+        'winner': (result.get('winner') if completed else None),
+        'result': result if completed else None,
+        'turn_reached': state.turn, 'phase_reached': state.phase,
+        'normal_plays': len(plays), 'halt': halt,
+        'deviations': deviations.summary(), 'deviation_rows': deviations.rows,
+        'final': {'sw': {s: state.sw[s]['value'] for s in ('USA', 'CSA')},
+                  'state_control': deepcopy(state.state_control),
+                  'infantry': {s: state.total_infantry(s) for s in ('USA', 'CSA')}},
+        'plays': plays, 'seconds': round(time.time() - started, 2),
+        'final_state_hash': state.canonical_hash(),
+        'source_hashes': input_hashes(),
+    }

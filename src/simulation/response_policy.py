@@ -248,7 +248,22 @@ class ResponsePolicy:
             if declared != printed_bonus:
                 raise RulesBlocked('Current naval response forecast bonus contradicts its actual played card', subsystem='response_admiral_bonus')
             context['admiral_bonus'] = printed_bonus
-        return prepare_land_battle(simulation, force, origin, destination, context).forecast()
+        from src.combat import UnsupportedEncounter
+        try:
+            return prepare_land_battle(simulation, force, origin, destination, context).forecast()
+        except UnsupportedEncounter as exc:
+            if '10:1' not in str(exc):
+                raise
+            # 5.72: no CRT battle at 10:1 without a fort; the smaller force is
+            # eliminated. The forecast reports that outcome with certainty.
+            mover = force['infantry'] + len(force['cavalry'])
+            defender = _sp(simulation, defender_side, destination)
+            mover_wins = mover >= 10 * defender
+            return {'overrun': True, 'die_pairs': 36,
+                    'capture_pairs': 36 if mover_wins else 0,
+                    'battle_win_pairs': 36 if mover_wins else 0,
+                    'attacker_alive_pairs': 36 if mover_wins else 0,
+                    'defender_alive_pairs': 0 if mover_wins else 36}
 
     def _need(self, work, formation, origin, destination, window, context, responder, dispatch):
         view = work.public_view(responder)
@@ -331,6 +346,10 @@ class ResponsePolicy:
                 self._relocate(simulation, offer.formation, offer.origin, destination)
                 result = self._forecast(simulation, formation, origin, destination, dispatch,
                     intercepted=True, naval=window.movement_mode != 'land', operation_context=context)
+                if result.get('overrun'):
+                    # An interception that would create a 10:1 encounter has no
+                    # CRT battle to resolve (5.72 covers a moving force only).
+                    continue
                 acceptable = result['capture_pairs'] <= 36 - dispatch['normal_attack_wins_required']
                 emergency = work.capitals.get(side) == destination or work.objectives[side].get('target') == destination
                 if acceptable or emergency:

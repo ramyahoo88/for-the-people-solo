@@ -397,6 +397,15 @@ class WorldState:
             expected = "USA" if usa else "CSA" if csa else None
             if winner != expected:
                 raise ValueError("Terminal result disagrees with actual17.21 thresholds/checkpoint")
+        elif rule == "17.3":
+            if self.scenario != "campaign" or self.turn != 13 or checkpoint != "turn_end":
+                raise ValueError("17.3 final result is only at the end of Spring1865")
+            from .administration import campaign_final_counts
+            from .victory import campaign_final
+            expected = campaign_final(**campaign_final_counts(self), union_sw=self.sw["USA"]["value"],
+                                      confederate_sw=self.sw["CSA"]["value"]).winner
+            if winner != expected:
+                raise ValueError("Terminal result disagrees with actual17.3 state counts")
         else:
             raise RulesBlocked("Terminal rule has no implemented adjudicator", subsystem="victory", details={"rule": rule})
 

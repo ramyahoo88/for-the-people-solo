@@ -12,7 +12,7 @@ from .state import RulesBlocked, WorldState, SIDES
 from .turns import CardAuthorization, EffectReceipt, TurnDriver
 from .phases import _sw, _query_loc
 from .supply import BR_PORTS
-from .victory import score_1861, campaign_checkpoint
+from .victory import score_1861, campaign_checkpoint, campaign_final
 
 UNION_REPLACEMENTS = frozenset({
     'Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -193,6 +193,26 @@ def resolve_capital_relocation(state: WorldState, loc, choices=None):
         'placements':placements,'sw_transactions':transactions,'supply_checks':all_checks})
 
 
+BORDER_STATES=('Missouri','Kentucky','West Virginia')
+
+
+def campaign_final_counts(state: WorldState) -> dict:
+    """17.3 inputs from the adjudicated12.1 state record (Spring 1865 only).
+
+    Controlled: Confederate and Border States under Union control. Cancelled:
+    each original Union state, and each Border State that first converted to
+    Union control, holding three or more Confederate PC markers.
+    """
+    controlled=sum(1 for v in state.state_control.values() if v=='USA')
+    union_states=sorted({sp.state for sp in state.spaces.values() if sp.home_side=='USA'})
+    union_states+=[b for b in BORDER_STATES if state.border_first_control.get(b)=='USA']
+    cancelled=0
+    for name in union_states:
+        pcs=sum(1 for sp in state.spaces.values() if sp.state==name and sp.pc=='CSA')
+        cancelled+=pcs>=3
+    return {'controlled_states':controlled,'cancelled_states':cancelled}
+
+
 def resolve_turn_end(state: WorldState):
     """Adjudicate the reached3.6 checkpoint from the actual stored board."""
     if state.phase!='turn_end' or state.game_over:
@@ -210,7 +230,11 @@ def resolve_turn_end(state: WorldState):
             work.game_over=True
             work.result={'winner':score.winner,'rule':score.source,'checkpoint':'turn_end','reason':score.reason}
         elif work.turn==13:
-            raise RulesBlocked('Final17.3 needs full controlled/cancelled-state adjudication',subsystem='victory')
+            final=campaign_final(**campaign_final_counts(work),
+                                 union_sw=work.sw['USA']['value'],confederate_sw=work.sw['CSA']['value'])
+            work.game_over=True
+            work.result={'winner':final.winner,'rule':final.source,'checkpoint':'turn_end','reason':final.reason,
+                         'counts':campaign_final_counts(work)}
     work.validate(); state.replace_with(work)
     return EffectReceipt('end-of-turn-scoring',('3.6','13.2' if state.scenario=='1861' else '17.21'),details={
         'turn':state.turn,'terminal':state.game_over,'result':deepcopy(state.result)})
