@@ -133,6 +133,23 @@ class CampaignFinalTests(unittest.TestCase):
                 space = rows[0]['space']
                 self.assertEqual(state.control_of(space), 'CSA')
 
+    def test_floor_screen_matches_5_29_and_5_34(self):
+        def space(inf=0, cav=(), gens=(), army=None, fort=None):
+            return {'infantry': {'USA': inf, 'CSA': 0}, 'cavalry': list(cav), 'generals': list(gens),
+                    'army': army, 'fort': fort, 'coastal_fort': False}
+        view = {'spaces': {'A': space(2, gens=('g1', 'g2')), 'B': space(1, gens=('g3', 'g4'))},
+                'cavalry': {}, 'generals': {g: {'side': 'USA'} for g in ('g1', 'g2', 'g3', 'g4')},
+                'armies': {}}
+        corps = {'kind': 'CORPS', 'army': None, 'infantry': 1, 'cavalry': (), 'generals': ('g1',)}
+        # g2 keeps one SP at A; B would hold three generals with two SP (limit SP+1 = 3): legal.
+        self.assertIsNone(ap._floor_violation(view, 'USA', corps, 'A', 'B'))
+        # Taking both SP strands g2 at A (5.34).
+        self.assertIn('5.34', ap._floor_violation(view, 'USA', {**corps, 'infantry': 2}, 'A', 'B'))
+        # Two generals with one SP into B: four generals, two SP (endpoint limit).
+        both = {**corps, 'generals': ('g1', 'g2'), 'infantry': 1}
+        view['spaces']['A']['infantry']['USA'] = 1
+        self.assertIn('Endpoint', ap._floor_violation(view, 'USA', both, 'A', 'B'))
+
 
 if __name__ == '__main__':
     unittest.main()

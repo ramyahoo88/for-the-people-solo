@@ -45,7 +45,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.1.2'
+AUTOPLAY_VERSION = '0.1.3'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -403,22 +403,10 @@ class AutoServices(RulesServices):
         enemy_fort = ts['fort'] == enemy or (ts['coastal_fort'] and view_control(ts) == enemy)
         formation = plan.formation()
         moving_sp = formation['infantry'] + len(formation['cavalry'])
-        # 5.29/5.34 at departure: never strand generals without SP (unless a
-        # friendly fort holds them) and never leave an Army marker with no SP.
-        origin_view = view['spaces'][route[0]]
-        stay_inf = origin_view['infantry'][side] - formation['infantry']
-        stay_cav = [c for c in origin_view['cavalry'] if view['cavalry'][c]['side'] == side
-                    and c not in formation['cavalry']]
-        stay_gen = [g for g in origin_view['generals'] if view['generals'][g]['side'] == side
-                    and g not in formation['generals']]
-        stay_sp = stay_inf + len(stay_cav)
-        origin_army = origin_view['army'] if origin_view['army'] and \
-            view['armies'][origin_view['army']]['side'] == side and formation.get('army') is None else None
-        own_fort_origin = origin_view['fort'] == side or (origin_view['coastal_fort'] and view_control(origin_view) == side)
-        if origin_army and (stay_sp == 0 or len(stay_gen) > stay_sp + 3):
-            return Assessment(False, 'Departure would break the remaining Army (5.29)')
-        if not origin_army and stay_gen and stay_sp == 0 and not own_fort_origin:
-            return Assessment(False, 'Departure strands generals (5.34)')
+        # 5.29/5.34 at departure and at the endpoint (military._stationary_floor).
+        floor = _floor_violation(view, side, formation, route[0], route[-1])
+        if floor:
+            return Assessment(False, floor)
         # Force Procedure F.4: an infantry force normally ends with an actual LOC;
         # a cavalry raid may end out of supply only when it removes a PC.
         raid = p['kind'] == 'CAVALRY' and any(x.action == 'remove_pc' for x in steps)
@@ -507,6 +495,42 @@ class AutoServices(RulesServices):
                            'campaign_moves': moves}, True,
                           {'planned': [p for p, _ in planned]})
 
+
+
+def _floor_violation(view, side, formation, origin, target):
+    """The engine's 5.29/5.34 stationary floors, checked before execution.
+
+    Origin after departure: an Army left behind keeps an SP and at most SP+3
+    generals; otherwise generals left with no SP need a friendly fort (or any
+    coastal fort). Endpoint (pre-battle count): an Army holds at most SP+3
+    generals, any other stack at most SP+1.
+    """
+    spaces, cav, gens, armies = view['spaces'], view['cavalry'], view['generals'], view['armies']
+    o, t = spaces[origin], spaces[target]
+    moving_cav, moving_gen = set(formation['cavalry']), set(formation['generals'])
+
+    def own_sp(space, skip=()):
+        return space['infantry'][side] + sum(cav[c]['sp'] for c in space['cavalry']
+                                             if cav[c]['side'] == side and c not in skip)
+
+    def own_generals(space, skip=()):
+        return [g for g in space['generals'] if gens[g]['side'] == side and g not in skip]
+
+    army_moves = formation.get('army') is not None
+    stay_sp = own_sp(o, moving_cav) - formation['infantry']
+    stay_gen = own_generals(o, moving_gen)
+    army_stays = bool(o['army']) and armies[o['army']]['side'] == side and not army_moves
+    fort = o['fort'] == side or bool(o['coastal_fort'])
+    if army_stays and (stay_sp <= 0 or len(stay_gen) > stay_sp + 3):
+        return 'Departure would break the remaining Army (5.29)'
+    if not army_stays and stay_gen and stay_sp <= 0 and not fort:
+        return 'Departure strands generals (5.34)'
+    end_sp = own_sp(t) + formation['infantry'] + sum(cav[c]['sp'] for c in moving_cav)
+    end_gen = len(own_generals(t)) + len(moving_gen)
+    end_army = army_moves or (bool(t['army']) and armies[t['army']]['side'] == side)
+    if end_gen > end_sp + (3 if end_army else 1):
+        return 'Endpoint exceeds its general limit (5.29/5.34)'
+    return None
 
 def _crossings_allowed(services, state, side, route, steps, formation):
     """True, False or None (unknown) for every river crossing on the route."""
@@ -618,6 +642,8 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
         finally:
             _fast_prepare(work, False)
         if _crossings_allowed(services, work, side, route, steps, plan.formation()) is not True:
+            continue
+        if _floor_violation(view, side, plan.formation(), route[0], route[-1]):
             continue
         target = route[-1]
         ts = work.spaces[target]

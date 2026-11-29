@@ -19,7 +19,7 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 | Decision | Method |
 | --- | --- |
 | Normal round | `plan_normal` with the face-up Dispatch. Purpose order, target tiers, ties and the payment ladder all come from `src/policy.py`. |
-| Movement legality | The real `prepare_military_move` / `prepare_division_move` (source pieces, payment, edges, allowance) and the 6.24–6.26 river-crossing rules. Movement may not pass through an enemy force or fort before its target. |
+| Movement legality | The real `prepare_military_move` / `prepare_division_move` (source pieces, payment, edges, allowance) and the 6.24–6.26 river-crossing rules. Movement may not pass through an enemy force or fort before its target. The engine's 5.29/5.34 stationary floors are checked at the origin and the endpoint before execution, for normal moves and Campaign activations. |
 | Battle prospect | The real `prepare_land_battle` inputs and a 36-pair forecast before any die exists. ATTACK uses the Dispatch gate on capture-and-survive. A 10:1 entry is a 5.72 overrun, with no CRT battle. |
 | Usefulness of a move | Enters enemy-controlled ground; or supports an Army or the objective; or reaches a tier ≤ 4 target; or reinforces a threatened space. |
 | Safety screen | Force Procedure F.4: the endpoint must have a real LOC; a cavalry raid that removes a PC is exempt. F.5: no endpoint next to an enemy stack ten times the mover. |
