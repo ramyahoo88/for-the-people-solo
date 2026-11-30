@@ -77,7 +77,8 @@ def _remove_cavalry(state, unit_name, *, killed=False):
 
 def _remove_army(state, name, transactions, cause):
     army = state.armies.pop(name)
-    state.spaces[army["space"]].army = None
+    if state.spaces[army["space"]].army == name:   # not a host Army's marker (5.24 transit)
+        state.spaces[army["space"]].army = None
     track = getattr(state, "army_return_track", None)
     if track is None:
         raise RulesBlocked("An eliminated Army's actual marker needs a return track",
@@ -646,8 +647,13 @@ def _relocate(state, force, destination, transactions=None, context=None):
         state.spaces[origin].cavalry.remove(cavalry)
         state.spaces[destination].cavalry.append(cavalry)
         state.cavalry[cavalry]["space"] = destination
+    if force["army"]:
+        # Leave the origin: an Army passing through a friendly Army's space
+        # (5.24 transit) leaves the host's marker in place.
+        if state.spaces[origin].army == force["army"]:
+            state.spaces[origin].army = None
+        state.armies[force["army"]].pop("transit_with", None)
     if force["army"] and merge_into is not None:
-        state.spaces[origin].army = None
         state.armies[force["army"]]["space"] = destination
         state.armies[force["army"]]["transit_with"] = merge_into
         result = merge_armies(state, destination, owner, force["army"],
@@ -656,7 +662,6 @@ def _relocate(state, force, destination, transactions=None, context=None):
             force["army"] = None
             force["kind"] = "CORPS" if any(not state.generals[g]["cavalry"] for g in force["generals"]) else force["kind"]
     elif force["army"]:
-        state.spaces[origin].army = None
         state.spaces[destination].army = force["army"]
         state.armies[force["army"]]["space"] = destination
     elif state.spaces[destination].army is not None:

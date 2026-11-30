@@ -108,6 +108,14 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.armies['Army of the Potomac']['transit_with'],'Army of the Tennessee')
         self.assertEqual(_formation(s,f)['army'],'Army of the Potomac')
         s.validate(in_transit={'space':'Frederick','generals':f['generals'],'sp':5,'army':'Army of the Potomac'})
+        # Leaving the host's space by a battle move keeps the host's marker.
+        from src.simulation.battle import _relocate
+        moving=dict(f);moving['space']='Frederick'
+        _relocate(s,moving,'Gettysburg',[])
+        self.assertEqual(s.spaces['Frederick'].army,'Army of the Tennessee')
+        self.assertEqual(s.spaces['Gettysburg'].army,'Army of the Potomac')
+        self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
+        s.validate()
 
     def test_two_armies_ending_in_one_space_merge_under_5_24(self):
         # The lower-political commander's Army is removed: 12.7's 10 SW plus
