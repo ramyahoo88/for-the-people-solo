@@ -1300,12 +1300,47 @@ class _ApproximateOwnerChoices:
         return False
 
 
+class _ApproximateBlockadePorts:
+    """10.52 blockade-runner ports with no proved LOC count as closed (convention 7).
+
+    The 12.1.1 predicate already reads "no positive path to another resource"
+    as no LOC. The Confederate blockade-runner reinforcement (10.42) stopped on
+    the same unknown when no port in a zone was proved open; it now reads it
+    the same way. Logged as blockade_port_without_proved_loc_counted_closed.
+    """
+
+    def __init__(self, deviations):
+        self.deviations = deviations
+
+    def __enter__(self):
+        from . import reinforcements
+        self.original = reinforcements.blockade_port_open
+        original, deviations = self.original, self.deviations
+        logged = set()
+
+        def patched(state, graph, name, naval=None):
+            answer = original(state, graph, name, naval)
+            if answer is None:
+                if (state.turn, name) not in logged:
+                    logged.add((state.turn, name))
+                    deviations.add('blockade_port_without_proved_loc_counted_closed', turn=state.turn, port=name)
+                return False
+            return answer
+        reinforcements.blockade_port_open = patched
+        return self
+
+    def __exit__(self, *exc):
+        from . import reinforcements
+        reinforcements.blockade_port_open = self.original
+        return False
+
+
 class _Approximations:
     """All approximate-mode engine conventions, active for a whole game."""
 
     def __init__(self, deviations, enabled):
         self.parts = [_ApproximateNorthEdge(deviations), _ApproximateCoastalRecapture(deviations),
-                      _ApproximateOwnerChoices(deviations)] if enabled else []
+                      _ApproximateOwnerChoices(deviations), _ApproximateBlockadePorts(deviations)] if enabled else []
 
     def __enter__(self):
         for part in self.parts:
