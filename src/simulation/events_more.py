@@ -419,6 +419,9 @@ def _galveston(state, choices, details):
     f = state.spaces[fort]
     if f.control != 'USA' or _total(state, 'USA', fort):
         raise ValueError('The coastal fort must be Union-controlled with no Union SP')
+    # A Union general alone in the fort (no SP) is displaced as on any entry.
+    from .military import _displace_enemy_generals
+    _displace_enemy_generals(state, 'CSA', fort, details.setdefault('entries', []))
     state.spaces[port].infantry['CSA'] -= 1
     f.infantry['CSA'] += 1
     _capture_coastal(state, fort, 'CSA', details.setdefault('sw_transactions', []),
@@ -478,6 +481,8 @@ def _crisis_in_the_west(state, ctx, choices, details):
                  'cavalry': tuple(c for c in space.cavalry if state.cavalry[c]['side'] == 'CSA'),
                  'generals': tuple(g for g in space.generals if state.generals[g]['side'] == 'CSA'),
                  'space': origin}
+    from .military import _displace_enemy_generals
+    _displace_enemy_generals(state, 'CSA', destination, details.setdefault('entries', []))
     relocate_formation(state, formation, origin, destination)
     _final_membership(state, formation, destination, details.setdefault('sw_transactions', []))
     details.update(army=army, origin=origin, destination=destination)

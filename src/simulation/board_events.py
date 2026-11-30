@@ -210,6 +210,9 @@ def _add_infantry(state, side, name, amount, details):
     if side == 'CSA':
         _csa_coastal_cap(state,name,amount)
     before = state.spaces[name].infantry[side]
+    # An enemy general alone in the space (no SP) is displaced (5.74).
+    from .military import _displace_enemy_generals
+    _displace_enemy_generals(state, side, name, details.setdefault('entries', []))
     state.spaces[name].infantry[side] += amount
     details.setdefault('infantry_added', []).append({'side':side,'space':name,'amount':amount,'before':before,'after':before+amount})
 

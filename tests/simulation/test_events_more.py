@@ -301,6 +301,19 @@ class ExtraEventTests(unittest.TestCase):
         clone = s.clone()
         self.assertEqual(clone.canonical_hash(), s.canonical_hash())
 
+    def test_galveston_displaces_a_lone_union_general_from_the_fort(self):
+        s = fixture(115, 'CSA')
+        fort, port = 'Fort Monroe', 'Norfolk'
+        clear(s, fort)
+        s.spaces[fort].pc = None if s.spaces[fort].home_side == 'USA' else 'USA'
+        s.spaces[port].infantry['CSA'] = max(1, s.spaces[port].infantry['CSA'])
+        g = off_map(s, 'USA')
+        place_general(s, g, fort)
+        s.validate()
+        play_board_event(TurnDriver(s), 'CSA', 115, {'port': port}, ctx(s))
+        self.assertNotIn(g, s.spaces[fort].generals)
+        self.assertEqual(s.spaces[fort].infantry['CSA'], 1)
+
     def test_response_only_cards_have_no_normal_round_event(self):
         for number in sorted(RESPONSE_ONLY_IDS):
             side = 'CSA' if number in {89, 107, 112} else 'USA'
