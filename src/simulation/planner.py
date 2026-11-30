@@ -332,6 +332,11 @@ def _event_choices(view,graph,dispatch,services,number):
     side=_side(view);enemy=_enemy(side);event=EVENTS[number];family=event['event_family'];spaces=view['spaces']
     from .events_more import RESPONSE_ONLY_IDS,EXTRA_EVENT_IDS
     if number in RESPONSE_ONLY_IDS:return []
+    from .events_moves import CONCENTRATION
+    if number in CONCENTRATION:
+        out=_concentration_choices(view,graph,dispatch,number)
+        if number in EXTRA_EVENT_IDS:out+=_extra_event_choices(view,graph,dispatch,number)
+        return out
     if number in EXTRA_EVENT_IDS:return _extra_event_choices(view,graph,dispatch,number)
     from .autoplay_functions import NAVAL_EC_CARDS
     # A naval-move event is proposed as the naval play it buys (function_proposals).
@@ -543,6 +548,66 @@ def _extra_event_choices(view,graph,dispatch,number):
         count=sum(1 for a in view['armies'].values() if a['side']=='CSA' and spaces[a['space']]['state']=='Virginia')
         return [('',{})] if count>=2 else []
     return []
+
+
+def _concentration_choices(view,graph,dispatch,number):
+    """#75/#100-#103: rail transfers to a general next to a hostile space, then his attack."""
+    from .events_moves import CONCENTRATION,BRANCHED
+    side=_side(view);enemy=_enemy(side);spaces=view['spaces'];gens=view['generals']
+    maximum,reach,one_source,sides=CONCENTRATION[number]
+    if side not in sides:return []
+    descending=dispatch['tie_direction']=='descending'
+    def hostile(n):
+        x=spaces[n];return _sp(view,enemy,n)>0 or x['fort']==enemy or (x['coastal_fort'] and _control(x)==enemy)
+    out=[]
+    for general,g in sorted(gens.items()):
+        if g['side']!=side or g['cavalry'] or g.get('space') not in spaces:continue
+        home=g['space'];s=spaces[home]
+        if _control(s)!=side or hostile(home):continue
+        targets=[n for n,e in graph.structural_neighbors(home,mode='land',turn=view['turn'])
+                 if n in spaces and hostile(n) and not (e.get('blue_bar_at_endpoints',{}).get(n) and spaces[n]['fort']==enemy)]
+        if not targets:continue
+        # Friendly rail reach to the general's space (10.21 strategic movement).
+        dist={home:0};q=deque([home])
+        while q:
+            n=q.popleft()
+            if reach is not None and dist[n]>=reach:continue
+            for m,_e in graph.structural_neighbors(n,mode='rail',turn=view['turn'],ordinary_strategy_round=False):
+                if m in dist or m not in spaces or _control(spaces[m])!=side or hostile(m) or _sp(view,enemy,m):continue
+                dist[m]=dist[n]+1;q.append(m)
+        donors=[]
+        for n in dist:
+            if n==home:continue
+            spare=spaces[n]['infantry'][side]-_floor(view,graph,side,n,set())
+            if spare>0:donors.append((-spare,dist[n],_name(n,descending),n,spare))
+        donors.sort()
+        transfers=[];moved=0
+        for _k,_d,_nm,n,spare in donors:
+            take=min(spare,maximum-moved)
+            if take<=0:break
+            transfers.append([n,take]);moved+=take
+            if one_source:break
+        if not transfers:continue
+        army=s['army'] if s['army'] and view['armies'][s['army']]['side']==side and view['armies'][s['army']].get('commander')==general else None
+        if s['army'] and not army:continue   # a subordinate of an Army cannot be activated apart here
+        available=s['infantry'][side]+moved-_floor(view,graph,side,home,{general})
+        if army:
+            kind='ARMY';cavalry=tuple(c for c in s['cavalry'] if view['cavalry'][c]['side']==side)
+            infantry=max(0,min(15-len(cavalry),available))
+        else:
+            kind='CORPS';cavalry=();infantry=max(0,min(6,available))
+        if infantry<1:continue
+        target=sorted(targets,key=lambda n:_target_key(view,graph,dispatch,side,n))[0]
+        edge=next(e for m,e in graph.structural_neighbors(home,mode='land',turn=view['turn']) if m==target)
+        mode=[m for m in ('rail','road') if m in edge['modes'] and graph.available(edge,m,view['turn'])][0]
+        move={'kind':kind,'commander':general,'infantry':infantry,'cavalry':cavalry,
+              'steps':[{'action':'move','destination':target,'edge_id':edge['source_record_id'],'mode':mode}]}
+        if army:move['army']=army
+        else:move['companions']=()
+        choice={'general':general,'transfers':transfers,'move':move}
+        if number in BRANCHED:choice['branch']='concentration'
+        out.append((target,choice))
+    return sorted(out,key=lambda x:_target_key(view,graph,dispatch,side,x[0]))[:4]
 
 
 def _structural_route_table(graph,origin,turn,maximum,descending=False):

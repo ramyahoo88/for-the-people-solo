@@ -323,6 +323,8 @@ def event_coverage() -> dict[str, Any]:
     """Which adapter executes each card's normal-round event, across the engine."""
     from .board_events import BOARD_EVENT_IDS
     from .events_more import RESPONSE_ONLY_IDS, PARTIAL_BRANCHES
+    from .events_moves import CONCENTRATION
+    from .military import LEADERLESS_CORPS_EVENTS
     from .turns import CAMPAIGNS
     from .autoplay_functions import NAVAL_EC_CARDS
     cards = _cards()
@@ -336,6 +338,10 @@ def event_coverage() -> dict[str, Any]:
             status, reason = "naval_event_adapter", "naval_actions plays the naval move this event buys."
         elif number in RESPONSE_ONLY_IDS:
             status, reason = "response_only", "No normal-round event; responses.py plays it in its window."
+        elif number in CONCENTRATION and number not in BOARD_EVENT_IDS:
+            status, reason = "normal_event_adapter", "events_moves plays the rail concentration and its compulsory attack; responses.py the interception branch."
+        elif number in LEADERLESS_CORPS_EVENTS:
+            status, reason = "normal_event_adapter", "military.prepare_event_corps_move plays the leaderless Corps move."
         elif number in PARTIAL_BRANCHES:
             status, reason = "partial", "Not yet executable: " + PARTIAL_BRANCHES[number]
         elif number in BOARD_EVENT_IDS or number in PREPARED_IDS:

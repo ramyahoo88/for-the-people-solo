@@ -173,6 +173,32 @@ class ExtraEventTests(unittest.TestCase):
         self.assertEqual(s.armies[army]['commander'], new)
         self.assertEqual(sw - s.sw['USA']['value'], 2 * len(r.details['bypassed_generals']))
 
+    def test_shiloh_concentrates_by_rail_then_attacks(self):
+        from src.simulation.controller import initialize_dispatches, prepare_normal_dispatch, DISPATCHES
+        from src.simulation.planner import _concentration_choices, ActionProposal
+        s = fixture(100, 'CSA')
+        initialize_dispatches(s)
+        dispatch = DISPATCHES[prepare_normal_dispatch(s)]
+        clear(s, 'Fredericksburg')
+        s.spaces['Fredericksburg'].pc = 'USA'
+        s.spaces['Fredericksburg'].infantry['USA'] = 1
+        s.validate()
+        svc = services(s)
+        svc.enable_responses()
+        view = s.public_view('CSA')
+        choices = _concentration_choices(view, GRAPH, dispatch, 100)
+        self.assertTrue(choices)
+        target, choice = choices[0]
+        moved = sum(n for _o, n in choice['transfers'])
+        self.assertTrue(1 <= moved <= 5)
+        proposal = ActionProposal('event', 'CSA', 100, 'EC', 'EVENT', target, {'choices': choice})
+        verdict = svc.assess(view, dispatch, proposal)
+        self.assertTrue(verdict.legal)
+        self.assertTrue(verdict.candidate_fields.get('requires_battle'))
+        receipt = svc.execute(proposal)
+        self.assertEqual(len(receipt.details['transfers']), len(choice['transfers']))
+        self.assertIn(100, s.deck.discard)
+
     def test_response_only_cards_have_no_normal_round_event(self):
         for number in sorted(RESPONSE_ONLY_IDS):
             side = 'CSA' if number in {89, 107, 112} else 'USA'

@@ -212,6 +212,21 @@ class RulesServices:
                     return Assessment(None,'Campaign requires a complete adaptive activation assessment',
                                       execution_supported=self.campaign_selector is not None)
                 from .events_more import RESPONSE_ONLY_IDS
+                from .events_moves import CONCENTRATION,BRANCHED,prepare_concentration
+                if number in CONCENTRATION and (number not in BRANCHED or choices.get('branch')=='concentration'):
+                    work,plan,_details=prepare_concentration(clone,self.graph,side,number,choices,self.naval(clone))
+                    fields.update(event_legal=True,event_usefulness=1,meaningful=True)
+                    route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
+                    if len(route)>=2:
+                        from .battle import prepare_land_battle
+                        from .military import relocate_formation
+                        f=plan.formation();f['space']=route[0]
+                        if route[-2]!=route[0]:relocate_formation(work,f,route[0],route[-2])
+                        ctx=self.battle_context(work,{'commander_casualty_eligible_sides':(side,)})
+                        prepared=prepare_land_battle(work,f,route[-2],route[-1],ctx)
+                        fields.update(requires_battle=True,favorable_pairs=prepared.forecast()['capture_pairs'],
+                                      prospect_outcome='capture_and_survive')
+                    return Assessment(True,'Prepared concentration transfers and the compulsory attack',fields,True)
                 if number in RESPONSE_ONLY_IDS:
                     return Assessment(False,'This card has no normal-round event (response window only)',execution_supported=True)
                 if number in BOARD_EVENT_IDS:
@@ -268,6 +283,10 @@ class RulesServices:
                 crossing=self.crossing,response=self.response_policy,battle=self.battle,
                 context={'loc':self.supply,'after_battle':self.response_policy.after_battle if self.response_policy else None})
         if proposal.kind=='event':
+            from .events_moves import CONCENTRATION,BRANCHED,play_concentration
+            choices=p.get('choices',{})
+            if n in CONCENTRATION and (n not in BRANCHED or choices.get('branch')=='concentration'):
+                return play_concentration(driver,self.graph,side,n,choices,self)
             if n in BOARD_EVENT_IDS:return play_board_event(driver,side,n,p.get('choices',{}),self.event_context())
             return play_normal_event(driver,side,n,p.get('choices',{}))
         if proposal.kind=='army':return play_create_army(driver,side,n,p['space'],p['army_name'],p['commander'],self.supply)

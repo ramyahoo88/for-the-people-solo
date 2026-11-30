@@ -272,7 +272,10 @@ def _supply(state, side, destination, origin, role, context, force):
 def _response_modifiers(context, side):
     result = {"extra_drm": 0, "commander_penalty": 0,
               "exclude_cavalry": False, "casualty_cavalry_immune": False,
-              "suppress_fort": False}
+              "suppress_fort": False,
+              # Concentration events (#75, #100-#103): in the battle they cause,
+              # the commanding general is eligible for a general casualty.
+              "commander_casualty_eligible": side in context.get("commander_casualty_eligible_sides", ())}
     for raw in context.get("responses", ()):
         effect = asdict(raw) if hasattr(raw, "__dataclass_fields__") else raw
         if effect.get("side") == side:
@@ -460,7 +463,8 @@ def _reconcile_command(state, force, context):
 
 def _casualty_candidates(state, force, effects):
     names = list(force["generals"])
-    if force["army"] and len(names) > 1 and force["commander"] in names:
+    if force["army"] and len(names) > 1 and force["commander"] in names and \
+            not effects.get("commander_casualty_eligible"):
         names.remove(force["commander"])
     if effects["casualty_cavalry_immune"]:
         names = [g for g in names if not state.generals[g]["cavalry"]]

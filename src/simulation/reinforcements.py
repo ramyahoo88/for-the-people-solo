@@ -473,7 +473,9 @@ def _rail_route(state, graph, side, origin, destination, naval):
             if allowed is not True or state.spaces[b].fort == _enemy(side):
                 continue
             seen.add(b); todo.append((b, path + (b,), ids + (edge["source_record_id"],)))
-    return RouteProof("unknown", reason="No witnessed friendly railroad route; no complete-negative map certificate")
+    # The transcribed map is the complete route model (supply.TRANSCRIBED_MAP_COMPLETE),
+    # so a search that finds no friendly rail route proves there is none.
+    return RouteProof("blocked", reason="No friendly-controlled railroad route on the complete map")
 
 
 def _naval_route(naval, side, origin, destination):

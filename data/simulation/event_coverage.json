@@ -3,12 +3,12 @@
   "scope": "Normal-round event coverage across the engine's adapters",
   "normal_phase": "strategy",
   "counts": {
-    "normal_event_adapter": 99,
+    "normal_event_adapter": 107,
     "naval_event_adapter": 6,
     "campaign_adapter": 8,
     "response_only": 6,
-    "partial": 1,
-    "blocked": 10
+    "partial": 0,
+    "blocked": 3
   },
   "source_card_list": "GMT 2006 card list (FtPcards2006), as read for this engine",
   "source_rules_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
@@ -179,8 +179,8 @@
       "number": 19,
       "title": "Belmont",
       "family": "leaderless_corps_move",
-      "status": "blocked",
-      "reason": "Needs event-granted Corps movement without invented general and all normal responses.",
+      "status": "normal_event_adapter",
+      "reason": "military.prepare_event_corps_move plays the leaderless Corps move.",
       "source_face_sha256": "46c47e5ea10a8ce5d75448a7b2be3c4550c315a40278093a215e11ac675876a0",
       "event_disposition": "discard"
     },
@@ -602,8 +602,8 @@
       "number": 66,
       "title": "Wilson's Creek",
       "family": "leaderless_corps_move",
-      "status": "blocked",
-      "reason": "Needs event-granted Corps movement without invented general and all normal responses.",
+      "status": "normal_event_adapter",
+      "reason": "military.prepare_event_corps_move plays the leaderless Corps move.",
       "source_face_sha256": "b8f0fca8d0f61c91474ea37a109cbe43e962368b9a6634f0c6769a1a1314b52f",
       "event_disposition": "discard"
     },
@@ -683,8 +683,8 @@
       "number": 75,
       "title": "Western Concentration Block",
       "family": "own_command_or_concentration",
-      "status": "partial",
-      "reason": "Not yet executable: Strategic concentration branch (rail transfer and compulsory attack)",
+      "status": "normal_event_adapter",
+      "reason": "events.py, board_events.py or events_more.py prepares and plays every printed branch.",
       "source_face_sha256": "b02117ecc2023853a4b6e5d64fcf29b33fa2dac8e5bb5ddd289bc263c3533689",
       "event_disposition": "removed"
     },
@@ -908,8 +908,8 @@
       "number": 100,
       "title": "Shiloh / Strategic Concentration",
       "family": "concentration_attack",
-      "status": "blocked",
-      "reason": "Needs real rail transfers, receiving general and compulsory attempted attack/casualty exception.",
+      "status": "normal_event_adapter",
+      "reason": "events_moves plays the rail concentration and its compulsory attack; responses.py the interception branch.",
       "source_face_sha256": "7f2ccb6660fe22c786668515aa11b8db1f5b2c22b6ce532ad63b9c573ea37d45",
       "event_disposition": "discard"
     },
@@ -917,8 +917,8 @@
       "number": 101,
       "title": "Chickamauga / Strategic Concentration",
       "family": "concentration_attack",
-      "status": "blocked",
-      "reason": "Needs real rail transfers, receiving general and compulsory attempted attack/casualty exception.",
+      "status": "normal_event_adapter",
+      "reason": "events_moves plays the rail concentration and its compulsory attack; responses.py the interception branch.",
       "source_face_sha256": "0852fec58ec407ffdb377d6a5cd511441bc313a97e0519fbd0fe236fb1e2d1f3",
       "event_disposition": "discard"
     },
@@ -926,8 +926,8 @@
       "number": 102,
       "title": "First Manassas / Operational Concentration",
       "family": "concentration_or_interception",
-      "status": "blocked",
-      "reason": "Needs complete concentration/attack OR two-space actual interception branch.",
+      "status": "normal_event_adapter",
+      "reason": "events_moves plays the rail concentration and its compulsory attack; responses.py the interception branch.",
       "source_face_sha256": "3e3a9b39d63da93a8b2ec168dca6436af5b12287d60bb2735eac80d833c84d55",
       "event_disposition": "discard"
     },
@@ -935,8 +935,8 @@
       "number": 103,
       "title": "Seven Days / Chattanooga / Operational Concentration",
       "family": "concentration_or_interception",
-      "status": "blocked",
-      "reason": "Needs complete concentration/attack OR two-space actual interception branch.",
+      "status": "normal_event_adapter",
+      "reason": "events_moves plays the rail concentration and its compulsory attack; responses.py the interception branch.",
       "source_face_sha256": "63c5129d131ad4bc0e4291783c79e16c9c83180d5d2bb9809ac2295621a289b9",
       "event_disposition": "discard"
     },
@@ -944,8 +944,8 @@
       "number": 104,
       "title": "Big Bethel",
       "family": "leaderless_corps_move",
-      "status": "blocked",
-      "reason": "Needs event-granted Corps movement without invented general and all normal responses.",
+      "status": "normal_event_adapter",
+      "reason": "military.prepare_event_corps_move plays the leaderless Corps move.",
       "source_face_sha256": "a1414625c969d744f619e325e5a511739f868f81a062a95f45095611c4c6b1d9",
       "event_disposition": "discard"
     },

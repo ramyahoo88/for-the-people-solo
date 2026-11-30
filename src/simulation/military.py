@@ -264,7 +264,9 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
     """
     if _campaign:
         state.validate()
-        if side not in SIDES or card_number not in CAMPAIGNS or state.game_over or state.phase!='strategy' or state.current_side!=side:
+        from .events_moves import CONCENTRATION
+        if side not in SIDES or (card_number not in CAMPAIGNS and card_number not in CONCENTRATION) or \
+                state.game_over or state.phase!='strategy' or state.current_side!=side:
             raise ValueError('Campaign activation needs its actual acting faction, phase and Campaign')
         paid=[x for x in state.deck.resolving if x['card']==card_number and x['side']==side and x['use']=='EC']
         if len(paid)!=1:

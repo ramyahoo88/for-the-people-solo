@@ -20,7 +20,7 @@ from ..phase_math import compute_attrition
 # branches in responses.py; #75's concentration branch is in events_moves.
 EXTRA_EVENT_IDS = frozenset({1, 4, 6, 15, 16, 73, 74, 75, 76, 78, 92, 105, 111, 115, 122, 124})
 # Printed branches not yet executable (the card's other branch is).
-PARTIAL_BRANCHES = {75: 'Strategic concentration branch (rail transfer and compulsory attack)'}
+PARTIAL_BRANCHES = {}
 # Cards whose only event is a response window: no normal-round event exists.
 RESPONSE_ONLY_IDS = frozenset({7, 8, 89, 107, 112, 130})
 CRISIS_STATES = frozenset({'Tennessee', 'Alabama', 'Mississippi', 'Arkansas', 'Louisiana', 'Texas'})
