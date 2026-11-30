@@ -169,6 +169,19 @@ class FunctionSelectorTests(unittest.TestCase):
         self.services = ap.AutoServices(self.state, GRAPH)
         self.view = policy_view(self.state, 'USA')
 
+    def test_transfer_relief_goes_to_an_army_the_relieved_general_commands_better(self):
+        from src.simulation.autoplay_functions import _transfer_target
+        s = self.state
+        a = s.armies['Army of the Potomac']
+        s.armies['Army of the West'] = {'side': 'USA', 'space': 'Baltimore', 'commander': 'Fremont',
+                                        'subordinates': [], 'cavalry': [], 'elite': 0}
+        s.spaces['Baltimore'].infantry['USA'] = 8
+        s.generals['Fremont'].update(strategy=3, offense=0, political=2)
+        s.generals[a['commander']].update(strategy=1, offense=1)
+        self.assertEqual(_transfer_target(s, 'USA', 'Army of the Potomac', a['commander'], 2), 'Army of the West')
+        s.spaces['Baltimore'].infantry['USA'] = 7      # too small to matter
+        self.assertIsNone(_transfer_target(s, 'USA', 'Army of the Potomac', a['commander'], 2))
+
     def test_concrete_proposals_replace_the_placeholders(self):
         proposals = generate_proposals(self.view, GRAPH, self.dispatch, self.services)
         self.assertFalse([p for p in proposals if p.payload.get('selection_unresolved')])

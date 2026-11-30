@@ -354,6 +354,10 @@ class AutoServices(RulesServices):
             # count can use it.
             fields['urgency'] = 3
             fields['meaningful'] = True
+        if proposal.kind == 'relief' and proposal.payload.get('disposition') == 'transfer':
+            # The 5.62 transfer is offered only when the second Army gains a
+            # better commander; prefer it to the plain demotion of the same relief.
+            fields['known_sw_benefit'] = max(fields.get('known_sw_benefit', 0), 1)
         seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 4 else 0
         if seized:
             # Union resource war (0.10): taking an undestroyed Confederate

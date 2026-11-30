@@ -321,7 +321,39 @@ def relief_specs(services, view, dispatch):
                 specs.append({'kind': 'relief', 'use': 'OC', 'cards': cards, 'purpose': 'COMMAND',
                               'target': space,
                               'payload': {'army': army, 'commander': new, 'disposition': 'demote'}})
+                transfer = _transfer_target(state, side, army, old, cost)
+                if transfer is not None:
+                    specs.append({'kind': 'relief', 'use': 'OC', 'cards': cards, 'purpose': 'COMMAND',
+                                  'target': space,
+                                  'payload': {'army': army, 'commander': new, 'disposition': 'transfer',
+                                              'transfer_chain': (transfer,), 'final_disposition': 'demote'}})
     return specs
+
+
+def _transfer_target(state, side, army, relieved, cost):
+    """5.62: a second Army the relieved commander would command better.
+
+    Bot doctrine: only an Army of 8+ infantry whose commander needs a
+    strictly higher card to activate (strategy) and attacks no better
+    (offense), when both reliefs together still leave the side above 5 SW.
+    The engine checks supply and the LOC between the two Armies.
+    """
+    g = state.generals[relieved]
+    best = None
+    for name, record in sorted(state.armies.items()):
+        if name == army or record['side'] != side or record.get('commander') is None or record.get('transit_with'):
+            continue
+        other = state.generals[record['commander']]
+        if state.spaces[record['space']].infantry[side] < 8:
+            continue
+        if not (g['strategy'] < other['strategy'] and (g['offense'] or 0) >= (other['offense'] or 0)):
+            continue
+        if state.sw[side]['value'] - cost - (other['political'] or 0) <= 5:
+            continue
+        key = (other['strategy'] - g['strategy'], -(other['political'] or 0), name)
+        if best is None or key > best[0]:
+            best = (key, name)
+    return best[1] if best else None
 
 
 # -------------------------------------------------------- reorganization ----
