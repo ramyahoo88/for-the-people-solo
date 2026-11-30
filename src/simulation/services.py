@@ -58,6 +58,11 @@ class RulesServices:
             event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc(
                 side,space,excluded_space=excluded_space)
 
+    def connected(self,work,side,space,target):
+        """8.1 LOC between two explicit spaces (e.g. 5.62's two Armies)."""
+        return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
+            event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc_to(side,space,(target,))
+
     def valley_loc(self,work,side,space):
         return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
             event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc_to(side,space,
@@ -316,7 +321,10 @@ class RulesServices:
             return play_normal_event(driver,side,n,p.get('choices',{}))
         if proposal.kind=='army':return play_create_army(driver,side,n,p['space'],p['army_name'],p['commander'],self.supply)
         if proposal.kind=='fort':return play_build_fort(driver,side,n,p['space'],self.supply)
-        if proposal.kind=='relief':return play_relieve_commander(driver,side,n,p['army'],p['commander'],disposition=p.get('disposition','demote'))
+        if proposal.kind=='relief':
+            return play_relieve_commander(driver,side,n,p['army'],p['commander'],disposition=p.get('disposition','demote'),
+                transfer_chain=tuple(p.get('transfer_chain',())),final_disposition=p.get('final_disposition','demote'),
+                supply=self.supply,connected=self.connected)
         if proposal.kind=='reorganization':
             from .reorganization import play_reorganization
             return play_reorganization(driver,self.graph,side,n,p['transfers'])

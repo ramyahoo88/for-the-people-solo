@@ -49,19 +49,36 @@ def _large_defeat_on_last_own_round(state, side, army):
 
 
 def play_relieve_commander(driver: TurnDriver, side: str, card_number: int,
-                           army_name: str, new_commander: str, *, disposition='demote'):
-    """5.61/5.63/5.64: one real OC, actual P and promotion SW penalties.
+                           army_name: str, new_commander: str, *, disposition='demote',
+                           transfer_chain=(), final_disposition='demote', supply=None, connected=None):
+    """5.61-5.64: one real OC, actual political and promotion SW penalties.
 
-    Transfer5.62 is a chain of relief procedures and needs its real between-
-    Armies LOC and second relief plan; it is not silently treated as demotion.
+    5.62 transfer: the relieved commander is placed at once in command of a
+    second Army (both Armies in supply, with a LOC between them), whose own
+    commander is relieved in turn and pays again. ``transfer_chain`` names the
+    Armies in order; the last relieved commander is demoted or removed
+    (``final_disposition``). ``supply(work, side, space)`` and
+    ``connected(work, side, a, b)`` are the live LOC services.
     """
     state = driver.state
     if disposition not in {'demote', 'remove', 'transfer'}:
         raise ValueError('Relief requires a real demotion, removal or transfer choice')
+    chain = tuple(transfer_chain or ())
     if disposition == 'transfer':
-        raise RulesBlocked('Transfer relief needs its complete second-Army plan and LOC', subsystem='command_transfer')
+        if not chain:
+            raise ValueError('A 5.62 transfer names the second Army')
+        if final_disposition not in {'demote', 'remove'}:
+            raise ValueError('The last relieved commander is demoted or removed')
+        if supply is None or connected is None:
+            raise RulesBlocked('Transfer relief needs the live supply and LOC services', subsystem='command_transfer')
+    elif chain:
+        raise ValueError('Only a transfer names further Armies')
     if side not in SIDES or army_name not in state.armies or state.armies[army_name]['side'] != side:
         raise ValueError('Actual friendly Army required')
+    armies = (army_name,) + chain
+    if len(set(armies)) != len(armies) or any(a not in state.armies or state.armies[a]['side'] != side
+                                              or state.armies[a].get('commander') is None for a in armies):
+        raise ValueError('Each Army in a transfer chain is a distinct friendly Army with a regular commander')
     army = state.armies[army_name]
     old = army.get('commander')
     if old is None:
@@ -72,35 +89,61 @@ def play_relieve_commander(driver: TurnDriver, side: str, card_number: int,
     incoming = state.generals[new_commander]
     if incoming['side'] != side or incoming['cavalry'] or incoming['status'] != 'map':
         raise ValueError('Only a revealed friendly regular general may command')
-    relief = state.generals[old]['political']
-    discount = _large_defeat_on_last_own_round(state, side, army_name)
-    if discount:
-        relief = (relief + 1) // 2
-    bypassed = tuple(sorted(g for g in space.generals if g not in {old, new_commander}
-                            and not state.generals[g]['cavalry']
-                            and state.generals[g]['side'] == side
-                            and state.generals[g]['political'] > incoming['political']))
+    if chain:
+        for a, b in zip(armies, armies[1:]):
+            sa, sb = state.armies[a]['space'], state.armies[b]['space']
+            for name in (sa, sb):
+                if getattr(supply(state, side, name), 'status', None) != 'supplied':
+                    raise ValueError('5.62: both Armies must be in supply')
+            if getattr(connected(state, side, sa, sb), 'status', None) != 'supplied':
+                raise ValueError('5.62: no LOC between the two Armies')
+
+    def relief_cost(work, name, relieved):
+        cost = work.generals[relieved]['political']
+        discount = _large_defeat_on_last_own_round(work, side, name)
+        return ((cost + 1) // 2 if discount else cost), discount
+
+    def bypassed_in(work, location, leaving, promoted):
+        return tuple(sorted(g for g in location.generals if g not in {leaving, promoted}
+                            and not work.generals[g]['cavalry'] and work.generals[g]['side'] == side
+                            and work.generals[g]['political'] > work.generals[promoted]['political']))
 
     def effect(work):
-        a = work.armies[army_name]; location = work.spaces[a['space']]
-        a['commander'] = new_commander
-        #5.65's protected highest non-commanding general must be determined
-        #from the new roster. An old designation may now be the commander.
-        a.pop('second_in_command',None)
-        location.generals.remove(old)
-        work.generals[old].update(space=None, status='returning' if disposition == 'demote' else 'removed')
-        if disposition == 'demote':
-            work.generals[old].update(return_turn=work.turn + 1, arrival_turn=work.turn + 1)
-        a['subordinates'] = [g for g in location.generals if g != new_commander and not work.generals[g]['cavalry']]
-        transactions = []
-        _sw(work, side, -relief, 'relieve '+old, transactions)
-        if bypassed:
-            _sw(work, side, -2*len(bypassed), 'promote over '+', '.join(bypassed), transactions)
+        transactions, steps = [], []
+        promoted = new_commander
+        for index, name in enumerate(armies):
+            a = work.armies[name]
+            location = work.spaces[a['space']]
+            relieved = a['commander']
+            cost, discount = relief_cost(work, name, relieved)
+            if index:
+                # 5.62: the previous relieved commander is placed in this Army.
+                work.generals[promoted].update(space=a['space'], status='map')
+                location.generals.append(promoted)
+            bypassed = bypassed_in(work, location, relieved, promoted)
+            a['commander'] = promoted
+            # 5.65's protected highest non-commanding general must be determined
+            # from the new roster. An old designation may now be the commander.
+            a.pop('second_in_command', None)
+            location.generals.remove(relieved)
+            _sw(work, side, -cost, 'relieve ' + relieved, transactions)
+            if bypassed:
+                _sw(work, side, -2 * len(bypassed), 'promote over ' + ', '.join(bypassed), transactions)
+            a['subordinates'] = [g for g in location.generals if g != promoted and not work.generals[g]['cavalry']]
+            steps.append({'army': name, 'relieved': relieved, 'new_commander': promoted,
+                          'large_defeat_discount': discount, 'bypassed_generals': bypassed})
+            work.generals[relieved].update(space=None)
+            promoted = relieved
+        last = final_disposition if chain else disposition
+        work.generals[promoted].update(status='returning' if last == 'demote' else 'removed')
+        if last == 'demote':
+            work.generals[promoted].update(return_turn=work.turn + 1, arrival_turn=work.turn + 1)
         _instant_sw_checkpoint(work)
-        return EffectReceipt('relieve-'+army_name, ('5.61','5.63','5.64','12.4','12.10'), details={
-            'army':army_name, 'old_commander':old, 'new_commander':new_commander,
-            'disposition':disposition, 'large_defeat_discount':discount,
-            'bypassed_generals':bypassed, 'sw_transactions':transactions})
+        return EffectReceipt('relieve-' + army_name, ('5.61', '5.62', '5.63', '5.64', '12.4', '12.10'), details={
+            'army': army_name, 'old_commander': old, 'new_commander': new_commander,
+            'disposition': disposition, 'final_disposition': last, 'chain': steps,
+            'large_defeat_discount': steps[0]['large_defeat_discount'],
+            'bypassed_generals': steps[0]['bypassed_generals'], 'sw_transactions': transactions})
     return driver.play_normal(side, card_number, 'OC', effect,
                               authorization=CardAuthorization(minimum_ops=1, source_sections=('5.61',)))
 
