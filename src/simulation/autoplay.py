@@ -48,7 +48,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.7.0'
+AUTOPLAY_VERSION = '0.5.1'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -279,15 +279,14 @@ class AutoServices(RulesServices):
                 context['defender_commander'] = commander
         return super().battle(work, formation, origin, destination, context)
 
-    def _endpoint_supplied(self, side, target, converted=()):
+    def _endpoint_supplied(self, side, target):
         """F.4: would the moving force have a LOC once it holds the target?
 
         The enemy force is removed and one own infantry placed there (a
         Union-occupied coastal fort is itself a sea source under 8.2).
         """
         cache = self.__dict__.setdefault('_endpoint_cache', {})
-        converted = tuple(n for n in converted if n != target)
-        key = (side, target, converted)
+        key = (side, target)
         if key not in cache:
             clone = self.__dict__.get('_screen_clone')
             if clone is None:
@@ -295,20 +294,15 @@ class AutoServices(RulesServices):
             space = clone.spaces[target]
             enemy = _enemy(side)
             saved = (space.infantry[enemy], space.infantry[side], list(space.cavalry))
-            saved_pc = {n: clone.spaces[n].pc for n in converted}
             space.infantry[enemy] = 0
             space.infantry[side] += 1
             space.cavalry[:] = [c for c in space.cavalry if clone.cavalry[c]['side'] != enemy]
-            for n in converted:     # the move's own Army conversions (5.26)
-                clone.spaces[n].pc = None if clone.spaces[n].home_side == side else side
             try:
                 result = self.supply(clone, side, target)
                 cache[key] = getattr(result, 'status', None) == 'supplied'
             finally:
                 space.infantry[enemy], space.infantry[side] = saved[0], saved[1]
                 space.cavalry[:] = saved[2]
-                for n, pc in saved_pc.items():
-                    clone.spaces[n].pc = pc
         return cache[key]
 
     def _apply_urgency(self, view, dispatch, proposal, result):
@@ -369,8 +363,7 @@ class AutoServices(RulesServices):
             return Assessment(False, str(exc))
         finally:
             _fast_prepare(state, False)
-        return Assessment(True, 'Prepared ordered political placements',
-                          {'meaningful': True, 'pc_changes': len(proposal.payload['targets'])}, True)
+        return Assessment(True, 'Prepared ordered political placements', {'meaningful': True}, True)
 
     def _assess_by_clone(self, view, proposal):
         """Fort and Army creation are deterministic: run them on a private clone."""
@@ -477,8 +470,7 @@ class AutoServices(RulesServices):
         # Force Procedure F.4: an infantry force normally ends with an actual LOC;
         # a cavalry raid may end out of supply only when it removes a PC.
         raid = p['kind'] == 'CAVALRY' and any(x.action == 'remove_pc' for x in steps)
-        converted = _converted_spaces(route[0], steps)
-        if not raid and not self._endpoint_supplied(side, target, converted):
+        if not raid and not self._endpoint_supplied(side, target):
             return Assessment(False, 'Endpoint has no LOC (Force Procedure F.4)')
         # F.5: no trivial sacrifice to a neighbouring 10:1 overrun.
         own_fort = ts['fort'] == side or (ts['coastal_fort'] and view_control(ts) == side)
@@ -544,10 +536,6 @@ class AutoServices(RulesServices):
             tier = proposal.target_tier
             fields['meaningful'] = (not own_control) or support or tier <= 4 or \
                 target in self._threats(view, side)
-        conversions = sum(1 for x in steps if x.action == 'convert')
-        if conversions:
-            fields['pc_changes'] = conversions
-            fields['meaningful'] = True
         return Assessment(True, 'Prepared route and public prospect; no future draw', fields, True, details)
 
 
@@ -795,17 +783,6 @@ def _border_race_state(view, side, proposal):
     own = sum(1 for x in view['spaces'].values() if x['state'] == state and view_control(x) == side)
     reach = own + sum(CARDS[c]['ops'] for c in view['own_hand'])
     return state if reach >= BORDERS[state] else None
-
-
-def _converted_spaces(origin, steps):
-    """Spaces an operation's own 'convert' steps convert, in order."""
-    location, out = origin, []
-    for step in steps:
-        if step.action == 'move':
-            location = step.destination
-        elif step.action == 'convert':
-            out.append(location)
-    return tuple(out)
 
 
 def _floor_violation(view, side, formation, origin, target):
@@ -1584,7 +1561,7 @@ def _action_key(proposal):
 
 
 def _formation_key(proposal):
-    """One moving force, whatever its route or payment (0.7.0 retry convention)."""
+    """One moving force, whatever its route or payment (0.5.1 retry convention)."""
     p = proposal.payload
     return 'formation:' + _hash({'kind': p.get('kind'), 'origin': p.get('origin'), 'commander': p.get('commander'),
                                  'companions': list(p.get('companions', ())), 'cavalry': list(p.get('cavalry', ()))})

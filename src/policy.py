@@ -67,9 +67,6 @@ class Candidate:
     # A doctrine-specific prospect gate (Design Specification 5, ATTACK); None
     # uses the Dispatch's own gate.
     attack_gate: int|None=None
-    # Spaces whose control this play changes now (political placements, Army
-    # conversions). Among otherwise equal plays the bot prefers more.
-    pc_changes: int=0
 
 
 def load_cards():
@@ -232,7 +229,7 @@ def rank_key(c:Candidate,context:PublicContext,dispatch:dict,cards:dict):
     # A voluntary discard cannot advance an objective. It remains a fallback
     # even if an external candidate assigns it that objective's target name.
     return (int(c.use=='DISCARD'),urgency,emergency_prospect,objective_rank if urgency==5 else 0,purpose_rank,c.tier,tier_order.get(c.theatre,3),
-            c.plays_to_benefit,-c.known_sw_benefit,-c.pc_changes,c.infantry_exposed,
+            c.plays_to_benefit,-c.known_sw_benefit,c.infantry_exposed,
             _name_key(c.target,descending),card['ops'] if c.use=='OC' else 0,retention,
             -c.card_number if descending else c.card_number,c.id)
 
