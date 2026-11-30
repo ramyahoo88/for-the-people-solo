@@ -276,6 +276,8 @@ def prepare_special_army_naval_move(state: WorldState, graph: MapGraph, card_num
                      and not state.generals[g]["cavalry"] and g != commander)
     generals = (commander,) + regulars + tuple(state.cavalry[c].get("general", c) for c in cavalry)
     size = infantry + sum(state.cavalry[c]["sp"] for c in cavalry)
+    if size > 15:
+        raise ValueError("An Army moves at most 15 SP (5.24); carry fewer infantry")
     if origin in PENINSULA and destination in PENINSULA:
         branch = "peninsula"
     else:

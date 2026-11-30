@@ -74,6 +74,15 @@ class SpecialArmyNavalTests(unittest.TestCase):
         self.assertIn('McClellan', s.spaces['Fort Monroe'].generals)
         self.assertEqual(s.spaces['Washington, DC'].infantry['USA'], 1)
 
+    def test_an_army_sails_with_at_most_fifteen_sp(self):
+        s = fixture()
+        s.spaces['Washington, DC'].infantry['USA'] = 20
+        work = reserved(s)
+        with self.assertRaises(ValueError):
+            prepare_special_army_naval_move(work, GRAPH, CARD, 'Army of the Potomac', 'Fort Monroe')
+        self.assertEqual(prepare_special_army_naval_move(work, GRAPH, CARD, 'Army of the Potomac',
+                                                         'Fort Monroe', 15).infantry, 15)
+
     def test_peninsula_needs_one_of_the_three_commanders(self):
         s = fixture()
         work = reserved(s)

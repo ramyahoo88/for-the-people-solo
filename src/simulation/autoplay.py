@@ -1233,7 +1233,7 @@ def _campaign_special_candidates(work, graph, card_number, dispatch, services, t
                     near = _land_distances(work, graph, origin)
                     menace = sum(_wsp(work, 'CSA', n) for n, d in near.items() if 0 < d <= 2)
                     leave = max(2, menace)
-                carried = s.infantry['USA'] - leave
+                carried = min(s.infantry['USA'] - leave, 15 - cav)   # an Army moves at most 15 SP
                 if carried + cav >= 6:
                     options.append(('Fort Monroe', carried, 4))
         if a['commander'] in RIVERINE_COMMANDERS and objective in work.spaces:
