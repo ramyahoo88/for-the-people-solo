@@ -15,7 +15,7 @@ import json
 from .state import RulesBlocked
 from .graph import MapGraph
 from .controller import policy_view, DISPATCHES
-from .supply import SupplyResolver
+from .supply import SupplyResolver, TRANSCRIBED_MAP_COMPLETE
 from .naval import NavalResolver
 from .turns import TurnDriver, CardAuthorization, CARDS, CAMPAIGNS
 from .phase_actions import choose_excess_generals, resolve_attrition_with_choices
@@ -54,12 +54,12 @@ class RulesServices:
         return NavalResolver(work,self.graph)
 
     def supply(self,work,side,space,*,excluded_space=None):
-        return SupplyResolver(work,self.graph,self.naval(work),
+        return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
             event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc(
                 side,space,excluded_space=excluded_space)
 
     def valley_loc(self,work,side,space):
-        return SupplyResolver(work,self.graph,self.naval(work),
+        return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
             event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc_to(side,space,
                 ('Winchester, VA','Staunton','Strasburg'))
 

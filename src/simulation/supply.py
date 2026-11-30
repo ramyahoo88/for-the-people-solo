@@ -53,6 +53,14 @@ class SupplyCompleteness:
         return all(asdict(self).values())
 
 
+# The transcribed map: all 244 spaces and 432 links reviewed, with every
+# resource, port and coastal-fort property known (graph.py). Rules services
+# treat it as the complete route/source model, so a search that finds no LOC
+# is a proof of no LOC (8.1), not an unknown. Per-link unknowns (an unknown
+# weapon identity or naval-control fact) still stay unknown.
+TRANSCRIBED_MAP_COMPLETE=SupplyCompleteness(True,True,True,True)
+
+
 @dataclass(frozen=True)
 class SupplyResult:
     status: str
@@ -228,7 +236,12 @@ class SupplyResolver:
         props=self._props(name);s=self.state.spaces[name]
         if props.get('port') is not True:return False,None
         weapon=self._ironclad(name,'CSA')
-        if weapon is not False:return None,'Enemy coastal weapon/ironclad requires resolution'
+        if weapon is None:return None,'Enemy naval weapon identity unknown'
+        # 6.62: a Confederate ironclad denies Union naval control of its space,
+        # and 6.7 eliminates it under a Union PC or Union SP, so a port holding
+        # one is never a Union sea source. Torpedoes and the Hunley do not
+        # affect LOC (8.12).
+        if weapon:return False,None
         # Sea-facing coastal fort:6.11 ports +8.2 and explicit pp7-8 Pulaski
         # conversion.8.3 immunity is NOT used as supply proof.
         if props.get('coastal_fort') is True:
@@ -251,7 +264,9 @@ class SupplyResolver:
         if guard is not None:
             if guard not in self.state.spaces:return None,'Guarding coastal-fort state is missing'
             if self.state.spaces[guard].control!='USA':return False,None
-            if self._ironclad(guard,'CSA') is not False:return None,'Enemy weapon at guarding fort requires resolution'
+            guard_weapon=self._ironclad(guard,'CSA')
+            if guard_weapon is None:return None,'Enemy naval weapon identity unknown at guarding fort'
+            if guard_weapon:return False,None
         return True,'Union-controlled sea-facing port with its actual associated fort controlled;8.2'
 
     def _resource_candidates(self):
@@ -289,23 +304,23 @@ class SupplyResolver:
         sources.update(open_ports)
         return sources,unknown
 
-    def _union_sources(self):
+    def _union_sources(self,origin=None):
         sources={};unknown=[];guards=self._coastal_guards()
         for name in self.state.spaces:
             props=self._props(name)
             if props.get('north_exit_rail') is True or props.get('north_edge_rail_exit') is True:
-                if self.state.spaces[name].control=='USA':
+                # Settled ruling: the exit space is the last space of the LOC,
+                # and 8.1 requires every path space but the unit's own to be
+                # friendly or neutral, so an exit under Confederate control
+                # supplies only a Union unit standing in it.
+                if self.state.spaces[name].control in {'USA',None} or name==origin:
                     sources[name]={'type':'north_edge_union_rail','rule':'8.2'}
-                else:
-                    #8.1 exempts own origin PC, but8.2 does not explicitly
-                    #settle whether an enemy-PC exit remains a 'Union railroad'.
-                    #Do not certify that contested source or declare OOS.
-                    unknown.append(name+': north-rail source with non-Union control needs a ruling')
                 continue
             sea,reason=self._has_free_sea_source(name,guards)
             if sea is True:sources[name]={'type':'coastal_sea_source','rule':'6.11/6.61/8.2','basis':reason};continue
             if sea is None:unknown.append(name+': '+str(reason))
             if props.get('port') is True:
+                if self._ironclad(name,'CSA') is True:continue   # 6.62: no Union naval control there
                 naval=self._naval_control(name)
                 if naval is True:sources[name]={'type':'naval_controlled_port','rule':'8.2'}
                 elif naval is None:unknown.append(name+': naval-control source status unknown')
@@ -316,7 +331,7 @@ class SupplyResolver:
         if space not in self.state.spaces or space not in self.graph.expected:raise KeyError(space)
         if excluded_space is not None and excluded_space not in self.state.spaces:raise KeyError(excluded_space)
         excluded=frozenset() if excluded_space is None else frozenset({excluded_space})
-        sources,questions=self._union_sources() if side=='USA' else self._csa_sources(excluded_spaces=excluded)
+        sources,questions=self._union_sources(origin=space) if side=='USA' else self._csa_sources(excluded_spaces=excluded)
         sources={n:v for n,v in sources.items() if n not in excluded}
         path,links,uncertain=self._path(side,space,set(sources),excluded_spaces=excluded);questions.extend(uncertain)
         if path:
@@ -361,6 +376,10 @@ class SupplyResolver:
             return SupplyResult('supplied',path,path[-1],'Positive8.1 LOC to explicit destination; not an8.2 ultimate-source test',
                                 {'rule_sections':['8.1','8.11' if side=='CSA' else '8.12'],
                                  'links':list(links),'purpose':'explicit_destination_connectivity',
+                                 'ordinary_ultimate_supply_certified':False})
+        if self.completeness.complete and not unknown:
+            return SupplyResult('out_of_supply',(),None,'No destination LOC in the complete route model',
+                                {'purpose':'explicit_destination_connectivity','rule_sections':['8.1'],
                                  'ordinary_ultimate_supply_certified':False})
         return SupplyResult('unknown',(),None,'No positive destination LOC; complete negative proof remains required',
                             {'unresolved':sorted(set(unknown)),'purpose':'explicit_destination_connectivity',

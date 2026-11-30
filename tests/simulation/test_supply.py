@@ -221,11 +221,22 @@ class SupplyTests(unittest.TestCase):
         r=SupplyResolver(state,graph,completeness=SupplyCompleteness(True,True,True,True)).loc('USA','O')
         self.assertEqual(r.status,'out_of_supply')
 
-    def test_enemy_PC_north_exit_source_is_unknown_not_certified_or_OOS(self):
+    def test_enemy_PC_north_exit_supplies_only_a_unit_standing_in_it(self):
+        # Settled ruling on 8.1/8.2: the exit is the last space of the LOC.
+        complete=SupplyCompleteness(True,True,True,True)
         state,graph=closed_fixture(('O',),north='O');state.spaces['O'].pc='CSA'
-        r=SupplyResolver(state,graph,completeness=SupplyCompleteness(True,True,True,True)).loc('USA','O')
-        self.assertEqual(r.status,'unknown')
-        self.assertTrue(any('non-Union control' in x for x in r.evidence['unresolved']))
+        self.assertEqual(SupplyResolver(state,graph,completeness=complete).loc('USA','O').status,'supplied')
+        state,graph=closed_fixture(('O','S'),north='S');state.spaces['S'].pc='CSA'
+        self.assertEqual(SupplyResolver(state,graph,completeness=complete).loc('USA','O').status,'out_of_supply')
+
+    def test_confederate_ironclad_denies_a_port_as_union_sea_source(self):
+        # 6.62: the ironclad denies naval control of its space; 8.12: torpedoes do not.
+        complete=SupplyCompleteness(True,True,True,True)
+        state,graph=closed_fixture(('O','S'),north=None,coastal=('S',))
+        state.spaces['S'].naval_weapons={'ironclad':'CSA'}
+        self.assertEqual(SupplyResolver(state,graph,completeness=complete).loc('USA','O').status,'out_of_supply')
+        state.spaces['S'].naval_weapons={'torpedoes':'CSA'}
+        self.assertEqual(SupplyResolver(state,graph,completeness=complete).loc('USA','O').status,'supplied')
 
     def test_central_north_exit_alias_is_supported(self):
         state,graph=closed_fixture();p=graph.nodes['S']['properties'];p.pop('north_exit_rail');p['north_edge_rail_exit']=True
