@@ -460,6 +460,147 @@ def _march_conversions(view,side,steps,spaces,target_convert):
     return out
 
 
+DRIVE_MIN_INFANTRY=8   # field infantry an Army needs before it drives (0.8.0)
+DRIVE_RATIO=1.5        # the drive outweighs the objective's holders and nearest support
+DRIVE_ENDPOINTS=4      # furthest drive endpoints offered per Army and card
+
+
+def _drive_objectives(view,graph):
+    """Union drive objectives (Design Specification 4, Union offensive doctrine).
+
+    Every undestroyed Confederate resource space, and the Confederate capital.
+    An Army that converts a resource space destroys it: its value in SW moves
+    from the Confederacy to the Union, and it is one of the three 12.1.1
+    conditions; all of them with the ports closed is a 17.22 victory.
+    """
+    out={}
+    for n,s in view['spaces'].items():
+        if _control(s)=='USA':continue
+        value=_props(graph,n).get('resource_value') or 0
+        if value>0 and not s['resource_destroyed']:out[n]=value
+    capital=view['capitals'].get('CSA')
+    if capital in view['spaces'] and _control(view['spaces'][capital])!='USA':
+        out[capital]=max(out.get(capital,0),12)
+    return out
+
+
+def _hostile(view,side,name):
+    s=view['spaces'][name];enemy=_enemy(side)
+    return _sp(view,enemy,name)>0 or s['fort']==enemy or bool(s['coastal_fort'] and _control(s)==enemy)
+
+
+def _own_army_at(view,side,name):
+    army=view['spaces'][name]['army']
+    return army is not None and view['armies'].get(army,{}).get('side')==side
+
+
+def _drive_paths(view,graph,side,origin,descending=False):
+    """Shortest land paths from an Army; a hostile space ends a path (a battle stops the march).
+
+    Another friendly Army's space also ends a path: the engine represents no
+    Army transit or merger.
+    """
+    turn=view['turn'];prev={origin:None};dist={origin:0};q=deque([origin])
+    while q:
+        name=q.popleft()
+        if name!=origin and (_hostile(view,side,name) or _own_army_at(view,side,name)):continue
+        neighbors=graph.structural_neighbors(name,mode='land',turn=turn)
+        neighbors.sort(key=lambda item:(_name(item[0],descending),item[1]['source_record_id']))
+        for other,edge in neighbors:
+            if other in dist or other not in view['spaces']:continue
+            dist[other]=dist[name]+1;prev[other]=(name,edge['source_record_id']);q.append(other)
+    return dist,prev
+
+
+def _enemy_near(view,graph,side,name,steps):
+    """The largest enemy stack within ``steps`` land steps of ``name`` (excluding it)."""
+    enemy=_enemy(side);seen={name};frontier=[name];best=0
+    for _ in range(steps):
+        nxt=[]
+        for n in frontier:
+            for other,_edge in graph.structural_neighbors(n,mode='land',turn=view['turn']):
+                if other in seen or other not in view['spaces']:continue
+                seen.add(other);nxt.append(other);best=max(best,_sp(view,enemy,other))
+        frontier=nxt
+    return best
+
+
+def _drive_proposals(view,graph,dispatch,card,forms,cache):
+    """Union Army drives (Design Specification 4 and Force Procedure E, 0.8.0).
+
+    A Union Army with at least DRIVE_MIN_INFANTRY field infantry marches its
+    whole field force along the shortest land path towards the nearest drive
+    objective (_drive_objectives) that it outweighs DRIVE_RATIO to one, counting
+    the holders and the largest enemy stack next to the objective. It
+    converts spaces on the way (the 0.4
+    conversion march). The furthest legal endpoint short of a space adjacent to
+    an enemy stack as large as the drive is preferred; the objective itself is
+    an ATTACK when it is held. Leaving the Union capital, the Army keeps there
+    the largest enemy stack within two spaces. Drive endpoints are tier 3, and
+    each space still to go after the move costs one more play to benefit.
+    """
+    side=_side(view)
+    if side!='USA' or view.get('scenario')!='campaign':return []
+    objectives=cache.get('objectives')
+    if objectives is None:objectives=cache['objectives']=_drive_objectives(view,graph)
+    if not objectives:return []
+    descending=dispatch['tie_direction']=='descending'
+    if 'records' not in cache:cache['records']={e['source_record_id']:e for e in graph.edges}
+    records=cache['records'];turn=view['turn'];out=[]
+    for form in forms:
+        if form['kind']!='ARMY' or form['package']!='field':continue
+        origin=form['origin'];infantry=form['infantry']
+        if origin==view['capitals'].get(side):
+            key=('guard',origin)
+            if key not in cache:cache[key]=_enemy_near(view,graph,side,origin,2)
+            infantry=min(infantry,view['spaces'][origin]['infantry'][side]-cache[key])
+        if infantry<DRIVE_MIN_INFANTRY:continue
+        key=('paths',origin)
+        if key not in cache:cache[key]=_drive_paths(view,graph,side,origin,descending)
+        dist,prev=cache[key]
+        # Only an objective the drive outweighs: its own holders and the
+        # largest enemy stack next to it, each at most 1/DRIVE_RATIO of the
+        # drive (the Union mass-attack ratio).
+        reach=[]
+        for n in objectives:
+            if n not in dist or n==origin:continue
+            near=('near',n)
+            if near not in cache:cache[near]=_enemy_near(view,graph,side,n,1)
+            if DRIVE_RATIO*max(_sp(view,_enemy(side),n),cache[near])<=infantry:reach.append(n)
+        if not reach:continue
+        goal=min(reach,key=lambda n:(dist[n],-objectives[n],_name(n,descending)))
+        path=[goal];eids=[]
+        while prev[path[-1]] is not None:
+            before,eid=prev[path[-1]];eids.append(eid);path.append(before)
+        path.reverse();eids.reverse();total=len(path)-1
+        offered=0
+        for k in range(min(total,6),0,-1):
+            if offered>=DRIVE_ENDPOINTS:break
+            endpoint=path[k];es=view['spaces'][endpoint]
+            if _own_army_at(view,side,endpoint):continue
+            hostile=_hostile(view,side,endpoint);convert=_control(es)!=side
+            if k+int(convert)>6:continue
+            if not hostile:
+                near=('near',endpoint)
+                if near not in cache:cache[near]=_enemy_near(view,graph,side,endpoint,1)
+                if cache[near]>=infantry:continue
+            steps=[]
+            for dest,eid in zip(path[1:k+1],eids[:k]):
+                edge=records[eid];modes=[m for m in ('rail','road') if m in edge['modes'] and graph.available(edge,m,turn)]
+                if not modes:break
+                steps.append({'action':'move','destination':dest,'edge_id':eid,'mode':modes[0]})
+            if len(steps)!=k:continue
+            spaces=tuple(path[:k+1])
+            steps=_march_conversions(view,side,steps,spaces,convert)
+            if convert:steps.append({'action':'convert'})
+            payload={x:deepcopy(v) for x,v in form.items() if x not in {'package','range','offense'}}
+            payload.update(infantry=infantry,steps=tuple(steps),route=spaces,edge_ids=tuple(eids[:k]),
+                           objective_target=endpoint,expected_enemy_entry=hostile)
+            proposal=_proposal(view,graph,'move',card,'OC','ATTACK' if hostile else 'MANEUVER',endpoint,payload,package='field')
+            out.append(replace(proposal,target_tier=3,plays_to_benefit=1+total-k));offered+=1
+    return out
+
+
 def generate_proposals(view,graph,dispatch,services):
     """Enumerate sourced public proposals without claiming their legality.
 
@@ -469,7 +610,7 @@ def generate_proposals(view,graph,dispatch,services):
     side=_side(view);enemy=_enemy(side);out=[]
     hand=sorted(view['own_hand']);names=list(view['spaces'])
     pc_pool,pc_unknown=_pc_targets(view,graph,dispatch,services)
-    route_cache={}
+    route_cache={};drive_cache={};drives=[]
     functions=_query(services,'function_proposals',view,dispatch)
     for card in hand:
         ops=CARDS[card]['ops']
@@ -496,6 +637,7 @@ def generate_proposals(view,graph,dispatch,services):
                         if view['generals'][g]['political']==highest and available:
                             out.append(_proposal(view,graph,'army',card,'OC','COMMAND',n,{'space':n,'army_name':available[0],'commander':g}))
         forms=_formations(view,graph,dispatch,card)
+        drives.extend(_drive_proposals(view,graph,dispatch,card,forms,drive_cache))
         targets=sorted(names,key=lambda n:_target_key(view,graph,dispatch,side,n))
         for target in targets:
             ts=view['spaces'][target];target_enemy=_sp(view,enemy,target)>0 or ts['fort']==enemy or ts['coastal_fort'] and _control(ts)==enemy
@@ -550,6 +692,10 @@ def generate_proposals(view,graph,dispatch,services):
             if use=='OC' and spec.get('exact_ops') is not None and ops!=spec['exact_ops']:continue
             if use=='EC' and spec.get('cards') is None:continue
             out.append(_proposal(view,graph,spec['kind'],card,use,spec['purpose'],spec['target'],deepcopy(spec['payload'])))
+    if drives:
+        # A drive that coincides with an ordinary move keeps the drive's rank.
+        ids={p.id for p in drives}
+        out=[p for p in out if p.id not in ids]+drives
     return out
 
 

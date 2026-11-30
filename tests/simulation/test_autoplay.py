@@ -367,6 +367,46 @@ class UnionPriorityTests(unittest.TestCase):
         state.state_control['Texas'] = 'USA'
         self.assertNotEqual(conversion_focus(policy_view(state, 'USA'), GRAPH)['state'], 'Texas')
 
+    def test_a_large_union_army_drives_towards_the_nearest_objective(self):
+        from src.simulation.planner import (_drive_objectives, _drive_paths, _drive_proposals, _enemy_near,
+                                            _formations, _sp, DRIVE_MIN_INFANTRY, DRIVE_RATIO)
+        state = opening(scenario='campaign')
+        army = next(r for r in state.armies.values() if r['side'] == 'USA')
+        origin = army['space']
+        state.spaces[origin].infantry['USA'] = 30
+        view = policy_view(state, 'USA')
+        card = max(view['own_hand'], key=lambda n: (ap.CARDS[n]['ops'], n))
+        drives = _drive_proposals(view, GRAPH, self.dispatch, card,
+                                  _formations(view, GRAPH, self.dispatch, card), {})
+        self.assertTrue(drives)
+        objectives = _drive_objectives(view, GRAPH)
+        dist, _prev = _drive_paths(view, GRAPH, 'USA', origin)
+        drive = max(p.payload['infantry'] for p in drives)
+        weak = [n for n in objectives if n in dist and
+                DRIVE_RATIO * max(_sp(view, 'CSA', n), _enemy_near(view, GRAPH, 'USA', n, 1)) <= drive]
+        goal = min(weak, key=lambda n: (dist[n], -objectives[n], n))
+        for p in drives:
+            self.assertEqual((p.kind, p.package, p.target_tier, p.payload['kind']), ('move', 'field', 3, 'ARMY'))
+            self.assertGreaterEqual(p.payload['infantry'], DRIVE_MIN_INFANTRY)
+            self.assertEqual(p.payload['route'][0], origin)
+            self.assertEqual(p.plays_to_benefit, 1 + dist[goal] - (len(p.payload['route']) - 1))
+            # The Union capital keeps the largest enemy stack within two spaces.
+            if origin == view['capitals']['USA']:
+                self.assertLessEqual(p.payload['infantry'], 30 - _enemy_near(view, GRAPH, 'USA', origin, 2))
+        # The proposals reach the planner with the drive rank.
+        services = ap.AutoServices(state, GRAPH)
+        ids = {p.id for p in drives}
+        planned = [p for p in generate_proposals(view, GRAPH, self.dispatch, services) if p.id in ids]
+        self.assertEqual(len(planned), len(drives))
+        self.assertTrue(all(p.target_tier == 3 for p in planned))
+
+    def test_no_drive_in_the_1861_scenario(self):
+        from src.simulation.planner import _drive_proposals, _formations
+        view = policy_view(self.state, 'USA')
+        card = sorted(view['own_hand'])[0]
+        self.assertEqual(_drive_proposals(view, GRAPH, self.dispatch, card,
+                                          _formations(view, GRAPH, self.dispatch, card), {}), [])
+
 
 if __name__ == '__main__':
     unittest.main()
