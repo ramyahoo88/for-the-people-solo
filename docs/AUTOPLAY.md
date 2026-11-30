@@ -108,6 +108,46 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 
 These are bot-versus-bot games under the conventions above. They show how the two bots fare against each other and where the engine still lacks rules. They do not measure difficulty against a human, and they are not paper-procedure parity. Compare games only within the same autoplay version, scenario and mode.
 
+## Results (strict mode, autoplay 0.9.0)
+
+November 30, 2026. Strict mode: any option the engine could not assess or execute would halt the game. All games below ran on build `2746685`, except Campaign seed 203: it halted there on a stale in-transit mark and completed on `847df2d`, which fixes that. No deviation was logged in any game.
+
+### 1861 scenario: seeds 101–120
+
+| Measure | Result |
+| --- | --- |
+| Games completed | 20 of 20 |
+| Union / Confederate wins / draws | 0 / 3 / 17 (the Confederate wins are 13.2) |
+| Mean final SW, Union–Confederacy | 98.9–109.6 |
+| Mean final infantry, Union–Confederacy | 27.9–22.7 |
+| Mean normal plays | 29.7 |
+| Deviations logged | none |
+
+On 0.8.0, strict 1861 stopped in 1 game of 10 (seed 103, on Red River). On the first 0.9.0 build it stopped in 2 of 20, on the Force Procedure's failure-only third-formation comparison; that is fixed.
+
+### Campaign: seeds 201–204
+
+| Measure | Result |
+| --- | --- |
+| Games completed | 4 of 4 |
+| Union / Confederate wins | 0 / 4, all at the 17.3 count; Union effective states 1, 3, 4 and 1 of the 10 needed (seeds 201–204) |
+| Mean final SW, Union–Confederacy | 86.5–68.0 |
+| Mean final infantry, Union–Confederacy | 85.0–51.8 |
+| Mean normal plays | 166.5 |
+| Deviations logged | none |
+
+In seed 203 the Union converted Virginia; in no game did it convert another Confederate state.
+
+On the first 0.9.0 build (all events, 6.15 and the LOC proofs in place) strict Campaign games still halted by Turn 5. Getting them to the end took these engine fixes, each found by a strict game that halted:
+
+- a Union event proposal for Red River (#14), which is only ever its compulsory OC;
+- an Army passing through a friendly Army's space (5.24): battle preparation from that space, and the host's marker when the mover advances, retreats or is eliminated;
+- a force mid-move counted against the 5.29/5.34 general limits of the spaces it passes, including the clone a response policy takes during the move; the in-transit mark now follows the force through battles;
+- an Army mid-move read as a detachment from the stationary generals of the space it passes;
+- a planned conversion that became impossible on the way (losses, a merger, a changed LOC) voided the whole move; it is now skipped;
+- owner choices (tied defending commanders, oversized losses, density repair) and the 5.54 returned Cavalry Brigade SP ran only in approximate mode;
+- after a battle's casualties, the in-transit mark kept the moving force's pre-battle SP.
+
 ## Results (approximate mode, November 2026)
 
 ### 1861 scenario: seeds 101–120, autoplay 0.2
@@ -284,14 +324,18 @@ Both bots now race for the Border States, so far more of them are decided by the
 
 Seeds 201 and 205 are the 0.5.1 games, the rest 0.5.0. Paired by seed, the Union gains 0.33 effective states (−1 to +2): small, and within the noise of six games. Union Armies now move six or seven times a game; one took Memphis, another Nashville. Battles and captures now net the Union +4.2 SW a game and cost the Confederacy 4.0, where before both sides lost SW in them. No Union state was cancelled at the count (0.7 a game before). Fewer Confederate states converted (3 against 5). Excluded options rose to 10.5% of plays (5.7%); the cause was not broken down.
 
-### Recommended build: autoplay 0.8.0
+### Recommended build: autoplay 0.9.0
+
+0.9.0 keeps the 0.8.0 doctrine and adds the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes above. Approximate-mode results below were measured on 0.8.0 and earlier; 0.9.0 has not been re-measured in approximate mode.
+
+### Previous recommended build: autoplay 0.8.0
 
 Use 0.8.0, the build on this branch: the 0.3.2 Union doctrine, the 0.4.0 Union march and mass-attack gate, the 0.5.0 Confederate doctrine, the 0.5.1 robustness fixes and the 0.8.0 Union Army drive. In bot-versus-bot play the drive is neutral on the 17.3 count. It ships because a Union bot whose Armies never leave Washington is easy for a human to exploit, while one that takes weakly held resources is not, and the six games show no loss for it. All Campaign games on 0.5.1 and 0.8.0 finished, including the two seeds that halted on 0.5.0 (they took a different course before the halting position, so neither new convention was exercised in a game), and so did all 20 games of 1861. The remaining weaknesses:
 
 - **The Union cannot reach 10 states.** Its best game reached 5. Fall War Weariness costs it about 27 SW a game, and a Confederate state converts only with its threshold, every resource destroyed and every blockade port closed.
 - **Strongly held objectives are never attacked.** A drive stops short of Richmond under the Army of Northern Virginia. There is no siege or concentration doctrine to build a 1.5:1 force.
 - **Confederate Armies still rarely move**, for the original reason: movement ranks the fewest infantry exposed first.
-- **Events with no adapter** are still excluded (convention 1).
+- **Events with no adapter** were still excluded on 0.8.0 (convention 1); 0.9.0 has an adapter for every event.
 
 ### Earlier builds (0.1.x)
 
