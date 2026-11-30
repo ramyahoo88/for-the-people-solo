@@ -1542,6 +1542,19 @@ def _action_key(proposal):
     return 'action:' + _hash({'kind': proposal.kind, 'use': proposal.use, 'payload': proposal.payload})
 
 
+def _formation_key(proposal):
+    """One moving force, whatever its route or payment (0.7.0 retry convention)."""
+    p = proposal.payload
+    return 'formation:' + _hash({'kind': p.get('kind'), 'origin': p.get('origin'), 'commander': p.get('commander'),
+                                 'companions': list(p.get('companions', ())), 'cavalry': list(p.get('cavalry', ()))})
+
+
+# An execution rejection for one of these reasons belongs to the force itself
+# (its generals, its Army), not to the route: every other move of the same
+# force is excluded for the rest of the round.
+_FORCE_REJECTIONS = ('5.29', '5.34', 'strands', 'Stationary', 'general density')
+
+
 def play_red_river_oc(state, graph, deviations):
     """Union #14 as its required OC when no executable OC plan exists.
 
@@ -1575,7 +1588,12 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
     current = prepare_normal_dispatch(state)
     dispatch = DISPATCHES[current]
     excluded = set()
-    for attempt in range(max_retries):
+    for attempt in range(max_retries + 1):
+        # Approximate mode's last resort: when the retry budget is spent, only a
+        # discard (or the Red River fallback) remains, rather than a halt.
+        last_resort = attempt == max_retries
+        if last_resort and mode != 'approximate':
+            break
         services = AutoServices(state, graph, mode=mode, deviations=deviations,
                                 campaign_selector=AutoCampaignSelector(graph, dispatch, mode))
         services.enable_responses()
@@ -1585,8 +1603,11 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
         committed = state.initiative_campaign if side == 'CSA' else None
 
         def assess(v, d, p, _orig=original_assess):
-            if p.id in excluded or _action_key(p) in excluded:
+            if p.id in excluded or _action_key(p) in excluded or \
+                    (p.kind == 'move' and _formation_key(p) in excluded):
                 return Assessment(False, 'execution rejected earlier this round')
+            if last_resort and p.kind != 'discard':
+                return Assessment(False, 'retry budget spent: discard only')
             if committed is not None and not (p.card_number == committed and p.use == 'EC'):
                 return Assessment(False, '3.31: the committed Campaign must be played first')
             return _orig(v, d, p)
@@ -1621,10 +1642,14 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
                 raise
             excluded.add(proposal.id)
             excluded.add(_action_key(proposal))
+            if proposal.kind == 'move' and any(x in str(exc) for x in _FORCE_REJECTIONS):
+                excluded.add(_formation_key(proposal))
             deviations.add('execution_rejected', turn=state.turn, side=side, action=proposal.kind,
                            card=proposal.card_number, reason=str(exc)[:200])
             continue
         _objective_after(state, side)
+        if last_resort:
+            deviations.add('retry_budget_discard', turn=state.turn, side=side, card=proposal.card_number)
         return {'side': side, 'turn': state.turn, 'dispatch': current, 'kind': proposal.kind,
                 'purpose': proposal.purpose, 'card': proposal.card_number, 'use': proposal.use,
                 'target': proposal.target, 'attempts': attempt + 1,

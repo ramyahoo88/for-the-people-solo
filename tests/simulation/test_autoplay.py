@@ -37,6 +37,13 @@ class AutoplayTests(unittest.TestCase):
                                      'relief', 'reorganization'})
         self.assertIn(play['card'], [entry['card'] for entry in state.logs if entry.get('kind') == 'normal'])
 
+    def test_spent_retry_budget_falls_back_to_a_discard(self):
+        state = opening()
+        deviations = ap.Deviations()
+        play = ap.play_normal_round(state, GRAPH, mode='approximate', deviations=deviations, max_retries=0)
+        self.assertEqual(play['kind'], 'discard')
+        self.assertIn('retry_budget_discard', deviations.summary())
+
     def test_assessment_never_changes_the_real_state(self):
         state = opening()
         prepare_normal_dispatch(state)
