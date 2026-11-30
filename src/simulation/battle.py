@@ -737,6 +737,23 @@ def _repair_density(state, space_name, side, context):
         _track_general(state, name)
 
 
+def _follow_transit_mark(state, forces):
+    """Keep the mid-move mark (military._mark_transit) on its force's survivors."""
+    mark = state.__dict__.get("_in_transit")
+    if not mark or not mark.get("generals"):
+        return
+    marked = set(mark["generals"])
+    for force in forces:
+        if force.get("army") and force["army"] == mark.get("army") or \
+                (force["generals"] and set(force["generals"]) <= marked):
+            if _sp(force):
+                state.__dict__["_in_transit"] = {"space": force["space"], "generals": tuple(force["generals"]),
+                                                 "sp": _sp(force), "army": force.get("army")}
+            else:
+                state.__dict__.pop("_in_transit", None)
+            return
+
+
 def _refresh_force(state, force):
     """Do not return casualties/reassigned leaders as surviving components."""
     place = force["space"]
@@ -952,6 +969,7 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
         if _sp(force):
             _repair_density(work, force["space"], force["side"], context)
         _refresh_force(work, force)
+    _follow_transit_mark(work, (attacker, defender))
     if victims.get(attacker["side"]) == prepared.attacker["commander"]:
         continue_allowed = False
     if attacker["kind"] not in {"ARMY", "CORPS"} or _sp(attacker) == 0 or attacker["space"] != destination:
