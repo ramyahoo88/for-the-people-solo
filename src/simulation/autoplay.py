@@ -1426,8 +1426,11 @@ class _Approximations:
     """All approximate-mode engine conventions, active for a whole game."""
 
     def __init__(self, deviations, enabled):
-        self.parts = [_ApproximateNorthEdge(deviations),
-                      _ApproximateOwnerChoices(deviations), _ApproximateBlockadePorts(deviations)] if enabled else []
+        # Owner choices (convention 6) are the bots' own decisions where the
+        # engine asks the owning player; they apply in strict mode as well.
+        self.parts = [_ApproximateOwnerChoices(deviations)]
+        if enabled:
+            self.parts = [_ApproximateNorthEdge(deviations)] + self.parts + [_ApproximateBlockadePorts(deviations)]
 
     def __enter__(self):
         for part in self.parts:
@@ -1494,7 +1497,7 @@ def _place_returned_cavalry_sp(work, graph, loc, deviations, sides, details):
 
 
 def _register_returned_cavalry_sp(services, driver, deviations):
-    """Approximate mode: resolve 5.54 returned SPs at Step A (or before the reveal)."""
+    """Resolve 5.54 returned SPs at Step A (or before the reveal); settled ruling 1."""
     for side in SIDES:
         key = f'reinforcement_A_{side}'
         original = driver.phase_handlers.get(key)
@@ -1530,7 +1533,8 @@ def _register_phases(services, driver, deviations=None):
     chooser = AutoCapitalChoices(services)
     driver.register_phase('capital_relocation',
                           lambda work: resolve_capital_relocation(work, services.supply, chooser(work)))
-    if deviations is not None and services.mode == 'approximate':
+    if deviations is not None:
+        # Settled ruling 1 (5.54 returned Cavalry Brigade SP): both modes.
         _register_returned_cavalry_sp(services, driver, deviations)
     _register_strategic_movement(services, driver, deviations)
     _register_state_conditions(services, driver, deviations)

@@ -60,14 +60,14 @@ Conventions 2, 3, 4 and 7 are retired in 0.9.0: the engine now answers those que
 3. *Retired.* **Washington's northern rail (10.31).** A full search with no connection is a negative proof: East gets 4 arrivals, not 8, in both modes.
 4. *Retired.* **Confederate coastal-fort recapture** is a settled ruling (below).
 5. **Union Red River (#14).** The card is played as an ordinary OC with its printed test: −5 Union SW unless a Union SP is on or adjacent to Grand Ecore when the operation ends. Only when no executable OC plan exists at all does approximate mode spend the OC without an operation (logged as `red_river_oc_without_operation`). The optional PC in "the objective spaces" is not offered, because no source names those spaces.
-6. **Owner choices the engine leaves open.**
+6. **Owner choices the engine leaves open** (both modes: these are the owning bot's decisions, not missing rules).
    - A tied defending-Corps commander: highest political rating, then the owner's Dispatch name order.
    - A loss larger than the stack's infantry: surviving cavalry are lost only after all infantry, the engine's own default.
    - A tied second-in-command when a stack over its general limit must shed generals (5.34 density repair): highest political rating, then the owner's Dispatch name order; the excess generals are the engine's default choice.
 7. *Retired.* **Blockade-runner ports (10.52).** A port with no LOC to another resource on the certified map is closed in both modes, for the 12.1.1 state conversion and for the blockade-runner reinforcement.
 8. **Credible interception (F.6)** is screened for naval landings only. Land moves still rely on the live response policy at execution.
 9. **Interceptions at 10:1** are not attempted. 5.72 describes a moving force only, and the engine has no CRT battle for that ratio.
-10. **Returned Cavalry Brigade SP (5.54).** The SP of a killed Cavalry General returns at the next Reinforcement Phase; the engine stops there. Autoplay places it after the side's Step A arrivals (or just before the general reveal on a turn with no Step A), following the settled ruling below. An SP with no legal site at all is logged as `returned_cavalry_sp_without_legal_site`.
+10. **Returned Cavalry Brigade SP (5.54)** (both modes). The SP of a killed Cavalry General returns at the next Reinforcement Phase; the engine stops there. Autoplay places it after the side's Step A arrivals (or just before the general reveal on a turn with no Step A), following the settled ruling below. An SP with no legal site at all is logged as `returned_cavalry_sp_without_legal_site`.
 11. **Execution retries.** A play the engine rejects at execution is undone and the next-ranked play is chosen, up to 12 times. A move rejected for a 5.29/5.34 general-limit reason excludes every move of the same force for the rest of the round. If the retries run out, the bot takes a legal discard instead of halting. Logged as `execution_rejected` and `retry_budget_discard`.
 
 ## Settled rulings
