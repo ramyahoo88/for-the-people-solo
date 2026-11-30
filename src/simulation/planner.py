@@ -167,10 +167,15 @@ def _tier(view,graph,side,name,*,political=False):
     if side=='USA' and view.get('scenario')=='campaign' and control!='USA':
         focus=conversion_focus(view,graph)
         if focus and (s['state']==focus['state'] or name in focus['guards']):return 3
-    # Union Border State race (Design Specification 4, tier 3): until a Border State
+    # Border State race (Design Specification 4, tier 3): until a Border State
     # has its first controller (12.1.3), its spaces are a known SW effect.
-    if side=='USA' and s['state'] in BORDERS and control!=side and \
+    if s['state'] in BORDERS and control!=side and \
             view.get('border_first_control',{}).get(s['state']) is None:return 3
+    # Confederate pressure on Union states: a third Confederate PC in an
+    # original Union state costs the Union 5 SW a turn (12.1.2), and in a
+    # Union-first Border State it cancels a Union state at the 17.3 count.
+    if side=='CSA' and s['state'] in cancellation_states(view) and control!='CSA' and \
+            union_state_pressure(view,s['state'])>=2:return 3
     # Union-state pressure: two Confederate PCs in an original Union state are
     # one short of the 12.1.2 penalty of 5 SW every Political Phase. A
     # Union-first Border State with two is one short of cancelling a Union
@@ -429,7 +434,7 @@ def _structural_route_table(graph,origin,turn,maximum,descending=False):
 
 
 def _march_conversions(view,side,steps,spaces,target_convert):
-    """Union Army conversion march (Force Procedure E, step 2).
+    """Army conversion march (Force Procedure E, step 2; Union from 0.4, both bots from 0.5).
 
     An Army spends the movement points its route leaves unused on converting
     the spaces it passes (5.26), from the friendly end forward, so that each
@@ -447,7 +452,7 @@ def _march_conversions(view,side,steps,spaces,target_convert):
         name=step['destination'];s=view['spaces'][name]
         if _control(s)==side:continue
         eligible=(chain and budget>0 and not _sp(view,enemy,name) and s['fort']!=enemy
-                  and name!=view['capitals'].get(enemy))
+                  and name!=view['capitals'].get(enemy) and not (side=='CSA' and s['coastal_fort']))
         if eligible:
             out.append({'action':'convert'});budget-=1
         elif _control(s)==enemy:
@@ -513,7 +518,7 @@ def generate_proposals(view,graph,dispatch,services):
                         for endpoint,eid in zip(spaces[1:],eids):
                             edge=records[eid];modes=[m for m in ('rail','road') if m in edge['modes'] and graph.available(edge,m,view['turn'])]
                             steps.append({'action':'move','destination':endpoint,'edge_id':eid,'mode':modes[0]})
-                    if form['kind']=='ARMY' and form['infantry'] and side=='USA' and route is not None:
+                    if form['kind']=='ARMY' and form['infantry'] and route is not None:
                         steps=_march_conversions(view,side,steps,spaces,_control(ts)!=side)
                     if form['kind']=='ARMY' and form['infantry'] and _control(ts)!=side:steps.append({'action':'convert'})
                     if form['kind']=='CAVALRY' and ts['pc']==enemy and ts['home_side'] in {None,side}:steps.append({'action':'remove_pc'})

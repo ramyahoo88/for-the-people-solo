@@ -48,7 +48,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.4.0'
+AUTOPLAY_VERSION = '0.5.0'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -751,16 +751,17 @@ def union_attack_gate(side, attacker_sp, defender_sp, dispatch):
 
 
 def _border_race_state(view, side, proposal):
-    """The Border State a Union play races for, if it can still be first controlled this turn.
+    """The Border State a play races for, if it can still be first controlled this turn.
 
     12.1.3 awards the first controller of Missouri or Kentucky 10 SW (West
-    Virginia 5). A play counts when it adds Union control there: a political
-    placement, or infantry entering a space the Union does not control. The
-    race is live while the state has no first controller and the Union's
+    Virginia 5). A play counts when it adds the side's control there: a
+    political placement, or infantry entering a space it does not control. The
+    race is live while the state has no first controller and the side's
     controlled spaces plus the OPS of every held card reach the threshold.
+    Both bots race (the Confederacy from 0.5).
     """
     from .planner import BORDERS
-    if side != 'USA' or proposal.kind not in {'politics', 'move', 'naval'}:
+    if proposal.kind not in {'politics', 'move', 'naval'}:
         return None
     target = proposal.target
     if target not in view['spaces']:
@@ -771,7 +772,7 @@ def _border_race_state(view, side, proposal):
         return None
     if view_control(space) == side:
         return None
-    if proposal.kind != 'politics' and (proposal.payload.get('infantry', 0) <= 0 or view_sp(view, 'CSA', target)):
+    if proposal.kind != 'politics' and (proposal.payload.get('infantry', 0) <= 0 or view_sp(view, _enemy(side), target)):
         return None
     own = sum(1 for x in view['spaces'].values() if x['state'] == state and view_control(x) == side)
     reach = own + sum(CARDS[c]['ops'] for c in view['own_hand'])
