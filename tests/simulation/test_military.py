@@ -7,7 +7,7 @@ from src.simulation.state import new_1861_state, RulesBlocked
 from src.simulation.turns import TurnDriver
 from src.simulation.graph import MapGraph
 from src.simulation.runner import attach_known_map_properties
-from src.simulation.military import (
+from src.simulation.military import (relocate_formation, 
     MilitaryStep, prepare_military_move, play_prepared_military_move, prepare_event_corps_move,
     play_create_army, play_build_fort, prepare_campaign_military_move,
     execute_prepared_military_activation,
@@ -96,6 +96,18 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.spaces['Frederick'].army,'Army of the Tennessee')
         self.assertEqual(s.spaces['Frederick'].infantry['USA'],4)
         self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
+
+    def test_an_army_passing_through_a_friendly_army_can_prepare_a_battle(self):
+        from src.simulation.battle import _formation
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        army(s,'Army of the Tennessee','Frederick','Grant',4)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        f=p.formation();f['space']='Washington, DC'
+        relocate_formation(s,f,'Washington, DC','Frederick')
+        self.assertEqual(s.armies['Army of the Potomac']['transit_with'],'Army of the Tennessee')
+        self.assertEqual(_formation(s,f)['army'],'Army of the Potomac')
+        s.validate(in_transit={'space':'Frederick','generals':f['generals'],'sp':5,'army':'Army of the Potomac'})
 
     def test_two_armies_ending_in_one_space_merge_under_5_24(self):
         # The lower-political commander's Army is removed: 12.7's 10 SW plus

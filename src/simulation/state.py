@@ -534,9 +534,12 @@ class WorldState:
             if total_sp < 1:
                 raise ValueError("A stable Army needs at least1 actualSP; zero-SP Army elimination cannot be skipped")
             count = len(space.generals)
-            if location == transit_space and name != transit_army:
-                count -= len(transit_generals.intersection(space.generals))
-                total_sp -= transit_sp
+            if location == transit_space:
+                if name == transit_army or army.get("transit_with"):
+                    count = 0   # the moving Army itself: its formation is checked by the mover
+                else:
+                    count -= len(transit_generals.intersection(space.generals))
+                    total_sp -= transit_sp
             if count > total_sp + 3:
                 raise ValueError("Army general density exceeds5.29")
             commander = army.get("commander")

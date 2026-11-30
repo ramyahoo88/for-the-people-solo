@@ -131,13 +131,14 @@ def _formation(state, raw, *, defending=False, zero_fort=False):
     if force["kind"] == "ARMY":
         name = force["army"]
         army = state.armies.get(name)
-        if not army or space.army != name or army["side"] != side or army["space"] != origin:
+        in_transit = bool(army) and army.get("transit_with") == space.army   # 5.24 passing through
+        if not army or (space.army != name and not in_transit) or army["side"] != side or army["space"] != origin:
             raise ValueError("Army marker and real location must agree")
         if commander != army.get("commander"):
             raise ValueError("Army battle commander is its existing commander")
         if not defending and _sp(force) > 15:
             raise ValueError("An Army may move no more than 15 actual SP")
-        if not defending:
+        if not defending and not in_transit:
             #5.66 permits leaving subordinate generals with real support. It
             #does not permit shedding the commander/second-in-command.
             noncommanders = [g for g in space.generals if g != commander
