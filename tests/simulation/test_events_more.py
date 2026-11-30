@@ -243,6 +243,17 @@ class ExtraEventTests(unittest.TestCase):
         self.assertLess(dist[endpoint], start)
         self.assertEqual(s.current_side, 'CSA' if s.hands['CSA'] else 'USA')
 
+    def test_forward_to_richmond_moves_at_most_an_armys_fifteen_sp(self):
+        from src.simulation.events_richmond import choices_for, prepare_forward_to_richmond
+        u = self._richmond_fixture('USA')
+        u.spaces['Fredericksburg'].infantry['USA'] = 40
+        u.validate()
+        (_t, choice, meta), = choices_for(u.public_view('USA'), GRAPH, forced=False) or [(None, None, None)]
+        if choice is None:
+            choice = {'army': 'Army of the Potomac', 'steps': []}
+        _work, plan, _reason = prepare_forward_to_richmond(u, GRAPH, choice)
+        self.assertEqual(plan.infantry + len(plan.cavalry), 15)
+
     def test_forward_to_richmond_gates_and_path(self):
         from src.simulation.events_richmond import prepare_forward_to_richmond
         s = self._richmond_fixture('CSA')

@@ -95,8 +95,13 @@ def _composition(state, army, leave):
     s = state.spaces[origin]
     if leave not in (0, 1) or (leave and not _fort_space(s)):
         raise ValueError('One SP may stay behind only when the move starts in a fort space (4.62)')
+    from .military import CAPACITY
     cavalry = tuple(sorted(c for c in s.cavalry if state.cavalry[c]['side'] == 'USA'))
-    infantry = s.infantry['USA'] - leave
+    if len(cavalry) > CAPACITY['ARMY']:
+        cavalry = cavalry[:CAPACITY['ARMY']]
+    # Ruling: "all its SP" is the Army itself, at most 15 SP (5.24); SP in
+    # the space beyond an Army's maximum are not part of it and stay.
+    infantry = min(s.infantry['USA'] - leave, CAPACITY['ARMY'] - len(cavalry))
     if infantry < 0:
         raise ValueError('The Army has no SP to leave behind')
     return record, origin, infantry, cavalry
@@ -292,8 +297,8 @@ def choices_for(view, graph, *, forced):
         if location == RICHMOND and steps and len(steps) < 6 and _control(spaces[RICHMOND]) != 'USA' \
                 and view['capitals'].get('CSA') != RICHMOND:
             steps.append({'action': 'convert'})
-        moving = s['infantry']['USA'] - leave + sum(view['cavalry'][c]['sp'] for c in s['cavalry']
-                                                    if view['cavalry'][c]['side'] == 'USA')
+        moving = min(15, s['infantry']['USA'] - leave + sum(view['cavalry'][c]['sp'] for c in s['cavalry']
+                                                            if view['cavalry'][c]['side'] == 'USA'))
         summary = {'army': army, 'origin': origin, 'endpoint': location, 'reaches_richmond': location == RICHMOND,
                    'moving_sp': moving, 'max_opposition': max(opposition, default=0),
                    'origin_is_capital': view['capitals'].get('USA') == origin}

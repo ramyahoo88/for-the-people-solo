@@ -220,8 +220,12 @@ class RulesServices:
                 from .events_moves import CONCENTRATION,BRANCHED,prepare_concentration
                 from .events_richmond import FTR,prepare_forward_to_richmond
                 if number==FTR and side=='USA':
+                    from .events_richmond import forced_round_due
                     work,plan,_reason=prepare_forward_to_richmond(clone,self.graph,choices)
                     fields.update(event_legal=True,event_usefulness=int(plan is not None),meaningful=plan is not None)
+                    if forced_round_due(clone):
+                        # 4.26/4.62: the forced march must attack if it can; no Dispatch gate.
+                        fields.update(attack_is_forced=True,meaningful=True)
                     if plan is not None:
                         fields.update(self._first_battle_forecast(work,plan))
                     return Assessment(True,'Prepared Forward to Richmond Army move',fields,True)
