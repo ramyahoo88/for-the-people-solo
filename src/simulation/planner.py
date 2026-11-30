@@ -527,6 +527,11 @@ def generate_proposals(view,graph,dispatch,services):
                     if form['kind']=='DIVISION':payload.update(modes=tuple(x['mode'] for x in steps if x['action']=='move'))
                     purpose='ATTACK' if target_enemy else 'SUPPORT' if support else 'RAID' if side=='CSA' and form['kind']=='CAVALRY' else 'MANEUVER'
                     out.append(_proposal(view,graph,'move',card,'OC',purpose,target,payload,package=form['package']))
+                    # An Army march that converts spaces is also a POLITICS play
+                    # (Design Specification 5): it changes control without a
+                    # political OC, and POLITICS prefers more PC changes.
+                    if form['kind']=='ARMY' and purpose!='ATTACK' and sum(1 for x in steps if x['action']=='convert')>=2:
+                        out.append(_proposal(view,graph,'move',card,'OC','POLITICS',target,deepcopy(payload),package=form['package']))
         special_allowed=(card not in {81,82} or view.get('own_special_eligibility',{}).get(str(card)) is True)
         if CARDS[card]['event_side'].upper() in {side,'BOTH'} and special_allowed:
             for target,choices in _event_choices(view,graph,dispatch,services,card):
