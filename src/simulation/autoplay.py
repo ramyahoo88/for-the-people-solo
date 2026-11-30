@@ -412,12 +412,13 @@ class AutoServices(RulesServices):
             s = view['spaces'][name]
             if view_sp(view, enemy, name) or s['fort'] == enemy or (s['coastal_fort'] and view_control(s) == enemy):
                 return Assessment(False, 'Route enters an enemy force or fort before its target')
-        if p['kind'] == 'ARMY' and any(view['spaces'][n]['army'] not in (None, p.get('army')) and
-                                       view['armies'].get(view['spaces'][n]['army'], {}).get('side') == side
-                                       for n in route[1:]):
-            # military.relocate_formation: the engine represents no Army transit or merger.
-            return Assessment(None, 'Army transit/merger needs representation of both actual Army markers',
-                              execution_supported=False)
+        last = view['spaces'][route[-1]]['army']
+        if p['kind'] == 'ARMY' and len(route) > 1 and last not in (None, p.get('army')) and \
+                view['armies'].get(last, {}).get('side') == side:
+            # Force Procedure E.5: never end a voluntary Army move on another
+            # friendly Army; 5.24 would remove one of them (12.7 SW plus the
+            # removed commander's political rating). Passing through is legal.
+            return Assessment(False, 'No voluntary Army merger (Force Procedure E.5, rule 5.24)')
         # 1. Real source, payment and route preparation (no dice, no state change).
         try:
             if '_planning_hash' not in self.__dict__:
@@ -1176,39 +1177,6 @@ class _ApproximateNorthEdge:
         return False
 
 
-class _ApproximateCoastalRecapture:
-    """Confederate recapture of a coastal fort at the Political Control Phase.
-
-    The engine stops because 12.11 gives SW effects only for removal of a
-    Confederate fort or capture of a coastal fort, read as a Union capture. In
-    approximate mode the fort changes sides with no SW change (logged).
-    """
-
-    def __init__(self, deviations):
-        self.deviations = deviations
-
-    def __enter__(self):
-        from . import phases
-        self.original = phases._capture_coastal
-        original, deviations = self.original, self.deviations
-
-        def patched(state, name, side, transactions, captures):
-            space = state.spaces[name]
-            if side == 'CSA' and space.control == 'USA':
-                space.pc = 'CSA'
-                captures.append(name)
-                deviations.add('coastal_recapture_without_sw', turn=state.turn, space=name)
-                return
-            return original(state, name, side, transactions, captures)
-        phases._capture_coastal = patched
-        return self
-
-    def __exit__(self, *exc):
-        from . import phases
-        phases._capture_coastal = self.original
-        return False
-
-
 class _ApproximateOwnerChoices:
     """Owning-side choices the engine leaves open, with fixed conventions.
 
@@ -1316,7 +1284,7 @@ class _Approximations:
     """All approximate-mode engine conventions, active for a whole game."""
 
     def __init__(self, deviations, enabled):
-        self.parts = [_ApproximateNorthEdge(deviations), _ApproximateCoastalRecapture(deviations),
+        self.parts = [_ApproximateNorthEdge(deviations),
                       _ApproximateOwnerChoices(deviations), _ApproximateBlockadePorts(deviations)] if enabled else []
 
     def __enter__(self):
@@ -1645,7 +1613,9 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
         if threatening:
             deviations.add('unsupported_option_could_outrank', turn=state.turn, side=side,
                            chosen=proposal.kind, purpose=proposal.purpose, card=proposal.card_number,
-                           options=sorted({(t['kind'], t['purpose']) for t in threatening})[:8])
+                           options=sorted({(t['kind'], t['purpose']) for t in threatening})[:8],
+                           reasons=sorted({(t['kind'], t.get('card') if t['kind'] in ('event', 'campaign') else None,
+                                           str(t.get('reason', ''))[:140]) for t in threatening}, key=str)[:16])
         snapshot = state.to_dict()
         try:
             _objective_before(state, side, proposal, candidate)

@@ -437,18 +437,29 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"],0)
         self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"],1)
 
-    def test_card105_below_zero_is_explicit_unresolved_stop(self):
+    def test_card105_penalty_floors_the_commander_rating_at_zero(self):
+        # Settled ruling: #105's -2 never takes a rating below zero (7.52's floor).
         s=clear_board()
         a=put(s,"USA","Clarksville, TN",3,("McDowell",),cavalry=("Pleasonton",),
               army="Army of the Potomac",commander="McDowell")
         put(s,"CSA","Nashville",2)
         effects=BattleResponseEffects("CSA",105,enemy_commander_penalty=2,
              exclude_enemy_cavalry_ratings=True,enemy_cavalry_casualty_immune=True)
-        before=s.to_dict()
-        with self.assertRaises(RulesBlocked) as raised:
-            resolve_land_battle(s,a,"Clarksville, TN","Nashville",supply_context(s,responses=(effects,)))
-        self.assertEqual(raised.exception.subsystem,"card105_rating_floor")
-        self.assertEqual(s.to_dict(),before)
+        p=prepare_land_battle(s,a,"Clarksville, TN","Nashville",supply_context(s,responses=(effects,)))
+        self.assertEqual(p.drm["USA"]["parts"]["commander"],0)
+
+    def test_two_cavalry_brigades_defend_with_no_commander_rating(self):
+        # 7.44: a Cavalry Brigade's rating applies only if its general is the
+        # sole general in the space.
+        from src.simulation.battle import defending_formation
+        s=clear_board()
+        a=put(s,"USA","Clarksville, TN",4,("Grant",))
+        a.update(kind="CORPS",commander="Grant")
+        put(s,"CSA","Nashville",1,cavalry=("Forrest","Wheeler"))
+        d=defending_formation(s,"CSA","Nashville")
+        self.assertEqual((d["kind"],d["commander"]),("CORPS",None))
+        p=prepare_land_battle(s,a,"Clarksville, TN","Nashville",supply_context(s))
+        self.assertEqual(p.drm["CSA"]["parts"]["commander"],0)
 
     def test_card105_normal_rating_subtraction_and_cavalry_exclusion(self):
         s=clear_board()

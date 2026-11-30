@@ -213,13 +213,13 @@ class PoliticalActionTests(unittest.TestCase):
         s.spaces['Fort Fisher'].naval_weapons = {'unknown-superweapon': 'CSA'}
         self.assert_atomic(s, lambda: play_political_oc(d, 'USA', 15, ['Fort Fisher'], actual_loc(self.graph)))
 
-    def test_csa_coastal_recapture_stays_blocked(self):
+    def test_csa_cannot_regain_a_coastal_fort_by_politics(self):
+        # 6.82: only Fort Monroe (by land) or Galveston (#115) returns a coastal fort.
         s, d = fixture(csa=(5, 10, 18, 32)); s.current_side = 'CSA'
         s.spaces['Fort Pickens'].infantry['CSA'] = 1
         before = s.canonical_hash()
-        with self.assertRaises(RulesBlocked) as error:
+        with self.assertRaises(ValueError):
             play_political_oc(d, 'CSA', 5, ['Fort Pickens'])
-        self.assertEqual(error.exception.subsystem, 'coastal_recapture')
         self.assertEqual(s.canonical_hash(), before)
 
     def test_wrong_actor_and_mandatory_ep_cannot_be_bypassed(self):

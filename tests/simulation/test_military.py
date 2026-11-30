@@ -85,6 +85,40 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(len(s.deck.discard),before+1)
         self.assertEqual(r.details['movement_spent'],1)
 
+    def test_army_moves_through_another_friendly_army(self):
+        # 5.24: an Army may move through a space with another friendly Army.
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        army(s,'Army of the Tennessee','Frederick','Grant',4)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),move('Frederick','Gettysburg')))
+        play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertEqual(s.spaces['Gettysburg'].army,'Army of the Potomac')
+        self.assertEqual(s.spaces['Frederick'].army,'Army of the Tennessee')
+        self.assertEqual(s.spaces['Frederick'].infantry['USA'],4)
+        self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
+
+    def test_two_armies_ending_in_one_space_merge_under_5_24(self):
+        # The lower-political commander's Army is removed: 12.7's 10 SW plus
+        # its commander's political rating; its generals and SP stay.
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        army(s,'Army of the Tennessee','Frederick','Grant',4)
+        low,high=sorted(('McDowell','Grant'),key=lambda g:(s.generals[g]['political'],g))
+        lost={'McDowell':'Army of the Potomac','Grant':'Army of the Tennessee'}[low]
+        kept=({'Army of the Potomac','Army of the Tennessee'}-{lost}).pop()
+        sw=s.sw['USA']['value']
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        r=play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertEqual(s.spaces['Frederick'].army,kept)
+        self.assertNotIn(lost,s.armies)
+        self.assertIn(lost,[x['name'] for x in s.army_return_track])
+        self.assertEqual(s.spaces['Frederick'].infantry['USA'],9)
+        self.assertEqual(s.armies[kept]['commander'],high)
+        self.assertIn(low,s.spaces['Frederick'].generals)
+        base=sum(t['base'] for t in r.details['sw_transactions'] if t['side']=='USA')
+        self.assertEqual(base,-10-(s.generals[low]['political'] or 0))
+        self.assertLess(s.sw['USA']['value'],sw)
+
     def test_no_response_handler_blocks_whole_real_oc(self):
         s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
         p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,

@@ -165,8 +165,10 @@ def play_prepared_political_oc(driver: TurnDriver, plan: PoliticalOCPlan, loc: C
                                    subsystem='redundant_pc_target', details={'space': name})
             if work.capitals.get(enemy) == name:
                 raise RulesBlocked('Prior occupied-capital flight has unresolved effects', subsystem='capital_capture')
-            if space.coastal_fort and side != 'USA':
-                raise RulesBlocked('Coastal recapture needs its actual source-specific effects', subsystem='coastal_recapture')
+            if space.coastal_fort and side != 'USA' and name != 'Fort Monroe':
+                # 6.82: once lost, a coastal fort can be regained by the
+                # Confederacy only at Fort Monroe or with Galveston (#115).
+                raise ValueError('6.82: the Confederacy cannot regain this coastal fort by political placement')
             if any(work.generals[g]['side'] == enemy for g in space.generals):
                 raise RulesBlocked('Prior enemy-general retreat/removal remains unresolved', subsystem='general_capture')
             if space.fort is not None and space.fort != side:

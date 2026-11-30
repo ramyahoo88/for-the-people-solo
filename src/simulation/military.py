@@ -375,8 +375,14 @@ def relocate_formation(state, formation, origin, destination):
         raise ValueError('Moving pieces are not present at their recorded source')
     if _sp(state, destination, _enemy(side)):
         raise ValueError('Resolve opposing forces before entering their occupied space')
+    transit_into = None
     if formation['kind'] == 'ARMY' and b.army is not None and b.army != formation['army']:
-        raise RulesBlocked('Army transit/merger needs representation of both actual Army markers', subsystem='army_merger')
+        if state.armies[b.army]['side'] != side:
+            raise ValueError('Resolve opposing forces before entering their occupied space')
+        # 5.24: an Army may move through a space with another friendly Army.
+        # Its marker travels with it ('transit_with'); if it stops there,
+        # _final_membership merges the two (battle.merge_armies).
+        transit_into = b.army
     a.infantry[side] -= formation['infantry']; b.infantry[side] += formation['infantry']
     for c in formation['cavalry']:
         a.cavalry.remove(c); b.cavalry.append(c); state.cavalry[c]['space'] = destination
@@ -384,9 +390,17 @@ def relocate_formation(state, formation, origin, destination):
         a.generals.remove(g); b.generals.append(g); state.generals[g]['space'] = destination
     moving_army = formation.get('army')
     if moving_army is not None:
-        if a.army != moving_army:
+        record = state.armies[moving_army]
+        if a.army == moving_army:
+            a.army = None
+        elif not (record.get('transit_with') == a.army and record.get('space') == origin):
             raise ValueError('Moving Army marker is not at the recorded source')
-        a.army = None; b.army = moving_army; state.armies[moving_army]['space'] = destination
+        record.pop('transit_with', None)
+        if transit_into is not None:
+            record['transit_with'] = transit_into
+        else:
+            b.army = moving_army
+        record['space'] = destination
         state.armies[moving_army]['subordinates'] = [g for g in formation['generals'] if g != formation['commander']]
         state.armies[moving_army]['cavalry'] = list(formation['cavalry'])
     formation['space']=destination
@@ -439,10 +453,7 @@ def _empty_fort(state, formation, name, transactions, entries):
             s.generals.remove(g); state.generals[g].update(status='returning', space=None, arrival_turn=state.turn + 1, revealed=False)
     if s.coastal_fort:
         #This is the explicit land6.81capture, separate from army5.26PC.
-        if side == 'USA':
-            captures=[]; _capture_coastal(state, name, side, transactions, captures)
-        else:
-            raise RulesBlocked('Confederate coastal recapture needs its source-specific SW adapter',subsystem='coastal_recapture')
+        captures=[]; _capture_coastal(state, name, side, transactions, captures)
         entries.append({'kind': 'empty_coastal_fort_capture', 'side': side, 'space': name})
     else:
         s.fort = None
@@ -505,10 +516,7 @@ def _army_convert(state, graph, formation, name, loc, transactions, entries, sup
     if s.fort == enemy:
         raise RulesBlocked('Enemy counterfort entry was not resolved', subsystem='fort_capture')
     if s.coastal_fort:
-        if side == 'USA':
-            captures=[]; _capture_coastal(state, name, side, transactions, captures)
-        else:
-            raise RulesBlocked('Confederate coastal recapture needs its source-specific SW adapter',subsystem='coastal_recapture')
+        captures=[]; _capture_coastal(state, name, side, transactions, captures)
     else:
         s.pc = None if s.home_side == side else side
     entries.append({'kind': 'army_pc', 'side': side, 'space': name})
@@ -591,6 +599,12 @@ def _transfer(state, formation, location, step, protected):
 
 def _final_membership(state, formation, location, transactions):
     s=state.spaces[location]; side=formation['side']
+    if formation['kind']=='ARMY' and formation.get('army') in state.armies and \
+            state.armies[formation['army']].get('transit_with'):
+        from .battle import merge_armies
+        result=merge_armies(state,location,side,formation['army'],transactions)
+        if result and result['removed']==formation['army']:
+            formation['army']=None
     if s.army is not None and formation['kind'] != 'ARMY':
         a=state.armies[s.army]
         if a['side'] != side:
@@ -600,7 +614,13 @@ def _final_membership(state, formation, location, transactions):
             #simultaneous Corps generals are handled using the active general.
             incoming=[g for g in formation['generals'] if not state.generals[g]['cavalry']]
             if len(incoming)>1:
-                raise RulesBlocked('Simultaneous regular-general entry to a default Army needs its actual entry-order choice',subsystem='army_command')
+                # Settled ruling: a moving force enters under its own commander,
+                # who is the first regular to enter the default Army (5.22/5.28).
+                leader=formation.get('commander')
+                if leader not in incoming:
+                    best=max(state.generals[g]['political'] for g in incoming)
+                    leader=sorted(g for g in incoming if state.generals[g]['political']==best)[0]
+                incoming=[leader]
             if incoming:
                 a['commander']=incoming[0]
                 higher=[g for n,t in state.spaces.items() if t.army is None

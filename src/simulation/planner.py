@@ -497,13 +497,13 @@ def _own_army_at(view,side,name):
 def _drive_paths(view,graph,side,origin,descending=False):
     """Shortest land paths from an Army; a hostile space ends a path (a battle stops the march).
 
-    Another friendly Army's space also ends a path: the engine represents no
-    Army transit or merger.
+    An Army may pass through another friendly Army (5.24), but a drive never
+    ends on one (the endpoint screen below).
     """
     turn=view['turn'];prev={origin:None};dist={origin:0};q=deque([origin])
     while q:
         name=q.popleft()
-        if name!=origin and (_hostile(view,side,name) or _own_army_at(view,side,name)):continue
+        if name!=origin and _hostile(view,side,name):continue
         neighbors=graph.structural_neighbors(name,mode='land',turn=turn)
         neighbors.sort(key=lambda item:(_name(item[0],descending),item[1]['source_record_id']))
         for other,edge in neighbors:
@@ -833,7 +833,7 @@ def plan_normal(view:Mapping,graph:MapGraph,services,dispatch=None,*,approximate
     for p,a in unknown:
         possible=_candidate(view,graph,p,a,optimistic=True,scan_complete=scan)
         if selected is None or rank_key(possible,context,dispatch,CARDS)<=rank_key(selected,context,dispatch,CARDS):
-            threatening.append({'id':p.id,'kind':p.kind,'purpose':p.purpose,'target':p.target,'reason':a.reason})
+            threatening.append({'id':p.id,'kind':p.kind,'purpose':p.purpose,'target':p.target,'reason':a.reason,'card':p.card_number})
     diagnostics.update(proposal_count=len(proposals),assessed_legal=len(candidates),unresolved_count=len(unknown),
         unresolved_precedence=threatening,public_priority_scan_complete=scan,
         paper_workload_sieve=bounds,

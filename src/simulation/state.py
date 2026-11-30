@@ -491,8 +491,16 @@ class WorldState:
             if name not in location.cavalry or unit.get("general", name) not in location.generals:
                 raise ValueError("Cavalry brigade/general links must agree with the physical space")
         army_placements = [space.army for space in self.spaces.values() if space.army is not None]
-        if len(army_placements) != len(set(army_placements)) or set(army_placements) != set(self.armies):
+        # 5.24: an Army moving through another friendly Army's space carries its
+        # marker with it ('transit_with') until it leaves or the two merge.
+        transit = {n: a for n, a in self.armies.items() if a.get("transit_with")}
+        if len(army_placements) != len(set(army_placements)) or set(army_placements) != set(self.armies) - set(transit):
             raise ValueError("Each actual Army marker needs exactly one physical location")
+        for name, army in transit.items():
+            host = self.armies.get(army["transit_with"])
+            if host is None or host.get("side") != army.get("side") or host.get("space") != army.get("space") \
+                    or self.spaces[army["space"]].army != army["transit_with"]:
+                raise ValueError("An Army in transit must share its friendly host Army's space")
         returning_armies = [entry.get("name") for entry in self.army_return_track]
         if len(returning_armies) != len(set(returning_armies)) or set(returning_armies).intersection(self.armies):
             raise ValueError("An Army marker cannot be both mapped and awaiting return")
@@ -504,7 +512,8 @@ class WorldState:
                 raise ValueError("Killed cavalry SP return needs faction and actual return turn")
         for name, army in self.armies.items():
             side, location = army.get("side"), army.get("space")
-            if side not in SIDES or location not in self.spaces or self.spaces[location].army != name:
+            if side not in SIDES or location not in self.spaces or \
+                    self.spaces[location].army not in (name, army.get("transit_with") or name):
                 raise ValueError("Army ownership/location must agree in both directions")
             space = self.spaces[location]
             total_sp = space.infantry[side] + sum(self.cavalry[c]["sp"] for c in space.cavalry if self.cavalry[c]["side"] == side)

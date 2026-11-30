@@ -107,7 +107,15 @@ def _capture_coastal(state, name, side, transactions, captures):
     if previous == side:
         return
     if side != "USA":
-        raise RulesBlocked("Coastal recapture's actualSW transaction needs its source-specific adapter",subsystem="coastal_recapture",details={"space":name})
+        # Settled ruling: 6.82 lets the Confederacy regain a coastal fort only
+        # at Fort Monroe (by land) or with Galveston (#115). 12.11 prints SW
+        # only for a Confederate loss, so a Confederate capture changes control
+        # and no SW.
+        if previous != "USA":
+            raise RulesBlocked("Coastalfort previouscontrol is unresolved",subsystem="coastal_control",details={"space":name})
+        space.pc = None if space.home_side == "CSA" else "CSA"
+        captures.append(name)
+        return
     #2024 12.11 applied once onactualConfederatecoastalcontrolchange.
     if previous != "CSA":
         raise RulesBlocked("Coastalfort previouscontrol is unresolved",subsystem="coastal_control",details={"space":name})
