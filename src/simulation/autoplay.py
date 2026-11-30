@@ -1480,30 +1480,43 @@ def _register_strategic_movement(services, driver, deviations):
 
 
 def _choose_initiative(state, deviations, graph=None, mode='approximate'):
-    """3.31 Confederate bot initiative.
+    """3.31 Confederate bot initiative (Design Specification 1).
 
-    The Confederacy goes first only by committing a held Campaign event. The
-    bot does so when a planned activation answers a public capital or Army
-    threat (the crisis branch). Immediate-win and expiring-objective branches
-    are not evaluated; each skipped evaluation is logged.
+    The Confederacy goes first only by committing a held Campaign event that
+    can immediately win, answers a public capital or Army threat (crisis), or
+    secures an expiring high-tier objective the Union's first play could block.
+    No Confederate victory under 17.2 is instant (only the Union's are), so the
+    win branch never applies. The objective branch: the Confederate objective
+    is live with one play left, is tier 3 or better, a planned activation ends
+    on it, and a Union force stands within two spaces of it.
     """
+    from .planner import _tier
     held = sorted(CAMPAIGNS.intersection(state.hands['CSA']))
     if held and graph is not None:
         current = state.dispatch_state['CSA']['deck']['current']
         dispatch = DISPATCHES[current]
         services = AutoServices(state, graph, mode=mode)
-        threats = services._threats(state.public_view('CSA'), 'CSA')
-        if threats:
+        view = state.public_view('CSA')
+        threats = services._threats(view, 'CSA')
+        objective = state.objectives.get('CSA', {})
+        target = objective.get('target') if objective.get('plays_remaining', 0) == 1 else None
+        if target is not None and target in state.spaces:
+            near = {target} | {n for n, _e in graph.structural_neighbors(target, mode='land', turn=state.turn)}
+            near |= {m for n in list(near) for m, _e in graph.structural_neighbors(n, mode='land', turn=state.turn)}
+            contested = any(view_sp(view, 'USA', n) for n in near if n in state.spaces)
+            if not contested or _tier(view, graph, 'CSA', target) > 3:
+                target = None
+        if threats or target is not None:
             for card in held:
                 clone = state.clone()
                 clone.phase, clone.current_side = 'strategy', 'CSA'
                 clone.deck.reserve('CSA', card, 'EC', kind='normal')
                 planned = plan_campaign_activations(clone, graph, 'CSA', card, dispatch, used=set(),
                                                     slots=3 if card in {83, 84} else 2, mode=mode)
-                if any(p['route'][-1] in threats for p, _score in planned):
+                ends = {p['route'][-1] for p, _score in planned}
+                if ends & set(threats) or (target is not None and target in ends):
                     TurnDriver(state).choose_first('CSA', campaign_card=card)
                     return
-        deviations.add('initiative_win_and_objective_branches_not_evaluated', turn=state.turn, held=held)
     TurnDriver(state).choose_first('USA')
 
 
