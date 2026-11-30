@@ -887,7 +887,11 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                     if f is None:
                         stopped='formation_eliminated'; break
                     _mark_transit(work,f,location)
-                    _check_payload(work,f)
+                    # A battle casualty can take the activated general: the
+                    # survivors stay where the battle left them and the move ends.
+                    commander_lost=not f.get('leaderless') and f.get('commander') not in f['generals']
+                    if not commander_lost:
+                        _check_payload(work,f)
                     if location==target:
                         _remove_defeated_counterfort(work,plan.side,location,transactions,entries)
                         _checkpoint(work)
@@ -897,8 +901,8 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                         if not work.game_over:
                             _capture_entry(work,f,location,transactions,entries,
                                            formal_battle_winner=formal_winner,battle_occurred=True)
-                    if not result['continue_allowed']:
-                        stopped='battle_stop'; break
+                    if not result['continue_allowed'] or commander_lost:
+                        stopped='commander_casualty' if commander_lost else 'battle_stop'; break
                 else:
                     _empty_fort(work,f,target,transactions,entries)
                     _checkpoint(work)
