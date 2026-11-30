@@ -546,6 +546,10 @@ class AutoServices(RulesServices):
                 return Assessment(False, value['illegal'])
             if value.get('no_crt'):
                 fields.update(meaningful=True, requires_battle=False)
+                # No CRT battle (6.81 ungarrisoned fort, 5.72 overrun): the
+                # offensive package plays no part, so all such forces tie at 0
+                # in the failure-only rescue comparison.
+                details['offensive_total'] = 0
             else:
                 fields.update(requires_battle=True, favorable_pairs=value['capture'],
                               prospect_outcome='capture_and_survive', meaningful=True)
