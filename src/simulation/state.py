@@ -302,6 +302,8 @@ class WorldState:
         # the JSON round trip and keeps every value's type); still validated.
         obj = object.__new__(type(self))
         obj.__dict__.update(_copy_fields(self))
+        if self.__dict__.get("_in_transit"):
+            obj.__dict__["_in_transit"] = deepcopy(self.__dict__["_in_transit"])
         obj.validate()
         return obj
 
@@ -435,6 +437,9 @@ class WorldState:
         the movement handler checks the moving formation itself."""
         self.deck.validate()
         self.validate_terminal()
+        # A movement handler marks its force mid-move on the live work state
+        # (an instance attribute, never a saved field or part of the hash).
+        in_transit = in_transit or self.__dict__.get("_in_transit")
         transit_space = transit_generals = None
         transit_sp, transit_army = 0, None
         if in_transit:

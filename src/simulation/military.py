@@ -693,6 +693,14 @@ def _final_membership(state, formation, location, transactions):
     _stationary_floor(state,location,side,final=True)
 
 
+def _mark_transit(state, formation, location):
+    """The moving force is mid-move at ``location``: its pieces do not count
+    toward that space's stationary 5.29/5.34 limits until the move ends."""
+    state.__dict__['_in_transit'] = {'space': location, 'generals': tuple(formation.get('generals', ())),
+                                     'sp': formation.get('infantry', 0) + len(formation.get('cavalry', ())),
+                                     'army': formation.get('army')}
+
+
 def _checkpoint(state):
     if state.scenario == 'campaign' and state.sw['CSA']['value'] <= 0:
         state.game_over=True
@@ -853,6 +861,7 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                         record_union_battle_victory_while_ep_held(work,total_prebattle_sp=6,winner='USA')
                     relocate_formation(work,f,location,target)
                     old=location;location=target;spent+=1
+                    _mark_transit(work,f,location)
                     _stationary_floor(work,old,plan.side)
                     _capture_entry(work,f,location,transactions,entries)
                 elif defending_sp:
@@ -874,6 +883,7 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                     location=result['location']; f=deepcopy(result['surviving_formation'])
                     if f is None:
                         stopped='formation_eliminated'; break
+                    _mark_transit(work,f,location)
                     _check_payload(work,f)
                     if location==target:
                         _remove_defeated_counterfort(work,plan.side,location,transactions,entries)
@@ -892,11 +902,13 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                     _displace_enemy_generals(work,plan.side,target,entries)
                     relocate_formation(work,f,location,target)
                     old=location;location=target;spent+=1
+                    _mark_transit(work,f,location)
                     _stationary_floor(work,old,plan.side)
                     if not work.game_over:
                         _capture_entry(work,f,location,transactions,entries)
                 _checkpoint(work)
             steps_executed.append({'index':index,'action':step.action,'space':location,'movement_spent':spent})
+        work.__dict__.pop('_in_transit',None)   # the move is over: full checks again
         if f is not None:
             _final_membership(work,f,location,transactions)
         #Actual general-support checks apply to the whole resulting board.

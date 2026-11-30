@@ -284,6 +284,11 @@ class ExtraEventTests(unittest.TestCase):
         with self.assertRaises(ValueError):          # 4 generals, 2 SP: over 5.34 at rest
             s.validate()
         s.validate(in_transit={'space': 'Lewisburg', 'generals': movers, 'sp': 1})
+        # The movement handler marks the live work state; clones keep the mark.
+        from src.simulation.military import _mark_transit
+        _mark_transit(s, {'generals': movers, 'infantry': 1, 'cavalry': (), 'army': None}, 'Lewisburg')
+        clone = s.clone()
+        self.assertEqual(clone.canonical_hash(), s.canonical_hash())
 
     def test_response_only_cards_have_no_normal_round_event(self):
         for number in sorted(RESPONSE_ONLY_IDS):
