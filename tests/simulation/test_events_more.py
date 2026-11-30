@@ -1,0 +1,185 @@
+"""Rule witnesses for the events added in events_more (2006 GMT card list)."""
+import unittest
+
+from src.simulation.board_events import BoardEventContext, play_board_event, prepare_board_event
+from src.simulation.graph import MapGraph
+from src.simulation.services import RulesServices
+from src.simulation.state import new_1861_state
+from src.simulation.turns import TurnDriver
+from src.simulation.events_more import within, RESPONSE_ONLY_IDS
+
+GRAPH = MapGraph.load()
+
+
+def fixture(number, side='USA'):
+    s = new_1861_state(13001, 'campaign')
+    for name, node in GRAPH.nodes.items():
+        s.spaces[name].resource_value = node['properties']['resource_value']
+    if number in s.deck.draw_pile:
+        s.deck.draw_pile.remove(number)
+    else:
+        other = 'CSA' if side == 'USA' else 'USA'
+        s.hands[other].remove(number)
+        s.hands[other].append(s.deck.draw_pile.pop())
+    s.hands[side].append(number)
+    s.phase = 'strategy'
+    s.current_side = side
+    s.validate()
+    return s
+
+
+def services(s):
+    return RulesServices(s, GRAPH, local_connectivity_complete=True)
+
+
+def ctx(s):
+    return services(s).event_context()
+
+
+def clear(s, name):
+    sp = s.spaces[name]
+    for side in ('USA', 'CSA'):
+        sp.infantry[side] = 0
+    for c in list(sp.cavalry):
+        sp.cavalry.remove(c)
+        del s.cavalry[c]
+    for g in list(sp.generals):
+        sp.generals.remove(g)
+        s.generals[g].update(status='future', space=None)
+    if sp.army:
+        del s.armies[sp.army]
+        sp.army = None
+
+
+def off_map(s, side, cavalry=False, skip=()):
+    return next(g for g, x in sorted(s.generals.items()) if x['side'] == side and bool(x['cavalry']) == cavalry
+                and x.get('space') is None and x['status'] != 'killed' and g not in skip)
+
+
+def place_general(s, name, space):
+    s.generals[name].update(status='map', space=space, revealed=True)
+    s.spaces[space].generals.append(name)
+
+
+def place_brigade(s, side, space):
+    name = off_map(s, side, cavalry=True)
+    place_general(s, name, space)
+    s.spaces[space].cavalry.append(name)
+    s.cavalry[name] = {'side': side, 'space': space, 'general': name, 'sp': 1}
+    return name
+
+
+def make_army(s, name, side, space, infantry, count):
+    s.spaces[space].infantry[side] = infantry
+    s.spaces[space].pc = side if s.spaces[space].home_side != side else None
+    chosen = []
+    for _ in range(count):
+        chosen.append(off_map(s, side, skip=chosen))
+    chosen.sort(key=lambda g: (-(s.generals[g]['political'] or 0), g))
+    for g in chosen:
+        place_general(s, g, space)
+    s.spaces[space].army = name
+    s.armies[name] = {'side': side, 'space': space, 'commander': chosen[0],
+                      'subordinates': chosen[1:], 'cavalry': [], 'elite': 0}
+    return chosen
+
+
+class ExtraEventTests(unittest.TestCase):
+    def test_confederate_desertion_runs_attrition_then_forage_without_loc(self):
+        s = fixture(124)
+        clear(s, 'Nashville')
+        s.spaces['Nashville'].infantry['CSA'] = 10
+        before = s.total_infantry('CSA')
+        r = play_board_event(TurnDriver(s), 'USA', 124, {'target': 'Nashville'}, ctx(s))
+        record = r.details['attrition']
+        self.assertGreaterEqual(record['normal_loss'], 1)
+        self.assertEqual(s.total_infantry('CSA'), before - record['normal_loss'] - record['forage_loss'])
+        self.assertIn(124, s.deck.removed)
+
+    def test_costly_mistake_kills_or_wounds_a_random_subordinate(self):
+        s = fixture(4)
+        clear(s, 'Manassas')
+        chosen = make_army(s, 'Army of Northern Virginia', 'CSA', 'Manassas', 8, 3)
+        s.validate()
+        r = play_board_event(TurnDriver(s), 'USA', 4, {'army': 'Army of Northern Virginia'}, ctx(s))
+        casualty = r.details['general_casualties'][0]
+        self.assertIn(casualty['general'], chosen[1:])
+        self.assertNotIn(casualty['general'], s.spaces['Manassas'].generals)
+
+    def test_mosby_removes_union_pcs_near_winchester_only(self):
+        s = fixture(15, 'CSA')
+        reach = within(s, GRAPH, 'Winchester, VA', 2)
+        targets = sorted(n for n in reach if s.spaces[n].state == 'Virginia' and n != 'Winchester, VA')[:2]
+        for n in targets:
+            s.spaces[n].pc = 'USA'
+        play_board_event(TurnDriver(s), 'CSA', 15, {'targets': targets}, ctx(s))
+        self.assertTrue(all(s.spaces[n].pc is None for n in targets))
+        far = fixture(15, 'CSA')
+        far.spaces['Norfolk'].pc = 'USA'
+        with self.assertRaises(ValueError):
+            play_board_event(TurnDriver(far), 'CSA', 15, {'targets': ['Norfolk']}, ctx(far))
+
+    def test_wilsons_raid_destroys_a_resource_that_griersons_cannot_take(self):
+        for number, allowed in ((111, True), (16, False)):
+            s = fixture(number)
+            s.spaces['Bowling Green'].pc = 'USA'
+            clear(s, 'Bowling Green')
+            brigade = place_brigade(s, 'USA', 'Bowling Green')
+            clear(s, 'Nashville')
+            s.validate()
+            sw = s.sw['CSA']['value']
+            choice = {'brigade': brigade, 'targets': ['Nashville']}
+            if allowed:
+                play_board_event(TurnDriver(s), 'USA', number, choice, ctx(s))
+                self.assertTrue(s.spaces['Nashville'].resource_destroyed)
+                self.assertEqual(s.control_of('Nashville'), 'USA')
+                self.assertLess(s.sw['CSA']['value'], sw)
+            else:
+                with self.assertRaises(ValueError):
+                    play_board_event(TurnDriver(s), 'USA', number, choice, ctx(s))
+
+    def test_baltimore_revolts_needs_a_vacant_baltimore(self):
+        s = fixture(92, 'CSA')
+        clear(s, 'Baltimore')
+        play_board_event(TurnDriver(s), 'CSA', 92, {}, ctx(s))
+        self.assertEqual(s.control_of('Baltimore'), 'CSA')
+        occupied = fixture(92, 'CSA')
+        occupied.spaces['Baltimore'].infantry['USA'] = 1
+        with self.assertRaises(ValueError):
+            play_board_event(TurnDriver(occupied), 'CSA', 92, {}, ctx(occupied))
+
+    def test_galveston_retakes_an_ungarrisoned_union_coastal_fort_without_sw(self):
+        s = fixture(115, 'CSA')
+        clear(s, 'Fort Pickens')
+        s.spaces['Pensacola'].infantry['CSA'] = max(1, s.spaces['Pensacola'].infantry['CSA'])
+        s.validate()
+        sw = (s.sw['USA']['value'], s.sw['CSA']['value'])
+        play_board_event(TurnDriver(s), 'CSA', 115, {'port': 'Pensacola'}, ctx(s))
+        self.assertEqual(s.control_of('Fort Pickens'), 'CSA')
+        self.assertEqual(s.spaces['Fort Pickens'].infantry['CSA'], 1)
+        self.assertEqual((s.sw['USA']['value'], s.sw['CSA']['value']), sw)
+
+    def test_political_crisis_relieves_without_the_relief_cost(self):
+        s = fixture(74)
+        army = next(n for n, a in s.armies.items() if a['side'] == 'USA')
+        space = s.armies[army]['space']
+        new = off_map(s, 'USA')
+        place_general(s, new, space)
+        s.armies[army]['subordinates'].append(new)
+        s.validate()
+        sw = s.sw['USA']['value']
+        r = play_board_event(TurnDriver(s), 'USA', 74, {'branch': 'relieve', 'army': army, 'commander': new,
+                                                         'disposition': 'demote'}, ctx(s))
+        self.assertEqual(s.armies[army]['commander'], new)
+        self.assertEqual(sw - s.sw['USA']['value'], 2 * len(r.details['bypassed_generals']))
+
+    def test_response_only_cards_have_no_normal_round_event(self):
+        for number in sorted(RESPONSE_ONLY_IDS):
+            side = 'CSA' if number in {89, 107, 112} else 'USA'
+            s = fixture(number, side)
+            with self.assertRaises((ValueError, Exception)):
+                prepare_board_event(s, side, number, {}, ctx(s))
+
+
+if __name__ == '__main__':
+    unittest.main()

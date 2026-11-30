@@ -170,8 +170,10 @@ def prepare_event(card_number: int, side: str, public_state: Mapping[str, Any],
                 raise EventError("Existing blockade violates its actual cap")
             after = max(0, min(cap, after))
         elif name == "amphibious" and after < 0:
-            # No inferred floor ruling is used as a legal negative-value event.
-            raise UnsupportedEvent("Amphibious reduction at zero is not certified by this builder")
+            # Settled ruling: the Amphibious Assault modifier starts at zero
+            # (6.41) and has no negative values, so a reduction at zero has no
+            # effect.
+            after = 0
         effects.append({"kind": "set_track", "track": name, "before": before,
                         "after": after, "requested_delta": delta})
 
@@ -216,9 +218,11 @@ def prepare_event(card_number: int, side: str, public_state: Mapping[str, Any],
     elif card_number == 116:
         before = _integer(read(("amphibious",)), "amphibious")
         if before == 0:
-            raise UnsupportedEvent("#116 zero-boundary reduction ruling is not certified")
-        pending = {"kind": "d6_gt_amphibious", "track_before": before}
-        notes.append("Generate the one die only after committing to this event; use resolve_event_roll.")
+            # Same ruling: no reduction below zero, so no die is needed.
+            notes.append("Amphibious modifier already zero: no effect (settled ruling, 6.41).")
+        else:
+            pending = {"kind": "d6_gt_amphibious", "track_before": before}
+            notes.append("Generate the one die only after committing to this event; use resolve_event_roll.")
     disposition = "removed" if card["event_disposition_prototype"] == "Card Removed" else "discard"
     return EffectPlan(card_number, side, disposition, tuple(effects), tuple(requirements), pending,
                       notes=tuple(notes))
@@ -316,23 +320,26 @@ BLOCKED_FAMILIES = {
 
 
 def event_coverage() -> dict[str, Any]:
+    """Which adapter executes each card's normal-round event, across the engine."""
+    from .board_events import BOARD_EVENT_IDS
+    from .events_more import RESPONSE_ONLY_IDS, PARTIAL_BRANCHES
+    from .turns import CAMPAIGNS
+    from .autoplay_functions import NAVAL_EC_CARDS
     cards = _cards()
     policies = {x["number"]: x for x in json.loads((ROOT / "data/event_policy.json").read_text())["cards"]}
     rows = []
     for number, card in sorted(cards.items()):
         family = policies[number]["event_family"]
-        if number in PARTIAL_IDS:
-            status = "partial_effect_builder"
-            reason = {
-                2: "Direct ordinary SW branch prepared; Ohio-PC alternative blocked.",
-                26: "Union ordinary SW branch prepared; Confederate port reinforcement branch blocked.",
-                116: "Deferred random reduction prepared only above zero; zero-boundary ruling blocked.",
-                123: "Union ordinary SW branch prepared; Confederate Missouri-PC branch blocked.",
-                129: "Reduction prepared above zero; zero-boundary ruling blocked.",
-            }[number]
-        elif number in PREPARED_IDS:
-            status = "effect_builder_complete"
-            reason = "All printed normal-event branches prepared; paid-card/mandatory timing and checkpoints remain in TurnDriver."
+        if number in CAMPAIGNS:
+            status, reason = "campaign_adapter", "campaign_live plays the Campaign's land and naval activations."
+        elif number in NAVAL_EC_CARDS:
+            status, reason = "naval_event_adapter", "naval_actions plays the naval move this event buys."
+        elif number in RESPONSE_ONLY_IDS:
+            status, reason = "response_only", "No normal-round event; responses.py plays it in its window."
+        elif number in PARTIAL_BRANCHES:
+            status, reason = "partial", "Not yet executable: " + PARTIAL_BRANCHES[number]
+        elif number in BOARD_EVENT_IDS or number in PREPARED_IDS:
+            status, reason = "normal_event_adapter", "events.py, board_events.py or events_more.py prepares and plays every printed branch."
         else:
             status = "blocked"
             reason = BLOCKED_FAMILIES.get(family, "No complete event-specific execution path is implemented.")
@@ -340,15 +347,12 @@ def event_coverage() -> dict[str, Any]:
                      "status": status, "reason": reason,
                      "source_face_sha256": card["image_sha256"],
                      "event_disposition": "removed" if card["event_disposition_prototype"] == "Card Removed" else "discard"})
-    return {"schema": 1, "scope": "Event-specific effect preparation only; no complete game or all-card execution claim",
-            "normal_phase": "strategy", "partial_ids": sorted(PARTIAL_IDS),
-            "normal_handler_ids": sorted(PREPARED_IDS),
-            "counts": {status: sum(r["status"] == status for r in rows) for status in ("effect_builder_complete", "partial_effect_builder", "blocked")},
+    statuses = ("normal_event_adapter", "naval_event_adapter", "campaign_adapter", "response_only", "partial", "blocked")
+    return {"schema": 2, "scope": "Normal-round event coverage across the engine's adapters",
+            "normal_phase": "strategy",
+            "counts": {status: sum(r["status"] == status for r in rows) for status in statuses},
+            "source_card_list": "GMT 2006 card list (FtPcards2006), as read for this engine",
             "source_rules_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
-            "rules_sha256": "4cd9f7314a5c629b2c67ea9b5db425c2a97e29acf13d331afe286145cd0f33b4",
-            "source_review": "All130 source event descriptions reviewed for blocking requirements;32 prepared identities' supplied actual faces visually checked on25November2026. No full commercial card text/artwork distributed.",
-            "source_hashes": {str(p): hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in ("data/module_cards.json", "data/event_policy.json", "src/simulation/events.py")},
-            "not_implemented": ["SP/PC/fort placement and removal", "movement and battles", "interrupts and Campaigns", "random hand removal/Special discard triggers", "all Specials and Red River OC", "general/cavalry/Army consequences", "complete phase/victory engine"],
             "events": rows}
 
 

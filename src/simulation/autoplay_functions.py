@@ -26,7 +26,7 @@ import json
 from .naval import NavalResolver, ROOT as _NAVAL_ROOT
 from .turns import CARDS
 
-NAVAL_EC_CARDS = (57, 58, 93)   # Foote, Porter, Strategy Board: engine-supported naval events
+NAVAL_EC_CARDS = (57, 58, 93, 94, 95, 96)   # Foote, Porter, Strategy Board (four identical cards)
 _NETWORK = None
 
 

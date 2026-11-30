@@ -123,7 +123,8 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
         raise ValueError("Naval activation is an actual OC or supported EC")
     bonus = 0
     if use == "EC" and not _campaign:
-        if side != "USA" or card_number not in {57, 58, 93}:
+        # Strategy Board is four identical cards (#93-96, 2006 card list).
+        if side != "USA" or card_number not in {57, 58, 93, 94, 95, 96}:
             raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
                                subsystem="naval_event", details={"card": card_number})
         bonus = 2 if card_number in {57, 58} else 0

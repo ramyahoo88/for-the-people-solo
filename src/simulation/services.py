@@ -208,11 +208,19 @@ class RulesServices:
                 if number in CAMPAIGNS:
                     return Assessment(None,'Campaign requires a complete adaptive activation assessment',
                                       execution_supported=self.campaign_selector is not None)
+                from .events_more import RESPONSE_ONLY_IDS
+                if number in RESPONSE_ONLY_IDS:
+                    return Assessment(False,'This card has no normal-round event (response window only)',execution_supported=True)
                 if number in BOARD_EVENT_IDS:
                     prepare_board_event(clone,side,number,choices,self.event_context())
                 elif number in PREPARED_IDS:
-                    prepare_event(number,side,clone.public_view(side),tuple(clone.hands[side]),choices)
+                    plan=prepare_event(number,side,clone.public_view(side),tuple(clone.hands[side]),choices)
                     TurnDriver(clone)._check_card_use(side,number,'EC',CardAuthorization(event_legal=True),kind='normal')
+                    changes=[e for e in plan.effects if e.get('before')!=e.get('after')]
+                    if not changes and plan.pending_randomness is None:
+                        # Legal, but it changes nothing now (e.g. a track at its floor).
+                        fields.update(event_legal=True,event_usefulness=0,meaningful=False)
+                        return Assessment(True,'Legal event with no effect now',fields,True)
                 else:
                     return Assessment(None,'Actual event branch has no effect adapter',execution_supported=False)
                 fields.update(event_legal=True,event_usefulness=1,meaningful=True)

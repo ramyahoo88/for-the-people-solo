@@ -135,10 +135,13 @@ class EventTests(unittest.TestCase):
         with self.assertRaises(EventError):resolve_event_roll(low, 5)
         with self.assertRaises(EventError):resolve_event_roll(plan, 7)
 
-    def test_uncertified_zero_reduction_boundary_blocks(self):
-        for n in (116, 129):
-            with self.subTest(card=n):
-                with self.assertRaises(UnsupportedEvent):prepare_event(n, "CSA", board("CSA"), (n,))
+    def test_zero_amphibious_modifier_reduction_has_no_effect(self):
+        # Settled ruling: the modifier starts at zero (6.41) and has no negative values.
+        plan = prepare_event(129, "CSA", board("CSA"), (129,))
+        self.assertEqual([(e["before"], e["after"]) for e in plan.effects], [(0, 0)])
+        plan = prepare_event(116, "CSA", board("CSA"), (116,))
+        self.assertIsNone(plan.pending_randomness)
+        self.assertEqual(plan.effects, ())
         state = board("CSA");state["amphibious"] = 1
         _, reduced = self.run_event(129, "CSA", state)
         self.assertEqual(reduced["amphibious"], 0)
@@ -162,9 +165,11 @@ class EventTests(unittest.TestCase):
         self.assertEqual({r["number"] for r in coverage["events"]}, set(range(1, 131)))
         self.assertEqual(sum(coverage["counts"].values()), 130)
         byid = {r["number"]: r for r in coverage["events"]}
-        for n in (14, 61, 81, 82, 83, 130):self.assertEqual(byid[n]["status"], "blocked")
-        self.assertEqual(byid[69]["status"], "effect_builder_complete")
-        self.assertEqual(byid[26]["status"], "partial_effect_builder")
+        self.assertEqual(byid[14]["status"], "blocked")
+        for n in (61, 81, 82, 69, 26, 124):self.assertEqual(byid[n]["status"], "normal_event_adapter")
+        self.assertEqual(byid[83]["status"], "campaign_adapter")
+        self.assertEqual(byid[130]["status"], "response_only")
+        self.assertEqual(byid[94]["status"], "naval_event_adapter")
         persisted = json.loads((ROOT / "data/simulation/event_coverage.json").read_text())
         self.assertEqual(coverage, persisted)
 

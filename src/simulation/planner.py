@@ -322,6 +322,12 @@ def _event_choices(view,graph,dispatch,services,number):
     Remaining selectors yield a proposal marked selector_unresolved.
     """
     side=_side(view);enemy=_enemy(side);event=EVENTS[number];family=event['event_family'];spaces=view['spaces']
+    from .events_more import RESPONSE_ONLY_IDS,EXTRA_EVENT_IDS
+    if number in RESPONSE_ONLY_IDS:return []
+    if number in EXTRA_EVENT_IDS:return _extra_event_choices(view,graph,dispatch,number)
+    from .autoplay_functions import NAVAL_EC_CARDS
+    # A naval-move event is proposed as the naval play it buys (function_proposals).
+    if number in NAVAL_EC_CARDS:return []
     if family in {'own_sw','enemy_sw','enemy_sw_blockade_scaled','sw_side_dependent','blockade','blockade_reduction','amphibious','amphibious_reduction','random_amphibious_reduction','blockade_and_optional_pc','permanent_supply_denial','random_hand_loss','special_foreign_intervention','special_emancipation'}:
         return [('',{})]
     if number in {69,71}:return [('',{'branch':'blockade'}),('',{'branch':'amphibious'})]
@@ -409,6 +415,126 @@ def _event_choices(view,graph,dispatch,services,number):
             choices.append((unknown[0] if unknown else '',{'selector_unresolved':event['target_selector'],'unknown_targets':unknown}))
         return choices
     return [('',{'selector_unresolved':event['target_selector']})]
+
+
+def _view_within(view,graph,origin,distance,*,river=False,special=False):
+    modes=['land']+(['river'] if river else [])+(['special_path'] if special else [])
+    dist={origin:0};q=deque([origin])
+    while q:
+        n=q.popleft()
+        if dist[n]==distance:continue
+        for mode in modes:
+            for other,_e in graph.structural_neighbors(n,mode=mode,turn=view['turn'],ordinary_strategy_round=False):
+                if other in view['spaces'] and other not in dist:dist[other]=dist[n]+1;q.append(other)
+    return dist
+
+
+def _extra_event_choices(view,graph,dispatch,number):
+    """Choices for the events in events_more (Event Guide selectors, simplified)."""
+    from src.phase_math import compute_attrition
+    from .supply import BR_PORTS,COASTAL_GUARDS
+    side=_side(view);enemy=_enemy(side);spaces=view['spaces'];gens=view['generals']
+    descending=dispatch['tie_direction']=='descending'
+    def pc_key(n):return _target_key(view,graph,dispatch,side,n,political=True)
+    if number in {1,124}:
+        if side!='USA':return []
+        rows=[]
+        for n,s in spaces.items():
+            total=_sp(view,'CSA',n)
+            loss=compute_attrition(total,True).normal_loss if total else 0
+            army=s['army'] is not None and view['armies'][s['army']]['side']=='CSA'
+            # Event Guide: only when it removes two or more SP or destroys an Army.
+            if loss>=2 or (loss and army and total-loss<=0):rows.append((-loss,-int(army),_name(n,descending),n))
+        return [(r[-1],{'target':r[-1]}) for r in sorted(rows)[:3]]
+    if number==4:
+        out=[]
+        for name,a in sorted(view['armies'].items()):
+            if a['side']!=enemy:continue
+            s=spaces[a['space']]
+            subs=[g for g in s['generals'] if gens[g]['side']==enemy and g!=a.get('commander')]
+            if len(subs)>=2:out.append((a['space'],{'army':name}))
+        return out
+    if number==6:
+        out=[]
+        for c,u in sorted(view['cavalry'].items()):
+            if u['side']!=enemy:continue
+            s=spaces[u['space']]
+            if s['army'] and view['armies'][s['army']]['side']==enemy:continue
+            out.append((u['space'],{'target':u.get('general',c)}))
+        return out
+    if number==15:
+        if side!='CSA':return []
+        reach=_view_within(view,graph,'Winchester, VA',2)
+        pool=sorted((n for n in reach if spaces[n]['state']=='Virginia' and spaces[n]['pc']=='USA'),key=pc_key)
+        return [(pool[0],{'targets':pool[:2]})] if pool else []
+    if number in {16,111,105}:
+        if number in {16,111} and side!='USA':return []
+        out=[]
+        for c,u in sorted(view['cavalry'].items()):
+            if u['side']!=side:continue
+            reach=_view_within(view,graph,u['space'],4,river=True,special=number==111)
+            pool=[]
+            for n in reach:
+                s=spaces[n]
+                if _control(s)==side or _sp(view,enemy,n) or s['fort']==enemy or s['coastal_fort']:continue
+                if n==view['capitals'].get(enemy):continue
+                value=_props(graph,n).get('resource_value') or 0
+                live=value>0 and not s['resource_destroyed']
+                if number!=111 and side=='USA' and live:continue
+                if number!=111 and side=='USA' and n in COASTAL_GUARDS and _control(spaces[COASTAL_GUARDS[n]])=='CSA' \
+                        and not _sp(view,'CSA',COASTAL_GUARDS[n]):continue
+                pool.append(((-value if number==111 and live else 0,)+pc_key(n),n))
+            pool=[n for _k,n in sorted(pool)][:1 if number==105 else 2]
+            if pool:
+                choice={'brigade':c,'targets':pool}
+                if number==105:choice['branch']='pc'
+                out.append((pool[0],choice))
+        return out
+    if number==73:
+        if side!='CSA':return []
+        csa=[n for n in spaces if _sp(view,'CSA',n)]
+        near=set()
+        for n in csa:near|=set(_view_within(view,graph,n,2,river=True))
+        rows=[]
+        for n in near:
+            total=_sp(view,'USA',n)
+            if not total:continue
+            s=spaces[n];army=s['army'] is not None and view['armies'][s['army']]['side']=='USA'
+            rows.append((-(int(army and total==1)),-int(total==1 and bool(s['generals'])),-int(bool(s['coastal_fort'])),total,_name(n,descending),n))
+        return [(r[-1],{'target':r[-1]}) for r in sorted(rows)[:3]]
+    if number in {74,75,76,78}:
+        out=[]
+        for name,a in sorted(view['armies'].items()):
+            if a['side']!=side or a.get('commander') is None:continue
+            s=spaces[a['space']]
+            if number==75 and s['state'] in {'Virginia','North Carolina','South Carolina','Florida'}:continue
+            old=gens[a['commander']]
+            def rating(g):return (g['offense'] or 0)+(g['defense'] or 0)
+            better=[g for g in s['generals'] if g!=a['commander'] and gens[g]['side']==side and not gens[g]['cavalry']
+                    and rating(gens[g])>rating(old)]
+            if not better:continue
+            best=sorted(better,key=lambda g:(-rating(gens[g]),-(gens[g]['political'] or 0),_name(g,descending)))[0]
+            out.append((a['space'],{'branch':'relieve','army':name,'commander':best,
+                                    'disposition':'remove' if number==76 else 'demote'}))
+        return out
+    if number==92:
+        s=spaces['Baltimore']
+        vacant=not any(s['infantry'].values()) and not s['generals'] and not s['cavalry'] and not s['army'] and s['fort']!='USA'
+        return [('Baltimore',{})] if side=='CSA' and vacant and _control(s)!='CSA' else []
+    if number==115:
+        if side!='CSA':return []
+        out=[]
+        for port,fort in sorted(COASTAL_GUARDS.items()):
+            if port not in BR_PORTS or port not in spaces or fort not in spaces:continue
+            if spaces[port]['infantry']['CSA']<1:continue
+            f=spaces[fort]
+            if _control(f)=='USA' and not _sp(view,'USA',fort):out.append((fort,{'port':port}))
+        return out
+    if number==122:
+        if side!='USA':return []
+        count=sum(1 for a in view['armies'].values() if a['side']=='CSA' and spaces[a['space']]['state']=='Virginia')
+        return [('',{})] if count>=2 else []
+    return []
 
 
 def _structural_route_table(graph,origin,turn,maximum,descending=False):
