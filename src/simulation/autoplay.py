@@ -48,7 +48,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.3.2'
+AUTOPLAY_VERSION = '0.4.0'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -520,6 +520,9 @@ class AutoServices(RulesServices):
                 fields.update(requires_battle=True, favorable_pairs=value['capture'],
                               prospect_outcome='capture_and_survive', meaningful=True)
                 details['offensive_total'] = value['offense']
+                gate = union_attack_gate(side, moving_sp, enemy_sp, dispatch)
+                if gate is not None:
+                    fields['attack_gate'] = gate
         else:
             own_control = view_control(ts) == side
             support = ts['infantry'][side] > 0 and (ts['army'] is not None or
@@ -730,6 +733,23 @@ def _clearing_urgent(view, target):
     return view.get('scenario') == 'campaign' and view['turn'] > CAMPAIGN_FINAL_TURN - CLEARING_WINDOW
 
 
+UNION_MASS_RATIO = 1.5          # Design Specification 5, ATTACK: Union attacks in mass
+UNION_MASS_GATE = 18
+
+
+def union_attack_gate(side, attacker_sp, defender_sp, dispatch):
+    """The Union's mass-attack gate, or None for the Dispatch's own.
+
+    The Union replaces its losses and the Confederacy largely cannot, so a
+    Union attack with at least 1.5 times the defender's SP is taken at the
+    press gate (18 of 36 capture-and-survive pairs) even under a steady or
+    cautious Dispatch.
+    """
+    if side != 'USA' or not defender_sp or attacker_sp < UNION_MASS_RATIO * defender_sp:
+        return None
+    return min(dispatch['normal_attack_wins_required'], UNION_MASS_GATE)
+
+
 def _border_race_state(view, side, proposal):
     """The Border State a Union play races for, if it can still be first controlled this turn.
 
@@ -937,7 +957,8 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
                 capture = 36 if '10:1' not in str(exc) or formation['infantry'] + len(formation['cavalry']) >= 10 * enemy_sp else None
             except (ValueError, RulesBlocked, KeyError):
                 capture = None
-            if capture is None or capture < gate:
+            doctrine = union_attack_gate(side, formation['infantry'] + len(formation['cavalry']), enemy_sp, dispatch)
+            if capture is None or capture < (doctrine if doctrine is not None else gate):
                 continue
         else:
             own = work.control_of(target) == side

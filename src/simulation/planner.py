@@ -428,6 +428,33 @@ def _structural_route_table(graph,origin,turn,maximum,descending=False):
     return found
 
 
+def _march_conversions(view,side,steps,spaces,target_convert):
+    """Union Army conversion march (Force Procedure E, step 2).
+
+    An Army spends the movement points its route leaves unused on converting
+    the spaces it passes (5.26), from the friendly end forward, so that each
+    conversion keeps a friendly or neutral chain behind it for the pre-1864
+    supply check. An enemy-controlled space it does not convert ends the chain.
+    """
+    enemy=_enemy(side)
+    moves=[x for x in steps if x['action']=='move']
+    budget=6-len(moves)-int(target_convert)
+    if budget<=0:return steps
+    out=[];chain=True
+    for index,step in enumerate(steps):
+        out.append(step)
+        if step['action']!='move' or index==len(steps)-1:continue
+        name=step['destination'];s=view['spaces'][name]
+        if _control(s)==side:continue
+        eligible=(chain and budget>0 and not _sp(view,enemy,name) and s['fort']!=enemy
+                  and name!=view['capitals'].get(enemy))
+        if eligible:
+            out.append({'action':'convert'});budget-=1
+        elif _control(s)==enemy:
+            chain=False
+    return out
+
+
 def generate_proposals(view,graph,dispatch,services):
     """Enumerate sourced public proposals without claiming their legality.
 
@@ -486,6 +513,8 @@ def generate_proposals(view,graph,dispatch,services):
                         for endpoint,eid in zip(spaces[1:],eids):
                             edge=records[eid];modes=[m for m in ('rail','road') if m in edge['modes'] and graph.available(edge,m,view['turn'])]
                             steps.append({'action':'move','destination':endpoint,'edge_id':eid,'mode':modes[0]})
+                    if form['kind']=='ARMY' and form['infantry'] and side=='USA' and route is not None:
+                        steps=_march_conversions(view,side,steps,spaces,_control(ts)!=side)
                     if form['kind']=='ARMY' and form['infantry'] and _control(ts)!=side:steps.append({'action':'convert'})
                     if form['kind']=='CAVALRY' and ts['pc']==enemy and ts['home_side'] in {None,side}:steps.append({'action':'remove_pc'})
                     payload={k:deepcopy(v) for k,v in form.items() if k not in {'package','range','offense'}}
