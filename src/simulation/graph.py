@@ -34,6 +34,25 @@ class TracedRoute:
 
 
 class MapGraph:
+    def content_hash(self) -> str:
+        """SHA-256 of the map's nodes and edges, computed once per loaded graph.
+
+        Rules code never changes a loaded map, so the hash is cached on the
+        instance (``refresh_content_hash`` recomputes it after a deliberate edit).
+        """
+        cached = self.__dict__.get("_content_hash")
+        if cached is None:
+            cached = self.refresh_content_hash()
+        return cached
+
+    def refresh_content_hash(self) -> str:
+        import hashlib
+        import json as _json
+        value = hashlib.sha256(_json.dumps({"nodes": self.nodes, "edges": self.edges}, sort_keys=True,
+                                           separators=(",", ":")).encode()).hexdigest()
+        self.__dict__["_content_hash"] = value
+        return value
+
     def __init__(self, expected_spaces: Iterable[dict], partitions: Iterable[dict]):
         self.expected = {s["name"]: deepcopy(s) for s in expected_spaces}
         self.nodes: dict[str, dict] = {}

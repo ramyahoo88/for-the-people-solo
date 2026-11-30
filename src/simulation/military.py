@@ -14,7 +14,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
 
-from .state import RulesBlocked, WorldState, SIDES
+from .state import RulesBlocked, WorldState, SIDES, copy_context
 from .turns import CARDS, CAMPAIGNS, CardAuthorization, EffectReceipt, TurnDriver, record_union_battle_victory_while_ep_held
 from .graph import MapGraph, GraphNotReady
 from .phases import COASTAL_PORTS, _capture_coastal, _query_loc, _resource_value, _sw
@@ -115,6 +115,8 @@ def _formation_sp(formation):
 
 
 def _graph_hash(graph):
+    if hasattr(graph, 'content_hash'):
+        return graph.content_hash()
     return sha256(json.dumps({'nodes': graph.nodes, 'edges': graph.edges},
                              sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -753,7 +755,7 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
             nonlocal f,allowance,stopped
             if response is None:
                 raise RulesBlocked('Actual interrupt/interception/retreat resolver is required',subsystem='military_responses')
-            current={**deepcopy(context or {}),**(inherited or {}),'plan':asdict(plan),'step_index':index,
+            current={**copy_context(context),**(inherited or {}),'plan':asdict(plan),'step_index':index,
                      'window':window,'movement_spent':spent,'movement_remaining':allowance-spent,
                      'announced_action':'activation' if index<0 else plan.steps[index].action,
                      'move_id':getattr(reaction,'move_id',None) or (context or {}).get('move_id') or

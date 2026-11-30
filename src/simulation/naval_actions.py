@@ -13,7 +13,7 @@ from hashlib import sha256
 import json
 import random
 
-from .state import WorldState, RulesBlocked
+from .state import WorldState, RulesBlocked, copy_context
 from .graph import MapGraph
 from .naval import NavalResolver, NavalRouteResult
 from .turns import (TurnDriver, CardAuthorization, EffectReceipt, CARDS, CAMPAIGNS,
@@ -85,8 +85,10 @@ class SpecialArmyNavalPlan(CampaignNavalPlan):
 
 
 def _graph_hash(graph):
-    return sha256(json.dumps({"nodes": graph.nodes, "edges": graph.edges},
-                             sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    if hasattr(graph, 'content_hash'):
+        return graph.content_hash()
+    return sha256(json.dumps({'nodes': graph.nodes, 'edges': graph.edges},
+                             sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
 def _sp(state, side, name):
@@ -313,7 +315,7 @@ def _response(provider, work, formation, plan, stage, context):
             raise RulesBlocked("Campaign naval response needs its actual separately reserved activation identity",
                                subsystem="campaign_naval_reaction")
         move_id = activation_id
-    ctx = {**deepcopy(context or {}),
+    ctx = {**copy_context(context),
            "movement_mode": "special_army_naval" if isinstance(plan, SpecialArmyNavalPlan) else "naval",
            "window": stage,
            "stage": stage, "activation_use": plan.use, "activation_card": plan.card_number,
@@ -416,7 +418,7 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                         if start.get("cancelled") or start.get("stop"):
                             raise RulesBlocked("Battle-start response cannot silently cancel resolved naval movement",
                                                subsystem="naval_battle_response")
-                        ctx = {**deepcopy(context or {}), "naval": True,
+                        ctx = {**copy_context(context), "naval": True,
                                "admiral_bonus": plan.assault_bonus, "ran_guns": bool(route.running_guns)}
                         if farragut and not torpedo_ignored:
                             ctx["ignore_one_torpedo"] = True

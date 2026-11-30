@@ -59,6 +59,10 @@ def _enemy(side):
     return 'CSA' if side == 'USA' else 'USA'
 
 
+_PROPOSAL_FIELDS = ('kind', 'side', 'card_number', 'use', 'purpose', 'target', 'payload', 'id',
+                    'target_tier', 'plays_to_benefit', 'known_sw_benefit', 'exposed_infantry', 'package')
+
+
 def _hash(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), default=str).encode()).hexdigest()
 
@@ -214,7 +218,8 @@ class AutoServices(RulesServices):
             if proposal.card_number in {81, 82}:
                 return self._assess_uncached(view, dispatch, proposal)
             ignore = {'id', 'card_number'} if proposal.use == 'OC' else {'id'}
-            key = (proposal.kind, _hash({k: v for k, v in asdict(proposal).items() if k not in ignore}))
+            # Field-by-field (no dataclasses.asdict deep copy); payloads are JSON data.
+            key = (proposal.kind, _hash({f: getattr(proposal, f) for f in _PROPOSAL_FIELDS if f not in ignore}))
             cache = self.__dict__.setdefault('_assess_cache', {})
             if key not in cache:
                 cache[key] = self._assess_uncached(view, dispatch, proposal)
@@ -1244,11 +1249,29 @@ class AutoCampaignSelector:
         return out
 
 
+class _ShadowDeck:
+    """Read-through deck whose reserve() only checks payment (no copy, no change)."""
+
+    def __init__(self, deck):
+        self._deck = deck
+
+    def reserve(self, side, number, use, *, kind='normal'):
+        if use not in {'OC', 'EC', 'DISCARD'}:
+            raise ValueError('Unknown card use')
+        if number not in self._deck.hands[side]:
+            raise ValueError("Payment must come from that faction's actual held cards")
+        if use == 'DISCARD' and (number in {81, 82} or (side == 'USA' and number == 14)):
+            raise ValueError('Official restrictions forbid this voluntary discard')
+
+    def __getattr__(self, name):
+        return getattr(self._deck, name)
+
+
 class _ReservedShadow:
     """Stand-in for the clone prepare_* builds only to hash a reserved deck."""
 
     def __init__(self, state):
-        self.deck = deepcopy(state.deck)
+        self.deck = _ShadowDeck(state.deck)
 
     def canonical_hash(self):
         return ''
@@ -1263,9 +1286,13 @@ def _fast_prepare(state, enable, cached=None):
     if enable:
         state.__dict__['clone'] = lambda: _ReservedShadow(state)
         state.__dict__['canonical_hash'] = lambda: cached
+        # The live state was validated when the round began and assessment
+        # never changes it, so the prepare_* entry checks need not repeat it.
+        state.__dict__['validate'] = lambda *a, **k: None
     else:
         state.__dict__.pop('clone', None)
         state.__dict__.pop('canonical_hash', None)
+        state.__dict__.pop('validate', None)
 
 
 class AutoCapitalChoices:

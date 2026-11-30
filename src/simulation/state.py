@@ -43,6 +43,15 @@ def _plain(obj):
     raise TypeError(f'Object of type {type(obj).__name__} is not JSON serializable')
 
 
+def copy_context(context):
+    """Copy an operation context: data deep, callables (live rule services) shared.
+
+    Deep-copying a bound method would copy its whole service object and the
+    game state behind it, which is slow and gives the copy a stale state.
+    """
+    return {k: (v if callable(v) else deepcopy(v)) for k, v in (context or {}).items()}
+
+
 def _copy_fields(obj):
     """A deep copy of a dataclass's fields only (never patched instance attributes)."""
     return pickle.loads(pickle.dumps({f.name: getattr(obj, f.name) for f in fields(obj)},
@@ -312,7 +321,13 @@ class WorldState:
             setattr(self, name, value)
 
     def canonical_hash(self):
-        return sha256(json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        # One serialization (the same JSON text as hashing to_dict(), without
+        # its dumps/loads round trip); falls back for non-string dict keys.
+        try:
+            text = json.dumps(self, default=_plain, sort_keys=True, separators=(",", ":"))
+        except TypeError:
+            text = json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"))
+        return sha256(text.encode()).hexdigest()
 
     def control_of(self, space):
         return self.spaces[space].control
