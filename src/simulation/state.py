@@ -428,9 +428,20 @@ class WorldState:
         else:
             raise RulesBlocked("Terminal rule has no implemented adjudicator", subsystem="victory", details={"rule": rule})
 
-    def validate(self):
+    def validate(self, *, in_transit=None):
+        """``in_transit``: a moving force standing in a space mid-move
+        ({'space', 'generals', 'sp', 'army'}). Its pieces do not count toward
+        the stationary 5.29/5.34 general limits of the space it passes through;
+        the movement handler checks the moving formation itself."""
         self.deck.validate()
         self.validate_terminal()
+        transit_space = transit_generals = None
+        transit_sp, transit_army = 0, None
+        if in_transit:
+            transit_space = in_transit["space"]
+            transit_generals = set(in_transit.get("generals", ()))
+            transit_sp = int(in_transit.get("sp", 0))
+            transit_army = in_transit.get("army")
         if self.scenario not in {"1861", "campaign"}:
             raise ValueError("Only the declared1861/Campaign initial setup is represented")
         if set(self.sw) != set(SIDES) or set(self.capitals) != set(SIDES):
@@ -522,7 +533,11 @@ class WorldState:
             #to the formation/movement handler, not this aggregate location.
             if total_sp < 1:
                 raise ValueError("A stable Army needs at least1 actualSP; zero-SP Army elimination cannot be skipped")
-            if len(space.generals) > total_sp + 3:
+            count = len(space.generals)
+            if location == transit_space and name != transit_army:
+                count -= len(transit_generals.intersection(space.generals))
+                total_sp -= transit_sp
+            if count > total_sp + 3:
                 raise ValueError("Army general density exceeds5.29")
             commander = army.get("commander")
             if commander is not None and (commander not in space.generals or self.generals[commander]["side"] != side or self.generals[commander]["cavalry"]):
@@ -539,6 +554,11 @@ class WorldState:
                 if generals and space.infantry[enemy]:
                     raise ValueError("A stable space cannot contain opposing generals/infantry")
                 total_sp = space.infantry[side] + sum(self.cavalry[c]["sp"] for c in space.cavalry if self.cavalry[c]["side"] == side)
+                if space.name == transit_space:
+                    moving = [g for g in generals if g in transit_generals]
+                    if moving:
+                        generals = [g for g in generals if g not in transit_generals]
+                        total_sp -= transit_sp
                 if space.army is None and generals:
                     if len(generals) > total_sp + 1:
                         raise ValueError("Stationary Corps general density exceeds5.34")

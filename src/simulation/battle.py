@@ -321,7 +321,11 @@ class PreparedBattle:
 def prepare_land_battle(state, formation, origin, destination, context=None):
     """Prepare actual DRM/CRT inputs before either battle die is generated."""
     context = context or {}
-    state.validate()
+    # The attacker stands in its approach space mid-move: its pieces do not
+    # count toward that space's stationary general limits (5.29/5.34).
+    state.validate(in_transit={"space": origin, "generals": tuple(formation.get("generals", ())),
+                               "sp": formation.get("infantry", 0) + len(formation.get("cavalry", ())),
+                               "army": formation.get("army")})
     if origin == destination or origin not in state.spaces or destination not in state.spaces:
         raise ValueError("Land battle requires distinct actual approach and battle spaces")
     attacker_raw = {**formation, "space": origin}

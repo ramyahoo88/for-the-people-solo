@@ -271,6 +271,20 @@ class ExtraEventTests(unittest.TestCase):
             with self.assertRaises(ValueError):                 # stops short of Richmond with MP left
                 prepare_forward_to_richmond(u, GRAPH, {'army': 'Army of the Potomac', 'steps': [step('Fredericksburg', first)]})
 
+    def test_a_force_mid_move_does_not_count_toward_the_stationary_general_limit(self):
+        s = fixture(1)
+        clear(s, 'Lewisburg')
+        s.spaces['Lewisburg'].infantry['CSA'] = 2
+        movers = [off_map(s, 'CSA'), None]
+        movers[1] = off_map(s, 'CSA', skip=movers)
+        stay = [off_map(s, 'CSA', skip=movers)]
+        stay.append(off_map(s, 'CSA', skip=movers + stay))
+        for g in movers + stay:
+            place_general(s, g, 'Lewisburg')
+        with self.assertRaises(ValueError):          # 4 generals, 2 SP: over 5.34 at rest
+            s.validate()
+        s.validate(in_transit={'space': 'Lewisburg', 'generals': movers, 'sp': 1})
+
     def test_response_only_cards_have_no_normal_round_event(self):
         for number in sorted(RESPONSE_ONLY_IDS):
             side = 'CSA' if number in {89, 107, 112} else 'USA'

@@ -333,6 +333,7 @@ def _event_choices(view,graph,dispatch,services,number):
     from .events_more import RESPONSE_ONLY_IDS,EXTRA_EVENT_IDS
     if number in RESPONSE_ONLY_IDS:return []
     if number==3:return _forward_to_richmond_choices(view,graph)
+    if number==14:return []   # Red River: the Union plays it only as OC (its event is that OC)
     from .events_moves import CONCENTRATION
     if number in CONCENTRATION:
         out=_concentration_choices(view,graph,dispatch,number)

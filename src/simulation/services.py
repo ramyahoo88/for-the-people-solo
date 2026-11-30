@@ -241,6 +241,8 @@ class RulesServices:
                     return Assessment(True,'Prepared concentration transfers and the compulsory attack',fields,True)
                 if number in RESPONSE_ONLY_IDS:
                     return Assessment(False,'This card has no normal-round event (response window only)',execution_supported=True)
+                if number==14:
+                    return Assessment(False,'Red River is played only as its compulsory Union OC',execution_supported=True)
                 if number in BOARD_EVENT_IDS:
                     prepare_board_event(clone,side,number,choices,self.event_context())
                 elif number in PREPARED_IDS:
