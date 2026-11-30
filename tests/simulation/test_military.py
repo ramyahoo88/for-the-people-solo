@@ -134,6 +134,12 @@ class MilitaryContracts(unittest.TestCase):
             _formation(s,f)            # read as a detachment that leaves a senior general behind
         _mark_transit(s,f,'Frederick')
         self.assertEqual(_formation(s,f)['army'],'Army of the Potomac')
+        # Once the force moves on, a mark naming the old space is ignored.
+        from src.simulation.battle import _relocate
+        _relocate(s,dict(f),'Gettysburg',[])
+        self.assertEqual(s.__dict__['_in_transit']['space'],'Gettysburg')
+        s.__dict__['_in_transit']={**s.__dict__['_in_transit'],'space':'Frederick'}
+        s.validate()
 
     def test_two_armies_ending_in_one_space_merge_under_5_24(self):
         # The lower-political commander's Army is removed: 12.7's 10 SW plus

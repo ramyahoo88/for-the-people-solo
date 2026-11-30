@@ -442,10 +442,16 @@ class WorldState:
         in_transit = in_transit or self.__dict__.get("_in_transit")
         transit_space = transit_generals = None
         transit_sp, transit_army = 0, None
-        if in_transit:
+        if in_transit and in_transit.get("space") in self.spaces and \
+                set(in_transit.get("generals", ())) <= set(self.spaces[in_transit["space"]].generals):
+            # (A stale mark, whose force has since left the space, is ignored.)
             transit_space = in_transit["space"]
             transit_generals = set(in_transit.get("generals", ()))
-            transit_sp = int(in_transit.get("sp", 0))
+            here = self.spaces[transit_space]
+            side_sp = {s: here.infantry[s] + sum(self.cavalry[c]["sp"] for c in here.cavalry
+                                                 if self.cavalry.get(c, {}).get("side") == s) for s in SIDES}
+            mover = self.generals[next(iter(transit_generals))]["side"] if transit_generals else None
+            transit_sp = min(int(in_transit.get("sp", 0)), side_sp[mover] if mover else max(side_sp.values()))
             transit_army = in_transit.get("army")
         if self.scenario not in {"1861", "campaign"}:
             raise ValueError("Only the declared1861/Campaign initial setup is represented")

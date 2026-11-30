@@ -636,6 +636,11 @@ def _relocate(state, force, destination, transactions=None, context=None):
     origin, owner = force["space"], force["side"]
     if origin == destination:
         return
+    mark = state.__dict__.get("_in_transit")
+    if mark and mark.get("space") == origin and set(mark.get("generals", ())) == set(force["generals"]):
+        # The moving force (military._mark_transit) goes on with its move.
+        state.__dict__["_in_transit"] = {**mark, "space": destination, "generals": tuple(force["generals"]),
+                                         "sp": force["infantry"] + len(force["cavalry"]), "army": force["army"]}
     merge_into = None
     if force["army"] and state.spaces[destination].army is not None:
         if state.armies[state.spaces[destination].army]["side"] != owner:
