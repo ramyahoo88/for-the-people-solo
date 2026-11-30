@@ -257,7 +257,8 @@ class NavalResolver:
 
     def assess_route(self, side: str, origin: str, destination: str, *,
                      purpose: str = "naval", path=None, allow_run_guns: bool = False,
-                     max_running_guns: int = 1, farragut: bool = False) -> NavalRouteResult:
+                     max_running_guns: int = 1, farragut: bool = False,
+                     riverine_only: bool = False) -> NavalRouteResult:
         """Witness a displayed water route and its actual blockade conditions.
 
         'naval' checks6.11/6.2/6.82 route only, not real3OC/force/reactions.
@@ -321,7 +322,10 @@ class NavalResolver:
             if (not path or path[0] != origin or path[-1] != destination or
                 any(p != "Dover, TN" or path.count(p) > 2 for p in repeated)):
                 raise ValueError("Explicit route needs actual ordered endpoints; only Dover's two distinct river stations may repeat its game-space name")
-        allow_sea = side == "USA" and purpose != "loc"
+        allow_sea = side == "USA" and purpose != "loc" and not riverine_only
+        if riverine_only and not (any(st in self.station_rivers for st in self.port_stations[origin]) and
+                                  any(st in self.station_rivers for st in self.port_stations[destination])):
+            return NavalRouteResult("blocked", reason="Riverine movement begins and ends on a riverine port (6.15b)")
         limit = max_running_guns if side == "USA" and purpose == "naval" and allow_run_guns else 0
         queue = deque()
         start_pass = (farragut_guard,) if farragut_guard else ()

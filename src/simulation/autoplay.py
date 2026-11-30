@@ -186,6 +186,8 @@ class AutoServices(RulesServices):
         if proposal.kind == 'move':
             if p['kind'] == 'DIVISION':
                 return p['infantry']
+            if p.get('leaderless') or p.get('commander') is None:
+                return 1   # an event Corps move with no general (#19, #66, #104)
             return view['generals'][p['commander']]['strategy']
         if proposal.kind == 'fort':
             return 1 if proposal.side == 'USA' else 3
@@ -1005,6 +1007,9 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
         scored.append((payload, score))
         targets_with_plans.add(target)
     naval_allowed = ledger is None or not ledger.get('naval_moves')
+    if side == 'USA' and (ledger is None or not ledger.get('slots_used')):
+        scored.extend(_campaign_special_candidates(work, graph, card_number, dispatch, services, threats,
+                                                   used, planning_hash))
     if naval_allowed:
         scored.extend(_campaign_naval_candidates(work, graph, side, card_number, dispatch, services,
                                                  threats, used, available if ledger is not None else None,
@@ -1015,11 +1020,13 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
         parts = _components(payload)
         if any(c in taken for c in parts):
             continue
-        if payload.get('movement_mode') == 'naval':
+        if payload.get('movement_mode') in ('naval', 'special_army_naval'):
             if naval:
                 continue
             naval += 1
         chosen.append((payload, score))
+        if payload.get('movement_mode') == 'special_army_naval':
+            break   # 6.15: it consumes the whole Campaign
         taken.update(parts)
         if len(chosen) == slots:
             break
@@ -1083,6 +1090,109 @@ def _campaign_naval_candidates(work, graph, side, card_number, dispatch, service
     return rows
 
 
+def _wsp(work, side, name):
+    sp = work.spaces[name]
+    return sp.infantry[side] + sum(work.cavalry[c]['sp'] for c in sp.cavalry if work.cavalry[c]['side'] == side)
+
+
+def _land_distances(work, graph, origin):
+    from collections import deque
+    dist, queue = {origin: 0}, deque([origin])
+    while queue:
+        name = queue.popleft()
+        for other, edge in graph.structural_neighbors(name, mode='land', turn=work.turn):
+            if other in work.spaces and other not in dist and edge.get('ordinary_strategy_movement') is not False:
+                dist[other] = dist[name] + 1
+                queue.append(other)
+    return dist
+
+
+def _campaign_special_candidates(work, graph, card_number, dispatch, services, threats, used, planning_hash):
+    """6.15 Army-size naval moves (Union bot doctrine; each consumes the whole Campaign).
+
+    (a) Peninsula: an Army of 6+ SP under McClellan, Grant or Sherman at
+    Washington or Aquia Creek sails to Fort Monroe (Union, no Confederate SP)
+    when it can leave Washington at least as strong as every Confederate SP
+    within two spaces of it (and never fewer than 2 SP); Fort Monroe is three
+    spaces nearer Richmond. (b) Riverine: a Grant/Sherman Army of at most 9 SP
+    on a river port sails to the riverine port, free of Confederate SP and forts,
+    nearest by land to the Union objective, when that gains 3+ spaces and the
+    landing has a LOC.
+    """
+    from .naval_actions import (PENINSULA, PENINSULA_COMMANDERS, RIVERINE_COMMANDERS,
+                                prepare_special_army_naval_move)
+    from .naval import NavalResolver
+    view = work.public_view('USA')
+    rows = []
+    capital = work.capitals.get('USA')
+    objective = (work.objectives.get('USA') or {}).get('target')
+    resolver = None
+    for name, a in sorted(work.armies.items()):
+        if a['side'] != 'USA' or a.get('commander') not in PENINSULA_COMMANDERS or a.get('transit_with'):
+            continue
+        if f'army:{name}' in used or f"general:{a['commander']}" in used:
+            continue
+        origin = a['space']
+        s = work.spaces[origin]
+        cav = sum(work.cavalry[c]['sp'] for c in s.cavalry if work.cavalry[c]['side'] == 'USA')
+        options = []
+        if origin in ('Washington, DC', 'Acquia Creek') and s.infantry['USA'] + cav >= 6:
+            monroe = work.spaces['Fort Monroe']
+            if monroe.control == 'USA' and not _wsp(work, 'CSA', 'Fort Monroe') and \
+                    not (monroe.army and monroe.army != name):
+                leave = 0
+                if origin == capital:
+                    near = _land_distances(work, graph, origin)
+                    menace = sum(_wsp(work, 'CSA', n) for n, d in near.items() if 0 < d <= 2)
+                    leave = max(2, menace)
+                carried = s.infantry['USA'] - leave
+                if carried + cav >= 6:
+                    options.append(('Fort Monroe', carried, 4))
+        if a['commander'] in RIVERINE_COMMANDERS and objective in work.spaces:
+            resolver = resolver or NavalResolver(work, graph)
+            here = any(st in resolver.station_rivers for st in resolver.port_stations.get(origin, ()))
+            carried = min(s.infantry['USA'], 9 - cav)
+            if here and carried >= 1:
+                to_goal = _land_distances(work, graph, objective)
+                best = None
+                for port, stations in sorted(resolver.port_stations.items()):
+                    if port == origin or port not in work.spaces or not any(st in resolver.station_rivers for st in stations):
+                        continue
+                    t = work.spaces[port]
+                    if _wsp(work, 'CSA', port) or t.fort == 'CSA' or (t.coastal_fort and t.control == 'CSA'):
+                        continue
+                    if t.army and t.army != name:
+                        continue
+                    gain = to_goal.get(origin, 99) - to_goal.get(port, 99)
+                    if gain >= 3 and (best is None or to_goal[port] < to_goal[best]):
+                        best = port
+                if best is not None:
+                    options.append((best, carried, 4))
+        for destination, carried, urgency in options:
+            payload = {'movement_mode': 'special_army_naval', 'kind': 'ARMY', 'army': name,
+                       'commander': a['commander'], 'origin': origin, 'destination': destination,
+                       'infantry': carried, 'companions': (), 'cavalry': ()}
+            try:
+                _fast_prepare(work, True, planning_hash)
+                plan = prepare_special_army_naval_move(work, graph, card_number, name, destination, carried)
+            except (ValueError, KeyError, TypeError, RulesBlocked):
+                continue
+            finally:
+                _fast_prepare(work, False)
+            if plan.route.running_guns:
+                continue   # bot doctrine: no Army risks running the guns
+            if _floor_violation(view, 'USA', plan.formation(), origin, destination):
+                continue
+            if not services._endpoint_supplied('USA', destination):
+                continue
+            payload['companions'] = tuple(g for g in plan.generals if g != plan.commander
+                                          and not work.generals[g]['cavalry'])
+            payload['cavalry'] = tuple(plan.cavalry_units)
+            theatre = dispatch['theatres'].index(_theatre_of(work, destination))
+            rows.append((payload, (urgency, 0, 0, theatre, destination, 0)))
+    return rows
+
+
 def _theatre_of(work, name):
     from .planner import EAST, CENTER
     state = work.spaces[name].state
@@ -1112,6 +1222,10 @@ class AutoCampaignSelector:
             self.records.append({'stop': True})
             return {'stop': True, 'reason': 'No further useful legal activation for this Dispatch'}
         payload = planned[0][0]
+        if payload.get('movement_mode') == 'special_army_naval':
+            self.records.append({'payload_kind': 'SPECIAL_ARMY_NAVAL', 'target': payload['destination']})
+            return {k: deepcopy(payload[k]) for k in ('movement_mode', 'kind', 'army', 'origin',
+                                                      'destination', 'infantry')}
         if payload.get('movement_mode') == 'naval':
             self.records.append({'payload_kind': 'NAVAL', 'target': payload['destination']})
             return {k: deepcopy(payload[k]) for k in ('kind', 'movement_mode', 'origin', 'destination',
@@ -1765,7 +1879,9 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
     except ValueError as exc:
         classification, halt = ('illegal_transition', {'message': str(exc)})
     except Exception as exc:  # noqa: BLE001 - every failure is reported, never hidden
-        classification, halt = ('engine_error', {'message': f'{type(exc).__name__}: {exc}'})
+        import traceback
+        classification, halt = ('engine_error', {'message': f'{type(exc).__name__}: {exc}',
+                                                 'traceback': traceback.format_exc()[-2500:]})
     finally:
         approximations.__exit__(None, None, None)
     completed = classification == 'completed_game' and state.game_over
