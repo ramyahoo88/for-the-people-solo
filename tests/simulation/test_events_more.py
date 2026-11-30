@@ -199,6 +199,78 @@ class ExtraEventTests(unittest.TestCase):
         self.assertEqual(len(receipt.details['transfers']), len(choice['transfers']))
         self.assertIn(100, s.deck.discard)
 
+    def _richmond_fixture(self, side):
+        s = fixture(3, side)
+        for name, a in list(s.armies.items()):
+            if a['side'] == 'USA':
+                clear(s, a['space'])
+        clear(s, 'Fredericksburg')
+        make_army(s, 'Army of the Potomac', 'USA', 'Fredericksburg', 6, 2)
+        while len(s.hands['USA']) < 3:
+            s.hands['USA'].append(next(c for c in s.deck.draw_pile if c not in (14, 81, 82)))
+            s.deck.draw_pile.remove(s.hands['USA'][-1])
+        s.validate()
+        return s
+
+    def test_forward_to_richmond_confederate_play_forces_the_union_march(self):
+        from src.simulation.events_richmond import DUE, choices_for, richmond_distance
+        from src.simulation.planner import ActionProposal
+        from src.simulation.controller import initialize_dispatches, prepare_normal_dispatch, DISPATCHES
+        s = self._richmond_fixture('CSA')
+        union_before = len(s.hands['USA'])
+        play_board_event(TurnDriver(s), 'CSA', 3, {}, ctx(s))
+        self.assertTrue(s.event_flags[DUE])
+        self.assertEqual(len(s.hands['USA']), union_before)       # one random discard, plus #3
+        self.assertIn(3, s.hands['USA'])
+        self.assertEqual(s.current_side, 'USA')
+        other = next(c for c in s.hands['USA'] if c != 3)
+        with self.assertRaises(ValueError):
+            TurnDriver(s).play_normal('USA', other, 'DISCARD')     # 4.26: #3 is the card play
+        view = s.public_view('USA')
+        (target, choice, _m), = choices_for(view, GRAPH, forced=True)
+        dist = richmond_distance(s, GRAPH)
+        start = dist['Fredericksburg']
+        initialize_dispatches(s)
+        dispatch = DISPATCHES[prepare_normal_dispatch(s)]
+        svc = services(s)
+        svc.enable_responses()
+        proposal = ActionProposal('event', 'USA', 3, 'EC', 'EVENT', target, {'choices': choice})
+        self.assertTrue(svc.assess(view, dispatch, proposal).legal)
+        receipt = svc.execute(proposal)
+        self.assertNotIn(DUE, s.event_flags)
+        self.assertIn(3, s.deck.discard)
+        endpoint = receipt.details['activation']['endpoint']
+        self.assertLess(dist[endpoint], start)
+        self.assertEqual(s.current_side, 'CSA' if s.hands['CSA'] else 'USA')
+
+    def test_forward_to_richmond_gates_and_path(self):
+        from src.simulation.events_richmond import prepare_forward_to_richmond
+        s = self._richmond_fixture('CSA')
+        s.deck.draw_pile.extend(s.hands['USA'])
+        s.hands['USA'].clear()
+        s.validate()
+        with self.assertRaises(ValueError):                     # 4.65
+            prepare_board_event(s, 'CSA', 3, {}, ctx(s))
+        s = self._richmond_fixture('CSA')
+        s.armies['Army of the Potomac']['commander'] = None      # 4.63 default commander
+        s.armies['Army of the Potomac']['subordinates'] = []
+        with self.assertRaises(ValueError):
+            prepare_board_event(s, 'CSA', 3, {}, ctx(s))
+        u = self._richmond_fixture('USA')
+        step = lambda a, b: next({'action': 'move', 'destination': b, 'edge_id': e['source_record_id'],
+                                  'mode': e['modes'][0]} for o, e in GRAPH.structural_neighbors(a, mode='land', turn=u.turn) if o == b)
+        away = next(o for o, _e in GRAPH.structural_neighbors('Fredericksburg', mode='land', turn=u.turn)
+                    if o in ('Aquia Creek', 'Manassas', 'Warrenton'))
+        with self.assertRaises(ValueError):                     # not toward Richmond
+            prepare_forward_to_richmond(u, GRAPH, {'army': 'Army of the Potomac', 'steps': [step('Fredericksburg', away)]})
+        from src.simulation.events_richmond import richmond_distance
+        dist = richmond_distance(u, GRAPH)
+        first = next(o for o, _e in GRAPH.structural_neighbors('Fredericksburg', mode='land', turn=u.turn)
+                     if dist.get(o) == dist['Fredericksburg'] - 1)
+        if dist['Fredericksburg'] > 1:
+            with self.assertRaises(ValueError):                 # stops short of Richmond with MP left
+                prepare_forward_to_richmond(u, GRAPH, {'army': 'Army of the Potomac', 'steps': [step('Fredericksburg', first)]})
+
     def test_response_only_cards_have_no_normal_round_event(self):
         for number in sorted(RESPONSE_ONLY_IDS):
             side = 'CSA' if number in {89, 107, 112} else 'USA'

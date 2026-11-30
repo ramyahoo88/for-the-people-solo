@@ -332,6 +332,7 @@ def _event_choices(view,graph,dispatch,services,number):
     side=_side(view);enemy=_enemy(side);event=EVENTS[number];family=event['event_family'];spaces=view['spaces']
     from .events_more import RESPONSE_ONLY_IDS,EXTRA_EVENT_IDS
     if number in RESPONSE_ONLY_IDS:return []
+    if number==3:return _forward_to_richmond_choices(view,graph)
     from .events_moves import CONCENTRATION
     if number in CONCENTRATION:
         out=_concentration_choices(view,graph,dispatch,number)
@@ -440,6 +441,27 @@ def _view_within(view,graph,origin,distance,*,river=False,special=False):
             for other,_e in graph.structural_neighbors(n,mode=mode,turn=view['turn'],ordinary_strategy_round=False):
                 if other in view['spaces'] and other not in dist:dist[other]=dist[n]+1;q.append(other)
     return dist
+
+
+def _forward_to_richmond_choices(view,graph):
+    """#3. Union: the forced play (4.26), or a voluntary push that reaches
+    Richmond with at least twice the opposition met on the way, never from
+    the capital. Confederate (Event Guide): only while the Union holds a card
+    (4.65) and every qualifying Army's forced advance is harmful to the
+    Union: it uncovers Washington or meets more Confederate SP than it has."""
+    from .events_richmond import DUE,choices_for
+    side=_side(view)
+    if side=='USA':
+        forced=bool(view.get('event_flags',{}).get(DUE))
+        rows=choices_for(view,graph,forced=forced)
+        if forced:return [(t,c) for t,c,_m in rows]
+        return [(t,c) for t,c,m in rows if m and m['reaches_richmond'] and not m['origin_is_capital']
+                and m['moving_sp']>=max(2*m['max_opposition'],1)]
+    if not view.get('opponent_card_count'):return []
+    rows=[m for _t,_c,m in choices_for(view,graph,forced=False)]
+    if rows and all(m['origin_is_capital'] or m['max_opposition']>m['moving_sp'] for m in rows):
+        return [('',{})]
+    return []
 
 
 def _extra_event_choices(view,graph,dispatch,number):

@@ -134,7 +134,10 @@ class TurnDriver:
                 raise ValueError("Normal play must wait for its legal round and all response resolution")
             if s.initiative_campaign is not None and (number != s.initiative_campaign or use != "EC"):
                 raise ValueError("Confederate initiative must spend its committed Campaign asEC")
-            if 81 in s.hands[side] and self._special_eligible(81) and (number != 81 or use != "EC"):
+            forced_richmond = side == "USA" and bool(s.event_flags.get(FORWARD_TO_RICHMOND_DUE))
+            if forced_richmond and (number != 3 or use != "EC"):
+                raise ValueError("4.26: the Union uses Forward to Richmond as its card play for this round")
+            if not forced_richmond and 81 in s.hands[side] and self._special_eligible(81) and (number != 81 or use != "EC"):
                 raise ValueError("Qualified Emancipation must be the first eligible own round")
         else:
             if s.phase != "strategy" or not s.deck.resolving:
@@ -167,7 +170,8 @@ class TurnDriver:
                 raise ValueError("Foreign Intervention conditions have not qualified")
             if use == "OC" and (eligible or not late):
                 raise ValueError("Unqualified Foreign InterventionOC uses its late-hand slot")
-        if kind == "normal" and 82 in s.hands[side] and self._special_eligible(82):
+        if kind == "normal" and 82 in s.hands[side] and self._special_eligible(82) and \
+                not (side == "USA" and s.event_flags.get(FORWARD_TO_RICHMOND_DUE)):
             late = len(s.hands[side]) == 1 or (len(s.hands[side]) == 2 and 81 in s.hands[side])
             if late and not (number == 82 and use == "EC") and not (number == 81 and self._special_eligible(81)):
                 raise ValueError("Qualified Foreign Intervention cannot be deferred beyond its last legal slot")
@@ -192,6 +196,16 @@ class TurnDriver:
             if number == 14 and side == "USA" and use == "OC" and not auth.red_river_consequence_resolved:
                 receipt.details["red_river"] = red_river_consequence(work)
         work.deck.finish(number, remove_from_game=(use == "EC" and auth.remove_on_event))
+        if kind == "normal" and number == 3 and use == "EC":
+            if side == "CSA" and work.event_flags.get(FORWARD_TO_RICHMOND_DUE):
+                if work.game_over:
+                    work.event_flags.pop(FORWARD_TO_RICHMOND_DUE)
+                else:
+                    # 4.26: the Union uses Forward to Richmond as its next card play.
+                    work.deck.discard.remove(3)
+                    work.deck.hands["USA"].append(3)
+            elif side == "USA":
+                work.event_flags.pop(FORWARD_TO_RICHMOND_DUE, None)
         for _ in range(auth.printed_replacement_draws):
             work.deck.draw_one(side)
         if kind == "normal":
@@ -285,6 +299,7 @@ class TurnDriver:
         return receipt
 
 
+FORWARD_TO_RICHMOND_DUE = "forward_to_richmond_due"   # events_richmond.DUE
 GRAND_ECORE = "Grand Ecore"
 _GRAND_ECORE_AREA = None
 

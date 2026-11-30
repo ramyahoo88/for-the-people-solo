@@ -263,7 +263,9 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
     if _campaign:
         state.validate()
         from .events_moves import CONCENTRATION
-        if side not in SIDES or (card_number not in CAMPAIGNS and card_number not in CONCENTRATION) or \
+        from .events_richmond import FTR
+        if side not in SIDES or (card_number not in CAMPAIGNS and card_number not in CONCENTRATION
+                                 and not (card_number == FTR and side == 'USA')) or \
                 state.game_over or state.phase!='strategy' or state.current_side!=side:
             raise ValueError('Campaign activation needs its actual acting faction, phase and Campaign')
         paid=[x for x in state.deck.resolving if x['card']==card_number and x['side']==side and x['use']=='EC']
@@ -809,6 +811,15 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                 if stopped:
                     break
             if step.action=='convert':
+                if (context or {}).get('convert_if_possible'):
+                    # An event conversion "if possible" (e.g. Forward to Richmond):
+                    # a conversion the live position forbids is skipped, not an error.
+                    try:
+                        _army_convert(work.clone(),graph,deepcopy(f),location,loc,[],[],[])
+                    except ValueError as exc:
+                        entries.append({'kind':'conversion_not_possible','space':location,'reason':str(exc)})
+                        steps_executed.append({'index':index,'action':'convert_skipped','space':location,'movement_spent':spent})
+                        continue
                 _army_convert(work,graph,f,location,loc,transactions,entries,supply_checks)
                 spent+=1; _checkpoint(work)
             elif step.action=='remove_pc':

@@ -18,7 +18,7 @@ from ..phase_math import compute_attrition
 
 # Normal-round effects added here. #1 and #105 also keep their response
 # branches in responses.py; #75's concentration branch is in events_moves.
-EXTRA_EVENT_IDS = frozenset({1, 4, 6, 15, 16, 73, 74, 75, 76, 78, 92, 105, 111, 115, 122, 124})
+EXTRA_EVENT_IDS = frozenset({1, 3, 4, 6, 15, 16, 73, 74, 75, 76, 78, 92, 105, 111, 115, 122, 124})
 # Printed branches not yet executable (the card's other branch is).
 PARTIAL_BRANCHES = {}
 # Cards whose only event is a response window: no normal-round event exists.
@@ -495,6 +495,12 @@ def apply_extra_event(state, ctx, side, number, choices, details, *, allow_rando
         if target not in state.spaces or _total(state, 'CSA', target) < 1:
             raise ValueError('The event targets an actual Confederate force')
         return _attrition(state, ctx, 'CSA', target, details)
+    if number == 3:
+        if side != 'CSA':
+            raise ValueError('The Union Forward to Richmond is an Army move (events_richmond)')
+        _keys(choices, set())
+        from .events_richmond import confederate_event
+        return confederate_event(state, ctx, details, allow_random=allow_random)
     if number == 4:
         return _costly_mistake(state, side, choices, details, allow_random)
     if number == 6:

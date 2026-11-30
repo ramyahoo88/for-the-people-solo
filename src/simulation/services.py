@@ -213,6 +213,13 @@ class RulesServices:
                                       execution_supported=self.campaign_selector is not None)
                 from .events_more import RESPONSE_ONLY_IDS
                 from .events_moves import CONCENTRATION,BRANCHED,prepare_concentration
+                from .events_richmond import FTR,prepare_forward_to_richmond
+                if number==FTR and side=='USA':
+                    work,plan,_reason=prepare_forward_to_richmond(clone,self.graph,choices)
+                    fields.update(event_legal=True,event_usefulness=int(plan is not None),meaningful=plan is not None)
+                    if plan is not None:
+                        fields.update(self._first_battle_forecast(work,plan))
+                    return Assessment(True,'Prepared Forward to Richmond Army move',fields,True)
                 if number in CONCENTRATION and (number not in BRANCHED or choices.get('branch')=='concentration'):
                     work,plan,_details=prepare_concentration(clone,self.graph,side,number,choices,self.naval(clone))
                     fields.update(event_legal=True,event_usefulness=1,meaningful=True)
@@ -263,6 +270,21 @@ class RulesServices:
             if state.canonical_hash()!=before:
                 raise RuntimeError('Action assessment changed the actual game state')
 
+    def _first_battle_forecast(self,work,plan):
+        """Forecast the first battle on a prepared route (no dice; a clone only)."""
+        from .battle import prepare_land_battle
+        from .military import relocate_formation,_sp
+        route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
+        enemy='CSA' if plan.side=='USA' else 'USA'
+        for i in range(1,len(route)):
+            if _sp(work,route[i],enemy):
+                clone=work.clone();f=plan.formation();f['space']=route[0]
+                if route[i-1]!=route[0]:relocate_formation(clone,f,route[0],route[i-1])
+                prepared=prepare_land_battle(clone,f,route[i-1],route[i],self.battle_context(clone,{}))
+                return {'requires_battle':True,'favorable_pairs':prepared.forecast()['capture_pairs'],
+                        'prospect_outcome':'capture_and_survive'}
+        return {}
+
     def execute(self,proposal):
         from .political_action import play_political_oc
         from .board_events import play_board_event,BOARD_EVENT_IDS
@@ -284,7 +306,10 @@ class RulesServices:
                 context={'loc':self.supply,'after_battle':self.response_policy.after_battle if self.response_policy else None})
         if proposal.kind=='event':
             from .events_moves import CONCENTRATION,BRANCHED,play_concentration
+            from .events_richmond import FTR,play_forward_to_richmond
             choices=p.get('choices',{})
+            if n==FTR and side=='USA':
+                return play_forward_to_richmond(driver,self.graph,choices,self)
             if n in CONCENTRATION and (n not in BRANCHED or choices.get('branch')=='concentration'):
                 return play_concentration(driver,self.graph,side,n,choices,self)
             if n in BOARD_EVENT_IDS:return play_board_event(driver,side,n,p.get('choices',{}),self.event_context())

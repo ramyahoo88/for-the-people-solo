@@ -340,6 +340,10 @@ def event_coverage() -> dict[str, Any]:
             status, reason = "response_only", "No normal-round event; responses.py plays it in its window."
         elif number in CONCENTRATION and number not in BOARD_EVENT_IDS:
             status, reason = "normal_event_adapter", "events_moves plays the rail concentration and its compulsory attack; responses.py the interception branch."
+        elif number == 14:
+            status, reason = "normal_event_adapter", "turns.py: the Union must play it as OC; red_river_consequence applies the Grand Ecore test (-5 SW) and the card is removed."
+        elif number == 3:
+            status, reason = "normal_event_adapter", "events_richmond plays the Union Army move; events_more the Confederate random discard and the forced Union play (4.26)."
         elif number in LEADERLESS_CORPS_EVENTS:
             status, reason = "normal_event_adapter", "military.prepare_event_corps_move plays the leaderless Corps move."
         elif number in PARTIAL_BRANCHES:

@@ -165,7 +165,9 @@ class EventTests(unittest.TestCase):
         self.assertEqual({r["number"] for r in coverage["events"]}, set(range(1, 131)))
         self.assertEqual(sum(coverage["counts"].values()), 130)
         byid = {r["number"]: r for r in coverage["events"]}
-        self.assertEqual(byid[14]["status"], "blocked")
+        self.assertEqual(coverage["counts"]["blocked"], 0)
+        self.assertEqual(byid[14]["status"], "normal_event_adapter")
+        self.assertEqual(byid[3]["status"], "normal_event_adapter")
         for n in (61, 81, 82, 69, 26, 124):self.assertEqual(byid[n]["status"], "normal_event_adapter")
         self.assertEqual(byid[83]["status"], "campaign_adapter")
         self.assertEqual(byid[130]["status"], "response_only")

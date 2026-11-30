@@ -1615,6 +1615,7 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
         original_assess = services.assess
 
         committed = state.initiative_campaign if side == 'CSA' else None
+        forced_richmond = side == 'USA' and bool(state.event_flags.get('forward_to_richmond_due'))
 
         def assess(v, d, p, _orig=original_assess):
             if p.id in excluded or _action_key(p) in excluded or \
@@ -1624,6 +1625,8 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
                 return Assessment(False, 'retry budget spent: discard only')
             if committed is not None and not (p.card_number == committed and p.use == 'EC'):
                 return Assessment(False, '3.31: the committed Campaign must be played first')
+            if forced_richmond and not (p.kind == 'event' and p.card_number == 3 and p.use == 'EC'):
+                return Assessment(False, '4.26: the Union plays Forward to Richmond this round')
             return _orig(v, d, p)
         services.assess = assess
         decision = plan_normal(view, graph, services, dispatch, approximate=(mode == 'approximate'))
