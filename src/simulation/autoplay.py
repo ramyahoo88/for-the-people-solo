@@ -1883,9 +1883,12 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
         else:
             classification, halt = 'truncated', {'message': 'step budget exhausted'}
     except RulesBlocked as exc:
-        classification, halt = ('unsupported_rule', exc.to_dict())
+        import traceback
+        classification, halt = ('unsupported_rule', {**exc.to_dict(), 'traceback': traceback.format_exc()[-2500:]})
     except ValueError as exc:
-        classification, halt = ('illegal_transition', {'message': str(exc)})
+        import traceback
+        classification, halt = ('illegal_transition', {'message': str(exc),
+                                                       'traceback': traceback.format_exc()[-2500:]})
     except Exception as exc:  # noqa: BLE001 - every failure is reported, never hidden
         import traceback
         classification, halt = ('engine_error', {'message': f'{type(exc).__name__}: {exc}',
