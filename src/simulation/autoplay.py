@@ -358,13 +358,16 @@ class AutoServices(RulesServices):
             # The 5.62 transfer is offered only when the second Army gains a
             # better commander; prefer it to the plain demotion of the same relief.
             fields['known_sw_benefit'] = max(fields.get('known_sw_benefit', 0), 1)
-        seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 4 else 0
+        seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 3 else 0
         if seized:
-            # Union resource war (0.10): taking an undestroyed Confederate
-            # resource (or the capital) moves its value in SW from the
-            # Confederacy to the Union at once, and counts toward 12.1.1 and
-            # 17.22. Any battle still has to pass the Dispatch gate.
-            fields.update(urgency=4, meaningful=True,
+            # Union resource war (0.10; Design Specification 3, item 5): taking
+            # an undestroyed Confederate resource (or the capital) moves its
+            # value in SW from the Confederacy to the Union at once and for
+            # good, and counts toward 12.1.1 and 17.22, so it is not an
+            # ordinary gain the opponent can undo. Like the Border State race
+            # it ranks with item 5 however many cards remain (urgency 3). Any
+            # battle still has to pass the Dispatch gate.
+            fields.update(urgency=3, meaningful=True,
                           known_sw_benefit=max(fields.get('known_sw_benefit', 0), seized))
         if proposal.kind == 'politics':
             hand = len(view['own_hand'])
@@ -1084,7 +1087,7 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
             if own and not support and target not in threats:
                 continue
         urgency = 2 if threats.get(target) == 'capital' else 3 if target in threats else \
-            4 if _resource_seizure(view, graph, replace(p, payload=payload)) else 5
+            3 if _resource_seizure(view, graph, replace(p, payload=payload)) else 5
         rank = order.index(purpose) if purpose in order else len(order)
         theatre = dispatch['theatres'].index(_theatre_of(work, target))
         score = (urgency, rank, p.target_tier, theatre, target if dispatch['tie_direction'] != 'descending' else
