@@ -406,12 +406,15 @@ def prepare_land_battle(state, formation, origin, destination, context=None):
             raise ValueError("Only actual Foote/Porter +2 amphibious bonus is supported")
         offensive = state.amphibious + admiral
         defensive = 0 if effects[enemy]["suppress_fort"] else (2 if actual_fort else 0)
+        ignore_torpedo = bool(context.get("ignore_one_torpedo"))   # Farragut (#59)
         for kind, owner in target.naval_weapons.items():
             if owner != enemy:
                 continue
             key = str(kind).lower().replace("css ", "").replace("_", " ")
             if "ironclad" in key or key in {"virginia", "tennessee", "arkansas"}:
                 defensive += 2
+            elif key in {"torpedo", "torpedoes"} and ignore_torpedo:
+                ignore_torpedo = False
             elif key in {"torpedo", "torpedoes", "hunley", "submarine"}:
                 defensive += 1
             else:

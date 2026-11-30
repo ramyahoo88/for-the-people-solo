@@ -154,8 +154,6 @@ class TurnDriver:
         if number == 14 and side == "USA":
             if use != "OC":
                 raise ValueError("Union Red River must beOC")
-            if not auth.red_river_consequence_resolved:
-                raise RulesBlocked("Red River's printed consequence requires resolution", subsystem="red_river")
         if number == 81:
             eligible = self._special_eligible(81)
             if use == "EC" and not eligible:
@@ -191,6 +189,8 @@ class TurnDriver:
             if not isinstance(receipt, EffectReceipt):
                 raise RulesBlocked("Effect handler did not return an implemented-effect receipt", subsystem="effect_handler")
             receipt.validate()
+            if number == 14 and side == "USA" and use == "OC" and not auth.red_river_consequence_resolved:
+                receipt.details["red_river"] = red_river_consequence(work)
         work.deck.finish(number, remove_from_game=(use == "EC" and auth.remove_on_event))
         for _ in range(auth.printed_replacement_draws):
             work.deck.draw_one(side)
@@ -283,6 +283,39 @@ class TurnDriver:
         work.validate()
         s.replace_with(work)
         return receipt
+
+
+GRAND_ECORE = "Grand Ecore"
+_GRAND_ECORE_AREA = None
+
+
+def red_river_area():
+    """Grand Ecore and every space connected to it (land or river)."""
+    global _GRAND_ECORE_AREA
+    if _GRAND_ECORE_AREA is None:
+        from .graph import MapGraph
+        graph = MapGraph.load()
+        names = {GRAND_ECORE}
+        for mode in ("land", "river"):
+            names |= {n for n, _e in graph.structural_neighbors(GRAND_ECORE, mode=mode, turn=13,
+                                                                ordinary_strategy_round=False)}
+        _GRAND_ECORE_AREA = frozenset(names)
+    return _GRAND_ECORE_AREA
+
+
+def red_river_consequence(work):
+    """#14 at the conclusion of movement: -5 Union SW unless a Union SP is on or adjacent to Grand Ecore.
+
+    The card's optional PC in "the objective spaces" is not offered: neither
+    the card text nor the rules name those spaces.
+    """
+    present = any(work.spaces[n].infantry["USA"] or any(work.cavalry[c]["side"] == "USA" for c in work.spaces[n].cavalry)
+                  for n in red_river_area() if n in work.spaces)
+    transactions = []
+    if not present:
+        from .phases import _sw
+        _sw(work, "USA", -5, "Red River Campaign: no Union SP on or adjacent to Grand Ecore", transactions)
+    return {"union_sp_on_or_adjacent": present, "sw_transactions": transactions}
 
 
 def record_union_battle_victory_while_ep_held(state: WorldState, *, total_prebattle_sp: int, winner: str):

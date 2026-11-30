@@ -123,15 +123,14 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
         raise ValueError("Naval activation is an actual OC or supported EC")
     bonus = 0
     if use == "EC" and not _campaign:
-        # Strategy Board is four identical cards (#93-96, 2006 card list).
-        if side != "USA" or card_number not in {57, 58, 93, 94, 95, 96}:
+        # Strategy Board is four identical cards (#93-96, 2006 card list);
+        # Farragut (#59) adds +2 to running the guns and its route exceptions.
+        if side != "USA" or card_number not in {57, 58, 59, 93, 94, 95, 96}:
             raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
                                subsystem="naval_event", details={"card": card_number})
         bonus = 2 if card_number in {57, 58} else 0
     elif use == "OC" and side == "USA" and CARDS[card_number]["ops"] != 3:
         raise ValueError("Ordinary Union naval movement costs a real3OC")
-    if side == "USA" and card_number == 14:
-        raise RulesBlocked("Union Red River naval OC requires actual printed consequences", subsystem="red_river")
     if origin not in state.spaces or destination not in state.spaces:
         raise ValueError("Actual named port endpoints required")
     if type(infantry) is not int or infantry < 0:
@@ -166,8 +165,9 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
         if isinstance(path, (str, bytes, set, frozenset)):
             raise ValueError("A route is an ordered actual port sequence")
         requested = tuple(path)
+    farragut = use == "EC" and not _campaign and card_number == 59
     route = NavalResolver(state, graph).assess_route(side, origin, destination,
-                        path=requested, allow_run_guns=side == "USA")
+                        path=requested, allow_run_guns=side == "USA", farragut=farragut)
     if route.status == "unknown":
         raise RulesBlocked(route.reason, subsystem="naval_route")
     if route.status != "allowed":
@@ -176,9 +176,10 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
     if not _campaign:
         reserved.deck.reserve(side, card_number, use)
     plan_type = CampaignNavalPlan if _campaign else NavalPlan
+    guns_bonus = 2 if farragut else bonus
     return plan_type(side, card_number, use, origin, destination, infantry, general,
                      cavalry, route, requested, state.canonical_hash(), reserved.canonical_hash(),
-                     _graph_hash(graph), bonus, bonus)
+                     _graph_hash(graph), guns_bonus, bonus)
 
 
 def prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_number: int,
@@ -268,8 +269,10 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
         if initial.get("cancelled") or initial.get("stop"):
             reason = "response_cancelled"
         else:
+            farragut = plan.use == "EC" and plan.card_number == 59 and not isinstance(plan, CampaignNavalPlan)
             route = NavalResolver(work, graph).assess_route(plan.side, plan.origin,
-                   plan.destination, path=plan.route.path, allow_run_guns=plan.side == "USA")
+                   plan.destination, path=plan.route.path, allow_run_guns=plan.side == "USA", farragut=farragut)
+            torpedo_ignored = False
             if route != plan.route:
                 raise RulesBlocked("Actual naval route changed during response", subsystem="naval_route_changed")
             guns_succeeded = True
@@ -281,6 +284,8 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                 work.dice_rng_state = rng.getstate()
                 torpedo = any(str(k).lower().replace("_", " ") in {"torpedo", "torpedoes"}
                                and v == "CSA" for k, v in work.spaces[fort].naval_weapons.items())
+                if torpedo and farragut:
+                    torpedo, torpedo_ignored = False, True   # Farragut ignores the first torpedo
                 modifier = plan.guns_bonus - int(torpedo)
                 guns_succeeded = die + modifier >= 4
                 rolls.append({"purpose": "running_guns", "space": fort, "die": die,
@@ -311,6 +316,8 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                                                subsystem="naval_battle_response")
                         ctx = {**deepcopy(context or {}), "naval": True,
                                "admiral_bonus": plan.assault_bonus, "ran_guns": bool(route.running_guns)}
+                        if farragut and not torpedo_ignored:
+                            ctx["ignore_one_torpedo"] = True
                         for rr in responses:
                             addition = rr.get("battle_context", {})
                             if addition.get("responses"):
@@ -360,6 +367,15 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                         winner = result["details"].get("winner") if result else None
                         _capture_entry(work, f, endpoint, transactions, entries,
                                        formal_battle_winner=winner, battle_occurred=bool(result))
+                        if farragut and work.spaces[endpoint].control != "USA":
+                            # Farragut: a captured port immediately receives a Union PC.
+                            from .phases import _capture_coastal
+                            target = work.spaces[endpoint]
+                            if target.coastal_fort:
+                                _capture_coastal(work, endpoint, "USA", transactions, [])
+                            else:
+                                target.pc = None if target.home_side == "USA" else "USA"
+                            entries.append({"kind": "farragut_pc", "space": endpoint})
                         _final_membership(work, f, endpoint, transactions)
                     _repair_density(work, plan.origin, plan.side, context or {})
                     _checkpoint(work)

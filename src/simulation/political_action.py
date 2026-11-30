@@ -63,8 +63,6 @@ def prepare_political_oc(state: WorldState, side: str, card_number: int,
         raise ValueError('OC political placement needs its actual normal Strategy round')
     if card_number not in CARDS or card_number not in state.hands[side]:
         raise ValueError('Actual OC payment must be in the acting faction hand')
-    if side == 'USA' and card_number == 14:
-        raise RulesBlocked('Union Red River OC needs its printed consequence handler', subsystem='red_river')
     if isinstance(targets, (str, bytes)) or not isinstance(targets, Sequence):
         raise ValueError('Targets must be an ordered sequence of actual space names; sets and mappings are unsupported')
     targets = tuple(targets)

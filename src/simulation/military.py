@@ -133,8 +133,6 @@ def _normal_card_gate(state, side, number):
         raise ValueError('Use an actual held Strategy card and faction')
     if state.game_over or state.phase != 'strategy' or state.current_side != side or state.deck.resolving:
         raise ValueError('An ordinary operation needs its actual normal Strategy round')
-    if side == 'USA' and number == 14:
-        raise RulesBlocked('Union Red River OC requires its printed consequence', subsystem='red_river')
 
 
 def _regulars(state, name, side):

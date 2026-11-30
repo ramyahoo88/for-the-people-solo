@@ -4,11 +4,11 @@
   "normal_phase": "strategy",
   "counts": {
     "normal_event_adapter": 107,
-    "naval_event_adapter": 6,
+    "naval_event_adapter": 7,
     "campaign_adapter": 8,
     "response_only": 6,
     "partial": 0,
-    "blocked": 3
+    "blocked": 2
   },
   "source_card_list": "GMT 2006 card list (FtPcards2006), as read for this engine",
   "source_rules_url": "https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnfp/FTP_RULES_2024-FINAL-web.pdf",
@@ -539,8 +539,8 @@
       "number": 59,
       "title": "Farragut",
       "family": "naval_move",
-      "status": "blocked",
-      "reason": "Needs complete sea/river/guns/force/action/battle/control movement engine.",
+      "status": "naval_event_adapter",
+      "reason": "naval_actions plays the naval move this event buys.",
       "source_face_sha256": "4d52208964d5edb54d8e657d912a7a10ae8d526109af841c3bf5bc043aeebcc3",
       "event_disposition": "discard"
     },

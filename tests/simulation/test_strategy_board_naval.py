@@ -172,8 +172,7 @@ class StrategyBoardNavalTests(unittest.TestCase):
         for held, side, use, expected, message in (
                 (93, "CSA", "EC", RulesBlocked, "printed exceptions"),
                 (12, "USA", "EC", ValueError, "held Strategy card"),
-                (93, "USA", "OC", ValueError, "3OC"),
-                (59, "USA", "EC", RulesBlocked, "printed exceptions")):
+                (93, "USA", "OC", ValueError, "3OC")):
             with self.subTest(held=held, side=side, use=use):
                 state, services = fixture(held, side)
                 card = 93 if held == 12 else held

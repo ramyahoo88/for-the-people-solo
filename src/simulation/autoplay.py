@@ -207,7 +207,9 @@ class AutoServices(RulesServices):
                 return Assessment(False, 'Real held payment required')
             if proposal.use == 'OC' and CARDS[proposal.card_number]['ops'] < minimum:
                 return Assessment(False, 'Insufficient OPS for this action')
-            if proposal.card_number in {81, 82} or (proposal.side == 'USA' and proposal.card_number == 14):
+            if proposal.side == 'USA' and proposal.card_number == 14 and proposal.use == 'OC':
+                return self._red_river_cost(view, proposal, self._assess_uncached(view, dispatch, proposal))
+            if proposal.card_number in {81, 82}:
                 return self._assess_uncached(view, dispatch, proposal)
             ignore = {'id', 'card_number'} if proposal.use == 'OC' else {'id'}
             key = (proposal.kind, _hash({k: v for k, v in asdict(proposal).items() if k not in ignore}))
@@ -304,6 +306,21 @@ class AutoServices(RulesServices):
                 space.infantry[enemy], space.infantry[side] = saved[0], saved[1]
                 space.cavalry[:] = saved[2]
         return cache[key]
+
+    def _red_river_cost(self, view, proposal, result):
+        """Paying with #14 costs the Union 5 SW unless a Union SP ends on or next to Grand Ecore."""
+        from .turns import red_river_area
+        if result.legal is not True:
+            return result
+        area = red_river_area()
+        present = any(view_sp(view, 'USA', n) for n in area if n in view['spaces'])
+        p = proposal.payload
+        ends = p.get('route', (p.get('destination'),))[-1] if (p.get('route') or p.get('destination')) else None
+        if present or (ends in area and p.get('infantry', 0) + len(p.get('cavalry', ()) or ()) > 0):
+            return result
+        fields = dict(result.candidate_fields)
+        fields['known_sw_benefit'] = fields.get('known_sw_benefit', 0) - 5
+        return Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
 
     def _apply_urgency(self, view, dispatch, proposal, result):
         side = proposal.side
@@ -554,6 +571,8 @@ class AutoServices(RulesServices):
         torpedo = any(str(k).lower().replace('_', ' ') in {'torpedo', 'torpedoes'} and v == 'CSA'
                       for fort in plan.route.running_guns
                       for k, v in state.spaces[fort].naval_weapons.items())
+        if plan.card_number == 59 and plan.use == 'EC':
+            torpedo = False   # Farragut ignores the first torpedo
         faces = sum(1 for die in range(1, 7) if die + plan.guns_bonus - int(torpedo) >= 4) \
             if plan.route.running_guns else 6
         enemy_sp = ts.infantry[enemy] + sum(state.cavalry[c]['sp'] for c in ts.cavalry
@@ -1562,26 +1581,17 @@ _FORCE_REJECTIONS = ('5.29', '5.34', 'strands', 'Stationary', 'general density')
 def play_red_river_oc(state, graph, deviations):
     """Union #14 as its required OC when no executable OC plan exists.
 
-    The engine has no Red River adapter for an actual operation, so the card's
-    OC is spent without an operation and its printed end-of-movement test is
-    applied: unless a Union SP is on or adjacent to Grand Ecore, LA, the Union
-    loses 5 SW. The optional objective-space PC conversion is not taken.
+    The OC is spent without an operation; the turn driver then applies the
+    printed end-of-movement test (-5 Union SW unless a Union SP is on or
+    adjacent to Grand Ecore).
     """
-    from .phases import _sw
     from .turns import CardAuthorization, EffectReceipt
 
     def effect(work):
-        names = [GRAND_ECORE] + [n for n, _e in graph.structural_neighbors(GRAND_ECORE, mode='land', turn=work.turn)]
-        present = any(work.spaces[n].infantry['USA'] or any(work.cavalry[c]['side'] == 'USA'
-                      for c in work.spaces[n].cavalry) for n in names if n in work.spaces)
-        transactions = []
-        if not present:
-            _sw(work, 'USA', -5, 'Red River Campaign: no Union SP on or adjacent to Grand Ecore', transactions)
         return EffectReceipt('red-river-oc-no-operation', ('Strategy card 14', '4.23'),
-                             details={'union_sp_on_or_adjacent': present, 'sw_transactions': transactions,
-                                      'approximation': 'OC spent without an operation; optional PC not taken'})
+                             details={'approximation': 'OC spent without an operation'})
     receipt = TurnDriver(state).play_normal('USA', 14, 'OC', effect,
-        authorization=CardAuthorization(minimum_ops=1, red_river_consequence_resolved=True))
+                                            authorization=CardAuthorization(minimum_ops=1))
     deviations.add('red_river_oc_without_operation', turn=state.turn)
     return receipt
 
