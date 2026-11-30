@@ -182,6 +182,22 @@ class FunctionSelectorTests(unittest.TestCase):
         s.spaces['Baltimore'].infantry['USA'] = 7      # too small to matter
         self.assertIsNone(_transfer_target(s, 'USA', 'Army of the Potomac', a['commander'], 2))
 
+    def test_resource_seizure_that_takes_confederate_sw_to_zero_is_a_certain_win(self):
+        from src.simulation.planner import ActionProposal, Assessment
+        s = opening(seed=3, scenario='campaign')
+        prepare_normal_dispatch(s)
+        services = ap.AutoServices(s, GRAPH)
+        view = policy_view(s, 'USA')
+        target = 'Little Rock'
+        p = ActionProposal('politics', 'USA', next(iter(view['own_hand'])), 'OC', 'POLITICS', target,
+                           {'targets': [target]})
+        base = Assessment(True, 'ok', {'meaningful': True}, True)
+        dispatch = DISPATCHES[s.dispatch_state['USA']['deck']['current']]
+        self.assertEqual(services._apply_urgency(view, dispatch, p, base).candidate_fields['urgency'], 3)
+        view['sw']['CSA'] = {'value': 1, 'direction': '-'}
+        fields = services._apply_urgency(view, dispatch, p, base).candidate_fields
+        self.assertEqual((fields['urgency'], fields['future_victory_certain']), (1, True))
+
     def test_concrete_proposals_replace_the_placeholders(self):
         proposals = generate_proposals(self.view, GRAPH, self.dispatch, self.services)
         self.assertFalse([p for p in proposals if p.payload.get('selection_unresolved')])

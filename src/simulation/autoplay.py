@@ -369,6 +369,14 @@ class AutoServices(RulesServices):
             # battle still has to pass the Dispatch gate.
             fields.update(urgency=3, meaningful=True,
                           known_sw_benefit=max(fields.get('known_sw_benefit', 0), seized))
+            csa = view['sw']['CSA']
+            loss = seized + (3 if csa['direction'] == '+' else 0)   # 12.4: a turn of direction costs 3
+            if csa['value'] - loss <= 0 and not fields.get('requires_battle') and proposal.purpose != 'ATTACK' \
+                    and _beyond_interception(view, self.graph, proposal):
+                # Design Specification 3, item 2 (win now): an unopposed seizure
+                # whose SW loss alone takes the Confederacy to 0 ends the game at
+                # once under 17.21, with no die or enemy decision before it.
+                fields.update(urgency=1, future_victory_certain=True)
         if proposal.kind == 'politics':
             hand = len(view['own_hand'])
             if hand <= 2 and view['opponent_card_count'] <= 1 and proposal.target_tier <= 3:
@@ -828,6 +836,21 @@ def _resource_seizure(view, graph, proposal):
         if tuple(p.get('route', ()))[-1:] != (target,) and action != 'convert':
             return 0
     return v
+
+
+def _beyond_interception(view, graph, proposal):
+    """No enemy decision can stop the play: a political placement, or a land
+    move none of whose spaces lies next to an enemy SP (no interception)."""
+    if proposal.kind == 'politics':
+        return True
+    if proposal.kind != 'move':
+        return False
+    enemy = _enemy(proposal.side)
+    for name in tuple(proposal.payload.get('route', ()))[1:]:
+        for other, _edge in graph.structural_neighbors(name, mode='land', turn=view['turn']):
+            if other in view['spaces'] and view_sp(view, enemy, other):
+                return False
+    return True
 
 
 def _clearing_urgent(view, target):
