@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass, field, fields
 from hashlib import sha256
 import json
 from pathlib import Path
+import pickle
 import random
 from typing import Any, ClassVar
 
@@ -33,6 +34,19 @@ class RulesBlocked(RuntimeError):
 
     def to_dict(self):
         return {"message": str(self), "subsystem": self.subsystem, "details": self.details}
+
+
+def _plain(obj):
+    """json.dumps default: a dataclass becomes its field dict (as asdict would)."""
+    if hasattr(obj, '__dataclass_fields__'):
+        return {f.name: getattr(obj, f.name) for f in fields(obj)}
+    raise TypeError(f'Object of type {type(obj).__name__} is not JSON serializable')
+
+
+def _copy_fields(obj):
+    """A deep copy of a dataclass's fields only (never patched instance attributes)."""
+    return pickle.loads(pickle.dumps({f.name: getattr(obj, f.name) for f in fields(obj)},
+                                     pickle.HIGHEST_PROTOCOL))
 
 
 def _tuples(value):
@@ -76,7 +90,7 @@ class StrategyDeck:
         return cls(seed=seed, draw_pile=pile, rng_state=rng.getstate(), shuffle_count=1)
 
     def to_dict(self):
-        return json.loads(json.dumps(asdict(self)))
+        return json.loads(json.dumps(self, default=_plain))
 
     @classmethod
     def from_dict(cls, raw):
@@ -269,8 +283,8 @@ class WorldState:
         return self.current_side
 
     def to_dict(self):
-        raw = asdict(self)
-        return json.loads(json.dumps(raw))
+        # Same JSON as asdict() then dumps, without asdict's deep recursion.
+        return json.loads(json.dumps(self, default=_plain))
 
     @classmethod
     def from_dict(cls, raw):
@@ -284,11 +298,16 @@ class WorldState:
         return obj
 
     def clone(self):
-        return self.from_dict(self.to_dict())
+        # An exact deep copy of the fields (pickle is several times faster than
+        # the JSON round trip and keeps every value's type); still validated.
+        obj = object.__new__(type(self))
+        obj.__dict__.update(_copy_fields(self))
+        obj.validate()
+        return obj
 
     def replace_with(self, other):
-        for f in fields(self):
-            setattr(self, f.name, deepcopy(getattr(other, f.name)))
+        for name, value in _copy_fields(other).items():
+            setattr(self, name, value)
 
     def canonical_hash(self):
         return sha256(json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":")).encode()).hexdigest()

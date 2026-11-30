@@ -139,6 +139,21 @@ The Union still loses every game, because 17.3 counts states, not SW. It needs 1
 
 Game lengths (54 and 73 minutes on average) are not comparable, because the arms shared two CPUs unevenly.
 
+### Clearing Confederate PCs: autoplay 0.3.1 against 0.3.0, Campaign seeds 201–210
+
+0.3.1 adds Border State clearing: a Union-first Border State's Confederate-held spaces are tier 3 once it holds two, and an infantry entry there is an emergency in the last three turns.
+
+| Per game | 0.3.0 | 0.3.1 |
+| --- | --- | --- |
+| Confederate wins | 10 of 10 | 10 of 10 |
+| States cancelled at the 17.3 count | 1.5 | 0.5 |
+| Confederate states converted (Florida) | 0.4 | 0 |
+| Union effective states (10 needed) | 1.5 | 2.0 |
+| Union naval moves | 13.3 | 8.1 |
+| Mean final SW, Union–Confederacy | 92.5–78.9 | 85.9–82.5 |
+
+Clearing works and nets half a state per game. It pulls Union infantry away from the coast, though: naval moves fall by 40% and Florida stops converting.
+
 ### Earlier builds (0.1.x)
 
 40 games of 1861 gave 39 draws and 1 Confederate win. Five Campaign games were all Confederate wins: three at the 17.3 count and two by 17.21 at the end of Turn 12, with final Union SW 50–77.

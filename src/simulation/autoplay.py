@@ -137,9 +137,12 @@ class AutoServices(RulesServices):
 
     def _threats(self, view, side):
         """Public one-activation threats to the capital and to own Armies."""
-        key = (_hash(view['spaces']), side)
-        if key in self._scan_cache:
-            return self._scan_cache[key]
+        # Planner views are read-only during a decision (it checks), so the
+        # spaces object itself identifies the position; keep it alive.
+        key = (id(view['spaces']), side)
+        hit = self._scan_cache.get(key)
+        if hit is not None and hit[0] is view['spaces']:
+            return hit[1]
         enemy = _enemy(side)
         turn = view['turn']
 
@@ -165,7 +168,7 @@ class AutoServices(RulesServices):
             danger = adjacent_enemy_sp(here)
             if danger and danger * 2 >= own * 3:
                 threatened.setdefault(here, 'army')
-        self._scan_cache[key] = threatened
+        self._scan_cache[key] = (view['spaces'], threatened)
         return threatened
 
     # ------------------------------------------------------------ assessing
@@ -1185,6 +1188,9 @@ class _ApproximateOwnerChoices:
       the owner's face-up Dispatch name order.
     * A loss larger than the stack's infantry: the engine's own casualty
       default (surviving cavalry are lost only after all infantry).
+    * An Army's undeclared second-in-command among tied highest-political
+      generals (5.36): the owner's face-up Dispatch name order, as the
+      planner's own `_second` chooses.
     """
 
     def __init__(self, deviations):
@@ -1194,7 +1200,30 @@ class _ApproximateOwnerChoices:
         from . import battle
         self.original_defending = battle.defending_formation
         self.original_loss = battle.apply_force_loss
+        self.original_density = battle._repair_density
         original_defending, original_loss = self.original_defending, self.original_loss
+        original_density = self.original_density
+
+        def density(state, space_name, side, context):
+            space = state.spaces[space_name]
+            army = state.armies.get(space.army)
+            bound = (context or {}).get('second_in_command', {})
+            if army and army['side'] == side and space.army not in bound and army.get('second_in_command') is None:
+                others = [g for g in space.generals if g != army.get('commander')
+                          and state.generals[g]['side'] == side and not state.generals[g]['cavalry']]
+                if others:
+                    top = max(state.generals[g]['political'] or 0 for g in others)
+                    tied = [g for g in others if (state.generals[g]['political'] or 0) == top]
+                    if len(tied) > 1:
+                        current = state.dispatch_state.get(side, {}).get('deck', {}).get('current')
+                        descending = DISPATCHES.get(current, {}).get('tie_direction') == 'descending'
+                        chosen = sorted(tied, key=lambda g: g.casefold(), reverse=descending)[0]
+                        context = {**(context or {}), 'second_in_command': {**bound, space.army: chosen}}
+            if not (context or {}).get('choose_excess_generals'):
+                from .phase_actions import choose_excess_generals
+                context = {**(context or {}), 'choose_excess_generals': choose_excess_generals}
+            return original_density(state, space_name, side, context)
+        battle._repair_density = density
 
         def defending(state, side, space, *, commander=None, elite=0):
             if commander is None:
@@ -1216,6 +1245,7 @@ class _ApproximateOwnerChoices:
         from . import battle
         battle.defending_formation = self.original_defending
         battle.apply_force_loss = self.original_loss
+        battle._repair_density = self.original_density
         return False
 
 
