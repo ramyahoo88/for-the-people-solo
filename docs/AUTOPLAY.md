@@ -55,7 +55,7 @@ Strict mode is now the normal way to run games; approximate mode keeps its conve
 
 Conventions 2, 3, 4 and 7 are retired in 0.9.0: the engine now answers those questions itself (see the settled rulings). Their code stays as a safety net and logs nothing in normal play.
 
-1. **No adapter, no option.** Every event, the 6.15 moves and the Farragut, Red River and Forward to Richmond rules now execute. What remains excluded: cavalry-only and mixed infantry-and-cavalry naval moves (the bots never propose them) and any battle whose prospect the engine cannot compute. Transfer relief (5.62) now executes; the bots do not propose it. Deviation `unsupported_option_could_outrank` records when one of them could have outranked the chosen play. The deviation rows list the option kinds.
+1. **No adapter, no option.** Every event, the 6.15 moves and the Farragut, Red River and Forward to Richmond rules now execute. What remains excluded is bot choice, not engine capability: the bots never propose cavalry-only or mixed infantry-and-cavalry naval moves or a transfer relief (5.62), although all three now execute, and they skip any battle whose prospect the engine cannot forecast. Deviation `unsupported_option_could_outrank` records when one of them could have outranked the chosen play. The deviation rows list the option kinds.
 2. *Retired.* **LOC.** The transcribed map is certified complete, so no positive LOC is a proof of no LOC in both modes. `loc_uncertain_link_assumed_blocked` would now record only a link the engine itself cannot classify.
 3. *Retired.* **Washington's northern rail (10.31).** A full search with no connection is a negative proof: East gets 4 arrivals, not 8, in both modes.
 4. *Retired.* **Confederate coastal-fort recapture** is a settled ruling (below).
@@ -93,6 +93,7 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 14. **Forward to Richmond (#3).** 4.26 says the Union "uses Forward to Richmond as his card play" for its next round, so the played card goes to the Union hand and must be its next play, as the Union event. If no Union Army qualifies by then, the play has no effect. The Army's path is a shortest map path (Union's choice among equal ones); it must move as close to Richmond as it can, and converts Richmond if possible once there.
 15. **6.15(b)'s 9 SP limit** counts the force that moves; the Army may leave SP behind.
 16. **Farragut (#59)** passes one ungarrisoned Confederate fort or coastal fort without running the guns, adds +2 when it does run them, ignores the first torpedo (en route, or in the assault if none was met en route), and a port it captures takes a Union PC at once.
+17. **Infantry sailing with a Cavalry Brigade.** The Brigade's general is the force's one general (6.11). He commands only his Brigade, so the force has the default commander (5.28).
 
 ## Engine changes made for autoplay
 

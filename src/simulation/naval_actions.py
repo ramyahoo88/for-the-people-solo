@@ -40,6 +40,13 @@ class NavalPlan:
 
     def formation(self):
         generals = (self.general,) if self.general is not None else ()
+        if self.cavalry and self.infantry:
+            # Ruling: infantry sailing with a Cavalry Brigade (whose general is
+            # the force's one general, 6.11) have the default commander (5.28);
+            # the Cavalry General commands only his Brigade.
+            return {"side": self.side, "kind": "CORPS", "space": self.origin,
+                    "infantry": self.infantry, "generals": generals, "cavalry": (self.cavalry,),
+                    "army": None, "commander": None, "elite": 0, "leaderless": True}
         return {"side": self.side, "kind": "CAVALRY" if self.cavalry and not self.infantry
                 else "CORPS" if self.general else "DIVISION", "space": self.origin,
                 "infantry": self.infantry, "generals": generals,
@@ -168,9 +175,8 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
             general = state.cavalry[cavalry].get("general", cavalry)
         if general != state.cavalry[cavalry].get("general", cavalry):
             raise ValueError("Naval cavalry consumes the one actual accompanying general slot")
-        if infantry:
-            raise RulesBlocked("Mixed infantry/cavalry naval force needs its actual non-Corps command profile",
-                               subsystem="naval_cavalry_command")
+        if infantry and side != "USA":
+            raise ValueError("Confederate riverine movement is exactly one infantry and no general")
     if general is not None:
         if general not in s.generals or state.generals[general]["side"] != side:
             raise ValueError("Actual source general identity required")
