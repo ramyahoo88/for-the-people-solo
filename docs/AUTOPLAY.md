@@ -31,7 +31,7 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 | Strategic movement (Step B, 10.21–10.23) | Force Procedure I: needs are a threatened capital, threatened Armies, then other Armies up to 15 SP. Donors are lower-priority locations, keeping the 5.29/5.34 floors and the capital's soft guard, largest surplus first. Routes come from the engine's `strategic_route` (friendly rail, Union port-to-port, or the 10.21 Army-LOC receipt), within the 15/7 capacity. |
 | Campaign cards | Greedy activations from the live position after each one: Dispatch purpose order, ATTACK only at its gate, then tier, theatre and name. Components are never reused (named as the Campaign ledger names them). Any general may activate. At most one activation is an ordinary naval move (4.32), chosen and screened like a normal naval play. Planned activations feed the ranking as `campaign_moves`. |
 | Priority scan | Heuristic, public only. A capital is threatened when the adjacent enemy SP is at least its own SP (+2 for a fort). An Army is threatened when the adjacent enemy SP is at least 1.5× its own. Moves that add infantry there get urgency 2 (capital) or 3 (Army). A political play at ≤ 2 bot cards and ≤ 1 opponent card gets urgency 4. Union (0.3): a political placement or infantry entry in a Border State with no first controller gets urgency 3 while the Union's controlled spaces there plus its held OPS reach the threshold, closest state first; an infantry entry into a Confederate-held space of an original Union state where the Confederacy holds two or more gets urgency 3 (Design Specification 3, items 4–5). There is no certified immediate-win scan (urgency 1). |
-| Doctrine (0.3–0.5) | Design Specification 4–5 and Force Procedure E. Tier 3 for both bots: every space of a Border State with no first controller (the race, with urgency 3 while the side's control there plus its held OPS reach the threshold). Union: a Confederate-held space in an original Union state, or in a Union-first Border State, where the Confederacy holds two (an infantry entry there is urgent in an original Union state, and in the last three turns in a Border State); in the Campaign, the conversion target (the Confederate state with the fewest outstanding 12.1.1 conditions). Confederacy: a space it does not hold in such a state where it already holds two. Armies of both sides spend unused movement converting the spaces they pass (the conversion march; never a coastal fort for the Confederacy). A Union attack at 1.5× the defender's SP or more uses the press gate (18/36). |
+| Doctrine (0.3–0.8) | Design Specification 4–5 and Force Procedure E. Tier 3 for both bots: every space of a Border State with no first controller (the race, with urgency 3 while the side's control there plus its held OPS reach the threshold). Union: a Confederate-held space in an original Union state, or in a Union-first Border State, where the Confederacy holds two (an infantry entry there is urgent in an original Union state, and in the last three turns in a Border State); in the Campaign, the conversion target (the Confederate state with the fewest outstanding 12.1.1 conditions). Confederacy: a space it does not hold in such a state where it already holds two. Armies of both sides spend unused movement converting the spaces they pass (the conversion march; never a coastal fort for the Confederacy). A Union attack at 1.5× the defender's SP or more uses the press gate (18/36). Union Army drives (0.8.0, Campaign): an Army with 8+ field infantry marches on the nearest undestroyed Confederate resource or the Confederate capital that it outweighs 1.5 to 1 (holders and the largest stack next to it), as tier 3, stopping short of any enemy stack its own size. |
 | Objective clock | Starts with a chosen play whose target is tier ≤ 5 when no objective is live. Cleared once the target is friendly and free of enemy infantry. The engine counts the two plays. |
 | 3.31 initiative | A Confederate bot goes first only when a planned Campaign activation answers a public capital or Army threat. The win and expiring-objective branches are not evaluated (logged). |
 | Responses | The existing `ResponsePolicy`: interception, retreat before battle and interrupt decisions use the printed defense limit. |
@@ -205,15 +205,6 @@ Neutral: the march has almost no Army to work with, because Union Armies stay pu
 
 The Confederate bot now races for the Border States and takes Kentucky in two games out of three. The SW the Union used to collect there is now split between the sides, and the Union's lead, worth a state per 25 SW at the count, is mostly gone. The Union bot still does what it did (it converts more Confederate states, not fewer), so the drop measures a stronger Confederate bot, not a weaker Union one.
 
-### Recommended build: autoplay 0.5.1
-
-Use 0.5.1, the build on this branch: the 0.3.2 Union doctrine, the 0.4.0 Union march and mass-attack gate, the 0.5.0 Confederate doctrine, and the 0.5.1 robustness fixes. All five Campaign games on 0.5.1 finished, including the two seeds that halted on 0.5.0 (they took a different course before reaching the halting position, so neither new convention was exercised in a game), and so did all 20 games of 1861. The remaining weaknesses:
-
-- **Armies rarely move.** Movement ranks the fewest infantry exposed first, so a Division or a one-SP package does the job an Army could do, and the Army of the Potomac fills Washington. 0.7.0's drives show that simply sending the Army forward is worse.
-- **The Union cannot reach 10 states.** Its best game reached 5. Fall War Weariness costs it about 27 SW a game, and it needs Confederate states converted, which takes the threshold, every resource destroyed and every blockade port closed in the same state.
-- **Events with no adapter** are still excluded (convention 1).
-
-
 ### Withdrawn candidates: 0.6.0 and 0.7.0
 
 Two further Union candidates were tried and withdrawn; their code stays in the history.
@@ -230,7 +221,7 @@ Against 0.5.0 on the three seeds both finished (202–204):
 | Army moves, Union / Confederacy | 0.7 / 0.7 | 9.0 / 9.0 |
 | Confederate resources destroyed | 1.0 | 0.3 |
 
-The Armies of both sides now moved constantly, but the Union's only roamed. The drive on Richmond stops next to it, never meets the attack gate, and the POLITICS marches pull the Army away across Virginia. The Union lost large battles (−5 SW each) and its Army's absence let Confederate pressure grow. A drive doctrine would need at least an objective chosen by how weakly it is held, a hold position next to the objective until the attack gate is met, and no POLITICS marches.
+The Armies of both sides now moved constantly, but the Union's only roamed. The drive on Richmond stops next to it, never meets the attack gate, and the POLITICS marches pull the Army away across Virginia. The Union lost large battles (−5 SW each) and its Army's absence let Confederate pressure grow. 0.8.0 keeps the drive but only on objectives the Army outweighs, and drops the POLITICS marches (below).
 
 ### 1861 scenario: autoplay 0.5.1 against 0.2, seeds 101–120
 
@@ -247,6 +238,33 @@ The Armies of both sides now moved constantly, but the Union's only roamed. The 
 | Plays an unassessable option could have outranked | 8.4% | 3.1% |
 
 Both bots now race for the Border States, so far more of them are decided by the end of 1861, and the fighting gives way to politics. West Virginia, the cheapest state, goes to the Confederacy in 16 of 20. The 13.2 conditions are harsh (all three Border States, or the enemy's SW below 80 or 85), so a decided race still ends in a draw. A game now takes about 6.5 minutes, because six games shared two CPUs.
+
+### Union Army drives: autoplay 0.8.0 against 0.5.x, Campaign seeds 201–206
+
+0.8.0 is 0.5.1 plus the Union Army drive, restricted to objectives the Army outweighs 1.5 to 1 and without 0.6.0's POLITICS marches (Design Specification 5, MANEUVER). The Confederate bot is unchanged, and the drive is Campaign-only, so the 1861 results above stand for 0.8.0.
+
+| Per game | 0.5.x | 0.8.0 |
+| --- | --- | --- |
+| Confederate wins | 6 of 6 | 6 of 6 |
+| Union effective states (10 needed), mean (range) | 2.2 (1–4) | 2.5 (1–4) |
+| States controlled / cancelled at the count | 2.7 / 0.7 | 2.2 / 0 |
+| Confederate states converted to the Union | 5 | 3 |
+| Confederate resources destroyed | 0.7 | 0.8 |
+| SW from battles and moves, Union / Confederacy | −2.8 / −1.7 | +4.2 / −4.0 |
+| Union Army moves | 1.2 | 6.5 |
+| Mean final SW, Union–Confederacy | 85.0–79.8 | 88.5–82.8 |
+| Execution rejections | 3.7 | 0.8 |
+
+Seeds 201 and 205 are the 0.5.1 games, the rest 0.5.0. Paired by seed, the Union gains 0.33 effective states (−1 to +2): small, and within the noise of six games. Union Armies now move six or seven times a game; one took Memphis, another Nashville. Battles and captures now net the Union +4.2 SW a game and cost the Confederacy 4.0, where before both sides lost SW in them. No Union state was cancelled at the count (0.7 a game before). Fewer Confederate states converted (3 against 5). Excluded options rose to 10.5% of plays (5.7%); the cause was not broken down.
+
+### Recommended build: autoplay 0.8.0
+
+Use 0.8.0, the build on this branch: the 0.3.2 Union doctrine, the 0.4.0 Union march and mass-attack gate, the 0.5.0 Confederate doctrine, the 0.5.1 robustness fixes and the 0.8.0 Union Army drive. In bot-versus-bot play the drive is neutral on the 17.3 count. It ships because a Union bot whose Armies never leave Washington is easy for a human to exploit, while one that takes weakly held resources is not, and the six games show no loss for it. All Campaign games on 0.5.1 and 0.8.0 finished, including the two seeds that halted on 0.5.0 (they took a different course before the halting position, so neither new convention was exercised in a game), and so did all 20 games of 1861. The remaining weaknesses:
+
+- **The Union cannot reach 10 states.** Its best game reached 5. Fall War Weariness costs it about 27 SW a game, and a Confederate state converts only with its threshold, every resource destroyed and every blockade port closed.
+- **Strongly held objectives are never attacked.** A drive stops short of Richmond under the Army of Northern Virginia. There is no siege or concentration doctrine to build a 1.5:1 force.
+- **Confederate Armies still rarely move**, for the original reason: movement ranks the fewest infantry exposed first.
+- **Events with no adapter** are still excluded (convention 1).
 
 ### Earlier builds (0.1.x)
 
