@@ -419,6 +419,12 @@ class AutoServices(RulesServices):
             s = view['spaces'][name]
             if view_sp(view, enemy, name) or s['fort'] == enemy or (s['coastal_fort'] and view_control(s) == enemy):
                 return Assessment(False, 'Route enters an enemy force or fort before its target')
+        if p['kind'] == 'ARMY' and any(view['spaces'][n]['army'] not in (None, p.get('army')) and
+                                       view['armies'].get(view['spaces'][n]['army'], {}).get('side') == side
+                                       for n in route[1:]):
+            # military.relocate_formation: the engine represents no Army transit or merger.
+            return Assessment(None, 'Army transit/merger needs representation of both actual Army markers',
+                              execution_supported=False)
         # 1. Real source, payment and route preparation (no dice, no state change).
         try:
             if '_planning_hash' not in self.__dict__:

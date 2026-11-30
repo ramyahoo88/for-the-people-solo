@@ -52,10 +52,12 @@ Each game writes a JSON record under `tmp/autoplay/`: seed, result, every normal
 6. **Owner choices the engine leaves open.**
    - A tied defending-Corps commander: highest political rating, then the owner's Dispatch name order.
    - A loss larger than the stack's infantry: surviving cavalry are lost only after all infantry, the engine's own default.
+   - A tied second-in-command when a stack over its general limit must shed generals (5.34 density repair): highest political rating, then the owner's Dispatch name order; the excess generals are the engine's default choice.
 7. **Blockade-runner ports for 12.1.1.** A port with no proved LOC to another resource through the transcribed map counts as closed (convention 2 applied to 10.52). Logged as `blockade_port_without_proved_loc_counted_closed`; strict mode keeps it unknown.
 8. **Credible interception (F.6)** is screened for naval landings only. Land moves still rely on the live response policy at execution.
 9. **Interceptions at 10:1** are not attempted. 5.72 describes a moving force only, and the engine has no CRT battle for that ratio.
 10. **Returned Cavalry Brigade SP (5.54).** The SP of a killed Cavalry General returns at the next Reinforcement Phase; the engine stops there. Autoplay places it after the side's Step A arrivals (or just before the general reveal on a turn with no Step A), following the settled ruling below. An SP with no legal site at all is logged as `returned_cavalry_sp_without_legal_site`.
+11. **Execution retries.** A play the engine rejects at execution is undone and the next-ranked play is chosen, up to 12 times. A move rejected for a 5.29/5.34 general-limit reason excludes every move of the same force for the rest of the round. If the retries run out, the bot takes a legal discard instead of halting. Logged as `execution_rejected` and `retry_budget_discard`.
 
 ## Settled rulings
 
@@ -153,6 +155,21 @@ Game lengths (54 and 73 minutes on average) are not comparable, because the arms
 | Mean final SW, Union–Confederacy | 92.5–78.9 | 85.9–82.5 |
 
 Clearing works and nets half a state per game. It pulls Union infantry away from the coast, though: naval moves fall by 40% and Florida stops converting.
+
+### Conversion target: autoplay 0.3.2 against 0.3.1, Campaign seeds 201–207, 209, 210
+
+0.3.2 adds the Union conversion target (Design Specification 4, tier 3): the Confederate state with the fewest outstanding 12.1.1 conditions. Seed 208 halted on 0.3.2 at an attrition tie the engine then could not bind; that case is now settled (Approximate-mode conventions), and the comparison uses the nine seeds both builds finished. From here on, *effective states* are the 17.3 count's own total: controlled states, less cancelled ones, plus one for each 25 SW of Union lead. (The 0.3.0 and 0.3.1 tables above leave out the SW term.)
+
+| Per game | 0.3.1 | 0.3.2 |
+| --- | --- | --- |
+| Confederate wins | 9 of 9 | 9 of 9 |
+| Union effective states (10 needed), mean (range) | 2.2 (1–4) | 3.2 (2–5) |
+| States controlled / cancelled at the count | 2.6 / 0.6 | 2.9 / 0.2 |
+| Confederate states converted | 0 | Texas twice, Florida once |
+| Union naval moves | 7.9 | 10.9 |
+| Mean final SW, Union–Confederacy | 87.0–81.4 | 95.0–70.1 |
+
+A single named target brings the naval effort back to the coast and converts a Confederate state in three games of nine. It is the best Union build of the 0.3 line.
 
 ### Earlier builds (0.1.x)
 

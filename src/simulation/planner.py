@@ -488,12 +488,21 @@ def _hostile(view,side,name):
     return _sp(view,enemy,name)>0 or s['fort']==enemy or bool(s['coastal_fort'] and _control(s)==enemy)
 
 
+def _own_army_at(view,side,name):
+    army=view['spaces'][name]['army']
+    return army is not None and view['armies'].get(army,{}).get('side')==side
+
+
 def _drive_paths(view,graph,side,origin,descending=False):
-    """Shortest land paths from an Army; a hostile space ends a path (a battle stops the march)."""
+    """Shortest land paths from an Army; a hostile space ends a path (a battle stops the march).
+
+    Another friendly Army's space also ends a path: the engine represents no
+    Army transit or merger.
+    """
     turn=view['turn'];prev={origin:None};dist={origin:0};q=deque([origin])
     while q:
         name=q.popleft()
-        if name!=origin and _hostile(view,side,name):continue
+        if name!=origin and (_hostile(view,side,name) or _own_army_at(view,side,name)):continue
         neighbors=graph.structural_neighbors(name,mode='land',turn=turn)
         neighbors.sort(key=lambda item:(_name(item[0],descending),item[1]['source_record_id']))
         for other,edge in neighbors:
@@ -557,6 +566,7 @@ def _drive_proposals(view,graph,dispatch,card,forms,cache):
         for k in range(min(total,6),0,-1):
             if offered>=DRIVE_ENDPOINTS:break
             endpoint=path[k];es=view['spaces'][endpoint]
+            if _own_army_at(view,side,endpoint):continue
             hostile=_hostile(view,side,endpoint);convert=_control(es)!=side
             if k+int(convert)>6:continue
             if not hostile:
