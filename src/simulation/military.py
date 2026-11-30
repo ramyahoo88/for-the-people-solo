@@ -819,16 +819,17 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                 if stopped:
                     break
             if step.action=='convert':
-                if (context or {}).get('convert_if_possible'):
-                    # An event conversion "if possible" (e.g. Forward to Richmond):
-                    # a conversion the live position forbids is skipped, not an error.
-                    try:
-                        _army_convert(work.clone(),graph,deepcopy(f),location,loc,[],[],[])
-                    except ValueError as exc:
-                        entries.append({'kind':'conversion_not_possible','space':location,'reason':str(exc)})
-                        steps_executed.append({'index':index,'action':'convert_skipped','space':location,'movement_spent':spent})
-                        continue
-                _army_convert(work,graph,f,location,loc,transactions,entries,supply_checks)
+                # A conversion is the mover's option at the moment it is made:
+                # one the live position no longer allows (battle losses, a
+                # merger, supply or control changed on the way) is skipped and
+                # costs nothing, rather than voiding the whole move.
+                # (_army_convert raises ValueError only before it changes anything.)
+                try:
+                    _army_convert(work,graph,f,location,loc,transactions,entries,supply_checks)
+                except ValueError as exc:
+                    entries.append({'kind':'conversion_not_possible','space':location,'reason':str(exc)})
+                    steps_executed.append({'index':index,'action':'convert_skipped','space':location,'movement_spent':spent})
+                    continue
                 spent+=1; _checkpoint(work)
             elif step.action=='remove_pc':
                 s=work.spaces[location]
