@@ -165,8 +165,8 @@ def _formation(state, raw, *, defending=False, zero_fort=False):
     regulars = [g for g in force["generals"] if not state.generals[g]["cavalry"]]
     if regulars and commander is None:
         raise ValueError("A real regular general must command this nondefault force")
-    if force["kind"] == "CORPS" and not regulars and not (defending and force["cavalry"] and
-                                                           (len(force["generals"]) == 1 or commander is None)):
+    if force["kind"] == "CORPS" and not regulars and not force.get("leaderless") and \
+            not (defending and force["cavalry"] and (len(force["generals"]) == 1 or commander is None)):
         raise ValueError("An ordinary Corps requires a regular general")
     if regulars and state.generals[commander]["cavalry"]:
         raise ValueError("A cavalry general cannot command alongside a regular general")

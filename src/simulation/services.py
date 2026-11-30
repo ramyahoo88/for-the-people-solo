@@ -76,6 +76,9 @@ class RulesServices:
     def _validate_action_use(proposal):
         required={'politics':'OC','army':'OC','fort':'OC','relief':'OC','reorganization':'OC',
                   'move':'OC','military':'OC','event':'EC','campaign':'EC','discard':'DISCARD'}
+        if proposal.kind=='move' and proposal.payload.get('leaderless'):
+            if proposal.use!='EC':raise ValueError('An event Corps move is the card\'s event')
+            return
         if proposal.kind in required and proposal.use!=required[proposal.kind]:
             raise ValueError('The selected action kind requires actual '+required[proposal.kind]+' use')
         if proposal.kind=='naval' and proposal.use not in {'OC','EC'}:
@@ -274,6 +277,13 @@ class RulesServices:
             from .reorganization import play_reorganization
             return play_reorganization(driver,self.graph,side,n,p['transfers'])
         if proposal.kind in {'move','military'}:
+            if p.get('leaderless'):
+                from .military import prepare_event_corps_move
+                steps=tuple(s if isinstance(s,MilitaryStep) else MilitaryStep(**s) for s in p['steps'])
+                plan=prepare_event_corps_move(state,self.graph,side,n,p['origin'],p['infantry'],steps)
+                return play_prepared_military_move(driver,self.graph,plan,self.supply,crossing=self.crossing,
+                    response=self.response_policy,battle=self.battle,
+                    context={'loc':self.supply,'after_battle':self.response_policy.after_battle if self.response_policy else None})
             if p.get('kind')=='DIVISION':
                 from .division_live import prepare_division_move,play_prepared_division_move
                 allowed={'kind','origin','infantry','steps','commander','cavalry','companions','army','second_in_command',

@@ -41,11 +41,13 @@ class PlannerTests(unittest.TestCase):
         self.assertFalse(any(x.kind=='move' and x.payload['kind']=='ARMY' for x in p)) # McDowell3OC unavailable.
         self.assertTrue(any(x.kind=='politics' and x.card_number==64 for x in p))
         self.assertTrue(any(x.use=='EC' and x.card_number==35 and x.payload['choices']=={'army':'Army of the Potomac'} for x in p))
-        self.assertTrue(any(x.payload.get('choices',{}).get('selector_unresolved')=='SMALL_CORPS' for x in p if x.card_number==66))
+        # Wilson's Creek (#66) is proposed as the leaderless Corps move it buys.
+        self.assertTrue(any(x.kind=='move' and x.use=='EC' and x.payload.get('leaderless') for x in p if x.card_number==66))
+        self.assertFalse(any(x.payload.get('choices',{}).get('selector_unresolved') for x in p if x.card_number==66))
         cards=load_cards()
         self.assertTrue(all(cards[x.card_number]['ops']>=
             (x.payload['infantry'] if x.payload['kind']=='DIVISION' else v['generals'][x.payload['commander']]['strategy'])
-            for x in p if x.kind=='move'))
+            for x in p if x.kind=='move' and x.use=='OC'))
 
     def test_deterministic_generation_ignores_opposing_identity_permutation(self):
         s,v=start();s.hands['CSA'].reverse();other=s.public_view('USA')

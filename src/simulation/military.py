@@ -26,6 +26,9 @@ ARMY_MARKERS = {
             'Army of Mississippi', 'Army of the West'),
 }
 KINDS = frozenset({'ARMY', 'CORPS', 'CAVALRY'})
+# Belmont, Wilson's Creek, Big Bethel: "move up to two infantry SPs from the
+# same space as if they were led by a General" -- a Corps move with no general.
+LEADERLESS_CORPS_EVENTS = frozenset({19, 66, 104})
 CAPACITY = {'ARMY': 15, 'CORPS': 6, 'CAVALRY': 1}
 ALLOWANCE = {'ARMY': 6, 'CORPS': 8, 'CAVALRY': 10}
 
@@ -74,10 +77,13 @@ class MilitaryPlan:
     elite: int = 0
 
     def formation(self):
-        return {'kind': self.kind, 'side': self.side, 'commander': self.commander,
-                'army': self.army, 'infantry': self.infantry,
-                'cavalry': tuple(self.cavalry), 'generals': tuple(self.generals),
-                'elite': self.elite}
+        f = {'kind': self.kind, 'side': self.side, 'commander': self.commander,
+             'army': self.army, 'infantry': self.infantry,
+             'cavalry': tuple(self.cavalry), 'generals': tuple(self.generals),
+             'elite': self.elite}
+        if self.activation_use == 'EVENT':
+            f['leaderless'] = True
+        return f
 
 
 def _enemy(side):
@@ -159,7 +165,11 @@ def _check_payload(state, formation):
     cav, gens = tuple(formation['cavalry']), tuple(formation['generals'])
     if len(cav) != len(set(cav)) or len(gens) != len(set(gens)):
         raise ValueError('Moving physical identities cannot be repeated')
-    if formation['commander'] not in gens:
+    leaderless = bool(formation.get('leaderless'))
+    if leaderless:
+        if kind != 'CORPS' or gens or cav or formation['commander'] is not None or not 1 <= formation['infantry'] <= 2:
+            raise ValueError('An event Corps is one or two infantry SP with no general')
+    elif formation['commander'] not in gens:
         raise ValueError('The activated general remains with the moving formation')
     if any(g not in state.generals or state.generals[g]['side'] != side for g in gens):
         raise ValueError('Moving general has wrong identity/faction')
@@ -176,6 +186,8 @@ def _check_payload(state, formation):
         if total < 1 or len(gens) > total + 3:
             raise ValueError('Moving Army must retain SP and meet5.29 throughout the operation')
     elif kind == 'CORPS':
+        if leaderless:
+            return
         if state.generals[formation['commander']]['cavalry'] or len(gens) > 2:
             raise ValueError('A Corps needs a regular active general and at most one companion')
     elif formation['infantry'] or len(cav) != 1 or len(gens) != 1 or state.cavalry[cav[0]]['general'] != formation['commander']:
@@ -241,7 +253,8 @@ def _as_step(raw):
 def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_number: int,
                           *, kind: str, commander: str, infantry: int,
                           steps, cavalry=(), companions=None, army=None,
-                          second_in_command=None, elite=0, _campaign=False) -> MilitaryPlan:
+                          second_in_command=None, elite=0, _campaign=False,
+                          _event=False, origin=None) -> MilitaryPlan:
     """Bind a named ordinary Army, Corps or cavalry plan to the actual state.
 
     Preparation checks payment and source composition.  Response outcomes and
@@ -260,6 +273,8 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
         _normal_card_gate(state, side, card_number)
     if kind not in KINDS:
         raise ValueError('Use ARMY, CORPS or CAVALRY')
+    if _event:
+        return _prepare_leaderless_corps(state, graph, side, card_number, origin, infantry, steps)
     if commander not in state.generals:
         raise ValueError('Actual general identity required')
     g = state.generals[commander]
@@ -338,6 +353,49 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
     return MilitaryPlan(side, card_number, kind, origin, commander, army, infantry, cavalry,
                         generals, protected, steps, allowance, rail_bonus,
                         state.canonical_hash(), reserved.canonical_hash(), _graph_hash(graph),'EC' if _campaign else 'OC',elite)
+
+
+def _prepare_leaderless_corps(state, graph, side, card_number, origin, infantry, steps):
+    if card_number not in LEADERLESS_CORPS_EVENTS:
+        raise ValueError('Only Belmont, Wilson\'s Creek or Big Bethel moves a Corps with no general')
+    if CARDS[card_number]['event_side'].upper() not in {side, 'BOTH'}:
+        raise ValueError('Wrong faction for this event')
+    if origin not in state.spaces:
+        raise ValueError('Name the actual source space')
+    formation = {'kind': 'CORPS', 'side': side, 'commander': None, 'army': None, 'infantry': infantry,
+                 'cavalry': (), 'generals': (), 'leaderless': True}
+    _check_payload(state, formation)
+    if infantry > state.spaces[origin].infantry[side]:
+        raise ValueError('Named source does not contain the actual selected infantry')
+    if not isinstance(steps, Sequence) or isinstance(steps, (str, bytes)) or not steps:
+        raise ValueError('A military operation needs ordered actual instructions')
+    steps = tuple(_as_step(x) for x in steps)
+    location = origin; cost = 0; rail_bonus = True
+    for step in steps:
+        if step.action != 'move':
+            raise ValueError('An event Corps only moves (no conversion, pickup or drop)')
+        if step.destination not in state.spaces or step.destination == location:
+            raise ValueError('Move destination must be an adjacent different actual space')
+        _edge(graph, state, location, step, side, card_number, 'CORPS')
+        rail_bonus = rail_bonus and step.mode == 'rail' and state.control_of(location) == side and \
+            state.control_of(step.destination) == side and _sp(state, step.destination, _enemy(side)) == 0
+        location = step.destination; cost += 1
+    allowance = ALLOWANCE['CORPS'] + (2 if rail_bonus else 0)
+    if cost > allowance:
+        raise ValueError('Recorded movement exceeds the actual allowance')
+    reserved = state.clone()
+    reserved.deck.reserve(side, card_number, 'EC', kind='normal')
+    return MilitaryPlan(side, card_number, 'CORPS', origin, None, None, infantry, (), (), None, steps,
+                        allowance, rail_bonus, state.canonical_hash(), reserved.canonical_hash(),
+                        _graph_hash(graph), 'EVENT', 0)
+
+
+def prepare_event_corps_move(state: WorldState, graph: MapGraph, side: str, card_number: int,
+                             origin: str, infantry: int, steps) -> MilitaryPlan:
+    """Prepare #19/#66/#104: up to two infantry SP from one space move as a Corps with no general."""
+    _normal_card_gate(state, side, card_number)
+    return prepare_military_move(state, graph, side, card_number, kind='CORPS', commander=None,
+                                 infantry=infantry, steps=steps, _event=True, origin=origin)
 
 
 def prepare_campaign_military_move(state: WorldState, graph: MapGraph, side: str,
@@ -656,11 +714,14 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
     state=driver.state
     if not isinstance(plan,MilitaryPlan):
         raise TypeError('Use a prepared MilitaryPlan')
-    if plan.activation_use not in {'OC','EC'} or (plan.activation_use=='EC')!=bool(_effect_only):
+    if plan.activation_use not in {'OC','EC','EVENT'} or (plan.activation_use=='EC')!=bool(_effect_only):
         raise ValueError('Normal OC and already-paid Campaign activation use their separate adapters')
     if state.canonical_hash()!=plan.pre_state_hash or _graph_hash(graph)!=plan.graph_hash:
         raise RulesBlocked('Military plan or map is stale',subsystem='stale_military_action')
-    rebuilt=prepare_military_move(state,graph,plan.side,plan.card_number,kind=plan.kind,
+    if plan.activation_use=='EVENT':
+        rebuilt=prepare_event_corps_move(state,graph,plan.side,plan.card_number,plan.origin,plan.infantry,plan.steps)
+    else:
+        rebuilt=prepare_military_move(state,graph,plan.side,plan.card_number,kind=plan.kind,
                 commander=plan.commander,infantry=plan.infantry,cavalry=plan.cavalry,
                 companions=tuple(g for g in plan.generals if g!=plan.commander and not state.generals[g]['cavalry']),
                 army=plan.army,steps=plan.steps,second_in_command=plan.second_in_command,
@@ -839,6 +900,11 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
 
     if _effect_only:
         return effect(state)
+    if plan.activation_use=='EVENT':
+        return driver.play_normal(plan.side,plan.card_number,'EC',effect,
+              authorization=CardAuthorization(event_legal=True,
+                  remove_on_event=CARDS[plan.card_number]['event_disposition_prototype']=='Card Removed',
+                  source_sections=('4.21','Strategy card '+str(plan.card_number))))
     return driver.play_normal(plan.side,plan.card_number,'OC',effect,
               authorization=CardAuthorization(minimum_ops=state.generals[plan.commander]['strategy'],source_sections=('4.1A','5.14')))
 

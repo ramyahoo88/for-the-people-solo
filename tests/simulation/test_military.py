@@ -8,7 +8,7 @@ from src.simulation.turns import TurnDriver
 from src.simulation.graph import MapGraph
 from src.simulation.runner import attach_known_map_properties
 from src.simulation.military import (
-    MilitaryStep, prepare_military_move, play_prepared_military_move,
+    MilitaryStep, prepare_military_move, play_prepared_military_move, prepare_event_corps_move,
     play_create_army, play_build_fort, prepare_campaign_military_move,
     execute_prepared_military_activation,
 )
@@ -118,6 +118,21 @@ class MilitaryContracts(unittest.TestCase):
         base=sum(t['base'] for t in r.details['sw_transactions'] if t['side']=='USA')
         self.assertEqual(base,-10-(s.generals[low]['political'] or 0))
         self.assertLess(s.sw['USA']['value'],sw)
+
+    def test_wilsons_creek_moves_two_sp_as_a_corps_with_no_general(self):
+        # #66: up to two infantry SP from one space move as a Corps (may enter
+        # enemy-controlled spaces); the card is spent as its event.
+        s=position(card=66);s.spaces['Washington, DC'].infantry['USA']=3
+        p=prepare_event_corps_move(s,GRAPH,'USA',66,'Washington, DC',2,(move('Washington, DC','Manassas'),))
+        self.assertEqual((p.commander,p.activation_use,p.movement_allowance),(None,'EVENT',8))
+        play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertEqual(s.spaces['Manassas'].infantry['USA'],2)
+        self.assertIn(66,s.deck.discard)
+        too_many=position(card=66);too_many.spaces['Washington, DC'].infantry['USA']=3
+        with self.assertRaises(ValueError):
+            prepare_event_corps_move(too_many,GRAPH,'USA',66,'Washington, DC',3,(move('Washington, DC','Manassas'),))
+        with self.assertRaises(ValueError):
+            prepare_event_corps_move(position(card=9),GRAPH,'USA',9,'Washington, DC',2,(move('Washington, DC','Manassas'),))
 
     def test_no_response_handler_blocks_whole_real_oc(self):
         s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)

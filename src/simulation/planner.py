@@ -22,6 +22,7 @@ from .graph import MapGraph, GraphNotReady
 from .state import RulesBlocked
 from .board_events import PRO_UNION_SPACES
 from .supply import BR_PORTS
+from .military import LEADERLESS_CORPS_EVENTS
 
 ROOT=Path(__file__).resolve().parents[2]
 CARDS=load_cards()
@@ -289,6 +290,13 @@ def _formations(view,graph,dispatch,card):
         if full>0:
             forms.append({'kind':'DIVISION','origin':origin,'commander':None,'army':None,'companions':(),'cavalry':(),'infantry':full,'package':'field','range':7,'offense':0})
             if full>1:forms.append({**forms[-1],'infantry':1,'package':'light'})
+        # Belmont / Wilson's Creek / Big Bethel (event): up to two infantry
+        # from one space move as a Corps with no general.
+        if card in LEADERLESS_CORPS_EVENTS and CARDS[card]['event_side'].upper() in {side,'BOTH'}:
+            event_sp=min(2,s['infantry'][side]-floor)
+            if event_sp>0:
+                forms.append({'kind':'CORPS','origin':origin,'commander':None,'army':None,'companions':(),'cavalry':(),
+                              'infantry':event_sp,'package':'field','range':8,'offense':0,'leaderless':True})
     return forms
 
 
@@ -327,7 +335,7 @@ def _event_choices(view,graph,dispatch,services,number):
     if number in EXTRA_EVENT_IDS:return _extra_event_choices(view,graph,dispatch,number)
     from .autoplay_functions import NAVAL_EC_CARDS
     # A naval-move event is proposed as the naval play it buys (function_proposals).
-    if number in NAVAL_EC_CARDS:return []
+    if number in NAVAL_EC_CARDS or number in LEADERLESS_CORPS_EVENTS:return []
     if family in {'own_sw','enemy_sw','enemy_sw_blockade_scaled','sw_side_dependent','blockade','blockade_reduction','amphibious','amphibious_reduction','random_amphibious_reduction','blockade_and_optional_pc','permanent_supply_denial','random_hand_loss','special_foreign_intervention','special_emancipation'}:
         return [('',{})]
     if number in {69,71}:return [('',{'branch':'blockade'}),('',{'branch':'amphibious'})]
@@ -794,7 +802,8 @@ def generate_proposals(view,graph,dispatch,services):
                     payload.update(steps=tuple(steps),route=tuple(spaces),edge_ids=tuple(eids),objective_target=target,expected_enemy_entry=target_enemy)
                     if form['kind']=='DIVISION':payload.update(modes=tuple(x['mode'] for x in steps if x['action']=='move'))
                     purpose='ATTACK' if target_enemy else 'SUPPORT' if support else 'RAID' if side=='CSA' and form['kind']=='CAVALRY' else 'MANEUVER'
-                    out.append(_proposal(view,graph,'move',card,'OC',purpose,target,payload,package=form['package']))
+                    if form.get('leaderless'):payload['leaderless']=True
+                    out.append(_proposal(view,graph,'move',card,'EC' if form.get('leaderless') else 'OC',purpose,target,payload,package=form['package']))
         special_allowed=(card not in {81,82} or view.get('own_special_eligibility',{}).get(str(card)) is True)
         if CARDS[card]['event_side'].upper() in {side,'BOTH'} and special_allowed:
             for target,choices in _event_choices(view,graph,dispatch,services,card):
@@ -853,7 +862,8 @@ def _candidate(view,graph,proposal,assessment,*,optimistic=False,scan_complete=F
           'minimum_ops':1,'meaningful':proposal.use!='DISCARD',
           'payment_group':_hash({k:v for k,v in asdict(proposal).items() if k not in {'id','card_number'}}) if proposal.use=='OC' else None}
     if proposal.kind=='move':
-        base['minimum_ops']=proposal.payload['infantry'] if proposal.payload['kind']=='DIVISION' else view['generals'][proposal.payload['commander']]['strategy']
+        base['minimum_ops']=proposal.payload['infantry'] if proposal.payload['kind']=='DIVISION' else \
+            1 if proposal.payload.get('commander') is None else view['generals'][proposal.payload['commander']]['strategy']
     elif proposal.kind=='army':base['minimum_ops']=2
     elif proposal.kind=='fort':base['minimum_ops']=1 if proposal.side=='USA' else 3
     base.update(overrides)

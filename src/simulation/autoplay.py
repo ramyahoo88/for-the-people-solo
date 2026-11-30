@@ -424,7 +424,11 @@ class AutoServices(RulesServices):
             if '_planning_hash' not in self.__dict__:
                 self._planning_hash = state.canonical_hash()
             _fast_prepare(state, True, self._planning_hash)
-            if p['kind'] == 'DIVISION':
+            if p.get('leaderless'):
+                from .military import prepare_event_corps_move
+                plan = prepare_event_corps_move(state, self.graph, side, proposal.card_number, p['origin'],
+                                                p['infantry'], steps)
+            elif p['kind'] == 'DIVISION':
                 plan = prepare_division_move(state, self.graph, side, proposal.card_number, p['origin'],
                                              p['infantry'], steps, use='OC')
             else:
@@ -879,7 +883,8 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
     # "exact current own view" guard does not apply to these read-only queries.
     services._validate_view = lambda _view, _side: None
     services.skip_functions = True
-    proposals = [p for p in generate_proposals(view, graph, dispatch, services) if p.kind == 'move']
+    proposals = [p for p in generate_proposals(view, graph, dispatch, services)
+                 if p.kind == 'move' and not p.payload.get('leaderless')]
     threats = services._threats(work.public_view(side), side)
     enemy = _enemy(side)
     gate = dispatch['normal_attack_wins_required']
