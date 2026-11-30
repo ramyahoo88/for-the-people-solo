@@ -32,7 +32,7 @@ from __future__ import annotations
 
 from collections import Counter
 from copy import deepcopy
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from hashlib import sha256
 import json
 import os
@@ -288,14 +288,17 @@ class AutoServices(RulesServices):
                 context['defender_commander'] = commander
         return super().battle(work, formation, origin, destination, context)
 
-    def _endpoint_supplied(self, side, target):
+    def _endpoint_supplied(self, side, target, converted=()):
         """F.4: would the moving force have a LOC once it holds the target?
 
         The enemy force is removed and one own infantry placed there (a
-        Union-occupied coastal fort is itself a sea source under 8.2).
+        Union-occupied coastal fort is itself a sea source under 8.2). Spaces
+        the move itself converts on the way (the conversion march) count as
+        converted, so a march that builds its own LOC is not refused.
         """
         cache = self.__dict__.setdefault('_endpoint_cache', {})
-        key = (side, target)
+        converted = tuple(sorted(set(converted) - {target}))
+        key = (side, target, converted)
         if key not in cache:
             clone = self.__dict__.get('_screen_clone')
             if clone is None:
@@ -303,15 +306,21 @@ class AutoServices(RulesServices):
             space = clone.spaces[target]
             enemy = _enemy(side)
             saved = (space.infantry[enemy], space.infantry[side], list(space.cavalry))
+            saved_pc = {n: clone.spaces[n].pc for n in converted}
             space.infantry[enemy] = 0
             space.infantry[side] += 1
             space.cavalry[:] = [c for c in space.cavalry if clone.cavalry[c]['side'] != enemy]
+            for n in converted:
+                t = clone.spaces[n]
+                t.pc = None if t.home_side == side else side
             try:
                 result = self.supply(clone, side, target)
                 cache[key] = getattr(result, 'status', None) == 'supplied'
             finally:
                 space.infantry[enemy], space.infantry[side] = saved[0], saved[1]
                 space.cavalry[:] = saved[2]
+                for n, pc in saved_pc.items():
+                    clone.spaces[n].pc = pc
         return cache[key]
 
     def _red_river_cost(self, view, proposal, result):
@@ -345,6 +354,14 @@ class AutoServices(RulesServices):
             # count can use it.
             fields['urgency'] = 3
             fields['meaningful'] = True
+        seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 4 else 0
+        if seized:
+            # Union resource war (0.10): taking an undestroyed Confederate
+            # resource (or the capital) moves its value in SW from the
+            # Confederacy to the Union at once, and counts toward 12.1.1 and
+            # 17.22. Any battle still has to pass the Dispatch gate.
+            fields.update(urgency=4, meaningful=True,
+                          known_sw_benefit=max(fields.get('known_sw_benefit', 0), seized))
         if proposal.kind == 'politics':
             hand = len(view['own_hand'])
             if hand <= 2 and view['opponent_card_count'] <= 1 and proposal.target_tier <= 3:
@@ -415,7 +432,7 @@ class AutoServices(RulesServices):
                           {'meaningful': meaningful}, True)
 
     def _assess_move(self, view, dispatch, proposal):
-        from .military import MilitaryStep, prepare_military_move, relocate_formation
+        from .military import MilitaryStep, prepare_military_move, relocate_formation, _mark_transit
         from .division_live import prepare_division_move
         from .battle import prepare_land_battle
         from src.combat import UnsupportedEncounter
@@ -499,7 +516,13 @@ class AutoServices(RulesServices):
         # Force Procedure F.4: an infantry force normally ends with an actual LOC;
         # a cavalry raid may end out of supply only when it removes a PC.
         raid = p['kind'] == 'CAVALRY' and any(x.action == 'remove_pc' for x in steps)
-        if not raid and not self._endpoint_supplied(side, target):
+        converted, here = [], route[0]
+        for x in steps:
+            if x.action == 'move':
+                here = x.destination
+            elif x.action == 'convert':
+                converted.append(here)
+        if not raid and not self._endpoint_supplied(side, target, converted if RESOURCE_WAR else ()):
             return Assessment(False, 'Endpoint has no LOC (Force Procedure F.4)')
         # F.5: no trivial sacrifice to a neighbouring 10:1 overrun.
         own_fort = ts['fort'] == side or (ts['coastal_fort'] and view_control(ts) == side)
@@ -525,6 +548,7 @@ class AutoServices(RulesServices):
                 try:
                     if approach != route[0]:
                         relocate_formation(clone, moving, route[0], approach)
+                        _mark_transit(clone, moving, approach)   # mid-move at the approach
                     ctx = self.battle_context(clone)
                     commander = self.defender_commander(clone, enemy, target)
                     if commander is not None:
@@ -753,6 +777,52 @@ CAMPAIGN_FINAL_TURN = 13       # the 17.3 count follows Spring 1865
 CLEARING_WINDOW = 3            # Union-first Border States are cleared in the last three turns
 
 
+# Union resource war (autoplay 0.10 candidate). FTP_RESOURCE_WAR=0 turns it
+# off for A/B comparison: no resource-seizure urgency, and the F.4 screen
+# ignores the conversions a march makes on its way.
+RESOURCE_WAR = os.environ.get('FTP_RESOURCE_WAR', '1') != '0'
+
+
+def _resource_seizure(view, graph, proposal):
+    """SW value a Union play takes at once from an undestroyed Confederate resource.
+
+    A land or naval move whose infantry ends on such a space and converts it
+    (or lands on a space the Union then holds), or a political placement on
+    one. The Confederate capital counts as 12 (its flight costs 15 SW). Zero
+    otherwise, and always for the Confederacy or outside the Campaign.
+    """
+    from .planner import _props, _control
+    if not RESOURCE_WAR or proposal.side != 'USA' or view.get('scenario') != 'campaign':
+        return 0
+
+    def value(name):
+        s = view['spaces'].get(name)
+        if s is None or _control(s) == 'USA':
+            return 0
+        v = 0 if s['resource_destroyed'] else (_props(graph, name).get('resource_value') or 0)
+        if name == view['capitals'].get('CSA'):
+            v = max(v, 12)
+        return v
+    p = proposal.payload
+    if proposal.kind == 'politics':
+        return sum(value(n) for n in p.get('targets', ()))
+    if proposal.kind not in {'move', 'naval'} or p.get('infantry', 0) <= 0:
+        return 0
+    target = proposal.target
+    v = value(target)
+    if not v:
+        return 0
+    if proposal.kind == 'move':
+        steps = list(p.get('steps', ()))
+        last = steps[-1] if steps else None
+        action = last.get('action') if isinstance(last, dict) else getattr(last, 'action', None)
+        # Ending there with infantry converts it at the Political Phase (11.1)
+        # if not on the move itself; an unconverting pass-through does not count.
+        if tuple(p.get('route', ()))[-1:] != (target,) and action != 'convert':
+            return 0
+    return v
+
+
 def _clearing_urgent(view, target):
     """A Confederate-held space the Union should clear now (Design Specification 3, item 4).
 
@@ -902,7 +972,7 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
     Returns up to ``slots`` (payload, score) rows from the current position.
     """
     from .planner import generate_proposals
-    from .military import MilitaryStep, prepare_campaign_military_move, relocate_formation
+    from .military import MilitaryStep, prepare_campaign_military_move, relocate_formation, _mark_transit
     from .division_live import prepare_campaign_division_move
     from .battle import prepare_land_battle
     from src.combat import UnsupportedEncounter
@@ -991,6 +1061,7 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
             try:
                 if len(route) > 2:
                     relocate_formation(clone, moving, route[0], route[-2])
+                    _mark_transit(clone, moving, route[-2])
                 ctx = services.battle_context(clone)
                 commander = AutoServices.defender_commander(clone, enemy, target)
                 if commander is not None:
@@ -1008,7 +1079,8 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
             support = ts.infantry[side] > 0 and ts.army is not None
             if own and not support and target not in threats:
                 continue
-        urgency = 2 if threats.get(target) == 'capital' else 3 if target in threats else 5
+        urgency = 2 if threats.get(target) == 'capital' else 3 if target in threats else \
+            4 if _resource_seizure(view, graph, replace(p, payload=payload)) else 5
         rank = order.index(purpose) if purpose in order else len(order)
         theatre = dispatch['theatres'].index(_theatre_of(work, target))
         score = (urgency, rank, p.target_tier, theatre, target if dispatch['tie_direction'] != 'descending' else

@@ -235,9 +235,9 @@ class RulesServices:
                     route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
                     if len(route)>=2:
                         from .battle import prepare_land_battle
-                        from .military import relocate_formation
+                        from .military import relocate_formation,_mark_transit
                         f=plan.formation();f['space']=route[0]
-                        if route[-2]!=route[0]:relocate_formation(work,f,route[0],route[-2])
+                        if route[-2]!=route[0]:relocate_formation(work,f,route[0],route[-2]);_mark_transit(work,f,route[-2])
                         ctx=self.battle_context(work,{'commander_casualty_eligible_sides':(side,)})
                         prepared=prepare_land_battle(work,f,route[-2],route[-1],ctx)
                         fields.update(requires_battle=True,favorable_pairs=prepared.forecast()['capture_pairs'],
@@ -284,13 +284,13 @@ class RulesServices:
     def _first_battle_forecast(self,work,plan):
         """Forecast the first battle on a prepared route (no dice; a clone only)."""
         from .battle import prepare_land_battle
-        from .military import relocate_formation,_sp
+        from .military import relocate_formation,_sp,_mark_transit
         route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
         enemy='CSA' if plan.side=='USA' else 'USA'
         for i in range(1,len(route)):
             if _sp(work,route[i],enemy):
                 clone=work.clone();f=plan.formation();f['space']=route[0]
-                if route[i-1]!=route[0]:relocate_formation(clone,f,route[0],route[i-1])
+                if route[i-1]!=route[0]:relocate_formation(clone,f,route[0],route[i-1]);_mark_transit(clone,f,route[i-1])
                 prepared=prepare_land_battle(clone,f,route[i-1],route[i],self.battle_context(clone,{}))
                 return {'requires_battle':True,'favorable_pairs':prepared.forecast()['capture_pairs'],
                         'prospect_outcome':'capture_and_survive'}
