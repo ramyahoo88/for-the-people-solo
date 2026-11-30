@@ -117,6 +117,24 @@ class MilitaryContracts(unittest.TestCase):
         self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
         s.validate()
 
+    def test_an_army_mid_move_ignores_the_generals_of_the_space_it_passes(self):
+        from src.simulation.battle import _formation
+        from src.simulation.military import _mark_transit
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        f=p.formation();f['space']='Washington, DC'
+        s.spaces['Frederick'].infantry['USA']=2
+        stranger=next(g for g,x in sorted(s.generals.items()) if x['side']=='USA' and not x['cavalry']
+                      and not x.get('space') and (x['political'] or 0)>s.generals['McDowell']['political'])
+        s.generals[stranger].update(status='map',space='Frederick',revealed=True)
+        s.spaces['Frederick'].generals.append(stranger)
+        relocate_formation(s,f,'Washington, DC','Frederick')
+        with self.assertRaises(RulesBlocked):
+            _formation(s,f)            # read as a detachment that leaves a senior general behind
+        _mark_transit(s,f,'Frederick')
+        self.assertEqual(_formation(s,f)['army'],'Army of the Potomac')
+
     def test_two_armies_ending_in_one_space_merge_under_5_24(self):
         # The lower-political commander's Army is removed: 12.7's 10 SW plus
         # its commander's political rating; its generals and SP stay.

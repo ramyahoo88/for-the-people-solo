@@ -133,6 +133,10 @@ def _formation(state, raw, *, defending=False, zero_fort=False):
         name = force["army"]
         army = state.armies.get(name)
         in_transit = bool(army) and army.get("transit_with") == space.army   # 5.24 passing through
+        mark = state.__dict__.get("_in_transit") or {}
+        # Mid-move (military._mark_transit): the generals of the space it passes
+        # are not this Army's, so its detachment checks do not apply there.
+        in_transit = in_transit or (mark.get("space") == origin and mark.get("army") == name)
         if not army or (space.army != name and not in_transit) or army["side"] != side or army["space"] != origin:
             raise ValueError("Army marker and real location must agree")
         if commander != army.get("commander"):
