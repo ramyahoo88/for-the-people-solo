@@ -44,7 +44,7 @@ Strict mode is now the normal way to run games; approximate mode keeps its conve
 | Campaign cards | Greedy activations from the live position after each one: Dispatch purpose order, ATTACK only at its gate, then tier, theatre and name. Components are never reused (named as the Campaign ledger names them). Any general may activate. At most one activation is an ordinary naval move (4.32), chosen and screened like a normal naval play. Planned activations feed the ranking as `campaign_moves`. A 6.15 Army naval move is considered only as the first activation, under narrow doctrine: the Peninsula move takes an Army of 6+ SP to Fort Monroe (Union, no Confederate SP) only if Washington keeps at least every Confederate SP within two spaces of it (never fewer than 2); the riverine move takes a Grant or Sherman Army of at most 9 SP to the river port nearest the Union objective when that gains 3+ spaces. Neither runs the guns. |
 | Events | Every event has an adapter. Choices come from `planner._event_choices` and the Event Guide selectors. Forward to Richmond (#3): the Union plays it only when the move reaches Richmond with twice the opposition met and does not start in the capital; the Confederacy plays it only when every qualifying Union Army's forced advance would uncover Washington or meet more Confederate SP than it has. When the Confederacy plays it, the Union's next play is that card's forced march (4.26). |
 | Priority scan | Heuristic, public only. A capital is threatened when the adjacent enemy SP is at least its own SP (+2 for a fort). An Army is threatened when the adjacent enemy SP is at least 1.5× its own. Moves that add infantry there get urgency 2 (capital) or 3 (Army). A political play at ≤ 2 bot cards and ≤ 1 opponent card gets urgency 4. Union (0.3): a political placement or infantry entry in a Border State with no first controller gets urgency 3 while the Union's controlled spaces there plus its held OPS reach the threshold, closest state first; an infantry entry into a Confederate-held space of an original Union state where the Confederacy holds two or more gets urgency 3 (Design Specification 3, items 4–5). There is no certified immediate-win scan (urgency 1). |
-| Doctrine (0.3–0.8) | Design Specification 4–5 and Force Procedure E. Tier 3 for both bots: every space of a Border State with no first controller (the race, with urgency 3 while the side's control there plus its held OPS reach the threshold). Union: a Confederate-held space in an original Union state, or in a Union-first Border State, where the Confederacy holds two (an infantry entry there is urgent in an original Union state, and in the last three turns in a Border State); in the Campaign, the conversion target (the Confederate state with the fewest outstanding 12.1.1 conditions). Confederacy: a space it does not hold in such a state where it already holds two. Armies of both sides spend unused movement converting the spaces they pass (the conversion march; never a coastal fort for the Confederacy). A Union attack at 1.5× the defender's SP or more uses the press gate (18/36). Union Army drives (0.8.0, Campaign): an Army with 8+ field infantry marches on the nearest undestroyed Confederate resource or the Confederate capital that it outweighs 1.5 to 1 (holders and the largest stack next to it), as tier 3, stopping short of any enemy stack its own size. |
+| Doctrine (0.3–0.10) | Design Specification 4–5 and Force Procedure E. Tier 3 for both bots: every space of a Border State with no first controller (the race, with urgency 3 while the side's control there plus its held OPS reach the threshold). Union: a Confederate-held space in an original Union state, or in a Union-first Border State, where the Confederacy holds two (an infantry entry there is urgent in an original Union state, and in the last three turns in a Border State); in the Campaign, the conversion target (the Confederate state with the fewest outstanding 12.1.1 conditions). Confederacy: a space it does not hold in such a state where it already holds two. Armies of both sides spend unused movement converting the spaces they pass (the conversion march; never a coastal fort for the Confederacy). A Union attack at 1.5× the defender's SP or more uses the press gate (18/36). Union Army drives (0.8.0, Campaign): an Army with 8+ field infantry marches on the nearest undestroyed Confederate resource or the Confederate capital that it outweighs 1.5 to 1 (holders and the largest stack next to it), as tier 3, stopping short of any enemy stack its own size. Union resource war (0.10, Campaign): a play that takes an undestroyed Confederate resource or the Confederate capital at once (a move that ends there and converts it or holds it with infantry, or a political placement there) ranks with the Border State race (urgency 3), and the F.4 screen counts the spaces a march converts on its way. An unopposed seizure that alone takes Confederate SW to 0, out of reach of any interception, is a certified immediate win (urgency 1). `FTP_RESOURCE_WAR=0` turns all three off. |
 | Objective clock | Starts with a chosen play whose target is tier ≤ 5 when no objective is live. Cleared once the target is friendly and free of enemy infantry. The engine counts the two plays. |
 | 3.31 initiative | A Confederate bot goes first only by committing a held Campaign whose planned activation answers a public capital or Army threat, or secures its expiring objective (one play left, tier 3 or better, a Union force within two spaces). No Confederate victory under 17.2 is instant, so the immediate-win branch never applies. |
 | Responses | The existing `ResponsePolicy`: interception, retreat before battle and interrupt decisions use the printed defense limit. |
@@ -95,6 +95,12 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 16. **Farragut (#59)** passes one ungarrisoned Confederate fort or coastal fort without running the guns, adds +2 when it does run them, ignores the first torpedo (en route, or in the assault if none was met en route), and a port it captures takes a Union PC at once.
 17. **Infantry sailing with a Cavalry Brigade.** The Brigade's general is the force's one general (6.11). He commands only his Brigade, so the force has the default commander (5.28).
 
+18. **A move ends when a battle takes its activated general.** The survivors stay where the battle left them.
+19. **A planned conversion the live position no longer allows** (losses in a battle, a merger, a changed LOC or control) is skipped at no movement cost; the rest of the move goes on.
+20. **An enemy general alone in a space (no SP)** is displaced (5.74) when an event places SP there, as on any entry (Galveston #115, Crisis in the West #122, the reinforcement events).
+21. **A retreat before battle into a friendly stack** that breaks the 5.29/5.34 general limit sheds the excess generals as after a battle.
+22. **An Army moves at most 15 SP (5.24)** in every adapter: a 6.15 sea move carries at most 15, and so does Forward to Richmond.
+
 ## Engine changes made for autoplay
 
 - `planner.plan_normal(..., approximate=True)` ranks the known plays while still reporting unresolved options that could precede them. Strict behaviour is unchanged.
@@ -108,7 +114,7 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 
 These are bot-versus-bot games under the conventions above. They show how the two bots fare against each other and where the engine still lacks rules. They do not measure difficulty against a human, and they are not paper-procedure parity. Compare games only within the same autoplay version, scenario and mode.
 
-## Results (strict mode, autoplay 0.9.0)
+## Results (strict mode, autoplay 0.9.0 and 0.10.0)
 
 November 30, 2026. Strict mode: any option the engine could not assess or execute would halt the game. All games below ran on build `2746685`, except Campaign seed 203: it halted there on a stale in-transit mark and completed on `847df2d`, which fixes that. No deviation was logged in any game.
 
@@ -123,7 +129,7 @@ November 30, 2026. Strict mode: any option the engine could not assess or execut
 | Mean normal plays | 29.7 |
 | Deviations logged | none |
 
-On 0.8.0, strict 1861 stopped in 1 game of 10 (seed 103, on Red River). On the first 0.9.0 build it stopped in 2 of 20, on the Force Procedure's failure-only third-formation comparison; that is fixed.
+On 0.10.0 (`cbfbfdc`) the same 20 seeds again all completed, with the same results: the resource war applies to the Campaign only. On 0.8.0, strict 1861 stopped in 1 game of 10 (seed 103, on Red River). On the first 0.9.0 build it stopped in 2 of 20, on the Force Procedure's failure-only third-formation comparison; that is fixed.
 
 ### Campaign: seeds 201–204
 
@@ -147,6 +153,20 @@ On the first 0.9.0 build (all events, 6.15 and the LOC proofs in place) strict C
 - a planned conversion that became impossible on the way (losses, a merger, a changed LOC) voided the whole move; it is now skipped;
 - owner choices (tied defending commanders, oversized losses, density repair) and the 5.54 returned Cavalry Brigade SP ran only in approximate mode;
 - after a battle's casualties, the in-transit mark kept the moving force's pre-battle SP.
+
+### Union resource war: autoplay 0.10.0 against 0.9.x, Campaign seeds 201–210 (strict)
+
+Both arms ran on the same code (`0ca0729`, with the baseline's last game on `cbfbfdc` after it found the retreat fix), with `FTP_RESOURCE_WAR=0` for the baseline. All 20 games completed with no deviations; each is a Confederate win at the 17.3 count. The candidate games were recorded under the version string 0.9.0, as the switch was not yet the default.
+
+| Measure (mean of 10) | 0.9.x baseline | 0.10.0 resource war | Paired difference |
+| --- | --- | --- | --- |
+| Union effective states (10 needed) | 1.4 | 2.8 | +1.4; better in 8 seeds, worse in 1 |
+| Confederate and Border States the Union controls | 1.3 | 2.2 | +0.9; never worse |
+| Confederate resource value destroyed (of 50) | 5.6 | 13.0 | +7.4 |
+| Final Union SW | 78.3 | 90.1 | +11.8 |
+| Final Confederate SW | 79.1 | 57.0 | −22.1; lower in 8 seeds |
+
+Taking undefended resources is now a priority whatever the Dispatch shows, and marches that convert their own LOC are no longer refused by F.4. The Confederate SW drop is the bigger effect: in seed 203 it ended at 13, close to the 17.21 instant win. Effective states rise mostly through the SW difference, since the count adds one state for every 25 SW of Union lead. The Union still cannot reach 10: it would need to destroy nearly every resource and take the capital, or win 17.21 outright.
 
 ## Results (approximate mode, November 2026)
 
@@ -324,9 +344,9 @@ Both bots now race for the Border States, so far more of them are decided by the
 
 Seeds 201 and 205 are the 0.5.1 games, the rest 0.5.0. Paired by seed, the Union gains 0.33 effective states (−1 to +2): small, and within the noise of six games. Union Armies now move six or seven times a game; one took Memphis, another Nashville. Battles and captures now net the Union +4.2 SW a game and cost the Confederacy 4.0, where before both sides lost SW in them. No Union state was cancelled at the count (0.7 a game before). Fewer Confederate states converted (3 against 5). Excluded options rose to 10.5% of plays (5.7%); the cause was not broken down.
 
-### Recommended build: autoplay 0.9.0
+### Recommended build: autoplay 0.10.0
 
-0.9.0 keeps the 0.8.0 doctrine and adds the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes above. Approximate-mode results below were measured on 0.8.0 and earlier; 0.9.0 has not been re-measured in approximate mode.
+0.10.0 adds the Union resource war (above) to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; neither 0.9.0 nor 0.10.0 has been re-measured in approximate mode, as strict games now run to the end.
 
 ### Previous recommended build: autoplay 0.8.0
 
