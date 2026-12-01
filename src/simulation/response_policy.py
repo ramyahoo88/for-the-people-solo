@@ -319,9 +319,16 @@ class ResponsePolicy:
 
     def _relocate(self, work, formation, origin, destination):
         from .military import relocate_formation, _final_membership
+        from . import battle
         force = deepcopy(formation)
         relocate_formation(work, force, origin, destination)
         transactions = []
+        # A retreat into a friendly stack can put it over the 5.29/5.34
+        # general limit; the owner sheds the excess as after a battle.
+        battle._repair_density(work, destination, force['side'], {})
+        force['generals'] = tuple(g for g in force['generals'] if work.generals[g].get('space') == destination)
+        if force.get('commander') not in force['generals']:
+            force['commander'] = None
         _final_membership(work, force, destination, transactions)
         work.validate()
         return force, transactions
