@@ -256,11 +256,36 @@ class NavalActionTests(unittest.TestCase):
         self.assertEqual(s.total_infantry("CSA"), before)
         self.assertEqual(s.deck.discard, [15])
 
-    def test_farragut_not_silently_treated_as_porter(self):
+    def test_farragut_passes_one_ungarrisoned_fort_and_runs_guns_at_plus_two(self):
+        # #59: +2 to running the guns (not Porter's +2 assault), and one
+        # ungarrisoned fort may be passed without running the guns.
         s, driver, graph = fixture(card=59)
-        with self.assertRaises(RulesBlocked) as raised:
-            prepare_naval_move(s, graph, "USA", 59, "Fort Monroe", "Fort Sumter", 1, use="EC")
-        self.assertEqual(raised.exception.subsystem, "naval_event")
+        s.spaces["Fort Sumter"].infantry["CSA"] = 0
+        plan = prepare_naval_move(s, graph, "USA", 59, "Fort Monroe", "Charleston, SC", 1, use="EC")
+        self.assertEqual((plan.guns_bonus, plan.assault_bonus), (2, 0))
+        self.assertEqual(plan.route.free_pass, ("Fort Sumter",))
+        board, driver, graph = fixture(card=93)
+        board.spaces["Fort Sumter"].infantry["CSA"] = 0
+        with self.assertRaises(ValueError):
+            prepare_naval_move(board, graph, "USA", 93, "Fort Monroe", "Charleston, SC", 1, use="EC")
+
+    def test_union_infantry_and_a_cavalry_brigade_sail_together_under_the_default_commander(self):
+        s, driver, graph = fixture()
+        monroe = s.spaces["Fort Monroe"]
+        name = next(g for g, x in sorted(s.generals.items()) if x["side"] == "USA" and x["cavalry"] and not x.get("space"))
+        s.generals[name].update(status="map", space="Fort Monroe", revealed=True)
+        monroe.generals.append(name)
+        monroe.cavalry.append(name)
+        s.cavalry[name] = {"side": "USA", "space": "Fort Monroe", "general": name, "sp": 1}
+        monroe.infantry["USA"] = max(monroe.infantry["USA"], 3)
+        s.validate()
+        plan = prepare_naval_move(s, graph, "USA", 12, "Fort Monroe", "Annapolis", 2, cavalry=name)
+        f = plan.formation()
+        self.assertEqual((f["kind"], f["commander"], f["infantry"], f["cavalry"]), ("CORPS", None, 2, (name,)))
+        play_prepared_naval_move(driver, graph, plan, response=quiet)
+        self.assertIn(name, s.spaces["Annapolis"].cavalry)
+        with self.assertRaises(ValueError):   # 2 infantry + brigade + a regular general: two generals
+            prepare_naval_move(s, graph, "USA", 12, "Annapolis", "Fort Monroe", 2, cavalry=name, general="Butler")
 
     def test_stale_prepared_naval_plan_cannot_commit(self):
         s, driver, graph = fixture()

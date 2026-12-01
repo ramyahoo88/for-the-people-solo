@@ -29,6 +29,8 @@ class NavalRouteResult:
     running_guns: tuple[str, ...] = ()
     reason: str = ""
     rule_sections: tuple[str, ...] = ("6.11", "6.2", "6.3")
+    # Farragut (#59): the one ungarrisoned fort passed without running the guns.
+    free_pass: tuple[str, ...] = ()
 
     def to_dict(self):
         return asdict(self)
@@ -255,7 +257,8 @@ class NavalResolver:
 
     def assess_route(self, side: str, origin: str, destination: str, *,
                      purpose: str = "naval", path=None, allow_run_guns: bool = False,
-                     max_running_guns: int = 1) -> NavalRouteResult:
+                     max_running_guns: int = 1, farragut: bool = False,
+                     riverine_only: bool = False) -> NavalRouteResult:
         """Witness a displayed water route and its actual blockade conditions.
 
         'naval' checks6.11/6.2/6.82 route only, not real3OC/force/reactions.
@@ -283,8 +286,15 @@ class NavalResolver:
             return NavalRouteResult("blocked", reason="10.23 destination must be Union-controlled")
         if purpose == "retreat" and self.state.spaces[destination].control != "USA":
             return NavalRouteResult("blocked", reason="7.62 destination must be Union-controlled")
+        farragut_guard = None
         if side == "USA" and purpose in {"naval", "strategic", "retreat"}:
             guard = self.guards.get(destination)
+            if guard and farragut and purpose == "naval" and self.state.spaces[guard].control == "CSA" \
+                    and not self._garrisoned(guard) and self._weapons(guard) is False:
+                # Farragut may pass one ungarrisoned fort without running the
+                # guns, to make an amphibious assault (card #59; 6.82 exception).
+                farragut_guard = guard
+                guard = None
             if guard:
                 #6.82 forbids naval movement INTO the associated port while
                 #its coastal fort is CSA-controlled, irrespective of approach.
@@ -312,17 +322,21 @@ class NavalResolver:
             if (not path or path[0] != origin or path[-1] != destination or
                 any(p != "Dover, TN" or path.count(p) > 2 for p in repeated)):
                 raise ValueError("Explicit route needs actual ordered endpoints; only Dover's two distinct river stations may repeat its game-space name")
-        allow_sea = side == "USA" and purpose != "loc"
+        allow_sea = side == "USA" and purpose != "loc" and not riverine_only
+        if riverine_only and not (any(st in self.station_rivers for st in self.port_stations[origin]) and
+                                  any(st in self.station_rivers for st in self.port_stations[destination])):
+            return NavalRouteResult("blocked", reason="Riverine movement begins and ends on a riverine port (6.15b)")
         limit = max_running_guns if side == "USA" and purpose == "naval" and allow_run_guns else 0
         queue = deque()
+        start_pass = (farragut_guard,) if farragut_guard else ()
         for station in sorted(self.port_stations[origin]):
-            queue.append((station, (station,), (origin,), (), 1))
+            queue.append((station, (station,), (origin,), (), 1, start_pass))
         seen = set()
         unknown_seen = False
         blocked_reasons = set()
         while queue:
-            station, stations, ports, guns, path_index = queue.popleft()
-            signature = (station, guns, path_index)
+            station, stations, ports, guns, path_index, passes = queue.popleft()
+            signature = (station, guns, path_index, passes)
             if signature in seen:
                 continue
             seen.add(signature)
@@ -331,12 +345,12 @@ class NavalResolver:
                                         "Actual displayed water route; any listed running-guns procedure remains to resolve",
                                         ("6.11", "6.22", "6.23", "6.3", "6.5") +
                                         (("6.82",) if side == "USA" and purpose in {"naval", "strategic", "retreat"} and destination in self.guards else ()) +
-                                        ("8.11", "8.12", "10.23"))
+                                        ("8.11", "8.12", "10.23"), passes)
             for other in sorted(self.navigation_adj[station]):
                 if other in self.non_navigable or (other == "@sea" and not allow_sea) or other in stations:
                     continue
                 port = self._port(other)
-                next_ports, next_guns, next_index = ports, guns, path_index
+                next_ports, next_guns, next_index, next_passes = ports, guns, path_index, passes
                 if port is not None and port != ports[-1]:
                     if port in ports and port != "Dover, TN":
                         continue
@@ -361,6 +375,14 @@ class NavalResolver:
                             blocked_reasons.add("Cannot pass Confederate ironclad at " + port)
                             continue
                         s = self.state.spaces[port]
+                        hostile_fort = s.fort == "CSA" or (port in self.coastal_forts and s.control == "CSA")
+                        free = farragut and hostile_fort and not self._garrisoned(port) and \
+                            (not next_passes or next_passes == (port,))
+                        if free:
+                            next_passes = (port,)
+                            next_ports += (port,)
+                            queue.append((other, stations + (other,), next_ports, next_guns, next_index, next_passes))
+                            continue
                         if port in self.coastal_forts and s.control == "CSA":
                             blocked_reasons.add("Cannot pass Confederate coastal fort at " + port)
                             continue
@@ -376,10 +398,15 @@ class NavalResolver:
                                 continue
                             next_guns += (port,)
                     next_ports += (port,)
-                queue.append((other, stations + (other,), next_ports, next_guns, next_index))
+                queue.append((other, stations + (other,), next_ports, next_guns, next_index, next_passes))
         if unknown_seen:
             return NavalRouteResult("unknown", reason="A material displayed-route condition remains unresolved: unknown weapon/control or a second physical Dover fort pass")
         return NavalRouteResult("blocked", reason="; ".join(sorted(blocked_reasons)) or "No displayed water route satisfies the requested purpose")
+
+    def _garrisoned(self, name):
+        s = self.state.spaces[name]
+        return bool(s.infantry["CSA"] or any(self.state.cavalry[c]["side"] == "CSA" for c in s.cavalry
+                                             if c in self.state.cavalry))
 
     def river_loc_allowed(self, side, a, b, edge):
         if "river" not in edge.get("modes", ()) or {a, b} != {edge.get("a"), edge.get("b")}:

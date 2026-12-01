@@ -171,7 +171,10 @@ def north_edge_connection(state: WorldState, graph: MapGraph, origin: str, *, ra
                 if not allowed or state.spaces[b].fort == "CSA":
                     continue
                 seen.add(b); todo.append((b, path + (b,), ids + (edge["source_record_id"],)))
-    return RouteProof("unknown", reason="No positive northern connection proved; incomplete map search is not a negative certificate")
+    if unknown:
+        return RouteProof("unknown", reason="No positive northern connection proved; unresolved links: " + "; ".join(unknown[:3]))
+    # The transcribed map is certified complete: a full search is a negative proof.
+    return RouteProof("blocked", reason="No northern map-edge connection through Union-controlled spaces (10.31)")
 
 
 def _arrival_legal(state, graph, side, name, loc, *, needs_north=False, rail_north=False,
@@ -337,8 +340,12 @@ def blockade_port_open(state, graph, name, naval=None):
     resources = resolver._resource_candidates() - {name}
     if not resources:
         return False
-    path, _, _ = resolver._path("CSA", name, resources)
-    return True if path else None
+    path, _links, unknown = resolver._path("CSA", name, resources)
+    if path:
+        return True
+    # The transcribed map is certified complete (supply.TRANSCRIBED_MAP_COMPLETE):
+    # a search with no unresolved link is a negative proof.
+    return None if unknown else False
 
 
 def _csa_arrivals(work, graph, loc, choices, naval):
@@ -473,7 +480,9 @@ def _rail_route(state, graph, side, origin, destination, naval):
             if allowed is not True or state.spaces[b].fort == _enemy(side):
                 continue
             seen.add(b); todo.append((b, path + (b,), ids + (edge["source_record_id"],)))
-    return RouteProof("unknown", reason="No witnessed friendly railroad route; no complete-negative map certificate")
+    # The transcribed map is the complete route model (supply.TRANSCRIBED_MAP_COMPLETE),
+    # so a search that finds no friendly rail route proves there is none.
+    return RouteProof("blocked", reason="No friendly-controlled railroad route on the complete map")
 
 
 def _naval_route(naval, side, origin, destination):

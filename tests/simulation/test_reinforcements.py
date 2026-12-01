@@ -99,15 +99,15 @@ class ReinforcementTests(unittest.TestCase):
         self.assertEqual(set(r.details["controlled_union_capitals"]), {"Harrisburg", "Philadelphia"})
         self.assertEqual(sum(r.details["reductions"].values()), 4)
 
-    def test_held_washington_unknown_rail_is_not_eight_or_four(self):
+    def test_held_washington_cut_from_the_north_gets_four_eastern_arrivals(self):
+        # The transcribed map is certified complete, so a full search with no
+        # northern rail path is a negative proof (10.31): East gets 4, not 8.
         s = self.state()
         for name in ("Baltimore", "Frederick", "Manassas"):
             s.spaces[name].pc = "CSA"
         s.spaces["Frederick"].infantry["USA"] = 0
-        before = s.canonical_hash()
-        with self.assertRaises(RulesBlocked):
-            resolve_infantry_arrivals(s, self.graph, "USA", self.loc)
-        self.assertEqual(before, s.canonical_hash())
+        r = resolve_infantry_arrivals(s, self.graph, "USA", self.loc)
+        self.assertEqual(r.details["base"]["EAST"], 4)
 
     def test_lost_washington_uses_actual_four_eastern_arrivals(self):
         s = self.state()

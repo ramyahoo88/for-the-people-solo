@@ -64,6 +64,9 @@ class Candidate:
     special_army_naval: bool=False
     ops_wasted: int=0
     payment_group: str|None=None # caller-certified identical actual action; only card payment differs
+    # A doctrine-specific prospect gate (Design Specification 5, ATTACK); None
+    # uses the Dispatch's own gate.
+    attack_gate: int|None=None
 
 
 def load_cards():
@@ -187,7 +190,7 @@ def rejection_reason(c:Candidate,context:PublicContext,dispatch:dict,cards:dict,
             return 'Prospect must identify the required objective and survival outcome'
         # A genuine immediate-defeat emergency must take its best legal chance,
         # even below an ordinary voluntary attack gate.
-        required=0 if c.urgency==2 else dispatch['normal_attack_wins_required']
+        required=0 if c.urgency==2 else (c.attack_gate if c.attack_gate is not None else dispatch['normal_attack_wins_required'])
         if not compulsory and c.favorable_pairs<required:
             return 'Attack does not meet this Dispatch prospect threshold'
         if c.urgency==1 and c.favorable_pairs!=36:

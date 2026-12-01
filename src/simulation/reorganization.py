@@ -35,7 +35,10 @@ class ReorganizationPlan:
 
 
 def _graph_hash(graph):
-    return sha256(json.dumps({'nodes':graph.nodes,'edges':graph.edges},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    if hasattr(graph, 'content_hash'):
+        return graph.content_hash()
+    return sha256(json.dumps({'nodes': graph.nodes, 'edges': graph.edges},
+                             sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
 def _sp(state,name,side):

@@ -63,8 +63,6 @@ def prepare_political_oc(state: WorldState, side: str, card_number: int,
         raise ValueError('OC political placement needs its actual normal Strategy round')
     if card_number not in CARDS or card_number not in state.hands[side]:
         raise ValueError('Actual OC payment must be in the acting faction hand')
-    if side == 'USA' and card_number == 14:
-        raise RulesBlocked('Union Red River OC needs its printed consequence handler', subsystem='red_river')
     if isinstance(targets, (str, bytes)) or not isinstance(targets, Sequence):
         raise ValueError('Targets must be an ordered sequence of actual space names; sets and mappings are unsupported')
     targets = tuple(targets)
@@ -165,8 +163,10 @@ def play_prepared_political_oc(driver: TurnDriver, plan: PoliticalOCPlan, loc: C
                                    subsystem='redundant_pc_target', details={'space': name})
             if work.capitals.get(enemy) == name:
                 raise RulesBlocked('Prior occupied-capital flight has unresolved effects', subsystem='capital_capture')
-            if space.coastal_fort and side != 'USA':
-                raise RulesBlocked('Coastal recapture needs its actual source-specific effects', subsystem='coastal_recapture')
+            if space.coastal_fort and side != 'USA' and name != 'Fort Monroe':
+                # 6.82: once lost, a coastal fort can be regained by the
+                # Confederacy only at Fort Monroe or with Galveston (#115).
+                raise ValueError('6.82: the Confederacy cannot regain this coastal fort by political placement')
             if any(work.generals[g]['side'] == enemy for g in space.generals):
                 raise RulesBlocked('Prior enemy-general retreat/removal remains unresolved', subsystem='general_capture')
             if space.fort is not None and space.fort != side:

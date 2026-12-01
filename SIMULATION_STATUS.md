@@ -1,5 +1,7 @@
 # Actual simulation and validation status
 
+> **Current status (November 30, 2026, autoplay 0.10.0).** The rules engine now executes all 130 events, the 6.15 Army naval moves, transfer relief, Army transit and mergers, and LOC on the certified map. Unattended strict-mode games run to the end: see "Results (strict mode, autoplay 0.9.0 and 0.10.0)" in [docs/AUTOPLAY.md](docs/AUTOPLAY.md). Everything below is the historical record of the 0.1.0 operator pilot.
+
 Historical evidence for the version 0.1.0 snapshot (`c2a90a5`). Current version 0.1.1 player and helper checks are recorded in [the audit follow-up](evidence/audit_followup_20261128/REPORT.md). No additional game or physical playtest is claimed.
 
 **One operator-guided 1861 scenario is complete: a draw under13.2.** There are zero completed unattended games or full Campaigns. Win rates and playing strength remain unmeasured. This is the original seed1 continuation, shared with earlier development starts; it is not a fresh independent sample.

@@ -153,8 +153,10 @@ class CampaignLedger:
         if special and (formation['kind'] != 'ARMY' or not naval or self.slots_used or self.naval_moves):
             raise ValueError('A special Army naval move consumes a whole unused Campaign')
         if special and (self.side != 'USA' or formation.get('commander') not in {'McClellan', 'Grant', 'Sherman'}
-                        or formation['infantry'] + len(cavalry) > 9):
-            raise ValueError('Special Army naval movement requires actual Union6.15 commander and at most9SP')
+                        or (activation.payload.get('branch') == 'riverine'
+                            and (formation.get('commander') not in {'Grant', 'Sherman'}
+                                 or formation['infantry'] + len(cavalry) > 9))):
+            raise ValueError('Special Army naval movement requires its actual 6.15 commander (and at most 9 SP on rivers)')
         if naval and self.naval_moves:
             raise ValueError('Only one Campaign activation may be naval')
         self.slots_used += self.maximum if special else 1
