@@ -659,7 +659,7 @@ def _transfer(state, formation, location, step, protected):
         a['cavalry']=list(cav)
 
 
-def _final_membership(state, formation, location, transactions):
+def _final_membership(state, formation, location, transactions, *, floor=True):
     s=state.spaces[location]; side=formation['side']
     if formation['kind']=='ARMY' and formation.get('army') in state.armies and \
             state.armies[formation['army']].get('transit_with'):
@@ -692,7 +692,8 @@ def _final_membership(state, formation, location, transactions):
                     _sw(state,side,-2,'replace default Army commander political precedence',transactions)
         a['subordinates']=[g for g in s.generals if g!=a['commander']]
         a['cavalry']=list(s.cavalry)
-    _stationary_floor(state,location,side,final=True)
+    if floor:   # a retreat repairs the general limits instead (7.6)
+        _stationary_floor(state,location,side,final=True)
 
 
 def _mark_transit(state, formation, location):

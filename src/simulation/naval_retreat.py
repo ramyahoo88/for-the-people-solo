@@ -130,7 +130,7 @@ def execute_naval_retreat(state:WorldState,graph:MapGraph,formation:dict,battle_
     if force.get('army') and work.spaces[selected.destination].army is not None:
         raise RulesBlocked('Naval two-Army retreat needs actual5.24 consolidation before transfer',subsystem='army_merge')
     relocate_formation(work,force,battle_space,selected.destination)
-    _final_membership(work,force,selected.destination,transactions)
+    _final_membership(work,force,selected.destination,transactions,floor=False)
     _repair_density(work,selected.destination,'USA',context or {})
     work.validate()
     state.replace_with(work)

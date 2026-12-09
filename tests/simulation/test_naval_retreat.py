@@ -87,6 +87,30 @@ class NavalRetreatTests(unittest.TestCase):
         self.assertEqual(s.generals['McDowell']['space'],'Annapolis')
         s.validate()
 
+    def test_a_retreat_over_the_general_limit_sheds_generals_instead_of_failing(self):
+        # A retreat into a friendly stack can break the 5.34 general limit;
+        # 7.6 repairs that after the retreat, by sea as by land.
+        from src.simulation.phase_actions import choose_excess_generals
+        s=position()
+        spare,seen=[],set()
+        for g,x in sorted(s.generals.items()):
+            if x['side']=='USA' and not x['cavalry'] and not x.get('space') and x['political'] not in seen and len(spare)<4:
+                spare.append(g);seen.add(x['political'])
+        for g,where in zip(spare,('Urbanna','Urbanna','Annapolis','Annapolis')):
+            s.generals[g].update(status='map',space=where,revealed=True)
+            s.spaces[where].generals.append(g)
+        s.spaces['Urbanna'].infantry['USA']=1
+        s.spaces['Annapolis'].infantry['USA']=1
+        s.validate()
+        f=defending_formation(s,'USA','Urbanna')
+        choices=naval_retreat_choices(s,G,'USA','Urbanna','Williamsburg',actual_loc)
+        target=next(c for c in choices.candidates if c.destination=='Annapolis')
+        execute_naval_retreat(s,G,f,'Urbanna','Williamsburg',target,actual_loc,
+                              context={'choose_excess_generals':choose_excess_generals})
+        self.assertEqual(s.spaces['Annapolis'].infantry['USA'],2)
+        self.assertEqual(len(s.spaces['Annapolis'].generals),3)
+        s.validate()
+
     def test_force_cannot_choose_to_leave_sp_or_generals_behind(self):
         s=position();f=move_starting_army(s)
         choices=naval_retreat_choices(s,G,'USA','Urbanna','Williamsburg',actual_loc)
