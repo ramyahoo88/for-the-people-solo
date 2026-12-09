@@ -418,6 +418,8 @@ class AutoServices(RulesServices):
                 # count toward 12.1.1 and 17.22.
                 fields.update(urgency=3, meaningful=True,
                               known_sw_benefit=max(fields.get('known_sw_benefit', 0), closes))
+                if SW_FIRST:
+                    fields['tier'] = -fields['known_sw_benefit']
         if EMANCIPATION_PUSH and fields.get('urgency', 5) > 3 and _emancipation_push(view, proposal, fields):
             # Emancipation push (0.11): with #81 held and not yet qualified, a
             # gated Union attack of 6+ total SP qualifies it if won (4.41):
@@ -434,6 +436,8 @@ class AutoServices(RulesServices):
             # battle still has to pass the Dispatch gate.
             fields.update(urgency=3, meaningful=True,
                           known_sw_benefit=max(fields.get('known_sw_benefit', 0), seized))
+            if SW_FIRST:
+                fields['tier'] = -fields['known_sw_benefit']
             csa = view['sw']['CSA']
             loss = seized + (3 if csa['direction'] == '+' else 0)   # 12.4: a turn of direction costs 3
             if csa['value'] - loss <= 0 and not fields.get('requires_battle') and proposal.purpose != 'ATTACK' \
@@ -906,6 +910,9 @@ def _resource_seizure(view, graph, proposal):
 # Union 0.11 candidate: FTP_ANACONDA=0 / FTP_EMANCIPATION_PUSH=0 turn them off.
 ANACONDA = os.environ.get('FTP_ANACONDA', '1') != '0'
 EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
+# 0.12 candidate: Strategic Will plays (Anaconda, resource war) outrank other
+# urgency-3 plays, the larger SW benefit first (tier = -benefit).
+SW_FIRST = os.environ.get('FTP_SW_FIRST', '0') != '0'
 
 
 def _emancipation_push(view, proposal, fields):
