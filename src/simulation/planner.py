@@ -685,6 +685,11 @@ def _march_conversions(view,side,steps,spaces,target_convert):
 DRIVE_MIN_INFANTRY=8   # field infantry an Army needs before it drives (0.8.0)
 DRIVE_RATIO=1.5        # the drive outweighs the objective's holders and nearest support
 DRIVE_ENDPOINTS=4      # furthest drive endpoints offered per Army and card
+# 0.13 candidate (FTP_CAPITAL_SIEGE=1): an Army drives on the Confederate capital
+# when it merely matches the holders and their nearest support, and stages next
+# to it; the assault itself still has to pass the Dispatch gate.
+CAPITAL_SIEGE=__import__('os').environ.get('FTP_CAPITAL_SIEGE','0')!='0'
+SIEGE_RATIO=1.0
 
 
 def _drive_objectives(view,graph):
@@ -784,11 +789,13 @@ def _drive_proposals(view,graph,dispatch,card,forms,cache):
         # largest enemy stack next to it, each at most 1/DRIVE_RATIO of the
         # drive (the Union mass-attack ratio).
         reach=[]
+        capital=view['capitals'].get('CSA')
         for n in objectives:
             if n not in dist or n==origin:continue
             near=('near',n)
             if near not in cache:cache[near]=_enemy_near(view,graph,side,n,1)
-            if DRIVE_RATIO*max(_sp(view,_enemy(side),n),cache[near])<=infantry:reach.append(n)
+            ratio=SIEGE_RATIO if CAPITAL_SIEGE and n==capital else DRIVE_RATIO
+            if ratio*max(_sp(view,_enemy(side),n),cache[near])<=infantry:reach.append(n)
         if not reach:continue
         goal=min(reach,key=lambda n:(dist[n],-objectives[n],_name(n,descending)))
         path=[goal];eids=[]
