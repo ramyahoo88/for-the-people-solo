@@ -194,11 +194,12 @@ class FunctionSelectorTests(unittest.TestCase):
         base = Assessment(True, 'ok', {'meaningful': True}, True)
         dispatch = DISPATCHES[s.dispatch_state['USA']['deck']['current']]
         self.assertEqual(services._apply_urgency(view, dispatch, p, base).candidate_fields['urgency'], 3)
-        self.assertNotIn('tier', services._apply_urgency(view, dispatch, p, base).candidate_fields)
         from unittest import mock
+        with mock.patch.object(ap, 'SW_FIRST', False):
+            self.assertNotIn('tier', services._apply_urgency(view, dispatch, p, base).candidate_fields)
         with mock.patch.object(ap, 'SW_FIRST', True):
             fields = services._apply_urgency(view, dispatch, p, base).candidate_fields
-        self.assertEqual(fields['tier'], -fields['known_sw_benefit'])   # 0.12 candidate ordering
+        self.assertEqual(fields['tier'], -fields['known_sw_benefit'])   # 0.12 ordering
         view['sw']['CSA'] = {'value': 1, 'direction': '-'}
         fields = services._apply_urgency(view, dispatch, p, base).candidate_fields
         self.assertEqual((fields['urgency'], fields['future_victory_certain']), (1, True))

@@ -48,7 +48,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.11.0'
+AUTOPLAY_VERSION = '0.12.0'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -910,9 +910,9 @@ def _resource_seizure(view, graph, proposal):
 # Union 0.11 candidate: FTP_ANACONDA=0 / FTP_EMANCIPATION_PUSH=0 turn them off.
 ANACONDA = os.environ.get('FTP_ANACONDA', '1') != '0'
 EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
-# 0.12 candidate: Strategic Will plays (Anaconda, resource war) outrank other
-# urgency-3 plays, the larger SW benefit first (tier = -benefit).
-SW_FIRST = os.environ.get('FTP_SW_FIRST', '0') != '0'
+# 0.12: Strategic Will plays (Anaconda, resource war) outrank other urgency-3
+# plays, the larger SW benefit first (tier = -benefit). FTP_SW_FIRST=0: 0.11.
+SW_FIRST = os.environ.get('FTP_SW_FIRST', '1') != '0'
 
 
 def _emancipation_push(view, proposal, fields):
