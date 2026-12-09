@@ -288,6 +288,56 @@ class AutoServices(RulesServices):
                 context['defender_commander'] = commander
         return super().battle(work, formation, origin, destination, context)
 
+    def _open_ports(self):
+        """Blockade-Runner ports open now (10.52), by zone; cached per position."""
+        st = self._state   # cheap position key: any executed play adds a log entry
+        key = (st.turn, st.phase, st.strategy_round, st.current_side, len(st.logs), len(st.deck.resolving))
+        cached = self.__dict__.get('_open_ports_cache')
+        if cached and cached[0] == key:
+            return cached[1]
+        from .reinforcements import BLOCKADE_ZONES, blockade_port_open
+        result = {}
+        for zone, ports in BLOCKADE_ZONES.items():
+            result[zone] = tuple(p for p in ports
+                                 if blockade_port_open(self._state, self.graph, p, self.naval(self._state)) is True)
+        self.__dict__['_open_ports_cache'] = (key, result)
+        return result
+
+    def _anaconda_closes(self, view, proposal):
+        """SW worth of the Anaconda focus-zone port a Union play closes, else 0.
+
+        The focus zone is the zone with the fewest open ports (ties: the
+        printed zone order). A move or naval landing that ends there with
+        infantry, or a political placement there, on an open port of that
+        zone or on its coastal guard fort closes the port. Worth 2 SW per
+        remaining turn if it closes the zone, 1 per remaining turn otherwise.
+        """
+        from .supply import COASTAL_GUARDS
+        if proposal.side != 'USA' or view.get('scenario') != 'campaign':
+            return 0
+        open_ports = self._open_ports()
+        live = [(len(ports), zone) for zone, ports in open_ports.items() if ports]
+        if not live:
+            return 0
+        order = list(open_ports)
+        _n, zone = min(live, key=lambda x: (x[0], order.index(x[1])))
+        ports = open_ports[zone]
+        guards = {COASTAL_GUARDS.get(p): p for p in ports if COASTAL_GUARDS.get(p)}
+        p = proposal.payload
+        if proposal.kind == 'politics':
+            targets = set(p.get('targets', ()))
+        elif proposal.kind in {'move', 'naval'} and p.get('infantry', 0) > 0:
+            if proposal.kind == 'move' and tuple(p.get('route', ()))[-1:] != (proposal.target,):
+                return 0
+            targets = {proposal.target}
+        else:
+            return 0
+        closed = {t for t in targets if t in ports} | {guards[t] for t in targets if t in guards}
+        if not closed:
+            return 0
+        remaining = max(1, 13 - view['turn'])
+        return remaining * (2 if set(ports) <= closed else 1)
+
     def _endpoint_supplied(self, side, target, converted=()):
         """F.4: would the moving force have a LOC once it holds the target?
 
@@ -358,6 +408,21 @@ class AutoServices(RulesServices):
             # The 5.62 transfer is offered only when the second Army gains a
             # better commander; prefer it to the plain demotion of the same relief.
             fields['known_sw_benefit'] = max(fields.get('known_sw_benefit', 0), 1)
+        if ANACONDA and fields.get('urgency', 5) > 3:
+            closes = self._anaconda_closes(view, proposal)
+            if closes:
+                # Anaconda (0.11): a play that closes an open Blockade-Runner
+                # port in the focus zone (the zone with fewest open ports)
+                # ranks with item 5: a closed zone costs the Confederacy 2 SW
+                # and its blockade arrival every turn (10.5), and closed ports
+                # count toward 12.1.1 and 17.22.
+                fields.update(urgency=3, meaningful=True,
+                              known_sw_benefit=max(fields.get('known_sw_benefit', 0), closes))
+        if EMANCIPATION_PUSH and fields.get('urgency', 5) > 3 and _emancipation_push(view, proposal, fields):
+            # Emancipation push (0.11): with #81 held and not yet qualified, a
+            # gated Union attack of 6+ total SP qualifies it if won (4.41):
+            # Emancipation costs the Confederacy 10 SW and 5 more each Fall.
+            fields.update(urgency=3)
         seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 3 else 0
         if seized:
             # Union resource war (0.10; Design Specification 3, item 5): taking
@@ -838,6 +903,25 @@ def _resource_seizure(view, graph, proposal):
     return v
 
 
+# Union 0.11 candidate: FTP_ANACONDA=0 / FTP_EMANCIPATION_PUSH=0 turn them off.
+ANACONDA = os.environ.get('FTP_ANACONDA', '1') != '0'
+EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
+
+
+def _emancipation_push(view, proposal, fields):
+    """#81 held, not yet qualified, and this gated attack has 6+ total SP."""
+    if proposal.side != 'USA' or 81 not in view['own_hand'] or view.get('emancipation') \
+            or view.get('own_special_eligibility', {}).get('81'):
+        return False
+    if not fields.get('requires_battle') or proposal.kind not in {'move', 'naval'}:
+        return False
+    p = proposal.payload
+    cav = p.get('cavalry') or ()
+    own = p.get('infantry', 0) + (len(cav) if isinstance(cav, (list, tuple)) else 1)
+    enemy = view_sp(view, 'CSA', proposal.target)
+    return own + enemy >= 6
+
+
 def _beyond_interception(view, graph, proposal):
     """No enemy decision can stop the play: a political placement, or a land
     move none of whose spaces lies next to an enemy SP (no interception)."""
@@ -1214,8 +1298,11 @@ def _sw_causes(state):
 
     def walk(x, side=None):
         if isinstance(x, dict):
-            if {'cause', 'before', 'after'} <= x.keys() and isinstance(x.get('before'), dict):
-                yield x.get('side', side), x
+            if {'before', 'after'} <= x.keys() and isinstance(x.get('before'), dict) and \
+                    ('cause' in x or 'zone' in x):
+                if 'cause' not in x:   # 10.5 blockade failure rows name only the zone
+                    x = {**x, 'cause': 'blockade failure ' + str(x['zone'])}
+                yield x.get('side', side) or ('CSA' if 'zone' in x else None), x
             for k, v in x.items():
                 yield from walk(v, k if k in totals else side)
         elif isinstance(x, (list, tuple)):

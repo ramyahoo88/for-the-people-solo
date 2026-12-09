@@ -198,6 +198,34 @@ class FunctionSelectorTests(unittest.TestCase):
         fields = services._apply_urgency(view, dispatch, p, base).candidate_fields
         self.assertEqual((fields['urgency'], fields['future_victory_certain']), (1, True))
 
+    def test_anaconda_focuses_the_zone_with_fewest_open_ports(self):
+        from src.simulation.planner import ActionProposal
+        s = opening(seed=3, scenario='campaign')
+        prepare_normal_dispatch(s)
+        services = ap.AutoServices(s, GRAPH)
+        view = policy_view(s, 'USA')
+        services.__dict__['_open_ports_cache'] = (None, None)
+        services._open_ports = lambda: {'North Atlantic': ('Wilmington, NC',),
+                                        'South Atlantic': ('Charleston, SC', 'Savannah'),
+                                        'East Gulf': (), 'West Gulf': ('New Orleans', 'Sabine City')}
+        card = next(iter(view['own_hand']))
+        naval = lambda target: ActionProposal('naval', 'USA', card, 'OC', 'NAVAL', target,
+                                              {'infantry': 2, 'origin': 'Fort Monroe'})
+        remaining = 13 - view['turn']
+        self.assertEqual(services._anaconda_closes(view, naval('Fort Fisher')), 2 * remaining)  # closes the zone
+        self.assertEqual(services._anaconda_closes(view, naval('Wilmington, NC')), 2 * remaining)
+        self.assertEqual(services._anaconda_closes(view, naval('Fort Sumter')), 0)           # not the focus zone
+
+    def test_emancipation_push_needs_81_unqualified_and_six_total_sp(self):
+        from src.simulation.planner import ActionProposal
+        view = {'own_hand': [81], 'emancipation': False, 'own_special_eligibility': {'81': False},
+                'spaces': {'Manassas': {'infantry': {'USA': 0, 'CSA': 3}, 'cavalry': []}}, 'cavalry': {}}
+        p = ActionProposal('move', 'USA', 5, 'OC', 'ATTACK', 'Manassas', {'infantry': 3, 'cavalry': ()})
+        self.assertTrue(ap._emancipation_push(view, p, {'requires_battle': True}))
+        self.assertFalse(ap._emancipation_push(view, p, {'requires_battle': False}))
+        view['own_special_eligibility']['81'] = True
+        self.assertFalse(ap._emancipation_push(view, p, {'requires_battle': True}))
+
     def test_concrete_proposals_replace_the_placeholders(self):
         proposals = generate_proposals(self.view, GRAPH, self.dispatch, self.services)
         self.assertFalse([p for p in proposals if p.payload.get('selection_unresolved')])
