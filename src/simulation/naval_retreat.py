@@ -28,7 +28,7 @@ def _sp(state, side, space):
 def _supply(loc, state, name):
     if loc is None:
         raise RulesBlocked('7.62 destination needs actual LOC evidence',subsystem='naval_retreat_supply')
-    probe=state.clone()
+    probe=state.clone(density=False)   # mid-battle: 7.6 has not yet repaired the general limits
     before=probe.canonical_hash()
     raw=loc(probe,'USA',name)
     if before!=probe.canonical_hash():
@@ -123,7 +123,7 @@ def execute_naval_retreat(state:WorldState,graph:MapGraph,formation:dict,battle_
     route=NavalResolver(state,graph).assess_route('USA',battle_space,selected.destination,purpose='retreat')
     if route.status!='allowed' or _route_id(route)!=selected.edge_id:
         raise RulesBlocked('Selected naval route changed',subsystem='stale_naval_retreat')
-    work=state.clone();force=deepcopy(formation);force['space']=battle_space
+    work=state.clone(density=False);force=deepcopy(formation);force['space']=battle_space
     from .military import relocate_formation,_final_membership
     from .battle import _repair_density
     transactions=[]
@@ -132,7 +132,7 @@ def execute_naval_retreat(state:WorldState,graph:MapGraph,formation:dict,battle_
     relocate_formation(work,force,battle_space,selected.destination)
     _final_membership(work,force,selected.destination,transactions,floor=False)
     _repair_density(work,selected.destination,'USA',context or {})
-    work.validate()
+    work.validate(density=False)   # the battle checks every general limit once 7.6 is done
     state.replace_with(work)
     formation.update(force)
     return {'destination':selected.destination,'route':route.to_dict(),'whole_force':deepcopy(force),

@@ -111,6 +111,29 @@ class NavalRetreatTests(unittest.TestCase):
         self.assertEqual(len(s.spaces['Annapolis'].generals),3)
         s.validate()
 
+    def test_a_force_over_its_general_limit_after_casualties_can_retreat_by_sea(self):
+        # Mid-battle, a defeated Corps can hold more generals than its SP allow
+        # (5.34); the retreat menu and the retreat itself come before 7.6.
+        from src.simulation.phase_actions import choose_excess_generals
+        s=position()
+        spare,seen=[],set()
+        for g,x in sorted(s.generals.items()):
+            if x['side']=='USA' and not x['cavalry'] and not x.get('space') and x['political'] not in seen and len(spare)<3:
+                spare.append(g);seen.add(x['political'])
+        for g in spare:
+            s.generals[g].update(status='map',space='Urbanna',revealed=True)
+            s.spaces['Urbanna'].generals.append(g)
+        s.spaces['Urbanna'].infantry['USA']=1
+        with self.assertRaises(ValueError):
+            s.validate()
+        f=defending_formation(s,'USA','Urbanna')
+        choices=naval_retreat_choices(s,G,'USA','Urbanna','Williamsburg',actual_loc)
+        target=next(c for c in choices.candidates if c.destination=='Annapolis')
+        execute_naval_retreat(s,G,f,'Urbanna','Williamsburg',target,actual_loc,
+                              context={'choose_excess_generals':choose_excess_generals})
+        self.assertEqual(len(s.spaces['Annapolis'].generals),2)
+        s.validate()
+
     def test_force_cannot_choose_to_leave_sp_or_generals_behind(self):
         s=position();f=move_starting_army(s)
         choices=naval_retreat_choices(s,G,'USA','Urbanna','Williamsburg',actual_loc)

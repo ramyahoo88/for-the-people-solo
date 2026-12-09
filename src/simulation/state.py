@@ -306,14 +306,15 @@ class WorldState:
         obj.validate()
         return obj
 
-    def clone(self):
+    def clone(self, *, density=True):
         # An exact deep copy of the fields (pickle is several times faster than
         # the JSON round trip and keeps every value's type); still validated.
+        # density=False: a mid-battle copy, before 7.6 repairs the general limits.
         obj = object.__new__(type(self))
         obj.__dict__.update(_copy_fields(self))
         if self.__dict__.get("_in_transit"):
             obj.__dict__["_in_transit"] = deepcopy(self.__dict__["_in_transit"])
-        obj.validate()
+        obj.validate(density=density)
         return obj
 
     def replace_with(self, other):
