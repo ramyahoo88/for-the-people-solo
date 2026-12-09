@@ -974,6 +974,13 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
         continue_allowed = False
     if attacker["kind"] not in {"ARMY", "CORPS"} or _sp(attacker) == 0 or attacker["space"] != destination:
         continue_allowed = False
+    mark = work.__dict__.get("_in_transit")
+    if not continue_allowed and mark and set(mark.get("generals", ())) <= set(attacker["generals"]) \
+            and mark.get("generals"):
+        # The battle ends the move: the survivors are now part of whatever
+        # stack they stand in (after a 7.61 retreat that stack has already
+        # shared the loss), so the full 5.29/5.34 checks apply to it again.
+        work.__dict__.pop("_in_transit", None)
     work.dice_rng_state = rng.getstate()
     sections = ["7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "12.3", "12.7"]
     if prepared.inputs.naval:
@@ -1004,6 +1011,11 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
                        "reason": "Confederate SW is at or below zero after actual battle effects"}
     work.validate()
     state.replace_with(work)
+    # The mid-move mark is not a saved field: carry the battle's update of it.
+    if "_in_transit" in work.__dict__:
+        state.__dict__["_in_transit"] = work.__dict__["_in_transit"]
+    else:
+        state.__dict__.pop("_in_transit", None)
     return {"location": attacker["space"] if _sp(attacker) else None,
             "surviving_formation": attacker if _sp(attacker) else None,
             "continue_allowed": continue_allowed, "entry_consumed": True, "details": details}

@@ -111,6 +111,27 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(len(result["details"]["rolls"]), 3)
         s.validate()
 
+    def test_a_failed_attack_from_a_friendly_stack_ends_the_move_mark(self):
+        # A Corps mid-move through a friendly stack on Confederate ground
+        # attacks and loses. It retreats into that stack, which shares the
+        # 7.61 loss: the move is over, so the whole stack is checked (5.34).
+        s = clear_board()
+        put(s, "USA", "Clarksville, TN", 2, ("Sherman", "Thomas", "Hancock"))
+        put(s, "USA", "Clarksville, TN", 4, ("Grant",))
+        s.spaces["Clarksville, TN"].pc = "CSA"
+        a = {"kind": "CORPS", "side": "USA", "space": "Clarksville, TN", "infantry": 4, "generals": ("Grant",),
+             "cavalry": (), "army": None, "commander": "Grant", "elite": 0}
+        put(s, "CSA", "Nashville", 8, ("J. Johnston",), commander="J. Johnston")
+        s.__dict__["_in_transit"] = {"space": "Clarksville, TN", "generals": ("Grant",), "sp": 4, "army": None}
+        s.validate()
+        s.dice_rng_state = random.Random(roll_seed(3, 3)).getstate()
+        r = resolve_land_battle(s, a, "Clarksville, TN", "Nashville", supply_context(s, retreat_provider=self.retreat_one("Clarksville, TN")))
+        self.assertEqual(r["details"]["outcome"]["battle_winner"], "defender")
+        self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 1)
+        self.assertFalse(r["continue_allowed"])
+        self.assertNotIn("_in_transit", s.__dict__)
+        s.validate()
+
     def test_source_little_rock_fort_protects_tied_result(self):
         s = clear_board()
         a = put(s, "USA", "Clarksville, TN", 2, ("Sherman",), commander="Sherman")
