@@ -424,25 +424,6 @@ class UnionPriorityTests(unittest.TestCase):
         self.assertTrue(urgent)
         self.assertTrue(all(v.candidate_fields.get('known_sw_benefit') in {5, 10} for v in urgent))
 
-    def test_border_race_joins_the_sw_order_in_the_campaign_only(self):
-        from unittest import mock
-        for scenario, ordered in (('1861', False), ('campaign', True)):
-            state = opening(scenario=scenario)
-            prepare_normal_dispatch(state)
-            dispatch = DISPATCHES[state.dispatch_state['USA']['deck']['current']]
-            services = ap.AutoServices(state, GRAPH)
-            view = policy_view(state, 'USA')
-            politics = [p for p in generate_proposals(view, GRAPH, dispatch, services)
-                        if p.kind == 'politics' and view['spaces'][p.target]['state'] in {'Kentucky', 'Missouri', 'West Virginia'}]
-            with mock.patch.object(ap, 'BORDER_SW', True), mock.patch.object(ap, 'SW_FIRST', True):
-                urgent = [v.candidate_fields for v in (services.assess(view, dispatch, p) for p in politics)
-                          if v.legal and v.candidate_fields.get('urgency') == 3]
-            self.assertTrue(urgent, scenario)
-            if ordered:
-                self.assertTrue(all(f['tier'] == -(ap.BORDER_FIRST + f['known_sw_benefit']) for f in urgent))
-            else:
-                self.assertTrue(all('tier' not in f for f in urgent))
-
     def test_two_confederate_pcs_in_ohio_make_an_entry_urgent(self):
         ohio = sorted(n for n, s in self.state.spaces.items() if s.state == 'Ohio' and not s.infantry['USA']
                       and not s.generals and not s.fort)

@@ -204,6 +204,19 @@ December 9, 2026. Both arms ran with the 0.11 doctrine, with `FTP_SW_FIRST` off 
 
 Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. The price is the Border States: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game, and the Union controls fewer states. The Union plays for 17.21, the one victory it can reach, and wins 6 games in 20. Six wins against one is a strong sign, not proof: on 20 seeds it would happen by chance about one time in eight.
 
+### Withdrawn candidate: Border race first (0.13), Campaign seeds 201–210 (strict)
+
+0.12.0 nearly stops the Union's Border State race: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game. The candidate (`d7e1272`, `FTP_BORDER_SW=1`) ranked a Border State race the Union could still win ahead of every SW play, on the reasoning that the award is lost for good while a port taken a turn later costs little. An earlier form (`7ecadb1`) ranked the race on its award alone (10 SW); it still lost to the opening Anaconda plays and changed nothing in four games.
+
+| Measure (seeds 201–210) | 0.12.0 | Border race first |
+| --- | --- | --- |
+| Union wins | 4 | 2 |
+| Final Confederate SW | 15.3 | 30.7 (higher in 7 seeds) |
+| Confederate first-control SW | 24.9 | 15.5 |
+| Blockade failures (Confederate SW) | −46.0 | −32.1 |
+
+The race did hold more Border States, but the turns it took came out of the opening blockade, which is worth more. Withdrawn; the code was reverted.
+
 The longer run found these engine gaps, all fixed and covered by tests:
 
 - a battle that ended a move through a friendly stack left the mid-move mark on the survivors (5.34 read too few SP);
