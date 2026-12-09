@@ -460,6 +460,12 @@ class AutoServices(RulesServices):
             fields.update(urgency=3, meaningful=True,
                           plays_to_benefit=max(1, -(-(BORDERS[race] - own) // 3)),
                           known_sw_benefit=5 if race == 'West Virginia' else 10)
+            if SW_FIRST and BORDER_SW and side == 'USA' and view.get('scenario') == 'campaign':
+                # Border race in the SW order (0.13 candidate): the state's
+                # 12.1.3 award (10, West Virginia 5) is SW the Confederacy
+                # gains if it gets there first, so the race competes with the
+                # blockade and resource plays on that value.
+                fields['tier'] = -fields['known_sw_benefit']
         if fields != result.candidate_fields:
             result = Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
         return result
@@ -913,6 +919,8 @@ EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
 # 0.12: Strategic Will plays (Anaconda, resource war) outrank other urgency-3
 # plays, the larger SW benefit first (tier = -benefit). FTP_SW_FIRST=0: 0.11.
 SW_FIRST = os.environ.get('FTP_SW_FIRST', '1') != '0'
+# 0.13 candidate: with SW-first, the Union's Border State race joins the SW order.
+BORDER_SW = os.environ.get('FTP_BORDER_SW', '0') != '0'
 
 
 def _emancipation_push(view, proposal, fields):
