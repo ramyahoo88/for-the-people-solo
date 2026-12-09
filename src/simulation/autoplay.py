@@ -2012,6 +2012,34 @@ def play_red_river_oc(state, graph, deviations):
     return receipt
 
 
+def _idle_oc_card(state, side):
+    """The held special card (#81/#82) a bot may play as an OC with no operation.
+
+    Neither card may be discarded. When the hand holds nothing else, and the
+    card's late-hand OC window is open, its OPS may simply go unused (settled
+    ruling 23), as the alternative is an action the Dispatch forbids.
+    """
+    hand = state.hands[side]
+    if not hand or any(n not in (81, 82) for n in hand):
+        return None
+    driver = TurnDriver(state)
+    if 82 in hand and not driver._special_eligible(82) and \
+            (len(hand) == 1 or (len(hand) == 2 and 81 in hand)):
+        return 82
+    if hand == [81] and not driver._special_eligible(81):
+        return 81
+    return None
+
+
+def play_oc_without_operation(state, side, card):
+    from .turns import CardAuthorization, EffectReceipt
+
+    def effect(work):
+        return EffectReceipt('oc-no-operation', ('4.1', f'Strategy card {card}'),
+                             details={'ruling': 'settled ruling 23: OPS left unused'})
+    return TurnDriver(state).play_normal(side, card, 'OC', effect, authorization=CardAuthorization(minimum_ops=1))
+
+
 def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
     """Plan and execute the bot's next normal Strategy round."""
     side = state.current_side
@@ -2052,6 +2080,13 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
             play_red_river_oc(state, graph, deviations)
             return {'side': side, 'turn': state.turn, 'dispatch': current, 'kind': 'red_river_oc',
                     'purpose': 'FALLBACK', 'card': 14, 'use': 'OC', 'target': GRAND_ECORE,
+                    'attempts': attempt + 1, 'urgency': None, 'favorable_pairs': None, 'formation': None}
+        idle = _idle_oc_card(state, side) if decision.blocked and not threatening and \
+            decision.reason.startswith('No certified legal action') else None
+        if idle is not None:
+            play_oc_without_operation(state, side, idle)
+            return {'side': side, 'turn': state.turn, 'dispatch': current, 'kind': 'oc_no_operation',
+                    'purpose': 'FALLBACK', 'card': idle, 'use': 'OC', 'target': '',
                     'attempts': attempt + 1, 'urgency': None, 'favorable_pairs': None, 'formation': None}
         if decision.blocked:
             raise RulesBlocked('Planner blocked: ' + decision.reason, subsystem='autoplay_planner',

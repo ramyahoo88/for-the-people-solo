@@ -254,6 +254,21 @@ class FunctionSelectorTests(unittest.TestCase):
             ap._choose_initiative(s, ap.Deviations(), GRAPH)
         first.assert_called_once_with('CSA', campaign_card=card)
 
+    def test_a_lone_unplayable_foreign_intervention_is_an_oc_with_no_operation(self):
+        s = opening(seed=3, scenario='campaign')
+        side = 'CSA'
+        for zone in (s.deck.draw_pile, s.deck.discard, s.hands['USA'], s.hands['CSA']):
+            if 82 in zone:
+                zone.remove(82)
+        s.deck.discard.extend(s.hands[side])
+        s.hands[side][:] = [82]
+        s.current_side = side
+        s.validate()
+        self.assertEqual(ap._idle_oc_card(s, side), 82)
+        ap.play_oc_without_operation(s, side, 82)
+        self.assertEqual(s.hands[side], [])
+        self.assertIsNone(ap._idle_oc_card(s, 'USA'))       # a discardable card is held
+
     def test_emancipation_push_needs_81_unqualified_and_six_total_sp(self):
         from src.simulation.planner import ActionProposal
         view = {'own_hand': [81], 'emancipation': False, 'own_special_eligibility': {'81': False},
