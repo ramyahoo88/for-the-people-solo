@@ -144,4 +144,23 @@ class PlannerTests(unittest.TestCase):
         self.assertTrue(any(x.use=='OC' for x in p))
 
 
+    def test_the_failure_only_rescue_compares_only_formations_that_fight(self):
+        from types import SimpleNamespace
+        from src.policy import Candidate,PublicContext
+        from src.simulation.planner import _bounded_known_candidates
+        view={'generals':{g:{'offense':2} for g in ('A','B','C','D')}}
+        context=PublicContext('USA',(5,),cards_left=1)
+        rows=[('a','A',6,True,1),('b','B',5,True,1),('c','C',4,True,2),('d','D',0,False,None)]
+        cands,by_id,assessed=[],{},{}
+        for cid,general,inf,battle,total in rows:
+            cands.append(Candidate(cid,'ATTACK',5,'OC','Richmond',legal=True,requires_battle=battle,
+                                   favorable_pairs=0 if battle else None,prospect_outcome='capture_and_survive' if battle else None,
+                                   meaningful=True,tier=3))
+            by_id[cid]=SimpleNamespace(kind='move',payload={'kind':'CORPS','origin':'X'+cid,'commander':general,'infantry':inf})
+            assessed[cid]=SimpleNamespace(details={} if total is None else {'offensive_total':total})
+        chosen,report=_bounded_known_candidates(view,DISPATCH,context,cands,by_id,assessed)
+        self.assertNotIn('rescue_unresolved',report['ATTACK'])      # the raid has no battle to compare
+        self.assertIn('c',[c.id for c in chosen])                   # the third fighting formation is the rescue
+
+
 if __name__=='__main__':unittest.main()

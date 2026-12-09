@@ -1004,7 +1004,9 @@ def _bounded_known_candidates(view,dispatch,context,candidates,by_id,assessments
             initial=[c for k in selected for c in formations[k]]
             accepted,_=choose(context,dispatch,initial,CARDS)
             if accepted is None and any(c.requires_battle or c.purpose=='ATTACK' for c in initial):
-                remaining=[k for k in keys if k not in selected]
+                # Only a formation that would fight is an offensive rescue; a
+                # move with no battle has no offensive total to compare.
+                remaining=[k for k in keys if k not in selected and any(c.requires_battle for c in formations[k])]
                 if remaining:
                     totals={key:max((assessments[c.id].details.get('offensive_total',-1) for c in formations[key]),default=-1) for key in remaining}
                     if any(type(n)is not int or n<0 for n in totals.values()):
