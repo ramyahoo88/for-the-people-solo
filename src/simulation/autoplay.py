@@ -1941,7 +1941,7 @@ def _choose_initiative(state, deviations, graph=None, mode='approximate'):
                 clone.deck.reserve('CSA', card, 'EC', kind='normal')
                 planned = plan_campaign_activations(clone, graph, 'CSA', card, dispatch, used=set(),
                                                     slots=3 if card in {83, 84} else 2, mode=mode)
-                ends = {p['route'][-1] for p, _score in planned}
+                ends = {p['route'][-1] if 'route' in p else p['destination'] for p, _score in planned}
                 if ends & set(threats) or (target is not None and target in ends):
                     TurnDriver(state).choose_first('CSA', campaign_card=card)
                     return

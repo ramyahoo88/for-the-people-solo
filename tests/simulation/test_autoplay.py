@@ -216,6 +216,39 @@ class FunctionSelectorTests(unittest.TestCase):
         self.assertEqual(services._anaconda_closes(view, naval('Wilmington, NC')), 2 * remaining)
         self.assertEqual(services._anaconda_closes(view, naval('Fort Sumter')), 0)           # not the focus zone
 
+    def test_valley_force_is_the_unsupplied_force_with_the_largest_forage(self):
+        from types import SimpleNamespace
+        from src.simulation.phases import VALLEY
+        s = opening(seed=3, scenario='campaign')
+        for name in VALLEY:
+            s.spaces[name].pc = 'CSA'
+        big, small = 'Manassas', 'Nashville'   # Corps: Beauregard, A. Johnston
+        s.spaces[big].infantry['CSA'], s.spaces[small].infantry['CSA'] = 14, 8
+        cut = {big, small}
+        services = SimpleNamespace(
+            supply=lambda w, side, name: name not in cut,
+            valley_loc=lambda w, side, name: True)
+        self.assertEqual(ap._valley_force(services, s), big)
+        services.valley_loc = lambda w, side, name: name != big
+        self.assertEqual(ap._valley_force(services, s), small)
+        s.event_flags['shenandoah_devastated'] = True
+        self.assertIsNone(ap._valley_force(services, s))
+
+    def test_initiative_reads_the_destination_of_a_planned_naval_activation(self):
+        from unittest import mock
+        s = new_1861_state(3, 'campaign')
+        attach_known_map_properties(s, GRAPH)
+        initialize_dispatches(s)
+        TurnDriver(s).deal()
+        card = min(s.hands['CSA'])
+        naval = [({'movement_mode': 'naval', 'destination': 'New Orleans'}, ())]
+        with mock.patch.object(ap, 'CAMPAIGNS', frozenset({card})), \
+                mock.patch.object(ap.AutoServices, '_threats', lambda self, view, side: {'New Orleans': 'army'}), \
+                mock.patch.object(ap, 'plan_campaign_activations', lambda *a, **k: naval), \
+                mock.patch.object(ap.TurnDriver, 'choose_first') as first:
+            ap._choose_initiative(s, ap.Deviations(), GRAPH)
+        first.assert_called_once_with('CSA', campaign_card=card)
+
     def test_emancipation_push_needs_81_unqualified_and_six_total_sp(self):
         from src.simulation.planner import ActionProposal
         view = {'own_hand': [81], 'emancipation': False, 'own_special_eligibility': {'81': False},
