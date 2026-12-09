@@ -1201,6 +1201,40 @@ def _campaign_naval_candidates(work, graph, side, card_number, dispatch, service
     return rows
 
 
+def _sw_causes(state):
+    """Net SW change by printed cause over the game, places replaced by '*'.
+
+    Read from the receipts in the state's logs; a transaction repeated in a
+    nested receipt is counted once.
+    """
+    import re
+    names = sorted(set(state.spaces) | set(state.state_control), key=len, reverse=True)
+    pattern = re.compile('|'.join(re.escape(n) for n in names))
+    seen, totals = set(), {'USA': {}, 'CSA': {}}
+
+    def walk(x, side=None):
+        if isinstance(x, dict):
+            if {'cause', 'before', 'after'} <= x.keys() and isinstance(x.get('before'), dict):
+                yield x.get('side', side), x
+            for k, v in x.items():
+                yield from walk(v, k if k in totals else side)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                yield from walk(v, side)
+    for log in state.logs:
+        for side, t in walk(log):
+            if side not in totals:
+                continue
+            key = json.dumps([side, t['cause'], t['before'], t['after']], sort_keys=True, default=str)
+            if key in seen:
+                continue
+            seen.add(key)
+            cause = pattern.sub('*', str(t['cause']))
+            delta = t['after']['value'] - t['before']['value']
+            totals[side][cause] = totals[side].get(cause, 0) + delta
+    return totals
+
+
 def _wsp(work, side, name):
     sp = work.spaces[name]
     return sp.infantry[side] + sum(work.cavalry[c]['sp'] for c in sp.cavalry if work.cavalry[c]['side'] == side)
@@ -2040,7 +2074,8 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
                   'state_control': deepcopy(state.state_control),
                   'state_progress': _state_progress(state, graph),
                   'infantry': {s: state.total_infantry(s) for s in ('USA', 'CSA')}},
-        'plays': plays, 'sw_steps': sw_steps, 'seconds': round(time.time() - started, 2),
+        'plays': plays, 'sw_steps': sw_steps, 'sw_causes': _sw_causes(state),
+        'seconds': round(time.time() - started, 2),
         'final_state_hash': state.canonical_hash(),
         'source_hashes': input_hashes(),
     }
