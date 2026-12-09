@@ -56,7 +56,9 @@ def naval_retreat_choices(state:WorldState,graph:MapGraph,side:str,battle_space:
     Missing route/supply information raises rather than returns a fake complete
     empty menu. All legal naval alternatives are Priority1 and Union-chosen.
     """
-    state.validate()
+    # Mid-battle: casualties are in, but the 5.29/5.34 general limits are
+    # repaired only after the retreat (7.6), so they are not checked here.
+    state.validate(density=False)
     if side not in {'USA','CSA'} or battle_space not in state.spaces or attacker_origin not in state.spaces:
         raise ValueError('Actual side and battle/approach spaces required')
     if side=='CSA':

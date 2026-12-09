@@ -445,7 +445,7 @@ class WorldState:
         else:
             raise RulesBlocked("Terminal rule has no implemented adjudicator", subsystem="victory", details={"rule": rule})
 
-    def validate(self, *, in_transit=None):
+    def validate(self, *, in_transit=None, density=True):
         """``in_transit``: a moving force standing in a space mid-move
         ({'space', 'generals', 'sp', 'army'}). Its pieces do not count toward
         the stationary 5.29/5.34 general limits of the space it passes through;
@@ -566,7 +566,7 @@ class WorldState:
                 else:
                     count -= len(transit_generals.intersection(space.generals))
                     total_sp -= transit_sp
-            if count > total_sp + 3:
+            if density and count > total_sp + 3:
                 raise ValueError("Army general density exceeds5.29")
             commander = army.get("commander")
             if commander is not None and (commander not in space.generals or self.generals[commander]["side"] != side or self.generals[commander]["cavalry"]):
@@ -589,7 +589,7 @@ class WorldState:
                         generals = [g for g in generals if g not in transit_generals]
                         total_sp -= transit_sp
                 if space.army is None and generals:
-                    if len(generals) > total_sp + 1:
+                    if density and len(generals) > total_sp + 1:
                         raise ValueError("Stationary Corps general density exceeds5.34")
                     if total_sp == 0 and not (space.fort == side or space.coastal_fort):
                         raise ValueError("An inactive general cannot be stranded withoutSP or a fort")

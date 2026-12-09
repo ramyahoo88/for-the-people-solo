@@ -294,6 +294,7 @@ class ExtraEventTests(unittest.TestCase):
             place_general(s, g, 'Lewisburg')
         with self.assertRaises(ValueError):          # 4 generals, 2 SP: over 5.34 at rest
             s.validate()
+        s.validate(density=False)                    # mid-battle, before the 7.6 repair
         s.validate(in_transit={'space': 'Lewisburg', 'generals': movers, 'sp': 1})
         # The movement handler marks the live work state; clones keep the mark.
         from src.simulation.military import _mark_transit

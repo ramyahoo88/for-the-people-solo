@@ -132,6 +132,27 @@ class BoardBattleTests(unittest.TestCase):
         self.assertNotIn("_in_transit", s.__dict__)
         s.validate()
 
+    def test_the_move_mark_follows_the_casualties_before_the_retreat_menu(self):
+        # A retreat menu (the naval one validates the state) is read after the
+        # casualties: the mid-move mark must already hold the mover's survivors.
+        from src.simulation.responses import RetreatCandidate, RetreatChoices
+        s = clear_board()
+        put(s, "USA", "Clarksville, TN", 2, ("Sherman", "Thomas", "Hancock"))
+        put(s, "USA", "Clarksville, TN", 6, ("Grant",))
+        a = {"kind": "CORPS", "side": "USA", "space": "Clarksville, TN", "infantry": 6, "generals": ("Grant",),
+             "cavalry": (), "army": None, "commander": "Grant", "elite": 0}
+        put(s, "CSA", "Nashville", 4, ("J. Johnston",), commander="J. Johnston")
+        s.__dict__["_in_transit"] = {"space": "Clarksville, TN", "generals": ("Grant",), "sp": 6, "army": None}
+        s.dice_rng_state = random.Random(roll_seed(3, 1)).getstate()
+        def menu(work, side, battle_space, origin):
+            work.validate()
+            c = RetreatCandidate("Murfreesboro", "test-edge", "land", 1, side, True, False)
+            return RetreatChoices(side, battle_space, origin, work.canonical_hash(), (c,))
+        r = resolve_land_battle(s, a, "Clarksville, TN", "Nashville", supply_context(s, retreat_provider=menu))
+        self.assertEqual(r["details"]["outcome"]["battle_winner"], "attacker")
+        self.assertEqual(r["details"]["casualties"]["USA"]["infantry_losses"], 1)
+        s.validate()
+
     def test_source_little_rock_fort_protects_tied_result(self):
         s = clear_board()
         a = put(s, "USA", "Clarksville, TN", 2, ("Sherman",), commander="Sherman")

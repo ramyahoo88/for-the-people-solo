@@ -914,6 +914,9 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
         loss = _sp(force) - outcome[role + "_sp_before_retreat"]
         casualties[force["side"]] = _selected_loss(work, force, loss, victims[force["side"]], context, transactions)
         _reconcile_command(work, force, context)
+    # A force mid-move keeps its mark on its survivors through the casualties
+    # (a retreat menu reads the state before the battle ends).
+    _follow_transit_mark(work, (attacker, defender))
     winner = attacker["side"] if outcome["battle_winner"] == "attacker" else defender["side"]
     if prepared.inputs.size == "large":
         _sw(work, winner, 3, "12.3 large battle victory", transactions)
