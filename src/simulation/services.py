@@ -192,6 +192,30 @@ class RulesServices:
     def crossing(self,work,side,origin,destination,edge,formation=None):
         return self.naval(work).crossing_allowed(side,origin,destination,edge,formation)
 
+    def route_crossings(self,work,side,origin,steps,formation):
+        """True, False or None (unknown) for every river crossing of a planned move.
+
+        No crossing into an enemy fort; a Confederate crossing needs the
+        bar-specific naval-control answer (6.24-6.26).
+        """
+        from copy import deepcopy
+        enemy='CSA' if side=='USA' else 'USA'
+        edges=self.__dict__.setdefault('_edges_by_id',{e['source_record_id']:e for e in self.graph.edges})
+        location=origin
+        for step in steps:
+            if step.action!='move':
+                continue
+            edge=edges[step.edge_id];bars=edge.get('blue_bar_at_endpoints',{})
+            dest=work.spaces[step.destination]
+            if bars.get(step.destination) and (dest.fort==enemy or (dest.coastal_fort and dest.control==enemy)):
+                return False
+            if side=='CSA' and any(bars.values()):
+                allowed=self.crossing(work,side,location,step.destination,deepcopy(edge),deepcopy(formation))
+                if not allowed:
+                    return allowed
+            location=step.destination
+        return True
+
     def assess(self,view,dispatch,proposal):
         """Authorize a prepared choice without discovering future dice/cards.
 
@@ -231,6 +255,11 @@ class RulesServices:
                     return Assessment(True,'Prepared Forward to Richmond Army move',fields,True)
                 if number in CONCENTRATION and (number not in BRANCHED or choices.get('branch')=='concentration'):
                     work,plan,_details=prepare_concentration(clone,self.graph,side,number,choices,self.naval(clone))
+                    crossing=self.route_crossings(work,side,plan.origin,plan.steps,plan.formation())
+                    if crossing is None:
+                        return Assessment(None,'Confederate river crossing remains unknown',execution_supported=False)
+                    if crossing is False:
+                        return Assessment(False,'The concentration move cannot make its river crossing (6.24-6.26)',execution_supported=True)
                     fields.update(event_legal=True,event_usefulness=1,meaningful=True)
                     route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
                     if len(route)>=2:
