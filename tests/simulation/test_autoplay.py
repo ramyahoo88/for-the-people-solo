@@ -439,7 +439,7 @@ class UnionPriorityTests(unittest.TestCase):
                           if v.legal and v.candidate_fields.get('urgency') == 3]
             self.assertTrue(urgent, scenario)
             if ordered:
-                self.assertTrue(all(f['tier'] == -f['known_sw_benefit'] for f in urgent))
+                self.assertTrue(all(f['tier'] == -(ap.BORDER_FIRST + f['known_sw_benefit']) for f in urgent))
             else:
                 self.assertTrue(all('tier' not in f for f in urgent))
 
