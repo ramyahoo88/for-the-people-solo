@@ -1788,6 +1788,43 @@ def _register_phases(services, driver, deviations=None):
         _register_returned_cavalry_sp(services, driver, deviations)
     _register_strategic_movement(services, driver, deviations)
     _register_state_conditions(services, driver, deviations)
+    from .phase_actions import resolve_attrition_with_choices
+    driver.register_phase('attrition', lambda work: resolve_attrition_with_choices(
+        work, services.supply, valley_loc=services.valley_loc, valley_space=_valley_force(services, work)))
+
+
+def _valley_force(services, work):
+    """8.42: the Confederate bot's one Valley-supplied force at Attrition.
+
+    Among Confederate Armies or Corps (a regular general) whose forage would
+    cost SP because they have no ordinary LOC but do have a LOC to the
+    Valley, the one that would lose the most SP (ties: space name). None
+    when no force needs it or the Valley is not available.
+    """
+    from .phases import VALLEY, _loc_status
+    from ..phase_math import compute_attrition
+    if not all(work.control_of(n) == 'CSA' for n in VALLEY) or work.event_flags.get('shenandoah_devastated'):
+        return None
+    best = None
+    for name in sorted(work.spaces):
+        space = work.spaces[name]
+        total = _wsp(work, 'CSA', name)
+        if total <= 2:
+            continue
+        regular = any(not work.generals[g]['cavalry'] and work.generals[g]['side'] == 'CSA' for g in space.generals)
+        if not (space.army or regular):
+            continue
+        remaining = total - compute_attrition(total, True).normal_loss
+        forage = compute_attrition(remaining, True).normal_loss
+        if not forage:
+            continue
+        if _loc_status(services.supply(work, 'CSA', name)) is not False:
+            continue   # supplied (or unknown: the engine then decides)
+        if _loc_status(services.valley_loc(work, 'CSA', name)) is not True:
+            continue
+        if best is None or forage > best[0]:
+            best = (forage, name)
+    return best[1] if best else None
 
 
 def _register_state_conditions(services, driver, deviations):
