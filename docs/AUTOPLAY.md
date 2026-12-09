@@ -129,7 +129,7 @@ November 30, 2026. Strict mode: any option the engine could not assess or execut
 | Mean normal plays | 29.7 |
 | Deviations logged | none |
 
-On 0.10.0 (`cbfbfdc`) the same 20 seeds again all completed, with the same results: the resource war applies to the Campaign only. On 0.8.0, strict 1861 stopped in 1 game of 10 (seed 103, on Red River). On the first 0.9.0 build it stopped in 2 of 20, on the Force Procedure's failure-only third-formation comparison; that is fixed.
+On 0.10.0 (`cbfbfdc`) the same 20 seeds again all completed, with the same results: the resource war applies to the Campaign only. On 0.11.0 (`63d489c`) all 20 again reproduced the same final states, hash for hash: Anaconda applies to the Campaign only, and the Emancipation push never changed a play in these games. On 0.8.0, strict 1861 stopped in 1 game of 10 (seed 103, on Red River). On the first 0.9.0 build it stopped in 2 of 20, on the Force Procedure's failure-only third-formation comparison; that is fixed.
 
 ### Campaign: seeds 201–204
 
