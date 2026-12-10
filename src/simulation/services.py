@@ -314,13 +314,24 @@ class RulesServices:
         """Forecast the first battle on a prepared route (no dice; a clone only)."""
         from .battle import prepare_land_battle
         from .military import relocate_formation,_sp,_mark_transit
+        from src.combat import UnsupportedEncounter
+        from .battle import remove_destroyed_force
         route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
         enemy='CSA' if plan.side=='USA' else 'USA'
+        probe=work
         for i in range(1,len(route)):
-            if _sp(work,route[i],enemy):
-                clone=work.clone();f=plan.formation();f['space']=route[0]
+            if _sp(probe,route[i],enemy):
+                clone=probe.clone();f=plan.formation();f['space']=route[0]
                 if route[i-1]!=route[0]:relocate_formation(clone,f,route[0],route[i-1]);_mark_transit(clone,f,route[i-1])
-                prepared=prepare_land_battle(clone,f,route[i-1],route[i],self.battle_context(clone,{}))
+                try:
+                    prepared=prepare_land_battle(clone,f,route[i-1],route[i],self.battle_context(clone,{}))
+                except UnsupportedEncounter as exc:
+                    if '10:1' in str(exc) and f['infantry']+len(f.get('cavalry',()))>=10*_sp(probe,route[i],enemy):
+                        # 5.72: the march overruns this stack with no CRT battle
+                        # (as the move itself does) and goes on to its next one.
+                        probe=probe.clone();remove_destroyed_force(probe,enemy,route[i],cause='overrun')
+                        continue
+                    raise
                 return {'requires_battle':True,'favorable_pairs':prepared.forecast()['capture_pairs'],
                         'prospect_outcome':'capture_and_survive'}
         return {}

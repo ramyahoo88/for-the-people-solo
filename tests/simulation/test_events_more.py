@@ -243,6 +243,32 @@ class ExtraEventTests(unittest.TestCase):
         self.assertLess(dist[endpoint], start)
         self.assertEqual(s.current_side, 'CSA' if s.hands['CSA'] else 'USA')
 
+    def test_the_forced_march_forecast_passes_a_ten_to_one_overrun(self):
+        # 5.72: a stack a tenth of the march's size is overrun with no CRT
+        # battle; the forecast goes on to the march's first real battle.
+        from types import SimpleNamespace
+        from src.simulation.events_richmond import choices_for
+        s = self._richmond_fixture('USA')
+        s.spaces['Fredericksburg'].infantry['USA'] = 15
+        (_t, choice, _m), = choices_for(s.public_view('USA'), GRAPH, forced=True)
+        route = [st['destination'] for st in choice['steps'] if st['action'] == 'move']
+        if len(route) < 2 or s.spaces[route[0]].fort or s.spaces[route[0]].coastal_fort:
+            self.skipTest('no intermediate open space on the march')
+        clear(s, route[0])
+        s.spaces[route[0]].infantry['CSA'] = 1
+        s.validate()
+        army = s.armies['Army of the Potomac']
+        formation = {'kind': 'ARMY', 'side': 'USA', 'space': 'Fredericksburg', 'infantry': 15,
+                     'generals': tuple(g for g in s.spaces['Fredericksburg'].generals if s.generals[g]['side'] == 'USA'),
+                     'cavalry': (), 'army': 'Army of the Potomac', 'commander': army['commander'], 'elite': army.get('elite', 0)}
+        plan = SimpleNamespace(origin='Fredericksburg', side='USA', formation=lambda: dict(formation),
+                               steps=tuple(SimpleNamespace(action='move', destination=n) for n in route))
+        forecast = services(s)._first_battle_forecast(s, plan)
+        if any(s.spaces[n].infantry['CSA'] for n in route[1:]):
+            self.assertTrue(forecast['requires_battle'])
+        else:
+            self.assertEqual(forecast, {})
+
     def test_forward_to_richmond_moves_at_most_an_armys_fifteen_sp(self):
         from src.simulation.events_richmond import choices_for, prepare_forward_to_richmond
         u = self._richmond_fixture('USA')
