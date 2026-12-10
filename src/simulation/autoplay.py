@@ -579,6 +579,13 @@ class AutoServices(RulesServices):
                           known_sw_benefit=5 if race == 'West Virginia' else 10)
             if CSA_GUARD and side == 'CSA' and view.get('scenario') == 'campaign':
                 fields['tier'] = -fields['known_sw_benefit']   # the race in the Confederate SW order
+            if RACE_1861 and view.get('scenario') == '1861':
+                # 1861 race (candidate): 13.2 scores control of the three states,
+                # not SW. Play first where either side is closest to deciding a
+                # state, and where the opponent is closer, deny it first.
+                opp = sum(1 for x in view['spaces'].values() if x['state'] == race and view_control(x) == _enemy(side))
+                d_own, d_opp = max(0, BORDERS[race] - own), max(0, BORDERS[race] - opp)
+                fields['tier'] = 10 * min(d_own, d_opp) + d_opp
         if fields != result.candidate_fields:
             result = Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
         return result
@@ -1047,6 +1054,7 @@ CSA_PORTS = os.environ.get('FTP_CSA_PORTS', '0') != '0'   # 0.14 candidate: guar
 CSA_GUARD_WIDE = os.environ.get('FTP_CSA_GUARD_WIDE', '0') != '0'   # 0.15 candidate: a wider, firmer guard
 CSA_PRESSURE = os.environ.get('FTP_CSA_PRESSURE', '0') != '0'   # 0.15 candidate: Union-state pressure in the SW order
 CSA_FORTS = os.environ.get('FTP_CSA_FORTS', '0') != '0'   # 0.15 candidate: garrison the ports' guard forts
+RACE_1861 = os.environ.get('FTP_RACE_1861', '0') != '0'   # 1861 candidate: the Border State race by the 13.2 score
 
 
 def _emancipation_push(view, proposal, fields):
@@ -1134,8 +1142,16 @@ def _border_race_state(view, side, proposal):
         return None
     space = view['spaces'][target]
     state = space['state']
-    if state not in BORDERS or view.get('border_first_control', {}).get(state) is not None:
+    if state not in BORDERS:
         return None
+    first = view.get('border_first_control', {}).get(state)
+    if first is not None:
+        # 1861 race (candidate): the 13.2 score reads control at the end, and a
+        # Union that reaches the threshold in a Confederate-first state takes it
+        # back (12.1.3), so that race goes on for the Union.
+        if not (RACE_1861 and view.get('scenario') == '1861' and side == 'USA' and first == 'CSA'
+                and view.get('state_control', {}).get(state) == 'CSA'):
+            return None
     if view_control(space) == side:
         return None
     if proposal.kind != 'politics' and (proposal.payload.get('infantry', 0) <= 0 or view_sp(view, _enemy(side), target)):
