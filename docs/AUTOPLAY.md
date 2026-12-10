@@ -206,6 +206,22 @@ December 9, 2026. Both arms ran with the 0.11 doctrine, with `FTP_SW_FIRST` off 
 
 Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. The price is the Border States: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game, and the Union controls fewer states. The Union plays for 17.21, the one victory it can reach, and wins 6 games in 20. Six wins against one is a strong sign, not proof: on 20 seeds it would happen by chance about one time in eight.
 
+### Further Confederate candidates (0.15), against 0.14.0 (strict Campaign)
+
+December 10, 2026. Three more Confederate candidates were tried against 0.14.0; none is adopted, and each stays behind its switch, off by default.
+
+- **Fort garrisons** (`4517e9a`, `FTP_CSA_FORTS=1`): one SP (6.83's limit) into the empty Confederate guard fort of an open Blockade-Runner port, by move or arrival, since the Union takes about eleven coastal forts a game and each empty one closes its port for good. On seeds 201–220 it saved three games for the Confederacy and lost two (Union wins 9 to 8), with mean final Confederate SW 13.2 against 13.7: no clear gain. Most guard forts fall to the Union by Turn 3, before arrivals can reach them.
+- **A wider, firmer guard** (`2285fbe`, `FTP_CSA_GUARD_WIDE=1`): three spaces' watch around resources and one SP more than two thirds. Over-garrisoned: in four games the Confederacy did worse in two, including a lost game (seed 201), and the run was stopped.
+- **Union-state pressure** (`1be5fde`, `FTP_CSA_PRESSURE=1`): a third Confederate PC in an original Union state (12.1.2) in the guard's order. It changed none of the first finished games and was stopped.
+
+These runs found more engine gaps, each fixed with a test and the game rerun to its end:
+
+- a cavalry PC removal that the raid's own entry had made moot (settled ruling 19 now covers PC removals);
+- a move stopped short by a response in a friendly stack over the general limit (ruling 21 now covers it);
+- the defender's battle forecast read a moving Army at its approach as a detachment of the stack there;
+- a Union PC placement on Richmond while the Confederate government's flight was still pending (the bots no longer offer it);
+- a Union force left in Richmond after a battle it formally lost, with every defender eliminated (settled ruling 25: occupying the enemy capital always puts its government to flight).
+
 ### Confederate SW defence: autoplay 0.14.0 against 0.13.0, Campaign seeds 201–220 (strict)
 
 December 10, 2026. 0.13.0 made the Union bot strong enough to win 14 of 20 games; the Confederate bot, unchanged since 0.5, let the Union take Richmond in 18 of them. 0.14.0 gives the Confederacy an SW defence (see Doctrine) and sends its arrivals to the exposed resources and capital first (see Phases). The baseline is the 0.13.0 arm above; all 20 candidate games completed with no deviations. A first form that watched only two spaces around the capital (`ac9431c`) saved nothing in its first four games: the Union drive reached Richmond from further out in one move.
