@@ -426,6 +426,18 @@ class AutoServices(RulesServices):
             # Emancipation costs the Confederacy 10 SW and 5 more each Fall.
             fields.update(urgency=3)
         seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 3 else 0
+        if seized and SW_FIRST and DRIVE_SW and proposal.target == view['capitals'].get('CSA'):
+            seized += CAPITAL_FLIGHT_SW   # 11.22: taking the capital also puts its government to flight
+        drive = proposal.payload.get('drive_value') if proposal.kind == 'move' else None
+        if drive and not seized and SW_FIRST and DRIVE_SW and fields.get('urgency', 5) > 3:
+            # Drives in the SW order (0.13 candidate): a drive on an undestroyed
+            # resource or the capital (its value, and 15 more for the capital's
+            # flight) ranks with the blockade and resource plays at that value
+            # shared over the plays still needed to get there.
+            value = drive // max(1, fields.get('plays_to_benefit') or proposal.plays_to_benefit)
+            if value:
+                fields.update(urgency=3, meaningful=True,
+                              known_sw_benefit=max(fields.get('known_sw_benefit', 0), value), tier=-value)
         if seized:
             # Union resource war (0.10; Design Specification 3, item 5): taking
             # an undestroyed Confederate resource (or the capital) moves its
@@ -913,6 +925,7 @@ EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
 # 0.12: Strategic Will plays (Anaconda, resource war) outrank other urgency-3
 # plays, the larger SW benefit first (tier = -benefit). FTP_SW_FIRST=0: 0.11.
 SW_FIRST = os.environ.get('FTP_SW_FIRST', '1') != '0'
+from .planner import DRIVE_SW, CAPITAL_FLIGHT_SW   # 0.13 candidate: drives in the SW order
 
 
 def _emancipation_push(view, proposal, fields):

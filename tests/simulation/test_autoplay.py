@@ -511,29 +511,29 @@ class UnionPriorityTests(unittest.TestCase):
         self.assertEqual(len(planned), len(drives))
         self.assertTrue(all(p.target_tier == 3 for p in planned))
 
-    def test_the_capital_siege_drives_on_a_capital_the_army_only_matches(self):
+    def test_drives_join_the_sw_order_at_their_goal_value(self):
         from unittest import mock
         from src.simulation import planner as pl
         state = opening(scenario='campaign')
         army = next(r for r in state.armies.values() if r['side'] == 'USA')
-        origin = army['space']
-        capital = state.capitals['CSA']
-        for name in pl._drive_objectives(policy_view(state, 'USA'), GRAPH):
-            if name != capital:   # leave the capital as the only objective
-                state.spaces[name].resource_destroyed = True
-        state.spaces[capital].infantry['CSA'] = 10
-        view = policy_view(state, 'USA')
-        guard = pl._enemy_near(view, GRAPH, 'USA', origin, 2) if origin == view['capitals']['USA'] else 0
-        holders = max(pl._sp(view, 'CSA', capital), pl._enemy_near(view, GRAPH, 'USA', capital, 1))
-        state.spaces[origin].infantry['USA'] = holders + 2 + guard   # matches, short of 1.5 to 1
+        state.spaces[army['space']].infantry['USA'] = 30
         view = policy_view(state, 'USA')
         card = max(view['own_hand'], key=lambda n: (ap.CARDS[n]['ops'], n))
         forms = pl._formations(view, GRAPH, self.dispatch, card)
-        self.assertFalse(pl._drive_proposals(view, GRAPH, self.dispatch, card, forms, {}))
-        with mock.patch.object(pl, 'CAPITAL_SIEGE', True):
+        with mock.patch.object(pl, 'DRIVE_SW', True):
             drives = pl._drive_proposals(view, GRAPH, self.dispatch, card, forms, {})
         self.assertTrue(drives)
-        self.assertTrue(all(capital in GRAPH.nodes and p.payload['route'][0] == origin for p in drives))
+        objectives = pl._drive_objectives(view, GRAPH)
+        for p in drives:
+            goal = p.payload['drive_goal']
+            flight = pl.CAPITAL_FLIGHT_SW if goal == view['capitals']['CSA'] else 0
+            self.assertEqual(p.payload['drive_value'], objectives[goal] + flight)
+        services = ap.AutoServices(state, GRAPH)
+        with mock.patch.object(ap, 'DRIVE_SW', True), mock.patch.object(ap, 'SW_FIRST', True):
+            ranked = [services.assess(view, self.dispatch, p) for p in drives]
+        ranked = [a.candidate_fields for a in ranked if a.legal and a.candidate_fields.get('urgency') == 3]
+        self.assertTrue(ranked)
+        self.assertTrue(all(f['tier'] == -f['known_sw_benefit'] < 0 for f in ranked))
 
     def test_no_drive_in_the_1861_scenario(self):
         from src.simulation.planner import _drive_proposals, _formations
