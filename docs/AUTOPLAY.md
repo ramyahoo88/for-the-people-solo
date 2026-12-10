@@ -217,6 +217,10 @@ Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. T
 
 The race did hold more Border States, but the turns it took came out of the opening blockade, which is worth more. Withdrawn; the code was reverted.
 
+### Withdrawn candidate: Emancipation push in the SW order (0.13), Campaign seeds 201–212 (strict)
+
+The candidate (`0e93603`, `FTP_EP_SW=1`) ranked the 0.11 Emancipation push with the SW plays, at the SW Emancipation would cost the Confederacy (10, and 5 for each Fall still to come) times the battle's capture chance. Of nine finished seeds, four were unchanged and five changed: one for the better (seed 201, final Confederate SW 30 to 26) and four for the worse (202: 12 to 16; 208: 31 to 49; and seeds 207 and 210, Union wins on 0.12.0, became Confederate wins with 17 and 19). The attacks it moved forward cost the Union more than the earlier Proclamation gained. Withdrawn; the code was reverted.
+
 The longer run found these engine gaps, all fixed and covered by tests:
 
 - a battle that ended a move through a friendly stack left the mid-move mark on the survivors (5.34 read too few SP);

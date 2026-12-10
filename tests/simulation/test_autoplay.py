@@ -280,11 +280,6 @@ class FunctionSelectorTests(unittest.TestCase):
         view['own_special_eligibility']['81'] = True
         self.assertFalse(ap._emancipation_push(view, p, {'requires_battle': True}))
 
-    def test_emancipation_value_counts_the_falls_still_to_come(self):
-        self.assertEqual(ap._emancipation_value(1), 30)    # Falls 3, 6, 9 and 12
-        self.assertEqual(ap._emancipation_value(6), 25)    # this Fall's guilt counts too
-        self.assertEqual(ap._emancipation_value(13), 10)
-
     def test_concrete_proposals_replace_the_placeholders(self):
         proposals = generate_proposals(self.view, GRAPH, self.dispatch, self.services)
         self.assertFalse([p for p in proposals if p.payload.get('selection_unresolved')])

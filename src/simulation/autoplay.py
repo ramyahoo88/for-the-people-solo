@@ -425,13 +425,6 @@ class AutoServices(RulesServices):
             # gated Union attack of 6+ total SP qualifies it if won (4.41):
             # Emancipation costs the Confederacy 10 SW and 5 more each Fall.
             fields.update(urgency=3)
-            if SW_FIRST and EP_SW and view.get('scenario') == 'campaign':
-                # Emancipation in the SW order (0.13 candidate): its value is
-                # 10 SW and 5 for each Fall still to come (12.4), weighted by
-                # the chance of winning the battle that qualifies it.
-                value = _emancipation_value(view['turn']) * (fields.get('favorable_pairs') or 0) // 36
-                if value:
-                    fields.update(known_sw_benefit=max(fields.get('known_sw_benefit', 0), value), tier=-value)
         seized = _resource_seizure(view, self.graph, proposal) if fields.get('urgency', 5) > 3 else 0
         if seized:
             # Union resource war (0.10; Design Specification 3, item 5): taking
@@ -920,13 +913,6 @@ EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
 # 0.12: Strategic Will plays (Anaconda, resource war) outrank other urgency-3
 # plays, the larger SW benefit first (tier = -benefit). FTP_SW_FIRST=0: 0.11.
 SW_FIRST = os.environ.get('FTP_SW_FIRST', '1') != '0'
-# 0.13 candidate: with SW-first, the Emancipation push joins the SW order.
-EP_SW = os.environ.get('FTP_EP_SW', '0') != '0'
-
-
-def _emancipation_value(turn):
-    """Confederate SW that Emancipation issued this turn costs: 10, and 5 each Fall from now (turns 3, 6, 9, 12)."""
-    return 10 + 5 * sum(1 for fall in (3, 6, 9, 12) if fall >= turn)
 
 
 def _emancipation_push(view, proposal, fields):
