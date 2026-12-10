@@ -518,7 +518,7 @@ class UnionPriorityTests(unittest.TestCase):
         army = next(r for r in state.armies.values() if r['side'] == 'USA')
         state.spaces[army['space']].infantry['USA'] = 30
         view = policy_view(state, 'USA')
-        card = max(view['own_hand'], key=lambda n: (ap.CARDS[n]['ops'], n))
+        card = max((n for n in view['own_hand'] if n not in (81, 82)), key=lambda n: (ap.CARDS[n]['ops'], n))
         forms = pl._formations(view, GRAPH, self.dispatch, card)
         with mock.patch.object(pl, 'DRIVE_SW', True):
             drives = pl._drive_proposals(view, GRAPH, self.dispatch, card, forms, {})
@@ -534,6 +534,11 @@ class UnionPriorityTests(unittest.TestCase):
         ranked = [a.candidate_fields for a in ranked if a.legal and a.candidate_fields.get('urgency') == 3]
         self.assertTrue(ranked)
         self.assertTrue(all(f['tier'] == -f['known_sw_benefit'] < 0 for f in ranked))
+        # The annotations never reach the military instructions.
+        legal = next(p for p in drives if services.assess(view, self.dispatch, p).legal)
+        services.enable_responses()
+        services.execute(legal)
+        self.assertNotEqual(state.spaces[army['space']].infantry['USA'], 30)
 
     def test_no_drive_in_the_1861_scenario(self):
         from src.simulation.planner import _drive_proposals, _formations

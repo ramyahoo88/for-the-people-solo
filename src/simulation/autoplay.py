@@ -1150,7 +1150,8 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
                 continue
             if payload['kind'] == 'CORPS' and payload['infantry'] == 0 and not payload.get('cavalry'):
                 continue
-        key = _hash({k: v for k, v in payload.items() if k not in {'objective_target', 'expected_enemy_entry'}})
+        key = _hash({k: v for k, v in payload.items() if k not in {'objective_target', 'expected_enemy_entry',
+                                                                   'drive_goal', 'drive_value'}})
         if key in seen:
             continue
         seen.add(key)

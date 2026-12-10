@@ -374,7 +374,7 @@ class RulesServices:
             if p.get('kind')=='DIVISION':
                 from .division_live import prepare_division_move,play_prepared_division_move
                 allowed={'kind','origin','infantry','steps','commander','cavalry','companions','army','second_in_command',
-                         'route','edge_ids','objective_target','expected_enemy_entry','modes'}
+                         'route','edge_ids','objective_target','expected_enemy_entry','modes','drive_goal','drive_value'}
                 unknown=set(p)-allowed
                 if unknown:raise ValueError('Unknown Division instruction fields: '+', '.join(sorted(unknown)))
                 if p.get('commander') is not None or p.get('cavalry') or p.get('companions') or p.get('army') is not None or p.get('second_in_command') is not None:
@@ -394,7 +394,7 @@ class RulesServices:
             #actual instructions enter the military API; the source remains
             #bound to the named general's physical location.
             allowed={'kind','commander','infantry','steps','cavalry','companions','army','second_in_command','elite'}
-            unknown=set(p)-allowed-{'origin','route','edge_ids','objective_target','expected_enemy_entry'}
+            unknown=set(p)-allowed-{'origin','route','edge_ids','objective_target','expected_enemy_entry','drive_goal','drive_value'}
             if unknown:raise ValueError('Unknown military instruction fields: '+', '.join(sorted(unknown)))
             values=deepcopy({k:v for k,v in p.items() if k in allowed})
             values['steps']=tuple(s if isinstance(s,MilitaryStep) else MilitaryStep(**s) for s in values['steps'])
