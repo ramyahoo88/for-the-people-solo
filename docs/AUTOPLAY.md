@@ -206,6 +206,19 @@ December 9, 2026. Both arms ran with the 0.11 doctrine, with `FTP_SW_FIRST` off 
 
 Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. The price is the Border States: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game, and the Union controls fewer states. The Union plays for 17.21, the one victory it can reach, and wins 6 games in 20. Six wins against one is a strong sign, not proof: on 20 seeds it would happen by chance about one time in eight.
 
+### Fresh seeds: autoplay 0.14.1, Campaign seeds 221–240 (strict)
+
+December 10, 2026. Twenty seeds no candidate was tuned on, on build `e51eaa2` (0.14.1's engine and doctrine; seed 234 on `32358f5`, after it found the cavalry retreat gap below). All 20 completed with no deviations.
+
+| Measure | Result |
+| --- | --- |
+| Union / Confederate wins | 10 / 10 (Union by 17.21, Confederacy at the 17.3 count) |
+| Final Confederate SW | mean 11.6, median 1 |
+| Games ending with Confederate SW within 5 of zero | 14 of 20 |
+| Final Union SW | mean 89.2 |
+
+The two bots are now evenly matched on fresh seeds, as on seeds 201–220 (9 Union wins in 20), and most games are decided by a few SP of Confederate will in the last turns. Seed 234 found one more gap: a cavalry-only force retreating onto an enemy PC into its own stack lost an infantry SP of the stack to 7.61, which a Campaign's ledger could not account for; such a force now loses its own Brigade SP, as an infantry force already takes the loss itself.
+
 ### Further Confederate candidates (0.15), against 0.14.0 (strict Campaign)
 
 December 10, 2026. Three more Confederate candidates were tried against 0.14.0; none is adopted, and each stays behind its switch, off by default.
