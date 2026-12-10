@@ -601,8 +601,9 @@ def _army_convert(state, graph, formation, name, loc, transactions, entries, sup
                 return
         for fort, port in COASTAL_PORTS.items():
             if port == name and state.spaces[fort].control == 'CSA' and _sp(state, fort, 'CSA') == 0:
-                if state.spaces[fort].generals:
-                    raise RulesBlocked('Automatic associated-fort capture has unresolved general consequences',subsystem='coastal_capture')
+                # Settled ruling 20: lone enemy generals in the fort are
+                # displaced (5.74), as on any entry.
+                _displace_enemy_generals(state, side, fort, entries)
                 captures=[]; _capture_coastal(state, fort, side, transactions, captures)
                 if state.spaces[fort].naval_weapons:
                     if any(owner!='CSA' for owner in state.spaces[fort].naval_weapons.values()):

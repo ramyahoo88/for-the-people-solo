@@ -85,6 +85,24 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(len(s.deck.discard),before+1)
         self.assertEqual(r.details['movement_spent'],1)
 
+    def test_converting_a_port_displaces_lone_generals_from_its_coastal_fort(self):
+        # Settled ruling 20: the ungarrisoned fort is captured with the port,
+        # and a Confederate general alone there is displaced (5.74).
+        from src.simulation.military import _army_convert
+        s=position()
+        army(s,'Army of the Potomac','Mobile','McDowell',5)
+        lone=next(g for g,x in sorted(s.generals.items()) if x['side']=='CSA' and not x['cavalry'])
+        general(s,lone,'Fort Morgan')
+        self.assertEqual(s.spaces['Fort Morgan'].control,'CSA')
+        f={'kind':'ARMY','side':'USA','space':'Mobile','infantry':5,'generals':('McDowell',),'cavalry':(),
+           'army':'Army of the Potomac','commander':'McDowell','elite':0}
+        entries=[]
+        _army_convert(s,GRAPH,f,'Mobile',lambda work,side,name:True,[],entries,[])
+        self.assertEqual(s.spaces['Fort Morgan'].control,'USA')
+        self.assertNotIn(lone,s.spaces['Fort Morgan'].generals)
+        self.assertEqual(s.generals[lone]['status'],'returning')
+        self.assertTrue(any(e['kind']=='enemy_general_displaced' for e in entries))
+
     def test_army_moves_through_another_friendly_army(self):
         # 5.24: an Army may move through a space with another friendly Army.
         s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)

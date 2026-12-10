@@ -1810,8 +1810,11 @@ def _register_phases(services, driver, deviations=None):
     _register_strategic_movement(services, driver, deviations)
     _register_state_conditions(services, driver, deviations)
     from .phase_actions import resolve_attrition_with_choices
+    # Settled ruling 24: the 8.3 coastal immunity from being out of supply also
+    # spares a force in a coastal fort space the 9.2 forage loss.
     driver.register_phase('attrition', lambda work: resolve_attrition_with_choices(
-        work, services.supply, valley_loc=services.valley_loc, valley_space=_valley_force(services, work)))
+        work, services.supply, valley_loc=services.valley_loc, valley_space=_valley_force(services, work),
+        coastal_forage_exempt=True))
 
 
 def _valley_force(services, work):

@@ -270,6 +270,21 @@ class FunctionSelectorTests(unittest.TestCase):
         self.assertEqual(s.hands[side], [])
         self.assertIsNone(ap._idle_oc_card(s, 'USA'))       # a discardable card is held
 
+    def test_attrition_applies_the_coastal_forage_ruling(self):
+        # Settled ruling 24: a force in a coastal fort space does not forage.
+        from types import SimpleNamespace
+        from unittest import mock
+        handlers = {}
+        driver = SimpleNamespace(register_phase=lambda key, fn: handlers.__setitem__(key, fn), phase_handlers=handlers)
+        services = SimpleNamespace(register_phases=lambda d: None, supply=None, valley_loc=None, graph=GRAPH)
+        seen = {}
+        with mock.patch('src.simulation.phase_actions.resolve_attrition_with_choices',
+                        lambda work, loc, **kw: seen.update(kw)), \
+                mock.patch.object(ap, '_valley_force', lambda services, work: None):
+            ap._register_phases(services, driver)
+            handlers['attrition'](object())
+        self.assertIs(seen['coastal_forage_exempt'], True)
+
     def test_emancipation_push_needs_81_unqualified_and_six_total_sp(self):
         from src.simulation.planner import ActionProposal
         view = {'own_hand': [81], 'emancipation': False, 'own_special_eligibility': {'81': False},
