@@ -460,6 +460,14 @@ class AutoServices(RulesServices):
             # count can use it.
             fields['urgency'] = 3
             fields['meaningful'] = True
+        if CSA_PRESSURE and side == 'CSA' and view.get('scenario') == 'campaign' and fields.get('urgency', 5) > 3:
+            pressure = _csa_pressure_value(view, proposal)
+            if pressure:
+                # Union-state pressure (0.15 candidate): a third Confederate PC
+                # in an original Union state moves 5 SW from the Union to the
+                # Confederacy at every Political Phase it stands (12.1.2).
+                fields.update(urgency=3, meaningful=True,
+                              known_sw_benefit=max(fields.get('known_sw_benefit', 0), pressure), tier=-pressure)
         if CSA_GUARD and side == 'CSA' and view.get('scenario') == 'campaign' and fields.get('urgency', 5) > 3:
             guard = self._csa_guard_value(view, proposal, fields)
             if guard:
@@ -999,6 +1007,7 @@ CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '1') != '0'
 CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '1') != '0'   # 0.14: arrivals guard first
 CSA_PORTS = os.environ.get('FTP_CSA_PORTS', '0') != '0'   # 0.14 candidate: guard the last open ports
 CSA_GUARD_WIDE = os.environ.get('FTP_CSA_GUARD_WIDE', '0') != '0'   # 0.15 candidate: a wider, firmer guard
+CSA_PRESSURE = os.environ.get('FTP_CSA_PRESSURE', '0') != '0'   # 0.15 candidate: Union-state pressure in the SW order
 
 
 def _emancipation_push(view, proposal, fields):
@@ -1903,6 +1912,39 @@ def _csa_need(view, graph, name):
     if _props(graph, name).get('port'):
         need = max(need, 2)
     return need
+
+
+def _csa_pressure_value(view, proposal):
+    """Confederate SW a play earns by Union-state pressure (12.1.2), else 0.
+
+    A political placement, or a move whose infantry ends unopposed, on a space
+    of an original Union state the Confederacy does not control. Reaching
+    three Confederate-controlled spaces there is worth 5 SW at each Political
+    Phase, counted for at most three (the Union clears them); the second is
+    worth 2, as the step towards it.
+    """
+    p = proposal.payload
+    if proposal.kind == 'politics':
+        targets = [n for n in p.get('targets', ()) if n in view['spaces']]
+    elif proposal.kind in {'move', 'naval'} and p.get('infantry', 0) > 0 and \
+            proposal.target in view['spaces'] and not view_sp(view, 'USA', proposal.target):
+        route = tuple(p.get('route', ()))
+        targets = [proposal.target] if (not route or route[-1] == proposal.target) else []
+    else:
+        return 0
+    best = 0
+    for state in {view['spaces'][n]['state'] for n in targets}:
+        if state not in UNION_STATES:
+            continue
+        held = union_state_pressure(view, state)
+        added = sum(1 for n in targets if view['spaces'][n]['state'] == state and view_control(view['spaces'][n]) != 'CSA')
+        if held >= 3 or not added:
+            continue
+        if held + added >= 3:
+            best = max(best, 5 * min(3, max(1, 13 - view['turn'])))
+        elif held + added == 2:
+            best = max(best, 2)
+    return best
 
 
 def _csa_arrival_order(graph):

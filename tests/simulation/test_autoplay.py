@@ -318,6 +318,24 @@ class FunctionSelectorTests(unittest.TestCase):
             need = ap._csa_need(view, GRAPH, 'Memphis')
         self.assertEqual(need, max(2, -(-2 * near // 3) + 1) if near else 2)
 
+    def test_confederate_pressure_values_the_third_pc_in_a_union_state(self):
+        from src.simulation.planner import ActionProposal
+        s = opening(seed=3, scenario='campaign')
+        md = ['Annapolis', 'Baltimore', 'Frederick']
+        s.spaces['Frederick'].infantry['USA'] = 0
+        for n in md[:2]:
+            s.spaces[n].pc = 'CSA'
+        view = policy_view(s, 'CSA')
+        third = md[2]
+        p = ActionProposal('politics', 'CSA', 5, 'OC', 'POLITICS', third, {'targets': [third]})
+        self.assertEqual(ap._csa_pressure_value(view, p), 5 * min(3, max(1, 13 - view['turn'])))
+        s.spaces[md[1]].pc = None
+        view = policy_view(s, 'CSA')
+        self.assertEqual(ap._csa_pressure_value(view, p), 2)
+        ohio = next(n for n, x in s.spaces.items() if x.state == 'Kentucky')
+        self.assertEqual(ap._csa_pressure_value(view, ActionProposal('politics', 'CSA', 5, 'OC', 'POLITICS', ohio,
+                                                                         {'targets': [ohio]})), 0)
+
     def test_the_port_guard_values_the_last_open_ports_of_a_zone(self):
         from unittest import mock
         s = opening(seed=3, scenario='campaign')
