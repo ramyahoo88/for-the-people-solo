@@ -220,6 +220,8 @@ December 10, 2026. 0.13.0 made the Union bot strong enough to win 14 of 20 games
 
 Seven seeds against two would happen by chance about one time in five, so this is a lean, not proof; it ships because the mechanism is plain in the causes, and because a Confederate bot that leaves its resources empty is easy for a human Union player to exploit.
 
+Two follow-ups changed little and stay off. A Confederate port guard (`ee722c2`, `FTP_CSA_PORTS=1`), which made the last open ports of a nearly closed zone guard stakes, left its first two games play for play the same: those ports were already held. A Union answer to the guard, the capital siege again (`530ee9e`: a drive on Richmond that only matches its holders), left the Union wins unchanged in seven games (3 and 3) and was reverted.
+
 ### Drives in the SW order: autoplay 0.13.0 against 0.12.0, Campaign seeds 201–220 (strict)
 
 December 10, 2026. Under SW-first a Union drive (urgency 5) lost to every blockade and resource play, so the Union's main Army rarely moved: in seed 213 the Army of the Potomac sat in Washington with 29 SP from Turn 3 to Turn 10 while Richmond held 2 or 3. 0.13.0 gives a drive its goal's SW value (the resource, plus 15 for the capital's flight) shared over the plays still needed, and ranks it with those plays. The baseline is the 0.12.0 arm above. Three games halted on engine gaps (seed 205 twice, 209 and 220); each gap was fixed and the game rerun to its end, and all 20 then completed with no deviations. A 0.12.0 game replayed on the fixed engine (`5dcac1a`) made the same plays and reached the same final position.

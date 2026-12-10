@@ -689,11 +689,6 @@ DRIVE_ENDPOINTS=4      # furthest drive endpoints offered per Army and card
 # Union's other SW plays. FTP_DRIVE_SW=0 restores 0.12.
 DRIVE_SW=__import__('os').environ.get('FTP_DRIVE_SW','1')!='0'
 CAPITAL_FLIGHT_SW=15   # 11.22: the Confederate government's flight
-# 0.15 candidate (FTP_CAPITAL_SIEGE=1): a drive on the Confederate capital needs only
-# to match its holders and their nearest support, not outweigh them 1.5 to 1; the
-# assault still has to pass the Dispatch gate.
-CAPITAL_SIEGE=__import__('os').environ.get('FTP_CAPITAL_SIEGE','0')!='0'
-SIEGE_RATIO=1.0
 
 
 def _drive_objectives(view,graph):
@@ -793,13 +788,11 @@ def _drive_proposals(view,graph,dispatch,card,forms,cache):
         # largest enemy stack next to it, each at most 1/DRIVE_RATIO of the
         # drive (the Union mass-attack ratio).
         reach=[]
-        capital=view['capitals'].get('CSA')
         for n in objectives:
             if n not in dist or n==origin:continue
             near=('near',n)
             if near not in cache:cache[near]=_enemy_near(view,graph,side,n,1)
-            ratio=SIEGE_RATIO if CAPITAL_SIEGE and n==capital else DRIVE_RATIO
-            if ratio*max(_sp(view,_enemy(side),n),cache[near])<=infantry:reach.append(n)
+            if DRIVE_RATIO*max(_sp(view,_enemy(side),n),cache[near])<=infantry:reach.append(n)
         if not reach:continue
         goal=min(reach,key=lambda n:(dist[n],-objectives[n],_name(n,descending)))
         path=[goal];eids=[]
