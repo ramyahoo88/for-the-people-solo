@@ -689,6 +689,7 @@ DRIVE_ENDPOINTS=4      # furthest drive endpoints offered per Army and card
 # Union's other SW plays. FTP_DRIVE_SW=0 restores 0.12.
 DRIVE_SW=__import__('os').environ.get('FTP_DRIVE_SW','1')!='0'
 CAPITAL_FLIGHT_SW=15   # 11.22: the Confederate government's flight
+SW_1861=__import__('os').environ.get('FTP_SW_1861','0')!='0'   # 1861 candidate: drives in 1861 too
 
 
 def _drive_objectives(view,graph):
@@ -766,7 +767,7 @@ def _drive_proposals(view,graph,dispatch,card,forms,cache):
     each space still to go after the move costs one more play to benefit.
     """
     side=_side(view)
-    if side!='USA' or view.get('scenario')!='campaign':return []
+    if side!='USA' or not (view.get('scenario')=='campaign' or (SW_1861 and view.get('scenario')=='1861')):return []
     objectives=cache.get('objectives')
     if objectives is None:objectives=cache['objectives']=_drive_objectives(view,graph)
     if not objectives:return []
