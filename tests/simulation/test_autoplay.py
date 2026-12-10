@@ -336,6 +336,24 @@ class FunctionSelectorTests(unittest.TestCase):
         self.assertEqual(ap._csa_pressure_value(view, ActionProposal('politics', 'CSA', 5, 'OC', 'POLITICS', ohio,
                                                                          {'targets': [ohio]})), 0)
 
+    def test_the_fort_garrison_values_one_sp_in_an_empty_guard_fort(self):
+        from unittest import mock
+        from src.simulation.planner import ActionProposal
+        s = opening(seed=3, scenario='campaign')
+        for side in ('USA', 'CSA'):
+            s.spaces['Fort Fisher'].infantry[side] = 0
+        services = ap.AutoServices(s, GRAPH)
+        view = policy_view(s, 'CSA')
+        if view['spaces']['Fort Fisher']['control'] != 'CSA' if 'control' in view['spaces']['Fort Fisher'] else False:
+            self.skipTest('Fort Fisher is not Confederate here')
+        zones = {'North Atlantic': ('Wilmington, NC',), 'South Atlantic': (), 'East Gulf': (), 'West Gulf': ()}
+        move = lambda n: ActionProposal('move', 'CSA', 5, 'OC', 'SUPPORT', 'Fort Fisher',
+                                        {'infantry': n, 'route': ('Wilmington, NC', 'Fort Fisher')})
+        remaining = max(1, 13 - view['turn'])
+        with mock.patch.object(ap.AutoServices, '_open_ports', lambda self: zones):
+            self.assertEqual(services._csa_fort_value(view, move(1)), 2 * remaining)
+            self.assertEqual(services._csa_fort_value(view, move(2)), 0)      # 6.83: one SP only
+
     def test_the_port_guard_values_the_last_open_ports_of_a_zone(self):
         from unittest import mock
         s = opening(seed=3, scenario='campaign')

@@ -319,6 +319,34 @@ class AutoServices(RulesServices):
     def _csa_need(self, view, name):
         return _csa_need(view, self.graph, name)
 
+    def _csa_fort_value(self, view, proposal):
+        """Fort garrison (0.15 candidate): one infantry SP into the empty,
+        Confederate-held coastal guard fort of an open Blockade-Runner port.
+
+        An empty fort falls to any Union landing (6.81) and closes its port for
+        good (10.52); a garrison makes that a battle against the fort. Worth the
+        port's share of its zone's blockade: 2 SW a remaining turn for a zone's
+        last open port, 1 otherwise. 6.83 allows a single SP.
+        """
+        from .reinforcements import BLOCKADE_ZONES
+        from .supply import COASTAL_GUARDS
+        from .planner import _control
+        p = proposal.payload
+        target = proposal.target
+        route = tuple(p.get('route', ()))
+        ends = (route[-1:] == (target,)) if route else (p.get('destination') == target)
+        if not ends or p.get('infantry', 0) != 1 or p.get('cavalry') or view_sp(view, 'CSA', target) or \
+                view_sp(view, 'USA', target) or _control(view['spaces'][target]) != 'CSA':
+            return 0
+        for port, fort in COASTAL_GUARDS.items():
+            if fort != target:
+                continue
+            for zone, ports in BLOCKADE_ZONES.items():
+                open_ports = self._open_ports()[zone]
+                if port in open_ports:
+                    return (2 if len(open_ports) == 1 else 1) * max(1, 13 - view['turn'])
+        return 0
+
     def _csa_guard_value(self, view, proposal, fields):
         """Confederate SW a play protects or wins back (0.14), else 0.
 
@@ -338,6 +366,10 @@ class AutoServices(RulesServices):
         target = proposal.target
         if p.get('infantry', 0) <= 0 or target not in view['spaces']:
             return 0
+        if CSA_FORTS:
+            fort = self._csa_fort_value(view, proposal)
+            if fort:
+                return fort
         route = tuple(p.get('route', ()))
         ends = (route[-1:] == (target,)) if route else (p.get('destination') == target)
         union_here = view_sp(view, 'USA', target)
@@ -1008,6 +1040,7 @@ CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '1') != '0'   # 0.14: arrivals
 CSA_PORTS = os.environ.get('FTP_CSA_PORTS', '0') != '0'   # 0.14 candidate: guard the last open ports
 CSA_GUARD_WIDE = os.environ.get('FTP_CSA_GUARD_WIDE', '0') != '0'   # 0.15 candidate: a wider, firmer guard
 CSA_PRESSURE = os.environ.get('FTP_CSA_PRESSURE', '0') != '0'   # 0.15 candidate: Union-state pressure in the SW order
+CSA_FORTS = os.environ.get('FTP_CSA_FORTS', '0') != '0'   # 0.15 candidate: garrison the ports' guard forts
 
 
 def _emancipation_push(view, proposal, fields):
