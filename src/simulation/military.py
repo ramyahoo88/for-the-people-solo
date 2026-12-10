@@ -837,8 +837,14 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                 spent+=1; _checkpoint(work)
             elif step.action=='remove_pc':
                 s=work.spaces[location]
-                if f['kind']!='CAVALRY' or s.pc!=_enemy(plan.side) or s.home_side not in {None,plan.side}:
+                if f['kind']!='CAVALRY' or s.home_side not in {None,plan.side}:
                     raise ValueError('Cavalry may remove an enemy PC only in a friendly-original or Border space')
+                if s.pc!=_enemy(plan.side):
+                    # Settled ruling 19 (as for a conversion): a PC removal the
+                    # live position no longer allows is skipped at no cost.
+                    entries.append({'kind':'pc_removal_not_possible','space':location})
+                    steps_executed.append({'index':index,'action':'remove_pc_skipped','space':location,'movement_spent':spent})
+                    continue
                 s.pc=None
                 entries.append({'kind':'cavalry_pc_removed','space':location,'side':plan.side})
             else:

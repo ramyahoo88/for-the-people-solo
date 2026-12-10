@@ -96,7 +96,7 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 17. **Infantry sailing with a Cavalry Brigade.** The Brigade's general is the force's one general (6.11). He commands only his Brigade, so the force has the default commander (5.28).
 
 18. **A move ends when a battle takes its activated general.** The survivors stay where the battle left them.
-19. **A planned conversion the live position no longer allows** (losses in a battle, a merger, a changed LOC or control) is skipped at no movement cost; the rest of the move goes on.
+19. **A planned conversion or cavalry PC removal the live position no longer allows** (losses in a battle, a merger, a changed LOC or control, a PC already gone) is skipped at no movement cost; the rest of the move goes on.
 20. **An enemy general alone in a space (no SP)** is displaced (5.74) when an event places SP there, as on any entry (Galveston #115, Crisis in the West #122, the reinforcement events), and when a Union conversion of a port captures its ungarrisoned coastal fort.
 21. **A retreat before battle into a friendly stack** that breaks the 5.29/5.34 general limit sheds the excess generals as after a battle.
 22. **An Army moves at most 15 SP (5.24)** in every adapter: a 6.15 sea move carries at most 15, and so does Forward to Richmond.

@@ -388,6 +388,14 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.total_infantry('CSA'),0)
         self.assertEqual(s.cavalry['Stuart']['sp'],1)
 
+    def test_a_pc_removal_the_live_position_no_longer_allows_is_skipped(self):
+        # Settled ruling 19: the PC went before the raid reached it.
+        s=position('CSA');cavalry(s,'Stuart','Winchester, VA');s.spaces['Winchester, VA'].pc=None
+        p=prepare_military_move(s,GRAPH,'CSA',9,kind='CAVALRY',commander='Stuart',infantry=0,
+            cavalry=('Stuart',),steps=(MilitaryStep('remove_pc'),))
+        r=play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertTrue(any(e['kind']=='pc_removal_not_possible' for e in r.details['entries']))
+
     def test_cavalry_never_places_enemy_home_pc(self):
         s=position('CSA');cavalry(s,'Stuart','Frederick')
         p=prepare_military_move(s,GRAPH,'CSA',9,kind='CAVALRY',commander='Stuart',infantry=0,
