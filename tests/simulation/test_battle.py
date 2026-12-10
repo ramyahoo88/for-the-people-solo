@@ -135,6 +135,23 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"], 3)
         s.validate()
 
+    def test_a_cavalry_force_takes_its_own_retreat_loss(self):
+        # A Brigade alone retreating onto an enemy PC into a friendly stack loses
+        # its own SP to 7.61, not one of the stack's infantry.
+        s = clear_board()
+        put(s, "USA", "Clarksville, TN", 2, ("Sherman", "Thomas"))
+        put(s, "USA", "Clarksville, TN", 0, cavalry=("Pleasonton",))
+        s.spaces["Clarksville, TN"].pc = "CSA"
+        a = {"kind": "CAVALRY", "side": "USA", "space": "Clarksville, TN", "infantry": 0, "generals": ("Pleasonton",),
+             "cavalry": ("Pleasonton",), "army": None, "commander": "Pleasonton", "elite": 0}
+        put(s, "CSA", "Nashville", 1, ("J. Johnston",), commander="J. Johnston")
+        s.dice_rng_state = random.Random(roll_seed(3, 1)).getstate()
+        r = resolve_land_battle(s, a, "Clarksville, TN", "Nashville", supply_context(s, retreat_provider=self.retreat_one("Clarksville, TN")))
+        self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 1)
+        self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"], 2)
+        self.assertNotIn("Pleasonton", s.cavalry)
+        s.validate()
+
     def test_the_move_mark_follows_the_casualties_before_the_retreat_menu(self):
         # A retreat menu (the naval one validates the state) is read after the
         # casualties: the mid-move mark must already hold the mover's survivors.

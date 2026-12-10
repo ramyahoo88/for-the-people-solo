@@ -819,8 +819,11 @@ def _retreat(state, force, battle_space, attacker_origin, context, transactions)
                else state.spaces[destination].pc == _enemy(owner)) and not context.get("naval", False)
     if penalty:
         before = state.spaces[destination].infantry[owner]
-        losses = apply_force_loss(state, owner, destination, 1,
-                                  cavalry_losses=context.get("retreat_cavalry_losses", {}).get(owner, ()),
+        chosen = context.get("retreat_cavalry_losses", {}).get(owner, ())
+        if not chosen and not force["infantry"] and force["cavalry"]:
+            # A cavalry-only force takes its own 7.61 loss too (its Brigade SP).
+            chosen = (force["cavalry"][0],)
+        losses = apply_force_loss(state, owner, destination, 1, cavalry_losses=chosen,
                                   cause="7.61 retreat onto enemy PC", context=context)
         transactions.extend(losses["sw_transactions"])
         #7.61 consolidates first; the owner takes an infantry loss from the
