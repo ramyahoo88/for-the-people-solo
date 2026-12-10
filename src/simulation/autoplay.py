@@ -579,7 +579,7 @@ class AutoServices(RulesServices):
                           known_sw_benefit=5 if race == 'West Virginia' else 10)
             if CSA_GUARD and side == 'CSA' and view.get('scenario') == 'campaign':
                 fields['tier'] = -fields['known_sw_benefit']   # the race in the Confederate SW order
-            if RACE_1861 and view.get('scenario') == '1861':
+            if (RACE_1861 or (RACE_1861_CSA and side == 'CSA')) and view.get('scenario') == '1861':
                 # 1861 race (candidate): 13.2 scores control of the three states,
                 # not SW. Play first where either side is closest to deciding a
                 # state, and where the opponent is closer, deny it first.
@@ -1055,6 +1055,7 @@ CSA_GUARD_WIDE = os.environ.get('FTP_CSA_GUARD_WIDE', '0') != '0'   # 0.15 candi
 CSA_PRESSURE = os.environ.get('FTP_CSA_PRESSURE', '0') != '0'   # 0.15 candidate: Union-state pressure in the SW order
 CSA_FORTS = os.environ.get('FTP_CSA_FORTS', '0') != '0'   # 0.15 candidate: garrison the ports' guard forts
 RACE_1861 = os.environ.get('FTP_RACE_1861', '0') != '0'   # 1861 candidate: the Border State race by the 13.2 score
+RACE_1861_CSA = os.environ.get('FTP_RACE_1861_CSA', '0') != '0'   # 1861 candidate: the Confederacy races Missouri and Kentucky
 
 
 def _emancipation_push(view, proposal, fields):
@@ -1156,9 +1157,31 @@ def _border_race_state(view, side, proposal):
         return None
     if proposal.kind != 'politics' and (proposal.payload.get('infantry', 0) <= 0 or view_sp(view, _enemy(side), target)):
         return None
+    if RACE_1861_CSA and view.get('scenario') == '1861' and side == 'CSA' and state == 'West Virginia' \
+            and not _union_threatens_all_borders(view):
+        # 1861 Confederate race (candidate): 13.2 gives the Confederacy the game
+        # with Missouri and Kentucky; West Virginia only blocks a Union sweep,
+        # so it is raced only while the Union could still take all three.
+        return None
     own = sum(1 for x in view['spaces'].values() if x['state'] == state and view_control(x) == side)
     reach = own + sum(CARDS[c]['ops'] for c in view['own_hand'])
     return state if reach >= BORDERS[state] else None
+
+
+def _union_threatens_all_borders(view):
+    """The Union could still hold Missouri and Kentucky at the 13.2 score: it
+    is first in each, or neither is decided and it is within 3 of the threshold."""
+    from .planner import BORDERS
+    first = view.get('border_first_control', {})
+    for state in ('Missouri', 'Kentucky'):
+        if first.get(state) == 'USA':
+            continue
+        if first.get(state) == 'CSA':
+            return False
+        held = sum(1 for x in view['spaces'].values() if x['state'] == state and view_control(x) == 'USA')
+        if held + 3 < BORDERS[state]:
+            return False
+    return True
 
 
 def _floor_violation(view, side, formation, origin, target):
