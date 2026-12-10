@@ -840,6 +840,6 @@ test_identical_bytes_do_not_hide_a_rewrite (test_verification_output.Verificatio
 test_rejects_a_destination_containing_committed_evidence (test_verification_output.VerificationOutput.test_rejects_a_destination_containing_committed_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 840 tests in 47.600s
+Ran 840 tests in 47.394s
 
 OK

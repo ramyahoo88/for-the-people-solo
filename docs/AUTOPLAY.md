@@ -121,7 +121,7 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 
 These are bot-versus-bot games under the conventions above. They show how the two bots fare against each other and where the engine still lacks rules. They do not measure difficulty against a human, and they are not paper-procedure parity. Compare games only within the same autoplay version, scenario and mode.
 
-## Results (strict mode, autoplay 0.9.0–0.14.0)
+## Results (strict mode, autoplay 0.9.0–0.15.3)
 
 November 30, 2026. Strict mode: any option the engine could not assess or execute would halt the game. All games below ran on build `2746685`, except Campaign seed 203: it halted there on a stale in-transit mark and completed on `847df2d`, which fixes that. No deviation was logged in any game.
 
@@ -209,6 +209,27 @@ December 9, 2026. Both arms ran with the 0.11 doctrine, with `FTP_SW_FIRST` off 
 | Union naval moves a game | 14.0 | 19.7 | +5.7 |
 
 Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. The price is the Border States: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game, and the Union controls fewer states. The Union plays for 17.21, the one victory it can reach, and wins 6 games in 20. Six wins against one is a strong sign, not proof: on 20 seeds it would happen by chance about one time in eight.
+
+### Re-measurement: autoplay 0.15.3, Campaign seeds 201–250 (strict)
+
+December 10, 2026, build `f53b535`. All 50 games completed with no halt or deviation. The first attempt, on 0.15.2, halted on seed 202 and led to the 0.15.3 fixes above; it was stopped and restarted. The baseline is the 0.14 records: the 0.14.0 arm on seeds 201–220 and the 0.14.1 fresh seeds 221–250 (seed 234 from its rerun).
+
+| Measure | 0.14 | 0.15.3 |
+| --- | --- | --- |
+| Union / Confederate wins, seeds 201–220 | 9 / 11 | 9 / 11 |
+| Union / Confederate wins, seeds 221–250 | 16 / 14 | 14 / 16 |
+| Union / Confederate wins, all 50 | 25 / 25 | 23 / 27 |
+| Confederate wins by 17.21 (Union SW below 50) | 1 | 3 |
+| Final Confederate SW, mean / median | 12.5 / 1 | 17.2 / 5 |
+| Games ending with Confederate SW within 5 of zero | 30 | 26 |
+| Final Union SW, mean | 89.6 | 89.0 |
+| Games with a 5.24 Army merger | 5 | 3 |
+
+Ten winners changed: six toward the Confederacy (202, 209, 211, 222, 224, 249) and four toward the Union (204, 214, 215, 231). Five final positions are identical. Paired by seed, final Confederate SW rose by 4.7 on average (median 0). A 6–4 split of changed winners is well within chance, so the bots remain evenly matched; every Union win is still by 17.21, at turn 12.0 on average (11.9 on 0.14).
+
+The events that the bots could not play on 0.14 now appear in play. None of the following was played in the 50 games on 0.14: Dysentery (#5), #13, #20, Pre-War Treachery (#24), #31, #39, Kentucky Anarchy (#42), #65, #109, Washington Defenses (#113), #123 and Union Naval Supply Shortage (#128). The Confederate bot played #128 in four games (seeds 203, 208, 215 and 239). The records list 187 response-card plays.
+
+The concentration events (#75 and #100–103) were each played at least once, all by the Confederacy. On the same build the 1861 seeds 101–140 again completed with no halt or deviation: 36 draws and 4 Confederate wins, every final position identical to 0.15.1.
 
 ### Rules audit fixes: autoplay 0.15.0 (strict)
 
