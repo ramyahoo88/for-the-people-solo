@@ -438,8 +438,11 @@ class SetupAndTurnContracts(unittest.TestCase):
 
     def test_unknown_terminal_rules_do_not_inherit_a_complete_game_claim(self):
         s=new_1861_state(1,'campaign');s.game_over=True
-        s.result={'winner':'USA','rule':'17.22','checkpoint':'after_effect','reason':'Resource completeness not modeled'}
+        s.result={'winner':'USA','rule':'17.99','checkpoint':'after_effect','reason':'No such rule'}
         with self.assertRaises(RulesBlocked):s.validate()
+        # 17.22 is adjudicated: a claim with Confederate resources left is false.
+        s.result={'winner':'USA','rule':'17.22','checkpoint':'after_effect','reason':'Resources remain'}
+        with self.assertRaises(ValueError):s.validate()
 
     def test_noop_or_missing_required_phase_cannot_finish_a_game(self):
         s=new_1861_state(1);s.phase='political_pc';d=TurnDriver(s);before=s.canonical_hash()

@@ -187,9 +187,16 @@ class PoliticalActionTests(unittest.TestCase):
         plan = prepare_political_oc(s, 'USA', 15, ['Falmouth'])
         self.assert_atomic(s, lambda: play_prepared_political_oc(d, replace(plan, ops=3), None))
 
-    def test_red_river_and_counterfort_consequence_cannot_be_skipped(self):
+    def test_red_river_oc_applies_its_grand_ecore_test_and_counterfort_stays_atomic(self):
+        # #14 is an ordinary Union OC; the driver then applies its end test:
+        # -5 Union SW with no Union SP on or next to Grand Ecore, and removal.
         s, d = fixture(usa=(14, 15, 12, 67))
-        self.assert_atomic(s, lambda: play_political_oc(d, 'USA', 14, ['Falmouth', 'Lexington, KY', 'Frankfort']))
+        sw = s.sw['USA']['value']
+        receipt = play_political_oc(d, 'USA', 14, ['Falmouth', 'Lexington, KY', 'Frankfort'])
+        self.assertFalse(receipt.details['red_river']['union_sp_on_or_adjacent'])
+        self.assertLess(s.sw['USA']['value'], sw)
+        self.assertIn(14, s.deck.removed)
+        s, d = fixture(usa=(14, 15, 12, 67))
         occupy(s, 'Dover, TN')
         # Deliberately stale post-battle counter-fort state must not be repaired for free.
         s.spaces['Dover, TN'].infantry['CSA'] = 0
@@ -213,13 +220,13 @@ class PoliticalActionTests(unittest.TestCase):
         s.spaces['Fort Fisher'].naval_weapons = {'unknown-superweapon': 'CSA'}
         self.assert_atomic(s, lambda: play_political_oc(d, 'USA', 15, ['Fort Fisher'], actual_loc(self.graph)))
 
-    def test_csa_coastal_recapture_stays_blocked(self):
+    def test_csa_cannot_regain_a_coastal_fort_by_politics(self):
+        # 6.82: only Fort Monroe (by land) or Galveston (#115) returns a coastal fort.
         s, d = fixture(csa=(5, 10, 18, 32)); s.current_side = 'CSA'
         s.spaces['Fort Pickens'].infantry['CSA'] = 1
         before = s.canonical_hash()
-        with self.assertRaises(RulesBlocked) as error:
+        with self.assertRaises(ValueError):
             play_political_oc(d, 'CSA', 5, ['Fort Pickens'])
-        self.assertEqual(error.exception.subsystem, 'coastal_recapture')
         self.assertEqual(s.canonical_hash(), before)
 
     def test_wrong_actor_and_mandatory_ep_cannot_be_bypassed(self):

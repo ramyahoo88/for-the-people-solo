@@ -74,16 +74,18 @@ def _checkpoint(state, phase, *, resource_victory_status=None):
     #A known surviving resource proves17.22 false, irrespective of other unknowns.
     if any(s.resource_value is not None and s.resource_value > 0 and not s.resource_destroyed for s in state.spaces.values()):
         return
-    if resource_victory_status is None:
-        raise RulesBlocked("Potential17.22 ending requires complete actual resource/port status",subsystem="victory")
-    result = resource_victory_status(state)
+    #Every Confederate resource is destroyed. 10.52 opens a Blockade Runner
+    #port only through a LOC to an undestroyed resource (or to another open
+    #port, itself so traced), so every port is now closed: 17.22 is met.
+    result = True if resource_victory_status is None else resource_victory_status(state)
     if result is None:
         raise RulesBlocked("17.22 resource/port ending remains unknown",subsystem="victory")
     if type(result) is not bool:
         raise ValueError("Resource-victory predicate must return true,false orunknown")
     if result:
-        #WorldState's17.22 adjudicator remains deliberately unimplemented.
-        raise RulesBlocked("Known resource victory requires the full17.22 terminal adapter",subsystem="victory")
+        state.game_over = True
+        state.result = {"winner":"USA","rule":"17.22","checkpoint":phase,
+                        "reason":"All Confederate resource spaces destroyed, so every Blockade Runner port is closed (10.52)"}
 
 
 def _resource_value(state, name, provider):
@@ -107,7 +109,15 @@ def _capture_coastal(state, name, side, transactions, captures):
     if previous == side:
         return
     if side != "USA":
-        raise RulesBlocked("Coastal recapture's actualSW transaction needs its source-specific adapter",subsystem="coastal_recapture",details={"space":name})
+        # Settled ruling: 6.82 lets the Confederacy regain a coastal fort only
+        # at Fort Monroe (by land) or with Galveston (#115). 12.11 prints SW
+        # only for a Confederate loss, so a Confederate capture changes control
+        # and no SW.
+        if previous != "USA":
+            raise RulesBlocked("Coastalfort previouscontrol is unresolved",subsystem="coastal_control",details={"space":name})
+        space.pc = None if space.home_side == "CSA" else "CSA"
+        captures.append(name)
+        return
     #2024 12.11 applied once onactualConfederatecoastalcontrolchange.
     if previous != "CSA":
         raise RulesBlocked("Coastalfort previouscontrol is unresolved",subsystem="coastal_control",details={"space":name})

@@ -14,7 +14,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
 
-from .state import RulesBlocked, WorldState, SIDES
+from .state import RulesBlocked, WorldState, SIDES, copy_context
 from .turns import CARDS, CAMPAIGNS, CardAuthorization, EffectReceipt, TurnDriver, record_union_battle_victory_while_ep_held
 from .graph import MapGraph, GraphNotReady
 from .phases import COASTAL_PORTS, _capture_coastal, _query_loc, _resource_value, _sw
@@ -26,6 +26,9 @@ ARMY_MARKERS = {
             'Army of Mississippi', 'Army of the West'),
 }
 KINDS = frozenset({'ARMY', 'CORPS', 'CAVALRY'})
+# Belmont, Wilson's Creek, Big Bethel: "move up to two infantry SPs from the
+# same space as if they were led by a General" -- a Corps move with no general.
+LEADERLESS_CORPS_EVENTS = frozenset({19, 66, 104})
 CAPACITY = {'ARMY': 15, 'CORPS': 6, 'CAVALRY': 1}
 ALLOWANCE = {'ARMY': 6, 'CORPS': 8, 'CAVALRY': 10}
 
@@ -74,10 +77,13 @@ class MilitaryPlan:
     elite: int = 0
 
     def formation(self):
-        return {'kind': self.kind, 'side': self.side, 'commander': self.commander,
-                'army': self.army, 'infantry': self.infantry,
-                'cavalry': tuple(self.cavalry), 'generals': tuple(self.generals),
-                'elite': self.elite}
+        f = {'kind': self.kind, 'side': self.side, 'commander': self.commander,
+             'army': self.army, 'infantry': self.infantry,
+             'cavalry': tuple(self.cavalry), 'generals': tuple(self.generals),
+             'elite': self.elite}
+        if self.activation_use == 'EVENT':
+            f['leaderless'] = True
+        return f
 
 
 def _enemy(side):
@@ -109,6 +115,8 @@ def _formation_sp(formation):
 
 
 def _graph_hash(graph):
+    if hasattr(graph, 'content_hash'):
+        return graph.content_hash()
     return sha256(json.dumps({'nodes': graph.nodes, 'edges': graph.edges},
                              sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -127,8 +135,6 @@ def _normal_card_gate(state, side, number):
         raise ValueError('Use an actual held Strategy card and faction')
     if state.game_over or state.phase != 'strategy' or state.current_side != side or state.deck.resolving:
         raise ValueError('An ordinary operation needs its actual normal Strategy round')
-    if side == 'USA' and number == 14:
-        raise RulesBlocked('Union Red River OC requires its printed consequence', subsystem='red_river')
 
 
 def _regulars(state, name, side):
@@ -159,7 +165,11 @@ def _check_payload(state, formation):
     cav, gens = tuple(formation['cavalry']), tuple(formation['generals'])
     if len(cav) != len(set(cav)) or len(gens) != len(set(gens)):
         raise ValueError('Moving physical identities cannot be repeated')
-    if formation['commander'] not in gens:
+    leaderless = bool(formation.get('leaderless'))
+    if leaderless:
+        if kind != 'CORPS' or gens or cav or formation['commander'] is not None or not 1 <= formation['infantry'] <= 2:
+            raise ValueError('An event Corps is one or two infantry SP with no general')
+    elif formation['commander'] not in gens:
         raise ValueError('The activated general remains with the moving formation')
     if any(g not in state.generals or state.generals[g]['side'] != side for g in gens):
         raise ValueError('Moving general has wrong identity/faction')
@@ -176,6 +186,8 @@ def _check_payload(state, formation):
         if total < 1 or len(gens) > total + 3:
             raise ValueError('Moving Army must retain SP and meet5.29 throughout the operation')
     elif kind == 'CORPS':
+        if leaderless:
+            return
         if state.generals[formation['commander']]['cavalry'] or len(gens) > 2:
             raise ValueError('A Corps needs a regular active general and at most one companion')
     elif formation['infantry'] or len(cav) != 1 or len(gens) != 1 or state.cavalry[cav[0]]['general'] != formation['commander']:
@@ -241,7 +253,8 @@ def _as_step(raw):
 def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_number: int,
                           *, kind: str, commander: str, infantry: int,
                           steps, cavalry=(), companions=None, army=None,
-                          second_in_command=None, elite=0, _campaign=False) -> MilitaryPlan:
+                          second_in_command=None, elite=0, _campaign=False,
+                          _event=False, origin=None) -> MilitaryPlan:
     """Bind a named ordinary Army, Corps or cavalry plan to the actual state.
 
     Preparation checks payment and source composition.  Response outcomes and
@@ -251,7 +264,11 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
     """
     if _campaign:
         state.validate()
-        if side not in SIDES or card_number not in CAMPAIGNS or state.game_over or state.phase!='strategy' or state.current_side!=side:
+        from .events_moves import CONCENTRATION
+        from .events_richmond import FTR
+        if side not in SIDES or (card_number not in CAMPAIGNS and card_number not in CONCENTRATION
+                                 and not (card_number == FTR and side == 'USA')) or \
+                state.game_over or state.phase!='strategy' or state.current_side!=side:
             raise ValueError('Campaign activation needs its actual acting faction, phase and Campaign')
         paid=[x for x in state.deck.resolving if x['card']==card_number and x['side']==side and x['use']=='EC']
         if len(paid)!=1:
@@ -260,6 +277,8 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
         _normal_card_gate(state, side, card_number)
     if kind not in KINDS:
         raise ValueError('Use ARMY, CORPS or CAVALRY')
+    if _event:
+        return _prepare_leaderless_corps(state, graph, side, card_number, origin, infantry, steps)
     if commander not in state.generals:
         raise ValueError('Actual general identity required')
     g = state.generals[commander]
@@ -321,10 +340,11 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
             rail_bonus = rail_bonus and step.mode == 'rail' and state.control_of(location) == side and state.control_of(step.destination) == side and _sp(state, step.destination, _enemy(side)) == 0
             location = step.destination; cost += 1
         elif step.action in {'convert', 'remove_pc'}:
-            if step.action == 'convert' and kind != 'ARMY':
-                raise ValueError('Only an infantry Army may place/flip PC during movement')
-            if step.action == 'remove_pc' and kind != 'CAVALRY':
-                raise ValueError('This ordinary PC-removal instruction is for independent cavalry')
+            if step.action == 'convert' and (kind != 'ARMY' or infantry == 0):
+                raise ValueError('Only an infantry Army may place/flip PC during movement (5.26)')
+            # Q&A 1/2013: an Army of Cavalry Brigades only removes PCs as a Brigade can.
+            if step.action == 'remove_pc' and not (kind == 'CAVALRY' or (kind == 'ARMY' and infantry == 0 and cavalry)):
+                raise ValueError('This ordinary PC-removal instruction is for cavalry')
             rail_bonus = False; cost += int(step.action == 'convert')
     rail_bonus = rail_bonus and moved
     allowance = ALLOWANCE[kind] + (2 if rail_bonus else 0)
@@ -340,6 +360,49 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
                         state.canonical_hash(), reserved.canonical_hash(), _graph_hash(graph),'EC' if _campaign else 'OC',elite)
 
 
+def _prepare_leaderless_corps(state, graph, side, card_number, origin, infantry, steps):
+    if card_number not in LEADERLESS_CORPS_EVENTS:
+        raise ValueError('Only Belmont, Wilson\'s Creek or Big Bethel moves a Corps with no general')
+    if CARDS[card_number]['event_side'].upper() not in {side, 'BOTH'}:
+        raise ValueError('Wrong faction for this event')
+    if origin not in state.spaces:
+        raise ValueError('Name the actual source space')
+    formation = {'kind': 'CORPS', 'side': side, 'commander': None, 'army': None, 'infantry': infantry,
+                 'cavalry': (), 'generals': (), 'leaderless': True}
+    _check_payload(state, formation)
+    if infantry > state.spaces[origin].infantry[side]:
+        raise ValueError('Named source does not contain the actual selected infantry')
+    if not isinstance(steps, Sequence) or isinstance(steps, (str, bytes)) or not steps:
+        raise ValueError('A military operation needs ordered actual instructions')
+    steps = tuple(_as_step(x) for x in steps)
+    location = origin; cost = 0; rail_bonus = True
+    for step in steps:
+        if step.action != 'move':
+            raise ValueError('An event Corps only moves (no conversion, pickup or drop)')
+        if step.destination not in state.spaces or step.destination == location:
+            raise ValueError('Move destination must be an adjacent different actual space')
+        _edge(graph, state, location, step, side, card_number, 'CORPS')
+        rail_bonus = rail_bonus and step.mode == 'rail' and state.control_of(location) == side and \
+            state.control_of(step.destination) == side and _sp(state, step.destination, _enemy(side)) == 0
+        location = step.destination; cost += 1
+    allowance = ALLOWANCE['CORPS'] + (2 if rail_bonus else 0)
+    if cost > allowance:
+        raise ValueError('Recorded movement exceeds the actual allowance')
+    reserved = state.clone()
+    reserved.deck.reserve(side, card_number, 'EC', kind='normal')
+    return MilitaryPlan(side, card_number, 'CORPS', origin, None, None, infantry, (), (), None, steps,
+                        allowance, rail_bonus, state.canonical_hash(), reserved.canonical_hash(),
+                        _graph_hash(graph), 'EVENT', 0)
+
+
+def prepare_event_corps_move(state: WorldState, graph: MapGraph, side: str, card_number: int,
+                             origin: str, infantry: int, steps) -> MilitaryPlan:
+    """Prepare #19/#66/#104: up to two infantry SP from one space move as a Corps with no general."""
+    _normal_card_gate(state, side, card_number)
+    return prepare_military_move(state, graph, side, card_number, kind='CORPS', commander=None,
+                                 infantry=infantry, steps=steps, _event=True, origin=origin)
+
+
 def prepare_campaign_military_move(state: WorldState, graph: MapGraph, side: str,
                                    card_number: int, **choices) -> MilitaryPlan:
     """Prepare a land activation inside the actual already-paid CampaignEC.
@@ -352,12 +415,26 @@ def prepare_campaign_military_move(state: WorldState, graph: MapGraph, side: str
     return prepare_military_move(state,graph,side,card_number,_campaign=True,**choices)
 
 
-def _stationary_floor(state, name, side, *, final=False):
+def _stationary_floor(state, name, side, *, final=False, transactions=None, entries=None):
     s = state.spaces[name]; total = _sp(state, name, side)
     gens = [g for g in s.generals if state.generals[g]['side'] == side]
     if s.army is not None:
         if total == 0:
-            raise RulesBlocked('Last-SP Army detachment needs its actual Army elimination', subsystem='army_elimination')
+            if transactions is None:
+                raise RulesBlocked('Last-SP Army detachment needs its actual Army elimination', subsystem='army_elimination')
+            # 5.36: a Corps taking the Army's last SP eliminates the Army at
+            # once; its generals return next turn (Confederate cavalry
+            # generals in three) and 12.7 costs the SW (5.21).
+            from .battle import _remove_army, _track_general
+            marker = s.army
+            _remove_army(state, marker, transactions, '5.36 last-SP Corps detachment')
+            for general in gens:
+                _track_general(state, general)
+            if entries is not None:
+                entries.append({'kind': 'last_sp_army_detachment', 'space': name, 'army': marker,
+                                'generals_returning': tuple(gens)})
+            _checkpoint(state)
+            return
         if len(gens) > total + 3:
             raise ValueError('Remaining Army violates5.29')
     elif gens and ((final and len(gens) > total + 1) or (total == 0 and not (s.fort == side or s.coastal_fort))):
@@ -375,8 +452,14 @@ def relocate_formation(state, formation, origin, destination):
         raise ValueError('Moving pieces are not present at their recorded source')
     if _sp(state, destination, _enemy(side)):
         raise ValueError('Resolve opposing forces before entering their occupied space')
+    transit_into = None
     if formation['kind'] == 'ARMY' and b.army is not None and b.army != formation['army']:
-        raise RulesBlocked('Army transit/merger needs representation of both actual Army markers', subsystem='army_merger')
+        if state.armies[b.army]['side'] != side:
+            raise ValueError('Resolve opposing forces before entering their occupied space')
+        # 5.24: an Army may move through a space with another friendly Army.
+        # Its marker travels with it ('transit_with'); if it stops there,
+        # _final_membership merges the two (battle.merge_armies).
+        transit_into = b.army
     a.infantry[side] -= formation['infantry']; b.infantry[side] += formation['infantry']
     for c in formation['cavalry']:
         a.cavalry.remove(c); b.cavalry.append(c); state.cavalry[c]['space'] = destination
@@ -384,9 +467,17 @@ def relocate_formation(state, formation, origin, destination):
         a.generals.remove(g); b.generals.append(g); state.generals[g]['space'] = destination
     moving_army = formation.get('army')
     if moving_army is not None:
-        if a.army != moving_army:
+        record = state.armies[moving_army]
+        if a.army == moving_army:
+            a.army = None
+        elif not (record.get('transit_with') == a.army and record.get('space') == origin):
             raise ValueError('Moving Army marker is not at the recorded source')
-        a.army = None; b.army = moving_army; state.armies[moving_army]['space'] = destination
+        record.pop('transit_with', None)
+        if transit_into is not None:
+            record['transit_with'] = transit_into
+        else:
+            b.army = moving_army
+        record['space'] = destination
         state.armies[moving_army]['subordinates'] = [g for g in formation['generals'] if g != formation['commander']]
         state.armies[moving_army]['cavalry'] = list(formation['cavalry'])
     formation['space']=destination
@@ -415,7 +506,10 @@ def _crossing(state, graph, formation, origin, destination, edge, provider, chec
 
 def _capture_entry(state, formation, name, transactions, entries, *, formal_battle_winner=None, battle_occurred=False):
     side = formation['side']; enemy = _enemy(side); s = state.spaces[name]
-    if state.capitals[enemy] == name and (not battle_occurred or formal_battle_winner == side):
+    # Settled ruling 25: a force that ends in the enemy capital occupies it, and
+    # the government flees (11.22), whether it entered unopposed, won the
+    # battle, or lost it formally while the defenders were all eliminated.
+    if state.capitals[enemy] == name and _formation_sp(formation) > 0:
         from .administration import force_capital_flight
         result = force_capital_flight(state, enemy, captured_space=name)
         entries.append({'kind': 'capital_flight', 'side': enemy, 'space': name, 'details': result})
@@ -439,10 +533,7 @@ def _empty_fort(state, formation, name, transactions, entries):
             s.generals.remove(g); state.generals[g].update(status='returning', space=None, arrival_turn=state.turn + 1, revealed=False)
     if s.coastal_fort:
         #This is the explicit land6.81capture, separate from army5.26PC.
-        if side == 'USA':
-            captures=[]; _capture_coastal(state, name, side, transactions, captures)
-        else:
-            raise RulesBlocked('Confederate coastal recapture needs its source-specific SW adapter',subsystem='coastal_recapture')
+        captures=[]; _capture_coastal(state, name, side, transactions, captures)
         entries.append({'kind': 'empty_coastal_fort_capture', 'side': side, 'space': name})
     else:
         s.fort = None
@@ -505,10 +596,7 @@ def _army_convert(state, graph, formation, name, loc, transactions, entries, sup
     if s.fort == enemy:
         raise RulesBlocked('Enemy counterfort entry was not resolved', subsystem='fort_capture')
     if s.coastal_fort:
-        if side == 'USA':
-            captures=[]; _capture_coastal(state, name, side, transactions, captures)
-        else:
-            raise RulesBlocked('Confederate coastal recapture needs its source-specific SW adapter',subsystem='coastal_recapture')
+        captures=[]; _capture_coastal(state, name, side, transactions, captures)
     else:
         s.pc = None if s.home_side == side else side
     entries.append({'kind': 'army_pc', 'side': side, 'space': name})
@@ -531,8 +619,9 @@ def _army_convert(state, graph, formation, name, loc, transactions, entries, sup
                 return
         for fort, port in COASTAL_PORTS.items():
             if port == name and state.spaces[fort].control == 'CSA' and _sp(state, fort, 'CSA') == 0:
-                if state.spaces[fort].generals:
-                    raise RulesBlocked('Automatic associated-fort capture has unresolved general consequences',subsystem='coastal_capture')
+                # Settled ruling 20: lone enemy generals in the fort are
+                # displaced (5.74), as on any entry.
+                _displace_enemy_generals(state, side, fort, entries)
                 captures=[]; _capture_coastal(state, fort, side, transactions, captures)
                 if state.spaces[fort].naval_weapons:
                     if any(owner!='CSA' for owner in state.spaces[fort].naval_weapons.values()):
@@ -589,8 +678,14 @@ def _transfer(state, formation, location, step, protected):
         a['cavalry']=list(cav)
 
 
-def _final_membership(state, formation, location, transactions):
+def _final_membership(state, formation, location, transactions, *, floor=True):
     s=state.spaces[location]; side=formation['side']
+    if formation['kind']=='ARMY' and formation.get('army') in state.armies and \
+            state.armies[formation['army']].get('transit_with'):
+        from .battle import merge_armies
+        result=merge_armies(state,location,side,formation['army'],transactions)
+        if result and result['removed']==formation['army']:
+            formation['army']=None
     if s.army is not None and formation['kind'] != 'ARMY':
         a=state.armies[s.army]
         if a['side'] != side:
@@ -600,7 +695,13 @@ def _final_membership(state, formation, location, transactions):
             #simultaneous Corps generals are handled using the active general.
             incoming=[g for g in formation['generals'] if not state.generals[g]['cavalry']]
             if len(incoming)>1:
-                raise RulesBlocked('Simultaneous regular-general entry to a default Army needs its actual entry-order choice',subsystem='army_command')
+                # Settled ruling: a moving force enters under its own commander,
+                # who is the first regular to enter the default Army (5.22/5.28).
+                leader=formation.get('commander')
+                if leader not in incoming:
+                    best=max(state.generals[g]['political'] for g in incoming)
+                    leader=sorted(g for g in incoming if state.generals[g]['political']==best)[0]
+                incoming=[leader]
             if incoming:
                 a['commander']=incoming[0]
                 higher=[g for n,t in state.spaces.items() if t.army is None
@@ -610,7 +711,16 @@ def _final_membership(state, formation, location, transactions):
                     _sw(state,side,-2,'replace default Army commander political precedence',transactions)
         a['subordinates']=[g for g in s.generals if g!=a['commander']]
         a['cavalry']=list(s.cavalry)
-    _stationary_floor(state,location,side,final=True)
+    if floor:   # a retreat repairs the general limits instead (7.6)
+        _stationary_floor(state,location,side,final=True)
+
+
+def _mark_transit(state, formation, location):
+    """The moving force is mid-move at ``location``: its pieces do not count
+    toward that space's stationary 5.29/5.34 limits until the move ends."""
+    state.__dict__['_in_transit'] = {'space': location, 'generals': tuple(formation.get('generals', ())),
+                                     'sp': formation.get('infantry', 0) + len(formation.get('cavalry', ())),
+                                     'army': formation.get('army')}
 
 
 def _checkpoint(state):
@@ -618,6 +728,13 @@ def _checkpoint(state):
         state.game_over=True
         state.result={'winner':'USA','rule':'17.21','checkpoint':'after_effect',
                       'reason':'Confederate SW at or belowzero after an actual movement effect'}
+    elif state.scenario == 'campaign' and not any(
+            x.resource_value and not x.resource_destroyed for x in state.spaces.values()):
+        # 17.22 is instant: the last Confederate resource is gone, so 10.52
+        # closes every Blockade Runner port.
+        state.game_over=True
+        state.result={'winner':'USA','rule':'17.22','checkpoint':'after_effect',
+                      'reason':'All Confederate resource spaces destroyed, so every Blockade Runner port is closed (10.52)'}
 
 
 def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: MilitaryPlan,
@@ -636,11 +753,14 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
     state=driver.state
     if not isinstance(plan,MilitaryPlan):
         raise TypeError('Use a prepared MilitaryPlan')
-    if plan.activation_use not in {'OC','EC'} or (plan.activation_use=='EC')!=bool(_effect_only):
+    if plan.activation_use not in {'OC','EC','EVENT'} or (plan.activation_use=='EC')!=bool(_effect_only):
         raise ValueError('Normal OC and already-paid Campaign activation use their separate adapters')
     if state.canonical_hash()!=plan.pre_state_hash or _graph_hash(graph)!=plan.graph_hash:
         raise RulesBlocked('Military plan or map is stale',subsystem='stale_military_action')
-    rebuilt=prepare_military_move(state,graph,plan.side,plan.card_number,kind=plan.kind,
+    if plan.activation_use=='EVENT':
+        rebuilt=prepare_event_corps_move(state,graph,plan.side,plan.card_number,plan.origin,plan.infantry,plan.steps)
+    else:
+        rebuilt=prepare_military_move(state,graph,plan.side,plan.card_number,kind=plan.kind,
                 commander=plan.commander,infantry=plan.infantry,cavalry=plan.cavalry,
                 companions=tuple(g for g in plan.generals if g!=plan.commander and not state.generals[g]['cavalry']),
                 army=plan.army,steps=plan.steps,second_in_command=plan.second_in_command,
@@ -662,7 +782,7 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
             nonlocal f,allowance,stopped
             if response is None:
                 raise RulesBlocked('Actual interrupt/interception/retreat resolver is required',subsystem='military_responses')
-            current={**deepcopy(context or {}),**(inherited or {}),'plan':asdict(plan),'step_index':index,
+            current={**copy_context(context),**(inherited or {}),'plan':asdict(plan),'step_index':index,
                      'window':window,'movement_spent':spent,'movement_remaining':allowance-spent,
                      'announced_action':'activation' if index<0 else plan.steps[index].action,
                      'move_id':getattr(reaction,'move_id',None) or (context or {}).get('move_id') or
@@ -728,12 +848,29 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                 if stopped:
                     break
             if step.action=='convert':
-                _army_convert(work,graph,f,location,loc,transactions,entries,supply_checks)
+                # A conversion is the mover's option at the moment it is made:
+                # one the live position no longer allows (battle losses, a
+                # merger, supply or control changed on the way) is skipped and
+                # costs nothing, rather than voiding the whole move.
+                # (_army_convert raises ValueError only before it changes anything.)
+                try:
+                    _army_convert(work,graph,f,location,loc,transactions,entries,supply_checks)
+                except ValueError as exc:
+                    entries.append({'kind':'conversion_not_possible','space':location,'reason':str(exc)})
+                    steps_executed.append({'index':index,'action':'convert_skipped','space':location,'movement_spent':spent})
+                    continue
                 spent+=1; _checkpoint(work)
             elif step.action=='remove_pc':
                 s=work.spaces[location]
-                if f['kind']!='CAVALRY' or s.pc!=_enemy(plan.side) or s.home_side not in {None,plan.side}:
+                cavalry_only=f['kind']=='CAVALRY' or (f['kind']=='ARMY' and f['infantry']==0 and f['cavalry'])
+                if not cavalry_only or s.home_side not in {None,plan.side}:
                     raise ValueError('Cavalry may remove an enemy PC only in a friendly-original or Border space')
+                if s.pc!=_enemy(plan.side):
+                    # Settled ruling 19 (as for a conversion): a PC removal the
+                    # live position no longer allows is skipped at no cost.
+                    entries.append({'kind':'pc_removal_not_possible','space':location})
+                    steps_executed.append({'index':index,'action':'remove_pc_skipped','space':location,'movement_spent':spent})
+                    continue
                 s.pc=None
                 entries.append({'kind':'cavalry_pc_removed','space':location,'side':plan.side})
             else:
@@ -761,7 +898,8 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                         record_union_battle_victory_while_ep_held(work,total_prebattle_sp=6,winner='USA')
                     relocate_formation(work,f,location,target)
                     old=location;location=target;spent+=1
-                    _stationary_floor(work,old,plan.side)
+                    _mark_transit(work,f,location)
+                    _stationary_floor(work,old,plan.side,transactions=transactions,entries=entries)
                     _capture_entry(work,f,location,transactions,entries)
                 elif defending_sp:
                     if battle is None:
@@ -782,7 +920,12 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                     location=result['location']; f=deepcopy(result['surviving_formation'])
                     if f is None:
                         stopped='formation_eliminated'; break
-                    _check_payload(work,f)
+                    _mark_transit(work,f,location)
+                    # A battle casualty can take the activated general: the
+                    # survivors stay where the battle left them and the move ends.
+                    commander_lost=not f.get('leaderless') and f.get('commander') not in f['generals']
+                    if not commander_lost:
+                        _check_payload(work,f)
                     if location==target:
                         _remove_defeated_counterfort(work,plan.side,location,transactions,entries)
                         _checkpoint(work)
@@ -792,21 +935,33 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                         if not work.game_over:
                             _capture_entry(work,f,location,transactions,entries,
                                            formal_battle_winner=formal_winner,battle_occurred=True)
-                    if not result['continue_allowed']:
-                        stopped='battle_stop'; break
+                    if not result['continue_allowed'] or commander_lost:
+                        stopped='commander_casualty' if commander_lost else 'battle_stop'; break
                 else:
                     _empty_fort(work,f,target,transactions,entries)
                     _checkpoint(work)
                     _displace_enemy_generals(work,plan.side,target,entries)
                     relocate_formation(work,f,location,target)
                     old=location;location=target;spent+=1
-                    _stationary_floor(work,old,plan.side)
+                    _mark_transit(work,f,location)
+                    _stationary_floor(work,old,plan.side,transactions=transactions,entries=entries)
                     if not work.game_over:
                         _capture_entry(work,f,location,transactions,entries)
                 _checkpoint(work)
             steps_executed.append({'index':index,'action':step.action,'space':location,'movement_spent':spent})
+        work.__dict__.pop('_in_transit',None)   # the move is over: full checks again
         if f is not None:
-            _final_membership(work,f,location,transactions)
+            planned=[x.destination for x in plan.steps if x.action=='move']
+            if planned and location!=planned[-1] and _sp(work,location,plan.side):
+                # Settled ruling 21: a move stopped short of its endpoint (by a
+                # response or a battle) in a friendly stack over the general
+                # limit sheds the excess generals as after a battle.
+                from .battle import _repair_density
+                from .phase_actions import choose_excess_generals
+                _final_membership(work,f,location,transactions,floor=False)
+                _repair_density(work,location,plan.side,{'choose_excess_generals':choose_excess_generals})
+            else:
+                _final_membership(work,f,location,transactions)
         #Actual general-support checks apply to the whole resulting board.
         work.validate()
         return EffectReceipt(f'land-{plan.kind.lower()}-{plan.origin}-{location}',
@@ -819,6 +974,11 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
 
     if _effect_only:
         return effect(state)
+    if plan.activation_use=='EVENT':
+        return driver.play_normal(plan.side,plan.card_number,'EC',effect,
+              authorization=CardAuthorization(event_legal=True,
+                  remove_on_event=CARDS[plan.card_number]['event_disposition_prototype']=='Card Removed',
+                  source_sections=('4.21','Strategy card '+str(plan.card_number))))
     return driver.play_normal(plan.side,plan.card_number,'OC',effect,
               authorization=CardAuthorization(minimum_ops=state.generals[plan.commander]['strategy'],source_sections=('4.1A','5.14')))
 

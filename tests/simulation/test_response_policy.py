@@ -241,17 +241,16 @@ class ResponsePolicyTests(unittest.TestCase):
         self.assertEqual(s.deck.removed, [130]); self.assertEqual(s.deck.discard, [28]); self.assertEqual(s.deck.draws, 1)
         self.assertEqual(s.dice_rng_state, rng); self.assertEqual(s.normal_round, {'USA': 0, 'CSA': 0})
 
-    def test_late_battle_rule_unknown_rolls_back_earlier_tentative_response_payment(self):
+    def test_card105_against_a_zero_rated_commander_now_resolves(self):
+        # The #105 rating floor is a settled ruling, so both battle-start
+        # responses are paid and applied instead of stopping the battle.
         s = blank()
         f = put(s, 'USA', 'Clarksville, TN', 6, ('McDowell',), army='Army of the Potomac', commander='McDowell', cavalry=('Pleasonton',))
         put(s, 'CSA', 'Nashville', 4, ('J. Johnston',), commander='J. Johnston')
         s.spaces['Richmond'].fort = None; s.spaces['Nashville'].fort = 'CSA'
         ongoing(s, 'USA', 17, usa=(130,), csa=(105,))
-        before = s.canonical_hash()
-        with self.assertRaises(RulesBlocked) as got:
-            policy(s)(s, f, 'Clarksville, TN', 'Nashville', None, context('USA', 17, 'battle_start'))
-        self.assertEqual(got.exception.subsystem, 'card105_rating_floor')
-        self.assertEqual(s.canonical_hash(), before)
+        result = policy(s)(s, f, 'Clarksville, TN', 'Nashville', None, context('USA', 17, 'battle_start'))
+        self.assertEqual({e.card_number for e in result['battle_context']['responses']}, {105, 130})
 
     def test_actual_foote_bonus_at_amphibious_cap_avoids_needless_siege_payment(self):
         s = blank()

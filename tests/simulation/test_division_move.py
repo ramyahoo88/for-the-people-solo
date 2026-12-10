@@ -148,6 +148,7 @@ class DivisionTests(unittest.TestCase):
         with self.assertRaises(RulesBlocked):play_prepared_division(d,g,p,bad)
         self.assertEqual(s.canonical_hash(),before)
         g.edges[0]['reviewed']=False
+        g.refresh_content_hash()   # a loaded map is immutable; a deliberate edit re-hashes it
         with self.assertRaises(RulesBlocked):play_prepared_division(d,g,p,quiet)
         self.assertEqual(s.canonical_hash(),before)
 

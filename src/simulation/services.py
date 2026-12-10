@@ -15,7 +15,7 @@ import json
 from .state import RulesBlocked
 from .graph import MapGraph
 from .controller import policy_view, DISPATCHES
-from .supply import SupplyResolver
+from .supply import SupplyResolver, TRANSCRIBED_MAP_COMPLETE
 from .naval import NavalResolver
 from .turns import TurnDriver, CardAuthorization, CARDS, CAMPAIGNS
 from .phase_actions import choose_excess_generals, resolve_attrition_with_choices
@@ -54,12 +54,17 @@ class RulesServices:
         return NavalResolver(work,self.graph)
 
     def supply(self,work,side,space,*,excluded_space=None):
-        return SupplyResolver(work,self.graph,self.naval(work),
+        return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
             event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc(
                 side,space,excluded_space=excluded_space)
 
+    def connected(self,work,side,space,target):
+        """8.1 LOC between two explicit spaces (e.g. 5.62's two Armies)."""
+        return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
+            event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc_to(side,space,(target,))
+
     def valley_loc(self,work,side,space):
-        return SupplyResolver(work,self.graph,self.naval(work),
+        return SupplyResolver(work,self.graph,self.naval(work),completeness=TRANSCRIBED_MAP_COMPLETE,
             event117_active=work.event_flags.get('st_marks_blockade_runner',False)).loc_to(side,space,
                 ('Winchester, VA','Staunton','Strasburg'))
 
@@ -76,6 +81,9 @@ class RulesServices:
     def _validate_action_use(proposal):
         required={'politics':'OC','army':'OC','fort':'OC','relief':'OC','reorganization':'OC',
                   'move':'OC','military':'OC','event':'EC','campaign':'EC','discard':'DISCARD'}
+        if proposal.kind=='move' and proposal.payload.get('leaderless'):
+            if proposal.use!='EC':raise ValueError('An event Corps move is the card\'s event')
+            return
         if proposal.kind in required and proposal.use!=required[proposal.kind]:
             raise ValueError('The selected action kind requires actual '+required[proposal.kind]+' use')
         if proposal.kind=='naval' and proposal.use not in {'OC','EC'}:
@@ -131,7 +139,7 @@ class RulesServices:
                 if number==39:
                     eastern=[n for n in legal if view['spaces'][n]['state'] in {'Pennsylvania','Maryland','New Jersey','DC'}]
                     if eastern:legal=eastern
-                if not legal:raise RulesBlocked('Printed loss quantity cannot be assigned to actual infantry',subsystem='event_loss_quantity')
+                if not legal:raise ValueError('Printed loss quantity cannot be assigned to actual infantry')
                 n=min(legal,key=key);result.append(n);counts[n]-=1
             return tuple(result)
         def infantry_loss(work,side,name,count,*,cause='event'):
@@ -184,6 +192,30 @@ class RulesServices:
     def crossing(self,work,side,origin,destination,edge,formation=None):
         return self.naval(work).crossing_allowed(side,origin,destination,edge,formation)
 
+    def route_crossings(self,work,side,origin,steps,formation):
+        """True, False or None (unknown) for every river crossing of a planned move.
+
+        No crossing into an enemy fort; a Confederate crossing needs the
+        bar-specific naval-control answer (6.24-6.26).
+        """
+        from copy import deepcopy
+        enemy='CSA' if side=='USA' else 'USA'
+        edges=self.__dict__.setdefault('_edges_by_id',{e['source_record_id']:e for e in self.graph.edges})
+        location=origin
+        for step in steps:
+            if step.action!='move':
+                continue
+            edge=edges[step.edge_id];bars=edge.get('blue_bar_at_endpoints',{})
+            dest=work.spaces[step.destination]
+            if bars.get(step.destination) and (dest.fort==enemy or (dest.coastal_fort and dest.control==enemy)):
+                return False
+            if side=='CSA' and any(bars.values()):
+                allowed=self.crossing(work,side,location,step.destination,deepcopy(edge),deepcopy(formation))
+                if not allowed:
+                    return allowed
+            location=step.destination
+        return True
+
     def assess(self,view,dispatch,proposal):
         """Authorize a prepared choice without discovering future dice/cards.
 
@@ -208,11 +240,52 @@ class RulesServices:
                 if number in CAMPAIGNS:
                     return Assessment(None,'Campaign requires a complete adaptive activation assessment',
                                       execution_supported=self.campaign_selector is not None)
-                if number in BOARD_EVENT_IDS:
+                from .events_more import RESPONSE_ONLY_IDS
+                from .events_moves import CONCENTRATION,BRANCHED,prepare_concentration
+                from .events_richmond import FTR,prepare_forward_to_richmond
+                if number==FTR and side=='USA':
+                    from .events_richmond import forced_round_due
+                    work,plan,_reason=prepare_forward_to_richmond(clone,self.graph,choices)
+                    fields.update(event_legal=True,event_usefulness=int(plan is not None),meaningful=plan is not None)
+                    if forced_round_due(clone):
+                        # 4.26/4.62: the forced march must attack if it can; no Dispatch gate.
+                        fields.update(attack_is_forced=True,meaningful=True)
+                    if plan is not None:
+                        fields.update(self._first_battle_forecast(work,plan))
+                    return Assessment(True,'Prepared Forward to Richmond Army move',fields,True)
+                if number in CONCENTRATION and (number not in BRANCHED or choices.get('branch')=='concentration'):
+                    work,plan,_details=prepare_concentration(clone,self.graph,side,number,choices,self.naval(clone))
+                    crossing=self.route_crossings(work,side,plan.origin,plan.steps,plan.formation())
+                    if crossing is None:
+                        return Assessment(None,'Confederate river crossing remains unknown',execution_supported=False)
+                    if crossing is False:
+                        return Assessment(False,'The concentration move cannot make its river crossing (6.24-6.26)',execution_supported=True)
+                    fields.update(event_legal=True,event_usefulness=1,meaningful=True)
+                    route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
+                    if len(route)>=2:
+                        from .battle import prepare_land_battle
+                        from .military import relocate_formation,_mark_transit
+                        f=plan.formation();f['space']=route[0]
+                        if route[-2]!=route[0]:relocate_formation(work,f,route[0],route[-2]);_mark_transit(work,f,route[-2])
+                        ctx=self.battle_context(work,{'commander_casualty_eligible_sides':(side,)})
+                        prepared=prepare_land_battle(work,f,route[-2],route[-1],ctx)
+                        fields.update(requires_battle=True,favorable_pairs=prepared.forecast()['capture_pairs'],
+                                      prospect_outcome='capture_and_survive')
+                    return Assessment(True,'Prepared concentration transfers and the compulsory attack',fields,True)
+                if number in RESPONSE_ONLY_IDS:
+                    return Assessment(False,'This card has no normal-round event (response window only)',execution_supported=True)
+                if number==14:
+                    return Assessment(False,'Red River is played only as its compulsory Union OC',execution_supported=True)
+                if number in BOARD_EVENT_IDS and not _scalar_branch(number,side,choices):
                     prepare_board_event(clone,side,number,choices,self.event_context())
                 elif number in PREPARED_IDS:
-                    prepare_event(number,side,clone.public_view(side),tuple(clone.hands[side]),choices)
+                    plan=prepare_event(number,side,clone.public_view(side),tuple(clone.hands[side]),choices)
                     TurnDriver(clone)._check_card_use(side,number,'EC',CardAuthorization(event_legal=True),kind='normal')
+                    changes=[e for e in plan.effects if e.get('before')!=e.get('after')]
+                    if not changes and plan.pending_randomness is None:
+                        # Legal, but it changes nothing now (e.g. a track at its floor).
+                        fields.update(event_legal=True,event_usefulness=0,meaningful=False)
+                        return Assessment(True,'Legal event with no effect now',fields,True)
                 else:
                     return Assessment(None,'Actual event branch has no effect adapter',execution_supported=False)
                 fields.update(event_legal=True,event_usefulness=1,meaningful=True)
@@ -237,6 +310,32 @@ class RulesServices:
             if state.canonical_hash()!=before:
                 raise RuntimeError('Action assessment changed the actual game state')
 
+    def _first_battle_forecast(self,work,plan):
+        """Forecast the first battle on a prepared route (no dice; a clone only)."""
+        from .battle import prepare_land_battle
+        from .military import relocate_formation,_sp,_mark_transit
+        from src.combat import UnsupportedEncounter
+        from .battle import remove_destroyed_force
+        route=[plan.origin]+[x.destination for x in plan.steps if x.action=='move']
+        enemy='CSA' if plan.side=='USA' else 'USA'
+        probe=work
+        for i in range(1,len(route)):
+            if _sp(probe,route[i],enemy):
+                clone=probe.clone();f=plan.formation();f['space']=route[0]
+                if route[i-1]!=route[0]:relocate_formation(clone,f,route[0],route[i-1]);_mark_transit(clone,f,route[i-1])
+                try:
+                    prepared=prepare_land_battle(clone,f,route[i-1],route[i],self.battle_context(clone,{}))
+                except UnsupportedEncounter as exc:
+                    if '10:1' in str(exc) and f['infantry']+len(f.get('cavalry',()))>=10*_sp(probe,route[i],enemy):
+                        # 5.72: the march overruns this stack with no CRT battle
+                        # (as the move itself does) and goes on to its next one.
+                        probe=probe.clone();remove_destroyed_force(probe,enemy,route[i],cause='overrun')
+                        continue
+                    raise
+                return {'requires_battle':True,'favorable_pairs':prepared.forecast()['capture_pairs'],
+                        'prospect_outcome':'capture_and_survive'}
+        return {}
+
     def execute(self,proposal):
         from .political_action import play_political_oc
         from .board_events import play_board_event,BOARD_EVENT_IDS
@@ -257,19 +356,37 @@ class RulesServices:
                 crossing=self.crossing,response=self.response_policy,battle=self.battle,
                 context={'loc':self.supply,'after_battle':self.response_policy.after_battle if self.response_policy else None})
         if proposal.kind=='event':
-            if n in BOARD_EVENT_IDS:return play_board_event(driver,side,n,p.get('choices',{}),self.event_context())
+            from .events_moves import CONCENTRATION,BRANCHED,play_concentration
+            from .events_richmond import FTR,play_forward_to_richmond
+            choices=p.get('choices',{})
+            if n==FTR and side=='USA':
+                return play_forward_to_richmond(driver,self.graph,choices,self)
+            if n in CONCENTRATION and (n not in BRANCHED or choices.get('branch')=='concentration'):
+                return play_concentration(driver,self.graph,side,n,choices,self)
+            if n in BOARD_EVENT_IDS and not _scalar_branch(n,side,choices):
+                return play_board_event(driver,side,n,p.get('choices',{}),self.event_context())
             return play_normal_event(driver,side,n,p.get('choices',{}))
         if proposal.kind=='army':return play_create_army(driver,side,n,p['space'],p['army_name'],p['commander'],self.supply)
         if proposal.kind=='fort':return play_build_fort(driver,side,n,p['space'],self.supply)
-        if proposal.kind=='relief':return play_relieve_commander(driver,side,n,p['army'],p['commander'],disposition=p.get('disposition','demote'))
+        if proposal.kind=='relief':
+            return play_relieve_commander(driver,side,n,p['army'],p['commander'],disposition=p.get('disposition','demote'),
+                transfer_chain=tuple(p.get('transfer_chain',())),final_disposition=p.get('final_disposition','demote'),
+                supply=self.supply,connected=self.connected)
         if proposal.kind=='reorganization':
             from .reorganization import play_reorganization
             return play_reorganization(driver,self.graph,side,n,p['transfers'])
         if proposal.kind in {'move','military'}:
+            if p.get('leaderless'):
+                from .military import prepare_event_corps_move
+                steps=tuple(s if isinstance(s,MilitaryStep) else MilitaryStep(**s) for s in p['steps'])
+                plan=prepare_event_corps_move(state,self.graph,side,n,p['origin'],p['infantry'],steps)
+                return play_prepared_military_move(driver,self.graph,plan,self.supply,crossing=self.crossing,
+                    response=self.response_policy,battle=self.battle,
+                    context={'loc':self.supply,'after_battle':self.response_policy.after_battle if self.response_policy else None})
             if p.get('kind')=='DIVISION':
                 from .division_live import prepare_division_move,play_prepared_division_move
                 allowed={'kind','origin','infantry','steps','commander','cavalry','companions','army','second_in_command',
-                         'route','edge_ids','objective_target','expected_enemy_entry','modes'}
+                         'route','edge_ids','objective_target','expected_enemy_entry','modes','drive_goal','drive_value'}
                 unknown=set(p)-allowed
                 if unknown:raise ValueError('Unknown Division instruction fields: '+', '.join(sorted(unknown)))
                 if p.get('commander') is not None or p.get('cavalry') or p.get('companions') or p.get('army') is not None or p.get('second_in_command') is not None:
@@ -289,7 +406,7 @@ class RulesServices:
             #actual instructions enter the military API; the source remains
             #bound to the named general's physical location.
             allowed={'kind','commander','infantry','steps','cavalry','companions','army','second_in_command','elite'}
-            unknown=set(p)-allowed-{'origin','route','edge_ids','objective_target','expected_enemy_entry'}
+            unknown=set(p)-allowed-{'origin','route','edge_ids','objective_target','expected_enemy_entry','drive_goal','drive_value'}
             if unknown:raise ValueError('Unknown military instruction fields: '+', '.join(sorted(unknown)))
             values=deepcopy({k:v for k,v in p.items() if k in allowed})
             values['steps']=tuple(s if isinstance(s,MilitaryStep) else MilitaryStep(**s) for s in values['steps'])
@@ -331,3 +448,10 @@ class RulesServices:
         driver.register_phase('turn_end',resolve_turn_end)
         register_reinforcements(driver,self.graph,self.supply,naval_factory=lambda w,g:self.naval(w),
             choices_provider=arrival_choices,strategic_provider=strategic_choices,general_provider=general_choices)
+
+
+def _scalar_branch(number,side,choices):
+    """Event branches whose only effect is Strategic Will: the scalar adapter
+    (events.py) plays them, not the board-event adapter. #26 and #123 for the
+    Union, and #2's SW alternative."""
+    return (number in {26,123} and side=='USA') or (number==2 and (choices or {}).get('branch')=='sw')

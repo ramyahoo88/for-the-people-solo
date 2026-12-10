@@ -34,6 +34,25 @@ class TracedRoute:
 
 
 class MapGraph:
+    def content_hash(self) -> str:
+        """SHA-256 of the map's nodes and edges, computed once per loaded graph.
+
+        Rules code never changes a loaded map, so the hash is cached on the
+        instance (``refresh_content_hash`` recomputes it after a deliberate edit).
+        """
+        cached = self.__dict__.get("_content_hash")
+        if cached is None:
+            cached = self.refresh_content_hash()
+        return cached
+
+    def refresh_content_hash(self) -> str:
+        import hashlib
+        import json as _json
+        value = hashlib.sha256(_json.dumps({"nodes": self.nodes, "edges": self.edges}, sort_keys=True,
+                                           separators=(",", ":")).encode()).hexdigest()
+        self.__dict__["_content_hash"] = value
+        return value
+
     def __init__(self, expected_spaces: Iterable[dict], partitions: Iterable[dict]):
         self.expected = {s["name"]: deepcopy(s) for s in expected_spaces}
         self.nodes: dict[str, dict] = {}
@@ -111,6 +130,13 @@ class MapGraph:
         """
         if name not in self.expected:
             raise KeyError(name)
+        # The graph is read-only after loading, so the answer for one space,
+        # mode, date and round type is computed (and its edges copied) once.
+        cache = self.__dict__.setdefault("_neighbor_cache", {})
+        key = (name, mode, turn, ordinary_strategy_round)
+        cached = cache.get(key)
+        if cached is not None:
+            return list(cached)
         modes = LAND_MODES if mode == "land" else {mode}
         result = []
         for edge in self._adj[name]:
@@ -121,7 +147,9 @@ class MapGraph:
             if any(self.available(edge, m, turn) for m in sorted(modes) if m in edge["modes"]):
                 other = edge["b"] if edge["a"] == name else edge["a"]
                 result.append((other, deepcopy(edge)))
-        return sorted(result, key=lambda x: (x[0], x[1]["source_record_id"]))
+        result = sorted(result, key=lambda x: (x[0], x[1]["source_record_id"]))
+        cache[key] = tuple(result)
+        return list(result)
 
     def structural_paths(self, origin: str, destination: str, *, mode: str = "land",
                          turn: int = 1, limit: int = 2, max_edges: int = 10) -> list[TracedRoute]:

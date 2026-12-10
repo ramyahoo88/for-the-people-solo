@@ -111,6 +111,107 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(len(result["details"]["rolls"]), 3)
         s.validate()
 
+    def test_a_failed_attack_from_a_friendly_stack_ends_the_move_mark(self):
+        # A Corps mid-move through a friendly stack on Confederate ground
+        # attacks and loses. It retreats into that stack, which shares the
+        # 7.61 loss: the move is over, so the whole stack is checked (5.34).
+        s = clear_board()
+        put(s, "USA", "Clarksville, TN", 2, ("Sherman", "Thomas", "Hancock"))
+        put(s, "USA", "Clarksville, TN", 4, ("Grant",))
+        s.spaces["Clarksville, TN"].pc = "CSA"
+        a = {"kind": "CORPS", "side": "USA", "space": "Clarksville, TN", "infantry": 4, "generals": ("Grant",),
+             "cavalry": (), "army": None, "commander": "Grant", "elite": 0}
+        put(s, "CSA", "Nashville", 8, ("J. Johnston",), commander="J. Johnston")
+        s.__dict__["_in_transit"] = {"space": "Clarksville, TN", "generals": ("Grant",), "sp": 4, "army": None}
+        s.validate()
+        s.dice_rng_state = random.Random(roll_seed(3, 3)).getstate()
+        r = resolve_land_battle(s, a, "Clarksville, TN", "Nashville", supply_context(s, retreat_provider=self.retreat_one("Clarksville, TN")))
+        self.assertEqual(r["details"]["outcome"]["battle_winner"], "defender")
+        self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 1)
+        self.assertFalse(r["continue_allowed"])
+        self.assertNotIn("_in_transit", s.__dict__)
+        # The retreating Corps itself takes the 7.61 loss: 4 - 2 (CRT) - 1.
+        self.assertEqual(r["surviving_formation"]["infantry"], 1)
+        self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"], 3)
+        s.validate()
+
+    def test_a_defender_retreating_into_default_enemy_ground_loses_one_more(self):
+        # 7.61 and the glossary: a space that began the game under enemy
+        # control counts as holding an enemy PC, marker or not. A Union
+        # defender driven out of Murfreesboro into Franklin (no marker,
+        # Confederate by default) loses one more SP: 4 - 2 (CRT) - 1.
+        s = clear_board()
+        d = put(s, "USA", "Murfreesboro", 4, ("Sherman",))
+        a = put(s, "CSA", "Nashville", 6, ("Bragg",))
+        s.spaces["Nashville"].pc = None
+        s.current_side = "CSA"
+        self.assertIsNone(s.spaces["Franklin, TN"].pc)
+        self.assertEqual(s.spaces["Franklin, TN"].control, "CSA")
+        s.validate()
+        s.dice_rng_state = random.Random(roll_seed(6, 1)).getstate()
+        r = resolve_land_battle(s, a, "Nashville", "Murfreesboro",
+                                supply_context(s, retreat_provider=self.retreat_one("Franklin, TN")))
+        ret = r["details"]["retreats"]["USA"]
+        self.assertEqual(ret["destination"], "Franklin, TN")
+        self.assertEqual(ret["additional_loss"], 1)
+        self.assertEqual(s.spaces["Franklin, TN"].infantry["USA"], 1)
+        s.validate()
+
+    def test_a_defender_retreating_into_neutral_ground_loses_nothing_more(self):
+        # The nearby case: a Border State space with no marker is neutral.
+        s = clear_board()
+        put(s, "USA", "Bowling Green", 4, ("Sherman",))
+        a = put(s, "CSA", "Nashville", 6, ("Bragg",))
+        s.spaces["Nashville"].pc = None
+        s.current_side = "CSA"
+        dest = "Lebanon"
+        s.spaces[dest].pc = None
+        self.assertIsNone(s.spaces[dest].control)
+        s.validate()
+        s.dice_rng_state = random.Random(roll_seed(6, 1)).getstate()
+        r = resolve_land_battle(s, a, "Nashville", "Bowling Green",
+                                supply_context(s, retreat_provider=self.retreat_one(dest)))
+        self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 0)
+        self.assertEqual(s.spaces[dest].infantry["USA"], 2)
+
+    def test_a_cavalry_force_takes_its_own_retreat_loss(self):
+        # A Brigade alone retreating onto an enemy PC into a friendly stack loses
+        # its own SP to 7.61, not one of the stack's infantry.
+        s = clear_board()
+        put(s, "USA", "Clarksville, TN", 2, ("Sherman", "Thomas"))
+        put(s, "USA", "Clarksville, TN", 0, cavalry=("Pleasonton",))
+        s.spaces["Clarksville, TN"].pc = "CSA"
+        a = {"kind": "CAVALRY", "side": "USA", "space": "Clarksville, TN", "infantry": 0, "generals": ("Pleasonton",),
+             "cavalry": ("Pleasonton",), "army": None, "commander": "Pleasonton", "elite": 0}
+        put(s, "CSA", "Nashville", 1, ("J. Johnston",), commander="J. Johnston")
+        s.dice_rng_state = random.Random(roll_seed(3, 1)).getstate()
+        r = resolve_land_battle(s, a, "Clarksville, TN", "Nashville", supply_context(s, retreat_provider=self.retreat_one("Clarksville, TN")))
+        self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 1)
+        self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"], 2)
+        self.assertNotIn("Pleasonton", s.cavalry)
+        s.validate()
+
+    def test_the_move_mark_follows_the_casualties_before_the_retreat_menu(self):
+        # A retreat menu (the naval one validates the state) is read after the
+        # casualties: the mid-move mark must already hold the mover's survivors.
+        from src.simulation.responses import RetreatCandidate, RetreatChoices
+        s = clear_board()
+        put(s, "USA", "Clarksville, TN", 2, ("Sherman", "Thomas", "Hancock"))
+        put(s, "USA", "Clarksville, TN", 6, ("Grant",))
+        a = {"kind": "CORPS", "side": "USA", "space": "Clarksville, TN", "infantry": 6, "generals": ("Grant",),
+             "cavalry": (), "army": None, "commander": "Grant", "elite": 0}
+        put(s, "CSA", "Nashville", 4, ("J. Johnston",), commander="J. Johnston")
+        s.__dict__["_in_transit"] = {"space": "Clarksville, TN", "generals": ("Grant",), "sp": 6, "army": None}
+        s.dice_rng_state = random.Random(roll_seed(3, 1)).getstate()
+        def menu(work, side, battle_space, origin):
+            work.validate()
+            c = RetreatCandidate("Murfreesboro", "test-edge", "land", 1, side, True, False)
+            return RetreatChoices(side, battle_space, origin, work.canonical_hash(), (c,))
+        r = resolve_land_battle(s, a, "Clarksville, TN", "Nashville", supply_context(s, retreat_provider=menu))
+        self.assertEqual(r["details"]["outcome"]["battle_winner"], "attacker")
+        self.assertEqual(r["details"]["casualties"]["USA"]["infantry_losses"], 1)
+        s.validate()
+
     def test_source_little_rock_fort_protects_tied_result(self):
         s = clear_board()
         a = put(s, "USA", "Clarksville, TN", 2, ("Sherman",), commander="Sherman")
@@ -437,18 +538,29 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"],0)
         self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"],1)
 
-    def test_card105_below_zero_is_explicit_unresolved_stop(self):
+    def test_card105_penalty_floors_the_commander_rating_at_zero(self):
+        # Settled ruling: #105's -2 never takes a rating below zero (7.52's floor).
         s=clear_board()
         a=put(s,"USA","Clarksville, TN",3,("McDowell",),cavalry=("Pleasonton",),
               army="Army of the Potomac",commander="McDowell")
         put(s,"CSA","Nashville",2)
         effects=BattleResponseEffects("CSA",105,enemy_commander_penalty=2,
              exclude_enemy_cavalry_ratings=True,enemy_cavalry_casualty_immune=True)
-        before=s.to_dict()
-        with self.assertRaises(RulesBlocked) as raised:
-            resolve_land_battle(s,a,"Clarksville, TN","Nashville",supply_context(s,responses=(effects,)))
-        self.assertEqual(raised.exception.subsystem,"card105_rating_floor")
-        self.assertEqual(s.to_dict(),before)
+        p=prepare_land_battle(s,a,"Clarksville, TN","Nashville",supply_context(s,responses=(effects,)))
+        self.assertEqual(p.drm["USA"]["parts"]["commander"],0)
+
+    def test_two_cavalry_brigades_defend_with_no_commander_rating(self):
+        # 7.44: a Cavalry Brigade's rating applies only if its general is the
+        # sole general in the space.
+        from src.simulation.battle import defending_formation
+        s=clear_board()
+        a=put(s,"USA","Clarksville, TN",4,("Grant",))
+        a.update(kind="CORPS",commander="Grant")
+        put(s,"CSA","Nashville",1,cavalry=("Forrest","Wheeler"))
+        d=defending_formation(s,"CSA","Nashville")
+        self.assertEqual((d["kind"],d["commander"]),("CORPS",None))
+        p=prepare_land_battle(s,a,"Clarksville, TN","Nashville",supply_context(s))
+        self.assertEqual(p.drm["CSA"]["parts"]["commander"],0)
 
     def test_card105_normal_rating_subtraction_and_cavalry_exclusion(self):
         s=clear_board()

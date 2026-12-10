@@ -1,10 +1,9 @@
 """Paid normal naval movements with actual routes, guns, responses and battle.
 
-Ordinary Union3OC, Confederate1SPanyOC, Foote/PorterEC, Strategy Board93EC
-and one already-paid ordinary Campaign naval activation are supported.
+Ordinary Union 3 OC, Confederate 1 SP any OC, Foote/Porter EC, Farragut EC,
+Strategy Board EC, one already-paid ordinary Campaign naval activation and the
+6.15 Army-size naval move (which consumes a whole Campaign) are supported.
 Every response/interception/battle choice remains an explicit live dependency.
-Army-sized6.15 moves and Farragut's different printed exceptions have
-separate unresolved integration gates rather than invented ordinary moves.
 """
 from __future__ import annotations
 
@@ -14,7 +13,7 @@ from hashlib import sha256
 import json
 import random
 
-from .state import WorldState, RulesBlocked
+from .state import WorldState, RulesBlocked, copy_context
 from .graph import MapGraph
 from .naval import NavalResolver, NavalRouteResult
 from .turns import (TurnDriver, CardAuthorization, EffectReceipt, CARDS, CAMPAIGNS,
@@ -41,6 +40,13 @@ class NavalPlan:
 
     def formation(self):
         generals = (self.general,) if self.general is not None else ()
+        if self.cavalry and self.infantry:
+            # Ruling: infantry sailing with a Cavalry Brigade (whose general is
+            # the force's one general, 6.11) have the default commander (5.28);
+            # the Cavalry General commands only his Brigade.
+            return {"side": self.side, "kind": "CORPS", "space": self.origin,
+                    "infantry": self.infantry, "generals": generals, "cavalry": (self.cavalry,),
+                    "army": None, "commander": None, "elite": 0, "leaderless": True}
         return {"side": self.side, "kind": "CAVALRY" if self.cavalry and not self.infantry
                 else "CORPS" if self.general else "DIVISION", "space": self.origin,
                 "infantry": self.infantry, "generals": generals,
@@ -54,9 +60,35 @@ class CampaignNavalPlan(NavalPlan):
     campaign_activation: bool = True
 
 
+# 6.15 Army-size naval movement (Campaign only; consumes the whole Campaign).
+PENINSULA = ("Washington, DC", "Acquia Creek", "Urbanna", "Fort Monroe")
+PENINSULA_COMMANDERS = frozenset({"McClellan", "Grant", "Sherman"})
+RIVERINE_COMMANDERS = frozenset({"Grant", "Sherman"})
+
+
+@dataclass(frozen=True)
+class SpecialArmyNavalPlan(CampaignNavalPlan):
+    """6.15: a whole Army moves by sea among the four Peninsula spaces (a), or a
+    Grant/Sherman Army of at most 9 SP makes a riverine move (b)."""
+    army: str | None = None
+    commander: str | None = None
+    generals: tuple[str, ...] = ()
+    cavalry_units: tuple[str, ...] = ()
+    elite: int = 0
+    branch: str = ""
+    special_army_naval: bool = True
+
+    def formation(self):
+        return {"side": self.side, "kind": "ARMY", "space": self.origin, "infantry": self.infantry,
+                "generals": tuple(self.generals), "cavalry": tuple(self.cavalry_units),
+                "army": self.army, "commander": self.commander, "elite": self.elite}
+
+
 def _graph_hash(graph):
-    return sha256(json.dumps({"nodes": graph.nodes, "edges": graph.edges},
-                             sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    if hasattr(graph, 'content_hash'):
+        return graph.content_hash()
+    return sha256(json.dumps({'nodes': graph.nodes, 'edges': graph.edges},
+                             sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
 def _sp(state, side, name):
@@ -87,8 +119,7 @@ def _source_legal(state, side, origin, infantry, general, cavalry):
             if general == a["commander"] or general == second or (general in protected and len(protected) == 1):
                 raise ValueError("5.36 forbids detaching the Army commander or required second-in-command")
         if remaining == 0:
-            raise RulesBlocked("Naval detachment of the last Army SP requires actual Army elimination and SW",
-                               subsystem="naval_army_elimination")
+            return "eliminate_army"   # 5.36: the move eliminates the Army (executed at activation)
         if len(remaining_generals) > remaining + 3:
             raise ValueError("Naval departure would violate the source Army's actual5.29 support floor")
     else:
@@ -123,14 +154,14 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
         raise ValueError("Naval activation is an actual OC or supported EC")
     bonus = 0
     if use == "EC" and not _campaign:
-        if side != "USA" or card_number not in {57, 58, 93}:
+        # Strategy Board is four identical cards (#93-96, 2006 card list);
+        # Farragut (#59) adds +2 to running the guns and its route exceptions.
+        if side != "USA" or card_number not in {57, 58, 59, 93, 94, 95, 96}:
             raise RulesBlocked("Naval event needs its complete actual printed exceptions/effects",
                                subsystem="naval_event", details={"card": card_number})
         bonus = 2 if card_number in {57, 58} else 0
     elif use == "OC" and side == "USA" and CARDS[card_number]["ops"] != 3:
         raise ValueError("Ordinary Union naval movement costs a real3OC")
-    if side == "USA" and card_number == 14:
-        raise RulesBlocked("Union Red River naval OC requires actual printed consequences", subsystem="red_river")
     if origin not in state.spaces or destination not in state.spaces:
         raise ValueError("Actual named port endpoints required")
     if type(infantry) is not int or infantry < 0:
@@ -138,6 +169,12 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
     s = state.spaces[origin]
     if s.infantry[side] < infantry:
         raise ValueError("Moving infantry must exist at the actual origin")
+    d = state.spaces[destination]
+    if side == "CSA" and d.coastal_fort and destination != "Fort Monroe":
+        # 6.83: never more than one Confederate SP in a coastal fort.
+        present = d.infantry["CSA"] + sum(state.cavalry[c]["side"] == "CSA" for c in d.cavalry)
+        if present + infantry + (1 if cavalry is not None else 0) > 1:
+            raise ValueError("6.83: a coastal fort holds at most one Confederate SP")
     if cavalry is not None:
         if cavalry not in s.cavalry or state.cavalry[cavalry]["side"] != side:
             raise ValueError("Actual source cavalry identity required")
@@ -145,9 +182,8 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
             general = state.cavalry[cavalry].get("general", cavalry)
         if general != state.cavalry[cavalry].get("general", cavalry):
             raise ValueError("Naval cavalry consumes the one actual accompanying general slot")
-        if infantry:
-            raise RulesBlocked("Mixed infantry/cavalry naval force needs its actual non-Corps command profile",
-                               subsystem="naval_cavalry_command")
+        if infantry and side != "USA":
+            raise ValueError("Confederate riverine movement is exactly one infantry and no general")
     if general is not None:
         if general not in s.generals or state.generals[general]["side"] != side:
             raise ValueError("Actual source general identity required")
@@ -165,8 +201,9 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
         if isinstance(path, (str, bytes, set, frozenset)):
             raise ValueError("A route is an ordered actual port sequence")
         requested = tuple(path)
+    farragut = use == "EC" and not _campaign and card_number == 59
     route = NavalResolver(state, graph).assess_route(side, origin, destination,
-                        path=requested, allow_run_guns=side == "USA")
+                        path=requested, allow_run_guns=side == "USA", farragut=farragut)
     if route.status == "unknown":
         raise RulesBlocked(route.reason, subsystem="naval_route")
     if route.status != "allowed":
@@ -175,9 +212,10 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
     if not _campaign:
         reserved.deck.reserve(side, card_number, use)
     plan_type = CampaignNavalPlan if _campaign else NavalPlan
+    guns_bonus = 2 if farragut else bonus
     return plan_type(side, card_number, use, origin, destination, infantry, general,
                      cavalry, route, requested, state.canonical_hash(), reserved.canonical_hash(),
-                     _graph_hash(graph), bonus, bonus)
+                     _graph_hash(graph), guns_bonus, bonus)
 
 
 def prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_number: int,
@@ -203,6 +241,75 @@ def prepare_campaign_naval_move(state: WorldState, graph: MapGraph, side: str,
                 infantry, general=general, cavalry=cavalry, use="EC", path=path, _campaign=True)
 
 
+def prepare_special_army_naval_move(state: WorldState, graph: MapGraph, card_number: int,
+                                    army: str, destination: str, infantry: int | None = None, *,
+                                    path=None) -> SpecialArmyNavalPlan:
+    """Prepare a 6.15 Army-size naval move inside the real resolving Campaign.
+
+    The Army moves with all its generals and cavalry; infantry may be fewer
+    than all (the rest stay behind as ordinary SP). Branch (a) needs McClellan,
+    Grant or Sherman and both ends among Washington DC, Aquia Creek, Urbanna and
+    Fort Monroe; branch (b) needs Grant or Sherman, at most 9 SP, riverine ports
+    at both ends and river paths only. At most one running of the guns.
+    """
+    state.validate()
+    side = "USA"
+    if card_number not in CAMPAIGNS:
+        raise ValueError("6.15 Army naval movement needs a Major or Minor Campaign")
+    if state.phase != "strategy" or state.current_side != side or state.game_over:
+        raise ValueError("Campaign naval activation needs its real acting side and phase")
+    outer = [x for x in state.deck.resolving if x.get("kind") == "normal"]
+    if len(outer) != 1 or any(outer[0][key] != value for key, value in
+                              (("card", card_number), ("side", side), ("use", "EC"))):
+        raise ValueError("Campaign naval activation requires its unique actual already-reserved outer EC")
+    record = state.armies.get(army)
+    if record is None or record["side"] != side or record.get("transit_with"):
+        raise ValueError("An actual Union Army is required")
+    commander = record.get("commander")
+    if commander not in PENINSULA_COMMANDERS:
+        raise ValueError("6.15 Army naval moves need McClellan, Grant or Sherman in command")
+    origin = record["space"]
+    if destination not in state.spaces:
+        raise ValueError("Actual named port destination required")
+    s = state.spaces[origin]
+    total = s.infantry[side]
+    infantry = total if infantry is None else infantry
+    if type(infantry) is not int or not 1 <= infantry <= total:
+        raise ValueError("The Army carries one or more of its actual infantry SP")
+    cavalry = tuple(sorted(c for c in s.cavalry if state.cavalry[c]["side"] == side))
+    regulars = tuple(g for g in s.generals if state.generals[g]["side"] == side
+                     and not state.generals[g]["cavalry"] and g != commander)
+    generals = (commander,) + regulars + tuple(state.cavalry[c].get("general", c) for c in cavalry)
+    size = infantry + sum(state.cavalry[c]["sp"] for c in cavalry)
+    if size > 15:
+        raise ValueError("An Army moves at most 15 SP (5.24); carry fewer infantry")
+    if origin in PENINSULA and destination in PENINSULA:
+        branch = "peninsula"
+    else:
+        branch = "riverine"
+        if commander not in RIVERINE_COMMANDERS:
+            raise ValueError("6.15(b) riverine Army movement needs Grant or Sherman in command")
+        if size > 9:
+            raise ValueError("6.15(b) riverine Army movement is limited to 9 SP")
+    requested = None
+    if path is not None:
+        if isinstance(path, (str, bytes, set, frozenset)):
+            raise ValueError("A route is an ordered actual port sequence")
+        requested = tuple(path)
+    route = NavalResolver(state, graph).assess_route(side, origin, destination, path=requested,
+                                                     allow_run_guns=True, riverine_only=branch == "riverine")
+    if route.status == "unknown":
+        raise RulesBlocked(route.reason, subsystem="naval_route")
+    if route.status != "allowed":
+        raise ValueError(route.reason)
+    if branch == "peninsula" and any(p not in PENINSULA for p in route.path):
+        raise ValueError("6.15(a) moves only among Washington DC, Aquia Creek, Urbanna and Fort Monroe")
+    return SpecialArmyNavalPlan(side, card_number, "EC", origin, destination, infantry, commander, None,
+                                route, requested, state.canonical_hash(), state.clone().canonical_hash(),
+                                _graph_hash(graph), 0, 0, True, army, commander, generals, cavalry,
+                                record.get("elite", 0), branch, True)
+
+
 def _response(provider, work, formation, plan, stage, context):
     if provider is None:
         raise RulesBlocked("Actual naval interrupt/interception/prebattle resolver required",
@@ -215,7 +322,9 @@ def _response(provider, work, formation, plan, stage, context):
             raise RulesBlocked("Campaign naval response needs its actual separately reserved activation identity",
                                subsystem="campaign_naval_reaction")
         move_id = activation_id
-    ctx = {**deepcopy(context or {}), "movement_mode": "naval", "window": stage,
+    ctx = {**copy_context(context),
+           "movement_mode": "special_army_naval" if isinstance(plan, SpecialArmyNavalPlan) else "naval",
+           "window": stage,
            "stage": stage, "activation_use": plan.use, "activation_card": plan.card_number,
            "movement_spent": 0, "move_id": move_id,
            "plan": asdict(plan)}
@@ -241,7 +350,10 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
     state = driver.state
     if state.canonical_hash() != plan.pre_state_hash or _graph_hash(graph) != plan.graph_hash:
         raise RulesBlocked("Naval plan/source position is stale", subsystem="stale_naval_action")
-    if isinstance(plan, CampaignNavalPlan):
+    if isinstance(plan, SpecialArmyNavalPlan):
+        actual = prepare_special_army_naval_move(state, graph, plan.card_number, plan.army,
+                 plan.destination, plan.infantry, path=plan.requested_path)
+    elif isinstance(plan, CampaignNavalPlan):
         actual = prepare_campaign_naval_move(state, graph, plan.side, plan.card_number, plan.origin,
                  plan.destination, plan.infantry, general=plan.general, cavalry=plan.cavalry,
                  path=plan.requested_path)
@@ -267,8 +379,26 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
         if initial.get("cancelled") or initial.get("stop"):
             reason = "response_cancelled"
         else:
+            source = work.spaces[plan.origin]
+            if source.army is not None and work.armies[source.army]["side"] == plan.side \
+                    and _sp(work, plan.side, plan.origin) - f["infantry"] - len(f["cavalry"]) == 0:
+                # 5.36: a Corps taking the Army's last SP eliminates it at once;
+                # its other generals return next turn (Confederate cavalry in three).
+                from .battle import _remove_army, _track_general
+                marker = source.army
+                staying = [g for g in source.generals if work.generals[g]["side"] == plan.side
+                           and g not in f["generals"]]
+                _remove_army(work, marker, transactions, "5.36 last-SP naval Corps detachment")
+                for general in staying:
+                    _track_general(work, general)
+                entries.append({"kind": "last_sp_army_detachment", "space": plan.origin, "army": marker,
+                                "generals_returning": tuple(staying)})
+                _checkpoint(work)
+            farragut = plan.use == "EC" and plan.card_number == 59 and not isinstance(plan, CampaignNavalPlan)
             route = NavalResolver(work, graph).assess_route(plan.side, plan.origin,
-                   plan.destination, path=plan.route.path, allow_run_guns=plan.side == "USA")
+                   plan.destination, path=plan.route.path, allow_run_guns=plan.side == "USA", farragut=farragut,
+                   riverine_only=getattr(plan, "branch", "") == "riverine")
+            torpedo_ignored = False
             if route != plan.route:
                 raise RulesBlocked("Actual naval route changed during response", subsystem="naval_route_changed")
             guns_succeeded = True
@@ -280,6 +410,8 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                 work.dice_rng_state = rng.getstate()
                 torpedo = any(str(k).lower().replace("_", " ") in {"torpedo", "torpedoes"}
                                and v == "CSA" for k, v in work.spaces[fort].naval_weapons.items())
+                if torpedo and farragut:
+                    torpedo, torpedo_ignored = False, True   # Farragut ignores the first torpedo
                 modifier = plan.guns_bonus - int(torpedo)
                 guns_succeeded = die + modifier >= 4
                 rolls.append({"purpose": "running_guns", "space": fort, "die": die,
@@ -308,8 +440,10 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                         if start.get("cancelled") or start.get("stop"):
                             raise RulesBlocked("Battle-start response cannot silently cancel resolved naval movement",
                                                subsystem="naval_battle_response")
-                        ctx = {**deepcopy(context or {}), "naval": True,
+                        ctx = {**copy_context(context), "naval": True,
                                "admiral_bonus": plan.assault_bonus, "ran_guns": bool(route.running_guns)}
+                        if farragut and not torpedo_ignored:
+                            ctx["ignore_one_torpedo"] = True
                         for rr in responses:
                             addition = rr.get("battle_context", {})
                             if addition.get("responses"):
@@ -359,6 +493,15 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
                         winner = result["details"].get("winner") if result else None
                         _capture_entry(work, f, endpoint, transactions, entries,
                                        formal_battle_winner=winner, battle_occurred=bool(result))
+                        if farragut and work.spaces[endpoint].control != "USA":
+                            # Farragut: a captured port immediately receives a Union PC.
+                            from .phases import _capture_coastal
+                            target = work.spaces[endpoint]
+                            if target.coastal_fort:
+                                _capture_coastal(work, endpoint, "USA", transactions, [])
+                            else:
+                                target.pc = None if target.home_side == "USA" else "USA"
+                            entries.append({"kind": "farragut_pc", "space": endpoint})
                         _final_membership(work, f, endpoint, transactions)
                     _repair_density(work, plan.origin, plan.side, context or {})
                     _checkpoint(work)
@@ -411,10 +554,12 @@ def execute_prepared_naval_activation(state: WorldState, graph: MapGraph,
                            subsystem="campaign_naval_authority")
     pending = ledger._pending
     expected = {**plan.formation(), "origin": plan.origin}
+    special = isinstance(plan, SpecialArmyNavalPlan)
+    mode = "special_army_naval" if special else "naval"
     if (ledger.side != plan.side or ledger.card_number != plan.card_number
             or pending is None or pending.get("id") != activation.id
-            or pending.get("origin") != plan.origin or pending.get("movement_mode") != "naval"
-            or activation.movement_mode != "naval" or activation.special_army_naval
+            or pending.get("origin") != plan.origin or pending.get("movement_mode") != mode
+            or activation.movement_mode != mode or bool(activation.special_army_naval) != special
             or ledger.naval_moves != 1
             or any(activation.formation.get(k) != value for k, value in expected.items())
             or tuple(pending.get("infantry_tokens", ())) != activation.infantry_tokens):
@@ -423,6 +568,8 @@ def execute_prepared_naval_activation(state: WorldState, graph: MapGraph,
     components = set(activation.infantry_tokens)
     components.update("general:" + g for g in expected["generals"])
     components.update("cavalry:" + c for c in expected["cavalry"])
+    if special:
+        components.add("army:" + plan.army)
     if components != set(pending.get("components", ())) or not components <= ledger.used_components:
         raise RulesBlocked("Campaign naval components were not reserved exactly once by the outer ledger",
                            subsystem="campaign_naval_authority")

@@ -7,8 +7,8 @@ from src.simulation.state import new_1861_state, RulesBlocked
 from src.simulation.turns import TurnDriver
 from src.simulation.graph import MapGraph
 from src.simulation.runner import attach_known_map_properties
-from src.simulation.military import (
-    MilitaryStep, prepare_military_move, play_prepared_military_move,
+from src.simulation.military import (relocate_formation, 
+    MilitaryStep, prepare_military_move, play_prepared_military_move, prepare_event_corps_move,
     play_create_army, play_build_fort, prepare_campaign_military_move,
     execute_prepared_military_activation,
 )
@@ -84,6 +84,180 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.total_infantry('USA'),total)
         self.assertEqual(len(s.deck.discard),before+1)
         self.assertEqual(r.details['movement_spent'],1)
+
+    def test_occupying_the_enemy_capital_after_a_formal_loss_still_puts_it_to_flight(self):
+        # Settled ruling 25: 7.33 leaves the attacker in Richmond (every
+        # defender eliminated) even though the defender won the battle.
+        from src.simulation.military import _capture_entry
+        s=position()
+        army(s,'Army of the Potomac','Richmond','McDowell',3)
+        s.spaces['Richmond'].pc='USA' if s.spaces['Richmond'].home_side!='USA' else None
+        before=s.sw['CSA']['value']
+        f={'kind':'ARMY','side':'USA','space':'Richmond','infantry':3,'generals':('McDowell',),'cavalry':(),
+           'army':'Army of the Potomac','commander':'McDowell','elite':0}
+        entries=[]
+        _capture_entry(s,f,'Richmond',[],entries,formal_battle_winner='CSA',battle_occurred=True)
+        self.assertTrue(any(e['kind']=='capital_flight' for e in entries))
+        self.assertNotEqual(s.capitals['CSA'],'Richmond')
+        self.assertLess(s.sw['CSA']['value'],before)
+
+    def test_converting_a_port_displaces_lone_generals_from_its_coastal_fort(self):
+        # Settled ruling 20: the ungarrisoned fort is captured with the port,
+        # and a Confederate general alone there is displaced (5.74).
+        from src.simulation.military import _army_convert
+        s=position()
+        army(s,'Army of the Potomac','Mobile','McDowell',5)
+        lone=next(g for g,x in sorted(s.generals.items()) if x['side']=='CSA' and not x['cavalry'])
+        general(s,lone,'Fort Morgan')
+        self.assertEqual(s.spaces['Fort Morgan'].control,'CSA')
+        f={'kind':'ARMY','side':'USA','space':'Mobile','infantry':5,'generals':('McDowell',),'cavalry':(),
+           'army':'Army of the Potomac','commander':'McDowell','elite':0}
+        entries=[]
+        _army_convert(s,GRAPH,f,'Mobile',lambda work,side,name:True,[],entries,[])
+        self.assertEqual(s.spaces['Fort Morgan'].control,'USA')
+        self.assertNotIn(lone,s.spaces['Fort Morgan'].generals)
+        self.assertEqual(s.generals[lone]['status'],'returning')
+        self.assertTrue(any(e['kind']=='enemy_general_displaced' for e in entries))
+
+    def test_army_moves_through_another_friendly_army(self):
+        # 5.24: an Army may move through a space with another friendly Army.
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        army(s,'Army of the Tennessee','Frederick','Grant',4)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),move('Frederick','Gettysburg')))
+        play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertEqual(s.spaces['Gettysburg'].army,'Army of the Potomac')
+        self.assertEqual(s.spaces['Frederick'].army,'Army of the Tennessee')
+        self.assertEqual(s.spaces['Frederick'].infantry['USA'],4)
+        self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
+
+    def test_an_army_passing_through_a_friendly_army_can_prepare_a_battle(self):
+        from src.simulation.battle import _formation
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        army(s,'Army of the Tennessee','Frederick','Grant',4)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        f=p.formation();f['space']='Washington, DC'
+        relocate_formation(s,f,'Washington, DC','Frederick')
+        self.assertEqual(s.armies['Army of the Potomac']['transit_with'],'Army of the Tennessee')
+        self.assertEqual(_formation(s,f)['army'],'Army of the Potomac')
+        s.validate(in_transit={'space':'Frederick','generals':f['generals'],'sp':5,'army':'Army of the Potomac'})
+        # Leaving the host's space by a battle move keeps the host's marker.
+        from src.simulation.battle import _relocate
+        moving=dict(f);moving['space']='Frederick'
+        _relocate(s,moving,'Gettysburg',[])
+        self.assertEqual(s.spaces['Frederick'].army,'Army of the Tennessee')
+        self.assertEqual(s.spaces['Gettysburg'].army,'Army of the Potomac')
+        self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
+        s.validate()
+
+    def test_a_response_forecast_marks_the_army_mid_move_at_its_approach(self):
+        # The defender's forecast places the moving Army at its approach; the
+        # generals already there are not the Army's (5.24), as on the real move.
+        from src.simulation.response_policy import ResponsePolicy
+        from src.policy import load_dispatches
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        f=p.formation();f['space']='Washington, DC'
+        s.spaces['Frederick'].infantry['USA']=2
+        stranger=next(g for g,x in sorted(s.generals.items()) if x['side']=='USA' and not x['cavalry']
+                      and not x.get('space') and (x['political'] or 0)>s.generals['McDowell']['political'])
+        general(s,stranger,'Frederick')
+        enemy=next(o for o,_e in sorted(GRAPH.structural_neighbors('Frederick',mode='land',turn=s.turn))
+                   if o not in ('Washington, DC',) and not s.spaces[o].fort and not s.spaces[o].coastal_fort)
+        s.spaces[enemy].infantry['CSA']=3
+        s.validate()
+        dispatch=next(d for d in load_dispatches() if d['side']=='CSA')
+        forecast=ResponsePolicy(GRAPH,lambda w,side,n,**k:True)._forecast(s,f,'Frederick',enemy,dispatch)
+        self.assertIn('capture_pairs',forecast)
+
+    def test_an_army_mid_move_ignores_the_generals_of_the_space_it_passes(self):
+        from src.simulation.battle import _formation
+        from src.simulation.military import _mark_transit
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        f=p.formation();f['space']='Washington, DC'
+        s.spaces['Frederick'].infantry['USA']=2
+        stranger=next(g for g,x in sorted(s.generals.items()) if x['side']=='USA' and not x['cavalry']
+                      and not x.get('space') and (x['political'] or 0)>s.generals['McDowell']['political'])
+        s.generals[stranger].update(status='map',space='Frederick',revealed=True)
+        s.spaces['Frederick'].generals.append(stranger)
+        relocate_formation(s,f,'Washington, DC','Frederick')
+        with self.assertRaises(RulesBlocked):
+            _formation(s,f)            # read as a detachment that leaves a senior general behind
+        _mark_transit(s,f,'Frederick')
+        self.assertEqual(_formation(s,f)['army'],'Army of the Potomac')
+        # Once the force moves on, a mark naming the old space is ignored.
+        from src.simulation.battle import _relocate
+        _relocate(s,dict(f),'Gettysburg',[])
+        self.assertEqual(s.__dict__['_in_transit']['space'],'Gettysburg')
+        s.__dict__['_in_transit']={**s.__dict__['_in_transit'],'space':'Frederick'}
+        s.validate()
+
+    def test_two_armies_ending_in_one_space_merge_under_5_24(self):
+        # The lower-political commander's Army is removed: 12.7's 10 SW plus
+        # its commander's political rating; its SP stay, its generals leave
+        # play until next turn (5.24, Q&A 7/2013).
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        army(s,'Army of the Tennessee','Frederick','Grant',4)
+        low,high=sorted(('McDowell','Grant'),key=lambda g:(s.generals[g]['political'],g))
+        lost={'McDowell':'Army of the Potomac','Grant':'Army of the Tennessee'}[low]
+        kept=({'Army of the Potomac','Army of the Tennessee'}-{lost}).pop()
+        sw=s.sw['USA']['value']
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        r=play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertEqual(s.spaces['Frederick'].army,kept)
+        self.assertNotIn(lost,s.armies)
+        self.assertIn(lost,[x['name'] for x in s.army_return_track])
+        self.assertEqual(s.spaces['Frederick'].infantry['USA'],9)
+        self.assertEqual(s.armies[kept]['commander'],high)
+        self.assertNotIn(low,s.spaces['Frederick'].generals)
+        self.assertEqual((s.generals[low]['status'],s.generals[low]['return_turn']),('returning',s.turn+1))
+        base=sum(t['base'] for t in r.details['sw_transactions'] if t['side']=='USA')
+        self.assertEqual(base,-10-(s.generals[low]['political'] or 0))
+        self.assertLess(s.sw['USA']['value'],sw)
+
+    def test_5_24_removed_army_generals_and_brigade_leave_play(self):
+        # 5.24: the removed Army's generals return next turn, a Confederate
+        # cavalry general in three turns; its Brigade SP stays as infantry and
+        # its elite unit goes with it. The kept Army's generals are untouched.
+        from src.simulation.battle import merge_armies
+        s=position('CSA',card=4);army(s,'Army of Northern Virginia','Richmond','Lee',6,('Longstreet',))
+        army(s,'Army of the Peninsula','Richmond','Hood',3,('Early',))
+        cavalry(s,'Stuart','Richmond')
+        s.armies['Army of the Peninsula']['cavalry']=['Stuart'];s.armies['Army of the Peninsula']['elite']=1
+        s.spaces['Richmond'].army='Army of Northern Virginia'   # the Peninsula Army has just arrived
+        s.spaces['Richmond'].infantry['CSA']=9
+        tx=[];r=merge_armies(s,'Richmond','CSA','Army of the Peninsula',tx,{})
+        self.assertEqual((r['removed'],r['kept']),('Army of the Peninsula','Army of Northern Virginia'))
+        self.assertEqual(s.spaces['Richmond'].infantry['CSA'],10)
+        self.assertEqual(s.spaces['Richmond'].cavalry,[])
+        self.assertNotIn('Stuart',s.cavalry)
+        for g,due in (('Hood',s.turn+1),('Early',s.turn+1),('Stuart',s.turn+3)):
+            self.assertNotIn(g,s.spaces['Richmond'].generals)
+            self.assertEqual((s.generals[g]['status'],s.generals[g]['return_turn']),('returning',due))
+        self.assertEqual(sorted(s.spaces['Richmond'].generals),['Lee','Longstreet'])
+        self.assertEqual(s.armies['Army of Northern Virginia']['elite'],0)
+        self.assertEqual(sum(t['base'] for t in tx),-5-3)
+        s.validate()
+
+    def test_wilsons_creek_moves_two_sp_as_a_corps_with_no_general(self):
+        # #66: up to two infantry SP from one space move as a Corps (may enter
+        # enemy-controlled spaces); the card is spent as its event.
+        s=position(card=66);s.spaces['Washington, DC'].infantry['USA']=3
+        p=prepare_event_corps_move(s,GRAPH,'USA',66,'Washington, DC',2,(move('Washington, DC','Manassas'),))
+        self.assertEqual((p.commander,p.activation_use,p.movement_allowance),(None,'EVENT',8))
+        play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertEqual(s.spaces['Manassas'].infantry['USA'],2)
+        self.assertIn(66,s.deck.discard)
+        too_many=position(card=66);too_many.spaces['Washington, DC'].infantry['USA']=3
+        with self.assertRaises(ValueError):
+            prepare_event_corps_move(too_many,GRAPH,'USA',66,'Washington, DC',3,(move('Washington, DC','Manassas'),))
+        with self.assertRaises(ValueError):
+            prepare_event_corps_move(position(card=9),GRAPH,'USA',9,'Washington, DC',2,(move('Washington, DC','Manassas'),))
 
     def test_no_response_handler_blocks_whole_real_oc(self):
         s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
@@ -277,6 +451,14 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.total_infantry('CSA'),0)
         self.assertEqual(s.cavalry['Stuart']['sp'],1)
 
+    def test_a_pc_removal_the_live_position_no_longer_allows_is_skipped(self):
+        # Settled ruling 19: the PC went before the raid reached it.
+        s=position('CSA');cavalry(s,'Stuart','Winchester, VA');s.spaces['Winchester, VA'].pc=None
+        p=prepare_military_move(s,GRAPH,'CSA',9,kind='CAVALRY',commander='Stuart',infantry=0,
+            cavalry=('Stuart',),steps=(MilitaryStep('remove_pc'),))
+        r=play_prepared_military_move(TurnDriver(s),GRAPH,p,response=isolated_passage)
+        self.assertTrue(any(e['kind']=='pc_removal_not_possible' for e in r.details['entries']))
+
     def test_cavalry_never_places_enemy_home_pc(self):
         s=position('CSA');cavalry(s,'Stuart','Frederick')
         p=prepare_military_move(s,GRAPH,'CSA',9,kind='CAVALRY',commander='Stuart',infantry=0,
@@ -449,6 +631,24 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.spaces['Falmouth'].infantry['USA'],3)
         self.assertEqual(s.spaces['Lexington, KY'].infantry['USA'],0)
         self.assertIn(9,s.deck.discard)
+
+    def test_a_move_stopped_short_in_a_full_friendly_stack_sheds_generals(self):
+        # Settled ruling 21: stopped by a response in a friendly stack that the
+        # move puts over the 5.34 limit, the stack sheds the excess generals.
+        s=position('CSA')
+        general(s,'Lee','Richmond');general(s,'Longstreet','Richmond');s.spaces['Richmond'].infantry['CSA']=1
+        general(s,'Jackson','Hanover');general(s,'Ewell','Hanover');s.spaces['Hanover'].infantry['CSA']=1
+        s.validate()
+        beyond=next(o for o,_e in sorted(GRAPH.structural_neighbors('Hanover',mode='land',turn=s.turn))
+                    if o not in ('Richmond',) and not s.spaces[o].infantry['USA'])
+        p=prepare_military_move(s,GRAPH,'CSA',9,kind='CORPS',commander='Lee',infantry=1,companions=('Longstreet',),
+                               steps=(move('Richmond','Hanover'),move('Hanover',beyond)))
+        def stop(w,f,a,b,e,c):
+            return {'implemented':True,'source_sections':('test',),'stop':c['window']!='activation' and b==beyond}
+        r=play_prepared_military_move(TurnDriver(s),GRAPH,p,response=stop)
+        self.assertEqual(r.details['endpoint'],'Hanover')
+        self.assertLessEqual(len(s.spaces['Hanover'].generals),s.spaces['Hanover'].infantry['CSA']+1)
+        s.validate()
 
     def test_real_empty_haversacks_cancels_before_any_board_effect(self):
         from src.simulation.responses import MoveWindow,response_options,apply_response

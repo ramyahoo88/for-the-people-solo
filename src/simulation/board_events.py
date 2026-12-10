@@ -33,6 +33,8 @@ BOARD_EVENT_IDS = frozenset({
     46, 47, 51, 53, 54, 55, 56, 60, 61, 65, 79, 80, 81, 82,
     106, 109, 113, 114, 117, 118, 119, 123, 125, 126,
 })
+from .events_more import EXTRA_EVENT_IDS, apply_extra_event
+BOARD_EVENT_IDS = BOARD_EVENT_IDS | EXTRA_EVENT_IDS
 PORT_REINFORCEMENTS = {17: 3, 21: 3, 23: 2, 26: 2, 106: 3}
 RANDOM_DISCARD = frozenset({25, 27, 119, 125})
 IRONCLADS = frozenset({'ironclad', 'virginia', 'arkansas', 'tennessee'})
@@ -189,6 +191,14 @@ def _instant_campaign_end(state):
         state.result = {'winner':'USA','rule':'17.21','checkpoint':'after_effect',
                         'reason':'Confederate SW reaches zero at the actual event effect'}
         return True
+    if state.scenario == 'campaign' and not any(
+            x.resource_value and not x.resource_destroyed for x in state.spaces.values()):
+        # 17.22 is instant (an event such as Wilson's Raid can take the last
+        # resource); 10.52 then closes every Blockade Runner port.
+        state.game_over = True
+        state.result = {'winner':'USA','rule':'17.22','checkpoint':'after_effect',
+                        'reason':'All Confederate resource spaces destroyed, so every Blockade Runner port is closed (10.52)'}
+        return True
     return False
 
 
@@ -208,6 +218,9 @@ def _add_infantry(state, side, name, amount, details):
     if side == 'CSA':
         _csa_coastal_cap(state,name,amount)
     before = state.spaces[name].infantry[side]
+    # An enemy general alone in the space (no SP) is displaced (5.74).
+    from .military import _displace_enemy_generals
+    _displace_enemy_generals(state, side, name, details.setdefault('entries', []))
     state.spaces[name].infantry[side] += amount
     details.setdefault('infantry_added', []).append({'side':side,'space':name,'amount':amount,'before':before,'after':before+amount})
 
@@ -435,6 +448,8 @@ def _random_discard(state,ctx,side,details):
 def _apply_board_effect(state,ctx,side,number,choices,*,allow_random):
     details={'card':number,'side':side,'scope':'Explicit board-event branch; not legal action generation or a complete game'}
     enemy=_enemy(side)
+    if number in EXTRA_EVENT_IDS:
+        return apply_extra_event(state,ctx,side,number,dict(choices),details,allow_random=allow_random)
     if number in RANDOM_DISCARD:
         _choice_keys(choices,())
         if not state.hands[enemy]:raise ValueError('Random discard has no actual opposing card')
@@ -679,6 +694,7 @@ def play_prepared_board_event(driver:TurnDriver,plan:BoardEventPlan,
     def effect(work):
         if work.canonical_hash()!=plan.reserved_state_hash:raise RulesBlocked('Board-event reservation changed',subsystem='stale_board_event')
         details=_apply_board_effect(work,ctx,plan.side,plan.card_number,plan.choices,allow_random=True)
+        if not work.game_over:_instant_campaign_end(work)   # 17.21/17.22 after the whole effect
         details['source_face_sha256']=plan.card_face_sha256
         details['card_disposition']=plan.source_disposition
         return EffectReceipt('normal-board-event-'+str(plan.card_number),('4.21','4.24','4.27','Strategy card '+str(plan.card_number)),details=details)

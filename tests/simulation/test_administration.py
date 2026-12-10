@@ -111,10 +111,35 @@ class AdministrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):play_relieve_commander(TurnDriver(state),'USA',1,'Army of the Potomac','McClellan')
         self.assertEqual(before,state.canonical_hash())
 
-    def test_transfer_stops_without_cost(self):
+    def test_transfer_needs_a_second_army_and_its_services(self):
         state=self.setup_relief();before=state.canonical_hash()
-        with self.assertRaises(RulesBlocked):play_relieve_commander(TurnDriver(state),'USA',58,'Army of the Potomac','McClellan',disposition='transfer')
+        with self.assertRaises(ValueError):play_relieve_commander(TurnDriver(state),'USA',58,'Army of the Potomac','McClellan',disposition='transfer')
+        with self.assertRaises(RulesBlocked):play_relieve_commander(TurnDriver(state),'USA',58,'Army of the Potomac','McClellan',
+                                                                    disposition='transfer',transfer_chain=('Army of the Shenandoah',))
         self.assertEqual(before,state.canonical_hash())
+
+    def test_transfer_relief_places_the_relieved_commander_in_a_second_army(self):
+        from src.simulation.services import RulesServices
+        state=self.setup_relief()
+        place(state,'Banks','Baltimore');place(state,'Hooker','Baltimore')
+        state.spaces['Baltimore'].infantry['USA']=3
+        state.spaces['Baltimore'].army='Army of the Shenandoah'
+        state.armies['Army of the Shenandoah']={'side':'USA','space':'Baltimore','commander':'Banks',
+                                                'subordinates':['Hooker'],'cavalry':[],'elite':0}
+        state.validate()
+        services=RulesServices(state,MapGraph.load(),local_connectivity_complete=True)
+        sw=state.sw['USA']['value']
+        cost=state.generals['McDowell']['political']+state.generals['Banks']['political']
+        bypass=2*sum(state.generals[g]['political']>state.generals['McDowell']['political'] for g in ('Hooker',))
+        r=play_relieve_commander(TurnDriver(state),'USA',58,'Army of the Potomac','McClellan',disposition='transfer',
+                                 transfer_chain=('Army of the Shenandoah',),final_disposition='demote',
+                                 supply=services.supply,connected=services.connected)
+        self.assertEqual(state.armies['Army of the Potomac']['commander'],'McClellan')
+        self.assertEqual(state.armies['Army of the Shenandoah']['commander'],'McDowell')
+        self.assertIn('McDowell',state.spaces['Baltimore'].generals)
+        self.assertEqual(state.generals['Banks']['status'],'returning')
+        self.assertEqual(state.sw['USA']['value'],sw-cost-bypass)
+        self.assertEqual(len(r.details['chain']),2)
 
     def test_relief_clears_obsolete_second_in_command_designation(self):
         state=self.setup_relief()

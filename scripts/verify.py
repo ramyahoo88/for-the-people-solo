@@ -243,7 +243,7 @@ def main(argv=None):
         'Seven reported rules/edition questions have explicit operating choices, not new official rulings',
         'Rendered layout review is recorded separately and is not implied by text bounds']
     report['checks'].append({'name':'tracked_file_preservation',**unchanged_tracked_files(before)})
-    reference=args.reference or ROOT/'evidence/releases/v0.1.2/verification.json'
+    reference=args.reference or ROOT/'evidence/releases/v0.1.3/verification.json'
     if reference.exists():
         compare_reference(report,reference)
         report['checks'].append({'name':'committed_material_reference','matches':True})

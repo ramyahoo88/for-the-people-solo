@@ -41,11 +41,13 @@ class PlannerTests(unittest.TestCase):
         self.assertFalse(any(x.kind=='move' and x.payload['kind']=='ARMY' for x in p)) # McDowell3OC unavailable.
         self.assertTrue(any(x.kind=='politics' and x.card_number==64 for x in p))
         self.assertTrue(any(x.use=='EC' and x.card_number==35 and x.payload['choices']=={'army':'Army of the Potomac'} for x in p))
-        self.assertTrue(any(x.payload.get('choices',{}).get('selector_unresolved')=='SMALL_CORPS' for x in p if x.card_number==66))
+        # Wilson's Creek (#66) is proposed as the leaderless Corps move it buys.
+        self.assertTrue(any(x.kind=='move' and x.use=='EC' and x.payload.get('leaderless') for x in p if x.card_number==66))
+        self.assertFalse(any(x.payload.get('choices',{}).get('selector_unresolved') for x in p if x.card_number==66))
         cards=load_cards()
         self.assertTrue(all(cards[x.card_number]['ops']>=
             (x.payload['infantry'] if x.payload['kind']=='DIVISION' else v['generals'][x.payload['commander']]['strategy'])
-            for x in p if x.kind=='move'))
+            for x in p if x.kind=='move' and x.use=='OC'))
 
     def test_deterministic_generation_ignores_opposing_identity_permutation(self):
         s,v=start();s.hands['CSA'].reverse();other=s.public_view('USA')
@@ -140,6 +142,25 @@ class PlannerTests(unittest.TestCase):
         self.assertFalse(any(x.use=='EC' and x.card_number==82 for x in p))
         self.assertFalse(any(x.use=='DISCARD' for x in p))
         self.assertTrue(any(x.use=='OC' for x in p))
+
+
+    def test_the_failure_only_rescue_compares_only_formations_that_fight(self):
+        from types import SimpleNamespace
+        from src.policy import Candidate,PublicContext
+        from src.simulation.planner import _bounded_known_candidates
+        view={'generals':{g:{'offense':2} for g in ('A','B','C','D')}}
+        context=PublicContext('USA',(5,),cards_left=1)
+        rows=[('a','A',6,True,1),('b','B',5,True,1),('c','C',4,True,2),('d','D',0,False,None)]
+        cands,by_id,assessed=[],{},{}
+        for cid,general,inf,battle,total in rows:
+            cands.append(Candidate(cid,'ATTACK',5,'OC','Richmond',legal=True,requires_battle=battle,
+                                   favorable_pairs=0 if battle else None,prospect_outcome='capture_and_survive' if battle else None,
+                                   meaningful=True,tier=3))
+            by_id[cid]=SimpleNamespace(kind='move',payload={'kind':'CORPS','origin':'X'+cid,'commander':general,'infantry':inf})
+            assessed[cid]=SimpleNamespace(details={} if total is None else {'offensive_total':total})
+        chosen,report=_bounded_known_candidates(view,DISPATCH,context,cands,by_id,assessed)
+        self.assertNotIn('rescue_unresolved',report['ATTACK'])      # the raid has no battle to compare
+        self.assertIn('c',[c.id for c in chosen])                   # the third fighting formation is the rescue
 
 
 if __name__=='__main__':unittest.main()

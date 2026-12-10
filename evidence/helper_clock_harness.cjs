@@ -10,15 +10,16 @@ const checks=[];
 function check(name,ok){checks.push({name,passed:!!ok});if(!ok)throw Error(name);}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 class Element{
- constructor(tag){this.tag=tag;this.children=[];this.value='';this.listeners={};this.disabled=false;this.files=[];this.classList={toggle(){}};this._text='';}
+ constructor(tag){this.tag=tag;this.children=[];this.value='';this.listeners={};this.disabled=false;this.files=[];this.classList={toggle(){}};this._text='';this.attributes={};}
  set textContent(t){this._text=String(t);this.children=[];}get textContent(){return this._text+this.children.map(x=>x.textContent||'').join('');}
  append(...x){this.children.push(...x);}replaceChildren(...x){this._text='';this.children=[...x];}
  addEventListener(n,f){this.listeners[n]=f;}click(){return this.listeners.click?.({preventDefault(){}});}
+ setAttribute(n,v){this.attributes[n]=String(v);}getAttribute(n){return n in this.attributes?this.attributes[n]:null;}
 }
 function app(saved=null){
  const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(x=>[x[1],new Element('div')]));
  const storage=new Map(saved?[['ftp-house-divided-dispatch-v1',saved]]:[]);let blob;
- const context={document:{getElementById:id=>elements.get(id),createElement:tag=>new Element(tag)},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},crypto:crypto.webcrypto,Uint32Array,Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout(){},window:{}};
+ const context={document:{getElementById:id=>elements.get(id),createElement:tag=>new Element(tag)},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},crypto:crypto.webcrypto,Uint32Array,Blob,URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}},setTimeout(){},window:{}};
  vm.createContext(context);vm.runInContext(script,context,{filename:htmlPath});
  return {api:context.window.DispatchHelper,elements,storage,blob:()=>blob};
 }
@@ -56,9 +57,11 @@ async function main(){
  const reloaded=app(a.storage.get('ftp-house-divided-dispatch-v1'));
  check('local reload preserves clock and history',same(reloaded.api.getState(),one)&&reloaded.api.getHistory().length===a.api.getHistory().length);
  note(a,'Richmond');click(a,'save-objective');
- check('changed note clears old counter to unknown',a.api.getState().objective==='Richmond'&&a.api.getState().objectivePlays===null);
+ check('rewording a live note keeps its counter (no fresh two plays)',a.api.getState().objective==='Richmond'&&a.api.getState().objectivePlays===1);
+ const live=a.api.getHistory().length;click(a,'start-objective');
+ check('a live counter cannot be restarted under a new name',a.api.getState().objectivePlays===1&&a.api.getHistory().length===live);
  await importState(a,one);check('file import restores remaining clock',same(a.api.getState(),one));
- click(a,'undo');check('Undo import restores prior objective',a.api.getState().objective==='Richmond'&&a.api.getState().objectivePlays===null);
+ click(a,'undo');check('Undo import restores prior objective',a.api.getState().objective==='Richmond'&&a.api.getState().objectivePlays===1);
  await importState(a,expired);note(a,'Nashville');click(a,'start-objective');
  check('explicit restart of expired objective begins two',a.api.getState().objectivePlays===2);
  note(a,'');click(a,'save-objective');

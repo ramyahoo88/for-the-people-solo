@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "design_version": "0.1.2-playtest",
+  "design_version": "0.1.3-playtest",
   "title": "A House Divided - original event decision matrix",
   "scope": "All 130 For the People Strategy card identities. This file is bot policy, not a replacement for printed event effects or a validated full game engine.",
   "source_precedence": [

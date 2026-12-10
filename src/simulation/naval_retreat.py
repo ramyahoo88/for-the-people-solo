@@ -28,7 +28,7 @@ def _sp(state, side, space):
 def _supply(loc, state, name):
     if loc is None:
         raise RulesBlocked('7.62 destination needs actual LOC evidence',subsystem='naval_retreat_supply')
-    probe=state.clone()
+    probe=state.clone(density=False)   # mid-battle: 7.6 has not yet repaired the general limits
     before=probe.canonical_hash()
     raw=loc(probe,'USA',name)
     if before!=probe.canonical_hash():
@@ -56,7 +56,9 @@ def naval_retreat_choices(state:WorldState,graph:MapGraph,side:str,battle_space:
     Missing route/supply information raises rather than returns a fake complete
     empty menu. All legal naval alternatives are Priority1 and Union-chosen.
     """
-    state.validate()
+    # Mid-battle: casualties are in, but the 5.29/5.34 general limits are
+    # repaired only after the retreat (7.6), so they are not checked here.
+    state.validate(density=False)
     if side not in {'USA','CSA'} or battle_space not in state.spaces or attacker_origin not in state.spaces:
         raise ValueError('Actual side and battle/approach spaces required')
     if side=='CSA':
@@ -121,16 +123,16 @@ def execute_naval_retreat(state:WorldState,graph:MapGraph,formation:dict,battle_
     route=NavalResolver(state,graph).assess_route('USA',battle_space,selected.destination,purpose='retreat')
     if route.status!='allowed' or _route_id(route)!=selected.edge_id:
         raise RulesBlocked('Selected naval route changed',subsystem='stale_naval_retreat')
-    work=state.clone();force=deepcopy(formation);force['space']=battle_space
+    work=state.clone(density=False);force=deepcopy(formation);force['space']=battle_space
     from .military import relocate_formation,_final_membership
     from .battle import _repair_density
     transactions=[]
-    if force.get('army') and work.spaces[selected.destination].army is not None:
-        raise RulesBlocked('Naval two-Army retreat needs actual5.24 consolidation before transfer',subsystem='army_merge')
+    # 5.24: a retreat onto another friendly Army removes one of them;
+    # relocate_formation marks the transit and _final_membership merges.
     relocate_formation(work,force,battle_space,selected.destination)
-    _final_membership(work,force,selected.destination,transactions)
+    _final_membership(work,force,selected.destination,transactions,floor=False)
     _repair_density(work,selected.destination,'USA',context or {})
-    work.validate()
+    work.validate(density=False)   # the battle checks every general limit once 7.6 is done
     state.replace_with(work)
     formation.update(force)
     return {'destination':selected.destination,'route':route.to_dict(),'whole_force':deepcopy(force),

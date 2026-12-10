@@ -222,6 +222,21 @@ class NavalExamples(unittest.TestCase):
         edge = self.edge("Dover, TN", "Clarksville, TN")
         self.assertIs(n.crossing_allowed("CSA", "Dover, TN", "Clarksville, TN", edge), False)
 
+    def test_a_planned_route_reports_its_forbidden_confederate_crossing(self):
+        # Rules services check a planned move's crossings before execution
+        # (an event's concentration move as much as a normal move).
+        from src.simulation.military import MilitaryStep
+        from src.simulation.services import RulesServices
+        self.clear_blockers()
+        self.state.spaces["Paducah"].fort = "CSA"
+        services = RulesServices(self.state, self.graph)
+        edge = self.edge("Dover, TN", "Clarksville, TN")
+        step = MilitaryStep("move", destination="Clarksville, TN", edge_id=edge["source_record_id"], mode=edge["modes"][0])
+        self.assertIs(services.route_crossings(self.state, "CSA", "Dover, TN", (step,), {}), False)
+        edge = self.edge("McKenzie", "Dover, TN")
+        step = MilitaryStep("move", destination="Dover, TN", edge_id=edge["source_record_id"], mode=edge["modes"][0])
+        self.assertIs(services.route_crossings(self.state, "CSA", "McKenzie", (step,), {}), True)
+
     def test_crossing_enemy_fort_exit_differs_from_entry(self):
         self.clear_blockers()
         self.state.spaces["Washington, DC"].fort = "USA"

@@ -77,7 +77,8 @@ def _remove_cavalry(state, unit_name, *, killed=False):
 
 def _remove_army(state, name, transactions, cause):
     army = state.armies.pop(name)
-    state.spaces[army["space"]].army = None
+    if state.spaces[army["space"]].army == name:   # not a host Army's marker (5.24 transit)
+        state.spaces[army["space"]].army = None
     track = getattr(state, "army_return_track", None)
     if track is None:
         raise RulesBlocked("An eliminated Army's actual marker needs a return track",
@@ -131,13 +132,18 @@ def _formation(state, raw, *, defending=False, zero_fort=False):
     if force["kind"] == "ARMY":
         name = force["army"]
         army = state.armies.get(name)
-        if not army or space.army != name or army["side"] != side or army["space"] != origin:
+        in_transit = bool(army) and army.get("transit_with") == space.army   # 5.24 passing through
+        mark = state.__dict__.get("_in_transit") or {}
+        # Mid-move (military._mark_transit): the generals of the space it passes
+        # are not this Army's, so its detachment checks do not apply there.
+        in_transit = in_transit or (mark.get("space") == origin and mark.get("army") == name)
+        if not army or (space.army != name and not in_transit) or army["side"] != side or army["space"] != origin:
             raise ValueError("Army marker and real location must agree")
         if commander != army.get("commander"):
             raise ValueError("Army battle commander is its existing commander")
         if not defending and _sp(force) > 15:
             raise ValueError("An Army may move no more than 15 actual SP")
-        if not defending:
+        if not defending and not in_transit:
             #5.66 permits leaving subordinate generals with real support. It
             #does not permit shedding the commander/second-in-command.
             noncommanders = [g for g in space.generals if g != commander
@@ -165,7 +171,8 @@ def _formation(state, raw, *, defending=False, zero_fort=False):
     regulars = [g for g in force["generals"] if not state.generals[g]["cavalry"]]
     if regulars and commander is None:
         raise ValueError("A real regular general must command this nondefault force")
-    if force["kind"] == "CORPS" and not regulars and not (defending and len(force["generals"]) == 1 and force["cavalry"]):
+    if force["kind"] == "CORPS" and not regulars and not force.get("leaderless") and \
+            not (defending and force["cavalry"] and (len(force["generals"]) == 1 or commander is None)):
         raise ValueError("An ordinary Corps requires a regular general")
     if regulars and state.generals[commander]["cavalry"]:
         raise ValueError("A cavalry general cannot command alongside a regular general")
@@ -207,11 +214,14 @@ def defending_formation(state, side, space, *, commander=None, elite=0):
                 commander = tied[0]
             kind = "CORPS"
         elif cavalry:
-            if len(generals) != 1:
-                raise RulesBlocked("Multiple independent cavalry command needs its real rule",
-                                   subsystem="battle_commander")
-            commander = generals[0]
-            kind = "CAVALRY" if s.infantry[side] == 0 else "CORPS"
+            if len(generals) == 1:
+                commander = generals[0]
+                kind = "CAVALRY" if s.infantry[side] == 0 else "CORPS"
+            else:
+                # 7.44: a Cavalry Brigade's rating applies only if its general
+                # is the sole general in the space. Several brigades with no
+                # regular general defend with no commander rating.
+                commander, kind = None, "CORPS"
         else:
             commander, kind = None, "DIVISION"
     return {"kind": kind, "side": side, "space": space,
@@ -268,7 +278,10 @@ def _supply(state, side, destination, origin, role, context, force):
 def _response_modifiers(context, side):
     result = {"extra_drm": 0, "commander_penalty": 0,
               "exclude_cavalry": False, "casualty_cavalry_immune": False,
-              "suppress_fort": False}
+              "suppress_fort": False,
+              # Concentration events (#75, #100-#103): in the battle they cause,
+              # the commanding general is eligible for a general casualty.
+              "commander_casualty_eligible": side in context.get("commander_casualty_eligible_sides", ())}
     for raw in context.get("responses", ()):
         effect = asdict(raw) if hasattr(raw, "__dataclass_fields__") else raw
         if effect.get("side") == side:
@@ -287,14 +300,10 @@ def _rating(state, force, role, opponent, mods, subordinates=None):
     rating = state.generals[commander][key] if commander is not None else 0
     if force["kind"] == "ARMY" and opponent["kind"] == "ARMY" and not force["cavalry"]:
         rating = max(0, rating - 2)
-    if mods["commander_penalty"] > rating:
-        #105 does not print7.52's explicit floor. Until a primary ruling or
-        #declared physical-card profile settles it, do not silently manufacture
-        #a zero commander contribution in place of a possible negative rating.
-        raise RulesBlocked("Event105 below-zero commander rating needs an explicit source ruling",
-                           subsystem="card105_rating_floor", details={"commander": commander,
-                               "rating": rating, "penalty": mods["commander_penalty"]})
-    rating -= mods["commander_penalty"]
+    # Settled ruling (Detached Cavalry #105): its -2 to the commanding
+    # general's rating never takes the rating below zero, the floor 7.52
+    # prints for the same -2 when an Army lacks cavalry.
+    rating = max(0, rating - mods["commander_penalty"])
     return rating
 
 
@@ -318,7 +327,11 @@ class PreparedBattle:
 def prepare_land_battle(state, formation, origin, destination, context=None):
     """Prepare actual DRM/CRT inputs before either battle die is generated."""
     context = context or {}
-    state.validate()
+    # The attacker stands in its approach space mid-move: its pieces do not
+    # count toward that space's stationary general limits (5.29/5.34).
+    state.validate(in_transit={"space": origin, "generals": tuple(formation.get("generals", ())),
+                               "sp": formation.get("infantry", 0) + len(formation.get("cavalry", ())),
+                               "army": formation.get("army")})
     if origin == destination or origin not in state.spaces or destination not in state.spaces:
         raise ValueError("Land battle requires distinct actual approach and battle spaces")
     attacker_raw = {**formation, "space": origin}
@@ -329,9 +342,10 @@ def prepare_land_battle(state, formation, origin, destination, context=None):
         raise ValueError("Naval encounter mode must be explicit boolean")
     if type(context.get("intercepted", False)) is not bool:
         raise ValueError("Interception bonus needs an explicit actual outcome")
-    if naval and side != "USA":
-        raise RulesBlocked("Confederate intercepted river assault needs its explicit naval profile",
-                           subsystem="confederate_amphibious_battle")
+    # 6.52: an intercepted Confederate riverine move is fought as an
+    # Amphibious Assault (ruling 29: the Confederacy has no amphibious level,
+    # so no amphibious DRM applies to either side; the failed force returns
+    # to its origin and the move ends on arrival).
     defender_raw = context.get("defender") or defending_formation(
         state, enemy, destination, commander=context.get("defender_commander"),
         elite=context.get("defender_elite", 0))
@@ -401,14 +415,17 @@ def prepare_land_battle(state, formation, origin, destination, context=None):
         admiral = context.get("admiral_bonus", 0)
         if admiral not in {0, 2}:
             raise ValueError("Only actual Foote/Porter +2 amphibious bonus is supported")
-        offensive = state.amphibious + admiral
+        offensive = state.amphibious + admiral if side == "USA" else 0
         defensive = 0 if effects[enemy]["suppress_fort"] else (2 if actual_fort else 0)
+        ignore_torpedo = bool(context.get("ignore_one_torpedo"))   # Farragut (#59)
         for kind, owner in target.naval_weapons.items():
             if owner != enemy:
                 continue
             key = str(kind).lower().replace("css ", "").replace("_", " ")
             if "ironclad" in key or key in {"virginia", "tennessee", "arkansas"}:
                 defensive += 2
+            elif key in {"torpedo", "torpedoes"} and ignore_torpedo:
+                ignore_torpedo = False
             elif key in {"torpedo", "torpedoes", "hunley", "submarine"}:
                 defensive += 1
             else:
@@ -460,7 +477,8 @@ def _reconcile_command(state, force, context):
 
 def _casualty_candidates(state, force, effects):
     names = list(force["generals"])
-    if force["army"] and len(names) > 1 and force["commander"] in names:
+    if force["army"] and len(names) > 1 and force["commander"] in names and \
+            not effects.get("commander_casualty_eligible"):
         names.remove(force["commander"])
     if effects["casualty_cavalry_immune"]:
         names = [g for g in names if not state.generals[g]["cavalry"]]
@@ -557,13 +575,96 @@ def _selected_loss(state, force, count, victim, context, transactions):
             "general_casualty": victim}
 
 
-def _relocate(state, force, destination):
+def merge_armies(state, location, side, arriving, transactions, context=None):
+    """5.24: two friendly Armies end a move or retreat in one space; one is removed.
+
+    Settled ruling for the owner's choice: the Army whose commander has the
+    lower political rating is removed (the smaller 5.24 penalty), the arriving
+    Army on a tie. The removed Army costs its 12.7 SW (Union 10, Confederacy 5)
+    plus its commander's political rating (5.24). Its generals leave play
+    until next turn (Confederate cavalry generals for three turns) and its
+    elite units go with it (Q&A 7/2013); only its SP join the remaining Army,
+    which then meets 5.29: the opponent removes any excess generals.
+    """
+    space = state.spaces[location]
+    stationary = space.army
+    if stationary is None or stationary == arriving:
+        state.armies[arriving].pop("transit_with", None)
+        return None
+    a, b = state.armies[arriving], state.armies[stationary]
+    if a["side"] != side or b["side"] != side:
+        raise ValueError("Only two friendly Armies merge under 5.24")
+
+    def rating(army):
+        commander = army.get("commander")
+        return (state.generals[commander]["political"] or 0) if commander else 0
+
+    removed = arriving if rating(a) <= rating(b) else stationary
+    kept = stationary if removed == arriving else arriving
+    penalty = rating(state.armies[removed])
+    gone = state.armies.pop(removed)
+    # 5.24 (and Q&A 7/2013): the removed Army's generals leave play and
+    # return next turn (Confederate cavalry generals in three turns); its
+    # elite units go with it; only its SP join the remaining Army. A Cavalry
+    # Brigade's general leaves and its SP stays as an infantry SP, the inverse
+    # of a cavalry general's arrival on an infantry SP (10.6).
+    converted = 0
+    for unit in list(gone.get("cavalry", ())):
+        if unit in state.cavalry and state.cavalry[unit]["space"] == location:
+            converted += state.cavalry[unit].get("sp", 1)
+            space.infantry[side] += state.cavalry[unit].get("sp", 1)
+            _remove_cavalry(state, unit)
+    for name in [gone.get("commander"), *gone.get("subordinates", ())]:
+        if name and name in space.generals and not state.generals[name]["cavalry"]:
+            _track_general(state, name)
+    keep = state.armies[kept]
+    keep.pop("transit_with", None)
+    keep["space"] = location
+    space.army = kept
+    # The space and converted SP are public record; a Campaign ledger audits
+    # each infantry SP and gives the converted ones identities (campaign.py).
+    state.army_return_track.append({"name": removed, "side": side, "return_turn": state.turn + 1,
+                                    "cause": "5.24 two Armies in one space", "space": location,
+                                    "brigade_sp_to_infantry": converted})
+    _sw(state, side, -10 if side == "USA" else -5, "12.7 Army removed: 5.24 two Armies in " + location, transactions)
+    if penalty:
+        _sw(state, side, -penalty, "5.24 removed Army commander's political rating", transactions)
+    own = [g for g in space.generals if state.generals[g]["side"] == side]
+    if keep.get("commander") is None:
+        regulars = [g for g in own if not state.generals[g]["cavalry"]]
+        if regulars:
+            best = max(state.generals[g]["political"] or 0 for g in regulars)
+            keep["commander"] = sorted(g for g in regulars if (state.generals[g]["political"] or 0) == best)[0]
+    keep["subordinates"] = [g for g in own if g != keep.get("commander")]
+    keep["cavalry"] = [c for c in space.cavalry if state.cavalry[c]["side"] == side]
+    ctx = dict(context or {})
+    if not ctx.get("choose_excess_generals"):
+        from .phase_actions import choose_excess_generals
+        ctx["choose_excess_generals"] = choose_excess_generals
+    others = [g for g in own if g != keep.get("commander") and not state.generals[g]["cavalry"]]
+    if others:
+        top = max(state.generals[g]["political"] or 0 for g in others)
+        tied = sorted(g for g in others if (state.generals[g]["political"] or 0) == top)
+        second = keep.get("second_in_command") if keep.get("second_in_command") in tied else tied[0]
+        ctx["second_in_command"] = {**ctx.get("second_in_command", {}), kept: second}
+    _repair_density(state, location, side, ctx)
+    return {"removed": removed, "kept": kept, "penalty": penalty}
+
+
+def _relocate(state, force, destination, transactions=None, context=None):
     origin, owner = force["space"], force["side"]
     if origin == destination:
         return
+    mark = state.__dict__.get("_in_transit")
+    if mark and mark.get("space") == origin and set(mark.get("generals", ())) == set(force["generals"]):
+        # The moving force (military._mark_transit) goes on with its move.
+        state.__dict__["_in_transit"] = {**mark, "space": destination, "generals": tuple(force["generals"]),
+                                         "sp": force["infantry"] + len(force["cavalry"]), "army": force["army"]}
+    merge_into = None
     if force["army"] and state.spaces[destination].army is not None:
-        raise RulesBlocked("Battle retreat must resolve the actual two-Army merge before relocation",
-                           subsystem="army_merge")
+        if state.armies[state.spaces[destination].army]["side"] != owner:
+            raise ValueError("A surviving enemy Army still occupies this battle destination")
+        merge_into = state.spaces[destination].army
     state.spaces[origin].infantry[owner] -= force["infantry"]
     state.spaces[destination].infantry[owner] += force["infantry"]
     for general in force["generals"]:
@@ -575,7 +676,20 @@ def _relocate(state, force, destination):
         state.spaces[destination].cavalry.append(cavalry)
         state.cavalry[cavalry]["space"] = destination
     if force["army"]:
-        state.spaces[origin].army = None
+        # Leave the origin: an Army passing through a friendly Army's space
+        # (5.24 transit) leaves the host's marker in place.
+        if state.spaces[origin].army == force["army"]:
+            state.spaces[origin].army = None
+        state.armies[force["army"]].pop("transit_with", None)
+    if force["army"] and merge_into is not None:
+        state.armies[force["army"]]["space"] = destination
+        state.armies[force["army"]]["transit_with"] = merge_into
+        result = merge_armies(state, destination, owner, force["army"],
+                              transactions if transactions is not None else [], context)
+        if result and result["removed"] == force["army"]:
+            force["army"] = None
+            force["kind"] = "CORPS" if any(not state.generals[g]["cavalry"] for g in force["generals"]) else force["kind"]
+    elif force["army"]:
         state.spaces[destination].army = force["army"]
         state.armies[force["army"]]["space"] = destination
     elif state.spaces[destination].army is not None:
@@ -642,6 +756,23 @@ def _repair_density(state, space_name, side, context):
         _track_general(state, name)
 
 
+def _follow_transit_mark(state, forces):
+    """Keep the mid-move mark (military._mark_transit) on its force's survivors."""
+    mark = state.__dict__.get("_in_transit")
+    if not mark or not mark.get("generals"):
+        return
+    marked = set(mark["generals"])
+    for force in forces:
+        if force.get("army") and force["army"] == mark.get("army") or \
+                (force["generals"] and set(force["generals"]) <= marked):
+            if _sp(force):
+                state.__dict__["_in_transit"] = {"space": force["space"], "generals": tuple(force["generals"]),
+                                                 "sp": _sp(force), "army": force.get("army")}
+            else:
+                state.__dict__.pop("_in_transit", None)
+            return
+
+
 def _refresh_force(state, force):
     """Do not return casualties/reassigned leaders as surviving components."""
     place = force["space"]
@@ -702,16 +833,25 @@ def _retreat(state, force, battle_space, attacker_origin, context, transactions)
                                    subsystem="naval_retreat")
         destination = selected.destination
         if not selected.naval:
-            _relocate(state, force, destination)
-    penalty = (state.spaces[destination].control == _enemy(owner) if attacking_retreat
-               else state.spaces[destination].pc == _enemy(owner)) and not context.get("naval", False)
+            _relocate(state, force, destination, transactions, context)
+    # 7.61: retreating "onto an enemy PC" costs one SP. A space that began the
+    # game under enemy control counts as holding an enemy PC (glossary, PC
+    # markers), so the test is control, for the defender as for the attacker.
+    penalty = state.spaces[destination].control == _enemy(owner) and not context.get("naval", False)
     if penalty:
-        losses = apply_force_loss(state, owner, destination, 1,
-                                  cavalry_losses=context.get("retreat_cavalry_losses", {}).get(owner, ()),
+        before = state.spaces[destination].infantry[owner]
+        chosen = context.get("retreat_cavalry_losses", {}).get(owner, ())
+        if not chosen and not force["infantry"] and force["cavalry"]:
+            # A cavalry-only force takes its own 7.61 loss too (its Brigade SP).
+            chosen = (force["cavalry"][0],)
+        losses = apply_force_loss(state, owner, destination, 1, cavalry_losses=chosen,
                                   cause="7.61 retreat onto enemy PC", context=context)
         transactions.extend(losses["sw_transactions"])
-        #7.61 consolidates first; a merged support stack may absorb this loss.
-        force["infantry"] = min(force["infantry"], state.spaces[destination].infantry[owner])
+        #7.61 consolidates first; the owner takes an infantry loss from the
+        #retreating force itself when it has infantry, so a Campaign's other
+        #components keep their SP (a merged stack absorbs it otherwise).
+        lost = before - state.spaces[destination].infantry[owner]
+        force["infantry"] = max(0, min(force["infantry"] - lost, state.spaces[destination].infantry[owner]))
         force["generals"] = tuple(g for g in force["generals"] if state.generals[g].get("space") == destination)
         force["cavalry"] = tuple(c for c in force["cavalry"] if c in state.cavalry)
         if force["army"] not in state.armies:
@@ -802,6 +942,9 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
         loss = _sp(force) - outcome[role + "_sp_before_retreat"]
         casualties[force["side"]] = _selected_loss(work, force, loss, victims[force["side"]], context, transactions)
         _reconcile_command(work, force, context)
+    # A force mid-move keeps its mark on its survivors through the casualties
+    # (a retreat menu reads the state before the battle ends).
+    _follow_transit_mark(work, (attacker, defender))
     winner = attacker["side"] if outcome["battle_winner"] == "attacker" else defender["side"]
     if prepared.inputs.size == "large":
         _sw(work, winner, 3, "12.3 large battle victory", transactions)
@@ -857,10 +1000,18 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
         if _sp(force):
             _repair_density(work, force["space"], force["side"], context)
         _refresh_force(work, force)
+    _follow_transit_mark(work, (attacker, defender))
     if victims.get(attacker["side"]) == prepared.attacker["commander"]:
         continue_allowed = False
     if attacker["kind"] not in {"ARMY", "CORPS"} or _sp(attacker) == 0 or attacker["space"] != destination:
         continue_allowed = False
+    mark = work.__dict__.get("_in_transit")
+    if not continue_allowed and mark and set(mark.get("generals", ())) <= set(attacker["generals"]) \
+            and mark.get("generals"):
+        # The battle ends the move: the survivors are now part of whatever
+        # stack they stand in (after a 7.61 retreat that stack has already
+        # shared the loss), so the full 5.29/5.34 checks apply to it again.
+        work.__dict__.pop("_in_transit", None)
     work.dice_rng_state = rng.getstate()
     sections = ["7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "12.3", "12.7"]
     if prepared.inputs.naval:
@@ -891,6 +1042,11 @@ def resolve_land_battle(state, formation, origin, destination, context=None):
                        "reason": "Confederate SW is at or below zero after actual battle effects"}
     work.validate()
     state.replace_with(work)
+    # The mid-move mark is not a saved field: carry the battle's update of it.
+    if "_in_transit" in work.__dict__:
+        state.__dict__["_in_transit"] = work.__dict__["_in_transit"]
+    else:
+        state.__dict__.pop("_in_transit", None)
     return {"location": attacker["space"] if _sp(attacker) else None,
             "surviving_formation": attacker if _sp(attacker) else None,
             "continue_allowed": continue_allowed, "entry_consumed": True, "details": details}

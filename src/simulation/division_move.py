@@ -51,7 +51,10 @@ class UnopposedPassage:
 
 
 def _graph_hash(graph):
-    return sha256(json.dumps({'nodes':graph.nodes,'edges':graph.edges},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    if hasattr(graph, 'content_hash'):
+        return graph.content_hash()
+    return sha256(json.dumps({'nodes': graph.nodes, 'edges': graph.edges},
+                             sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
 def _ordered(value,label):
@@ -102,8 +105,6 @@ def prepare_division_move(state:WorldState,graph:MapGraph,side:str,card_number:i
     if card_number not in CARDS or card_number not in state.hands[side]:raise ValueError('Real held OC required')
     if type(infantry) is not int or not 1<=infantry<=3:raise ValueError('Ordinary Division moves1-3 infantry')
     if CARDS[card_number]['ops']<infantry:raise ValueError('OC cannot pay for this many Division infantry')
-    if side=='USA' and card_number==14:
-        raise RulesBlocked('Union Red River needs its printed consequence',subsystem='red_river')
     route=_ordered(route,'Route');edge_ids=_ordered(edge_ids,'Edge IDs')
     if len(route)<2 or len(edge_ids)!=len(route)-1 or any(n not in state.spaces for n in route):
         raise ValueError('Route needs actual adjacent named endpoints and one exact edge ID per step')

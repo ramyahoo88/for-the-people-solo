@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass, field, fields
 from hashlib import sha256
 import json
 from pathlib import Path
+import pickle
 import random
 from typing import Any, ClassVar
 
@@ -33,6 +34,28 @@ class RulesBlocked(RuntimeError):
 
     def to_dict(self):
         return {"message": str(self), "subsystem": self.subsystem, "details": self.details}
+
+
+def _plain(obj):
+    """json.dumps default: a dataclass becomes its field dict (as asdict would)."""
+    if hasattr(obj, '__dataclass_fields__'):
+        return {f.name: getattr(obj, f.name) for f in fields(obj)}
+    raise TypeError(f'Object of type {type(obj).__name__} is not JSON serializable')
+
+
+def copy_context(context):
+    """Copy an operation context: data deep, callables (live rule services) shared.
+
+    Deep-copying a bound method would copy its whole service object and the
+    game state behind it, which is slow and gives the copy a stale state.
+    """
+    return {k: (v if callable(v) else deepcopy(v)) for k, v in (context or {}).items()}
+
+
+def _copy_fields(obj):
+    """A deep copy of a dataclass's fields only (never patched instance attributes)."""
+    return pickle.loads(pickle.dumps({f.name: getattr(obj, f.name) for f in fields(obj)},
+                                     pickle.HIGHEST_PROTOCOL))
 
 
 def _tuples(value):
@@ -76,7 +99,7 @@ class StrategyDeck:
         return cls(seed=seed, draw_pile=pile, rng_state=rng.getstate(), shuffle_count=1)
 
     def to_dict(self):
-        return json.loads(json.dumps(asdict(self)))
+        return json.loads(json.dumps(self, default=_plain))
 
     @classmethod
     def from_dict(cls, raw):
@@ -269,8 +292,8 @@ class WorldState:
         return self.current_side
 
     def to_dict(self):
-        raw = asdict(self)
-        return json.loads(json.dumps(raw))
+        # Same JSON as asdict() then dumps, without asdict's deep recursion.
+        return json.loads(json.dumps(self, default=_plain))
 
     @classmethod
     def from_dict(cls, raw):
@@ -283,15 +306,29 @@ class WorldState:
         obj.validate()
         return obj
 
-    def clone(self):
-        return self.from_dict(self.to_dict())
+    def clone(self, *, density=True):
+        # An exact deep copy of the fields (pickle is several times faster than
+        # the JSON round trip and keeps every value's type); still validated.
+        # density=False: a mid-battle copy, before 7.6 repairs the general limits.
+        obj = object.__new__(type(self))
+        obj.__dict__.update(_copy_fields(self))
+        if self.__dict__.get("_in_transit"):
+            obj.__dict__["_in_transit"] = deepcopy(self.__dict__["_in_transit"])
+        obj.validate(density=density)
+        return obj
 
     def replace_with(self, other):
-        for f in fields(self):
-            setattr(self, f.name, deepcopy(getattr(other, f.name)))
+        for name, value in _copy_fields(other).items():
+            setattr(self, name, value)
 
     def canonical_hash(self):
-        return sha256(json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        # One serialization (the same JSON text as hashing to_dict(), without
+        # its dumps/loads round trip); falls back for non-string dict keys.
+        try:
+            text = json.dumps(self, default=_plain, sort_keys=True, separators=(",", ":"))
+        except TypeError:
+            text = json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"))
+        return sha256(text.encode()).hexdigest()
 
     def control_of(self, space):
         return self.spaces[space].control
@@ -397,12 +434,46 @@ class WorldState:
             expected = "USA" if usa else "CSA" if csa else None
             if winner != expected:
                 raise ValueError("Terminal result disagrees with actual17.21 thresholds/checkpoint")
+        elif rule == "17.3":
+            if self.scenario != "campaign" or self.turn != 13 or checkpoint != "turn_end":
+                raise ValueError("17.3 final result is only at the end of Spring1865")
+            from .administration import campaign_final_counts
+            from .victory import campaign_final
+            expected = campaign_final(**campaign_final_counts(self), union_sw=self.sw["USA"]["value"],
+                                      confederate_sw=self.sw["CSA"]["value"]).winner
+            if winner != expected:
+                raise ValueError("Terminal result disagrees with actual17.3 state counts")
+        elif rule == "17.22":
+            if self.scenario != "campaign" or winner != "USA":
+                raise ValueError("17.22 is a Union Campaign victory")
+            if any(x.resource_value and not x.resource_destroyed for x in self.spaces.values()):
+                raise ValueError("17.22 needs every Confederate resource space destroyed")
         else:
             raise RulesBlocked("Terminal rule has no implemented adjudicator", subsystem="victory", details={"rule": rule})
 
-    def validate(self):
+    def validate(self, *, in_transit=None, density=True):
+        """``in_transit``: a moving force standing in a space mid-move
+        ({'space', 'generals', 'sp', 'army'}). Its pieces do not count toward
+        the stationary 5.29/5.34 general limits of the space it passes through;
+        the movement handler checks the moving formation itself."""
         self.deck.validate()
         self.validate_terminal()
+        # A movement handler marks its force mid-move on the live work state
+        # (an instance attribute, never a saved field or part of the hash).
+        in_transit = in_transit or self.__dict__.get("_in_transit")
+        transit_space = transit_generals = None
+        transit_sp, transit_army = 0, None
+        if in_transit and in_transit.get("space") in self.spaces and \
+                set(in_transit.get("generals", ())) <= set(self.spaces[in_transit["space"]].generals):
+            # (A stale mark, whose force has since left the space, is ignored.)
+            transit_space = in_transit["space"]
+            transit_generals = set(in_transit.get("generals", ()))
+            here = self.spaces[transit_space]
+            side_sp = {s: here.infantry[s] + sum(self.cavalry[c]["sp"] for c in here.cavalry
+                                                 if self.cavalry.get(c, {}).get("side") == s) for s in SIDES}
+            mover = self.generals[next(iter(transit_generals))]["side"] if transit_generals else None
+            transit_sp = min(int(in_transit.get("sp", 0)), side_sp[mover] if mover else max(side_sp.values()))
+            transit_army = in_transit.get("army")
         if self.scenario not in {"1861", "campaign"}:
             raise ValueError("Only the declared1861/Campaign initial setup is represented")
         if set(self.sw) != set(SIDES) or set(self.capitals) != set(SIDES):
@@ -463,8 +534,16 @@ class WorldState:
             if name not in location.cavalry or unit.get("general", name) not in location.generals:
                 raise ValueError("Cavalry brigade/general links must agree with the physical space")
         army_placements = [space.army for space in self.spaces.values() if space.army is not None]
-        if len(army_placements) != len(set(army_placements)) or set(army_placements) != set(self.armies):
+        # 5.24: an Army moving through another friendly Army's space carries its
+        # marker with it ('transit_with') until it leaves or the two merge.
+        transit = {n: a for n, a in self.armies.items() if a.get("transit_with")}
+        if len(army_placements) != len(set(army_placements)) or set(army_placements) != set(self.armies) - set(transit):
             raise ValueError("Each actual Army marker needs exactly one physical location")
+        for name, army in transit.items():
+            host = self.armies.get(army["transit_with"])
+            if host is None or host.get("side") != army.get("side") or host.get("space") != army.get("space") \
+                    or self.spaces[army["space"]].army != army["transit_with"]:
+                raise ValueError("An Army in transit must share its friendly host Army's space")
         returning_armies = [entry.get("name") for entry in self.army_return_track]
         if len(returning_armies) != len(set(returning_armies)) or set(returning_armies).intersection(self.armies):
             raise ValueError("An Army marker cannot be both mapped and awaiting return")
@@ -476,7 +555,8 @@ class WorldState:
                 raise ValueError("Killed cavalry SP return needs faction and actual return turn")
         for name, army in self.armies.items():
             side, location = army.get("side"), army.get("space")
-            if side not in SIDES or location not in self.spaces or self.spaces[location].army != name:
+            if side not in SIDES or location not in self.spaces or \
+                    self.spaces[location].army not in (name, army.get("transit_with") or name):
                 raise ValueError("Army ownership/location must agree in both directions")
             space = self.spaces[location]
             total_sp = space.infantry[side] + sum(self.cavalry[c]["sp"] for c in space.cavalry if self.cavalry[c]["side"] == side)
@@ -485,7 +565,14 @@ class WorldState:
             #to the formation/movement handler, not this aggregate location.
             if total_sp < 1:
                 raise ValueError("A stable Army needs at least1 actualSP; zero-SP Army elimination cannot be skipped")
-            if len(space.generals) > total_sp + 3:
+            count = len(space.generals)
+            if location == transit_space:
+                if name == transit_army or army.get("transit_with"):
+                    count = 0   # the moving Army itself: its formation is checked by the mover
+                else:
+                    count -= len(transit_generals.intersection(space.generals))
+                    total_sp -= transit_sp
+            if density and count > total_sp + 3:
                 raise ValueError("Army general density exceeds5.29")
             commander = army.get("commander")
             if commander is not None and (commander not in space.generals or self.generals[commander]["side"] != side or self.generals[commander]["cavalry"]):
@@ -502,8 +589,13 @@ class WorldState:
                 if generals and space.infantry[enemy]:
                     raise ValueError("A stable space cannot contain opposing generals/infantry")
                 total_sp = space.infantry[side] + sum(self.cavalry[c]["sp"] for c in space.cavalry if self.cavalry[c]["side"] == side)
+                if space.name == transit_space:
+                    moving = [g for g in generals if g in transit_generals]
+                    if moving:
+                        generals = [g for g in generals if g not in transit_generals]
+                        total_sp -= transit_sp
                 if space.army is None and generals:
-                    if len(generals) > total_sp + 1:
+                    if density and len(generals) > total_sp + 1:
                         raise ValueError("Stationary Corps general density exceeds5.34")
                     if total_sp == 0 and not (space.fort == side or space.coastal_fort):
                         raise ValueError("An inactive general cannot be stranded withoutSP or a fort")

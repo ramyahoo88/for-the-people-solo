@@ -233,8 +233,11 @@ class ResponsePolicy:
         force = deepcopy(formation)
         if physical_origin != origin:
             simulation = work.clone()
-            from .military import relocate_formation
+            from .military import relocate_formation, _mark_transit
             relocate_formation(simulation, force, physical_origin, origin)
+            # The force is mid-move at the approach: the generals already
+            # there are not its own (5.24), as on the real move.
+            _mark_transit(simulation, force, origin)
         force['space'] = origin
         context = {'loc': self.loc, 'intercepted': intercepted, 'responses': tuple(responses),
                    'naval': naval, 'defender': self._defender(simulation, defender_side, destination, dispatch)}
@@ -248,7 +251,22 @@ class ResponsePolicy:
             if declared != printed_bonus:
                 raise RulesBlocked('Current naval response forecast bonus contradicts its actual played card', subsystem='response_admiral_bonus')
             context['admiral_bonus'] = printed_bonus
-        return prepare_land_battle(simulation, force, origin, destination, context).forecast()
+        from src.combat import UnsupportedEncounter
+        try:
+            return prepare_land_battle(simulation, force, origin, destination, context).forecast()
+        except UnsupportedEncounter as exc:
+            if '10:1' not in str(exc):
+                raise
+            # 5.72: no CRT battle at 10:1 without a fort; the smaller force is
+            # eliminated. The forecast reports that outcome with certainty.
+            mover = force['infantry'] + len(force['cavalry'])
+            defender = _sp(simulation, defender_side, destination)
+            mover_wins = mover >= 10 * defender
+            return {'overrun': True, 'die_pairs': 36,
+                    'capture_pairs': 36 if mover_wins else 0,
+                    'battle_win_pairs': 36 if mover_wins else 0,
+                    'attacker_alive_pairs': 36 if mover_wins else 0,
+                    'defender_alive_pairs': 0 if mover_wins else 36}
 
     def _need(self, work, formation, origin, destination, window, context, responder, dispatch):
         view = work.public_view(responder)
@@ -304,9 +322,16 @@ class ResponsePolicy:
 
     def _relocate(self, work, formation, origin, destination):
         from .military import relocate_formation, _final_membership
+        from . import battle
         force = deepcopy(formation)
         relocate_formation(work, force, origin, destination)
         transactions = []
+        # A retreat into a friendly stack can put it over the 5.29/5.34
+        # general limit; the owner sheds the excess as after a battle.
+        battle._repair_density(work, destination, force['side'], {})
+        force['generals'] = tuple(g for g in force['generals'] if work.generals[g].get('space') == destination)
+        if force.get('commander') not in force['generals']:
+            force['commander'] = None
         _final_membership(work, force, destination, transactions)
         work.validate()
         return force, transactions
@@ -331,6 +356,10 @@ class ResponsePolicy:
                 self._relocate(simulation, offer.formation, offer.origin, destination)
                 result = self._forecast(simulation, formation, origin, destination, dispatch,
                     intercepted=True, naval=window.movement_mode != 'land', operation_context=context)
+                if result.get('overrun'):
+                    # An interception that would create a 10:1 encounter has no
+                    # CRT battle to resolve (5.72 covers a moving force only).
+                    continue
                 acceptable = result['capture_pairs'] <= 36 - dispatch['normal_attack_wins_required']
                 emergency = work.capitals.get(side) == destination or work.objectives[side].get('target') == destination
                 if acceptable or emergency:

@@ -1,0 +1,28 @@
+{
+  "scope": "Conditional battle/table/build verification only; no campaign or tabletop playtest",
+  "source_hashes": {
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "evidence/combat_tables.json": "465c279d20fe243c9a4d97ccc310782bda63df80aa4b19c4d4ffc8176791ba5a",
+    "research/design_combat_probe.py": "dbfe6885802cac606f771fa8394b6cbc76ece3635a97a030e00358663ef5b7e0",
+    "scripts/build_battle_aid.py": "102070534fdbcc44310792ff55c026efb218053779f523e40762e9733e39ebac",
+    "docs/BATTLE_AID.md": "2e5c31f261d9a77720b95876d3b81e579b6dc18a9de7f97c5f96f9a83d3f2975",
+    "evidence/battle_aid_verify.py": "021d3c9ecc245c0e478814c4ac669e0b6f45a0b355a4ac3bac329f14de4c1448"
+  },
+  "independent_raw_table_entries": 600,
+  "minimum_drm_entries": 180,
+  "printed_pdf_cells_match_source": 180,
+  "printed_defense_cells_match_audit": 180,
+  "fast_path_conditional_forecasts": 56400,
+  "low_sp_shortcut_conditional_forecasts": 160,
+  "total_sweep_die_pairs": 2036160,
+  "two_fresh_builds_and_shipped_byte_identical": true,
+  "pdf_sha256": "674c50488ecf8db647262323c0a7fafcb2a852c5ed8110642608e8278fbc24fb",
+  "pdf_pages": 4,
+  "pdf_text_within_page_bounds": true,
+  "limits": [
+    "Survivor floors sufficient not necessary",
+    "Counts before retreat,leader casualties,fulloperationresponses",
+    "Landfortsurvival inference remains recorded",
+    "No empirical paper usability trial"
+  ]
+}

@@ -304,7 +304,6 @@ class LiveCampaignTests(unittest.TestCase):
     def test_missing_remaining_slot_and_each_unsupported_branch_stay_explicit(self):
         cases = [(None, 'campaign_policy'), ({'kind':'DIVISION'}, 'campaign_division'),
             ({'kind':'NAVAL'}, 'campaign_naval'),
-            ({'kind':'ARMY','special_army_naval':True}, 'campaign_special_army_naval'),
             ({'kind':'TELEPORT'}, 'campaign_formation')]
         for raw, subsystem in cases:
             with self.subTest(subsystem=subsystem):
@@ -313,6 +312,11 @@ class LiveCampaignTests(unittest.TestCase):
                     play(s, select_sequence([choices[0], raw]))
                 self.assertEqual(error.exception.subsystem, subsystem)
                 self.assertEqual(s.canonical_hash(), before)
+        # 6.15 is executable now; an incomplete or late special payload is illegal.
+        s = fixture(); choices = two_corps(s); before = s.canonical_hash()
+        with self.assertRaises(ValueError):
+            play(s, select_sequence([choices[0], {'kind':'ARMY','special_army_naval':True}]))
+        self.assertEqual(s.canonical_hash(), before)
 
     def test_selector_gets_only_fresh_own_policy_view_and_can_not_reset_used_ledger(self):
         s = fixture(enemy_hand=(68,)); choices = two_corps(s); seen = []

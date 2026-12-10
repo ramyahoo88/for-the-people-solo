@@ -50,10 +50,31 @@ def _prepare_choice(work, graph, side, card_number, raw, ledger):
     kind = raw.get('kind')
     kind = kind.upper() if isinstance(kind, str) else kind
     mode = raw.get('movement_mode', 'naval' if kind == 'NAVAL' else 'land')
-    if raw.get('special_army_naval') or mode == 'special_army_naval' or (
-            mode == 'naval' and (kind == 'ARMY' or raw.get('army'))):
-        _blocked('Special Army naval Campaign execution needs its complete6.15 adapter',
-                 'campaign_special_army_naval')
+    special = bool(raw.get('special_army_naval')) or mode == 'special_army_naval'
+    if not special and mode == 'naval' and (kind == 'ARMY' or raw.get('army')):
+        raise ValueError('An Army moves by sea only as a 6.15 special Army naval move')
+    if special:
+        if side != 'USA' or kind not in {None, 'ARMY'} or not {'army', 'destination'} <= raw.keys():
+            raise ValueError('A 6.15 move names the Union Army and its destination port')
+        if raw.get('steps') or raw.get('companions') or raw.get('second_in_command'):
+            raise ValueError('A 6.15 Army naval move carries no land instructions')
+        from .naval_actions import prepare_special_army_naval_move
+        plan = prepare_special_army_naval_move(work, graph, card_number, raw['army'], raw['destination'],
+                                               raw.get('infantry'), path=raw.get('path'))
+        if 'origin' in raw and raw['origin'] != plan.origin:
+            raise ValueError('Campaign origin annotation differs from its actual force')
+        available = ledger.available_infantry(plan.origin)
+        if len(available) < plan.infantry:
+            _blocked('Selected Campaign force would reuse infantry already moved or cancelled',
+                     'campaign_used_components', origin=plan.origin,
+                     requested=plan.infantry, unused_available=len(available))
+        activation_id = raw.get('activation_id',
+            f'campaign-{card_number}:{work.turn}:{work.strategy_round}:slot-{ledger.slots_used + 1}')
+        formation = {**plan.formation(), 'origin': plan.origin}
+        activation = CampaignActivation(activation_id, formation, tuple(available[:plan.infantry]),
+                                        movement_mode='special_army_naval', special_army_naval=True,
+                                        payload={'adapter': 'NAVAL', 'branch': plan.branch})
+        return activation, plan, 'NAVAL'
     if mode not in {'land', 'naval'}:
         _blocked('Unknown Campaign movement branch', 'campaign_movement_branch', movement_mode=mode)
     for field, expected in (('side', side), ('card_number', card_number), ('use', 'EC')):
@@ -150,8 +171,14 @@ class _InfantryConsequences:
         self.activation = activation
         self.tokens = list(activation.infantry_tokens)
         self.pickups = []
+        self.converted = Counter()
 
     def _residual(self, work):
+        # 5.24 (ruling 5): Brigade SP converted to infantry by a merger in
+        # this activation are active SP at the merger space.
+        for token in self.ledger.absorb_conversions(work):
+            self.tokens.append(token)
+            self.converted[self.ledger.infantry_positions[token]] += 1
         active = set(self.tokens)
         background = Counter(location for token, location in self.ledger.infantry_positions.items()
                              if token not in active and location is not None)
@@ -230,7 +257,7 @@ class _InfantryConsequences:
         for place in set(residual) | ({endpoint} if endpoint is not None else set()):
             count = residual.get(place, 0)
             minimum = carried if place == endpoint else 0
-            maximum = minimum + drops[place]
+            maximum = minimum + drops[place] + self.converted[place]
             if not minimum <= count <= maximum:
                 _blocked('Active infantry positions are not explained by the actual carried force and executed drops',
                          'campaign_infantry_consequences', space=place, actual_active=count,

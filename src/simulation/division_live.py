@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 
-from .state import RulesBlocked, WorldState
+from .state import RulesBlocked, WorldState, copy_context
 from .turns import CAMPAIGNS, CARDS, CardAuthorization, EffectReceipt, TurnDriver
 from .graph import MapGraph
 from .division_move import _state_controller
@@ -210,7 +210,7 @@ def play_prepared_division_move(driver: TurnDriver, graph: MapGraph,
             if response is None:
                 raise RulesBlocked('Division needs its actual interrupt/interception/retreat response service',
                                    subsystem='division_responses')
-            current = {**deepcopy(context or {}), **(inherited or {}),
+            current = {**copy_context(context), **(inherited or {}),
                        'plan': asdict(plan), 'step_index': index, 'window': name,
                        'movement_mode': 'land', 'activation_card': plan.card_number,
                        'activation_use': plan.activation_use, 'movement_spent': spent,

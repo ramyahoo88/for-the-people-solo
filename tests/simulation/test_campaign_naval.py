@@ -260,9 +260,8 @@ class CampaignNavalTests(unittest.TestCase):
             prepare_campaign_naval_move(state, GRAPH, 'USA', 84, 'Washington, DC', 'Annapolis', 4)
         state.spaces['Washington, DC'].infantry['USA'] -= 3
         state.spaces['Pittsburgh'].infantry['USA'] += 3
-        with self.assertRaises(RulesBlocked) as caught:
-            prepare_campaign_naval_move(state, GRAPH, 'USA', 84, 'Washington, DC', 'Annapolis', 2)
-        self.assertEqual('naval_army_elimination', caught.exception.subsystem)
+        # 5.36: taking the Army's last SP is legal; it eliminates the Army at activation.
+        prepare_campaign_naval_move(state, GRAPH, 'USA', 84, 'Washington, DC', 'Annapolis', 2)
         plan = prepare_campaign_naval_move(state, GRAPH, 'USA', 84, 'Cairo', 'Parkersburg', 1)
         before = state.canonical_hash()
         with self.assertRaises(ValueError):

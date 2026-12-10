@@ -134,7 +134,10 @@ class TurnDriver:
                 raise ValueError("Normal play must wait for its legal round and all response resolution")
             if s.initiative_campaign is not None and (number != s.initiative_campaign or use != "EC"):
                 raise ValueError("Confederate initiative must spend its committed Campaign asEC")
-            if 81 in s.hands[side] and self._special_eligible(81) and (number != 81 or use != "EC"):
+            forced_richmond = side == "USA" and bool(s.event_flags.get(FORWARD_TO_RICHMOND_DUE))
+            if forced_richmond and (number != 3 or use != "EC"):
+                raise ValueError("4.26: the Union uses Forward to Richmond as its card play for this round")
+            if not forced_richmond and 81 in s.hands[side] and self._special_eligible(81) and (number != 81 or use != "EC"):
                 raise ValueError("Qualified Emancipation must be the first eligible own round")
         else:
             if s.phase != "strategy" or not s.deck.resolving:
@@ -154,8 +157,6 @@ class TurnDriver:
         if number == 14 and side == "USA":
             if use != "OC":
                 raise ValueError("Union Red River must beOC")
-            if not auth.red_river_consequence_resolved:
-                raise RulesBlocked("Red River's printed consequence requires resolution", subsystem="red_river")
         if number == 81:
             eligible = self._special_eligible(81)
             if use == "EC" and not eligible:
@@ -169,7 +170,8 @@ class TurnDriver:
                 raise ValueError("Foreign Intervention conditions have not qualified")
             if use == "OC" and (eligible or not late):
                 raise ValueError("Unqualified Foreign InterventionOC uses its late-hand slot")
-        if kind == "normal" and 82 in s.hands[side] and self._special_eligible(82):
+        if kind == "normal" and 82 in s.hands[side] and self._special_eligible(82) and \
+                not (side == "USA" and s.event_flags.get(FORWARD_TO_RICHMOND_DUE)):
             late = len(s.hands[side]) == 1 or (len(s.hands[side]) == 2 and 81 in s.hands[side])
             if late and not (number == 82 and use == "EC") and not (number == 81 and self._special_eligible(81)):
                 raise ValueError("Qualified Foreign Intervention cannot be deferred beyond its last legal slot")
@@ -191,7 +193,19 @@ class TurnDriver:
             if not isinstance(receipt, EffectReceipt):
                 raise RulesBlocked("Effect handler did not return an implemented-effect receipt", subsystem="effect_handler")
             receipt.validate()
+            if number == 14 and side == "USA" and use == "OC" and not auth.red_river_consequence_resolved:
+                receipt.details["red_river"] = red_river_consequence(work)
         work.deck.finish(number, remove_from_game=(use == "EC" and auth.remove_on_event))
+        if kind == "normal" and number == 3 and use == "EC":
+            if side == "CSA" and work.event_flags.get(FORWARD_TO_RICHMOND_DUE):
+                if work.game_over:
+                    work.event_flags.pop(FORWARD_TO_RICHMOND_DUE)
+                else:
+                    # 4.26: the Union uses Forward to Richmond as its next card play.
+                    work.deck.discard.remove(3)
+                    work.deck.hands["USA"].append(3)
+            elif side == "USA":
+                work.event_flags.pop(FORWARD_TO_RICHMOND_DUE, None)
         for _ in range(auth.printed_replacement_draws):
             work.deck.draw_one(side)
         if kind == "normal":
@@ -283,6 +297,48 @@ class TurnDriver:
         work.validate()
         s.replace_with(work)
         return receipt
+
+
+FORWARD_TO_RICHMOND_DUE = "forward_to_richmond_due"   # events_richmond.DUE
+GRAND_ECORE = "Grand Ecore"
+_GRAND_ECORE_AREA = None
+
+
+def red_river_area():
+    """Grand Ecore and every space connected to it (land or river)."""
+    global _GRAND_ECORE_AREA
+    if _GRAND_ECORE_AREA is None:
+        from .graph import MapGraph
+        graph = MapGraph.load()
+        names = {GRAND_ECORE}
+        for mode in ("land", "river"):
+            names |= {n for n, _e in graph.structural_neighbors(GRAND_ECORE, mode=mode, turn=13,
+                                                                ordinary_strategy_round=False)}
+        _GRAND_ECORE_AREA = frozenset(names)
+    return _GRAND_ECORE_AREA
+
+
+def red_river_consequence(work):
+    """#14 at the conclusion of the card play.
+
+    A Union SP on or adjacent to Grand Ecore: each such space holding a Union
+    SP is converted, no LOC needed (ruling 28: the card's "objective spaces"
+    are Grand Ecore and its adjacent spaces). Otherwise the Union loses 5 SW.
+    """
+    def union_sp(n):
+        return work.spaces[n].infantry["USA"] or any(work.cavalry[c]["side"] == "USA" for c in work.spaces[n].cavalry)
+    occupied = sorted(n for n in red_river_area() if n in work.spaces and union_sp(n))
+    transactions, converted = [], []
+    if not occupied:
+        from .phases import _sw
+        _sw(work, "USA", -5, "Red River Campaign: no Union SP on or adjacent to Grand Ecore", transactions)
+    for n in occupied:
+        s = work.spaces[n]
+        if s.control == "USA" or s.infantry["CSA"] or s.fort == "CSA" or s.coastal_fort:
+            continue
+        s.pc = None if s.home_side == "USA" else "USA"
+        converted.append(n)
+    return {"union_sp_on_or_adjacent": bool(occupied), "converted": converted, "sw_transactions": transactions}
 
 
 def record_union_battle_victory_while_ep_held(state: WorldState, *, total_prebattle_sp: int, winner: str):

@@ -80,8 +80,40 @@ class CampaignLedger:
             for ordinal in range(space.infantry[side]):
                 self.infantry_positions[f'infantry:{name}:{ordinal + 1}'] = name
         self.initial_infantry = len(self.infantry_positions)
+        self.minted = 0
+        self._track_seen = len(state.army_return_track)
         self.losses = set()
         self._pending = None
+
+    def absorb_conversions(self, state):
+        """Give identities to infantry SP created by a 5.24 merger (ruling 5).
+
+        A merger during this Campaign turns the removed Army's Cavalry Brigades
+        into infantry SP in the merger space. Each gets an audit token there,
+        counted as used and as part of the current activation. Returns them.
+        """
+        track = state.army_return_track
+        if len(track) < self._track_seen:
+            self._track_seen = len(track)
+        minted = []
+        for entry in track[self._track_seen:]:
+            count = entry.get('brigade_sp_to_infantry') or 0
+            if entry.get('side') != self.side or not count:
+                continue
+            place = entry.get('space')
+            if place not in state.spaces:
+                raise ValueError('A 5.24 conversion needs its actual merger space')
+            for _ in range(count):
+                self.minted += 1
+                token = f'infantry:5.24:{place}:{self.minted}'
+                self.infantry_positions[token] = place
+                self.used_components.add(token)
+                minted.append(token)
+        self._track_seen = len(track)
+        if minted and self._pending is not None:
+            self._pending['infantry_tokens'] = tuple(self._pending['infantry_tokens']) + tuple(minted)
+            self._pending['components'] = tuple(sorted(set(self._pending['components']) | set(minted)))
+        return tuple(minted)
 
     @property
     def slots_remaining(self):
@@ -97,8 +129,8 @@ class CampaignLedger:
         if actual != tracked:
             raise RulesBlocked('Campaign infantry token consequences do not match actual board counts',
                                subsystem='campaign_infantry_ledger', details={'actual': dict(actual), 'tracked': dict(tracked)})
-        if len(self.infantry_positions) != self.initial_infantry:
-            raise ValueError('Campaign cannot create infantry audit identities')
+        if len(self.infantry_positions) != self.initial_infantry + self.minted:
+            raise ValueError('Campaign cannot create infantry audit identities except for 5.24 conversions')
 
     def reserve_activation(self, state, activation: CampaignActivation):
         """Consume the slot/components before the enemy can cancel the move."""
@@ -153,8 +185,10 @@ class CampaignLedger:
         if special and (formation['kind'] != 'ARMY' or not naval or self.slots_used or self.naval_moves):
             raise ValueError('A special Army naval move consumes a whole unused Campaign')
         if special and (self.side != 'USA' or formation.get('commander') not in {'McClellan', 'Grant', 'Sherman'}
-                        or formation['infantry'] + len(cavalry) > 9):
-            raise ValueError('Special Army naval movement requires actual Union6.15 commander and at most9SP')
+                        or (activation.payload.get('branch') == 'riverine'
+                            and (formation.get('commander') not in {'Grant', 'Sherman'}
+                                 or formation['infantry'] + len(cavalry) > 9))):
+            raise ValueError('Special Army naval movement requires its actual 6.15 commander (and at most 9 SP on rivers)')
         if naval and self.naval_moves:
             raise ValueError('Only one Campaign activation may be naval')
         self.slots_used += self.maximum if special else 1
@@ -201,6 +235,7 @@ class CampaignLedger:
         if not isinstance(result, CampaignActivationResult) or not isinstance(result.receipt, EffectReceipt):
             raise RulesBlocked('Campaign activation has no implemented effect receipt', subsystem='campaign_operation')
         result.receipt.validate()
+        self.absorb_conversions(state)
         updates = result.infantry_updates
         if not isinstance(updates, tuple) or len({t for t, _ in updates}) != len(updates):
             raise ValueError('Campaign SP consequences need distinct ordered token updates')

@@ -172,9 +172,7 @@ class StrategyBoardNavalTests(unittest.TestCase):
         for held, side, use, expected, message in (
                 (93, "CSA", "EC", RulesBlocked, "printed exceptions"),
                 (12, "USA", "EC", ValueError, "held Strategy card"),
-                (93, "USA", "OC", ValueError, "3OC"),
-                (59, "USA", "EC", RulesBlocked, "printed exceptions"),
-                (94, "USA", "EC", RulesBlocked, "printed exceptions")):
+                (93, "USA", "OC", ValueError, "3OC")):
             with self.subTest(held=held, side=side, use=use):
                 state, services = fixture(held, side)
                 card = 93 if held == 12 else held
@@ -182,6 +180,16 @@ class StrategyBoardNavalTests(unittest.TestCase):
                 with self.assertRaisesRegex(expected, message):
                     services.execute(proposal(card, side, use))
                 self.assertEqual(state.canonical_hash(), before)
+
+    def test_the_other_three_strategy_board_cards_buy_the_same_naval_move(self):
+        # #93-#96 are four identical Strategy Board cards (2006 card list).
+        for card in (94, 95, 96):
+            with self.subTest(card=card):
+                state, services = fixture(card)
+                set_dice(state, (6, 1))
+                services.execute(proposal(card))
+                self.assertIn(card, state.deck.discard)
+                self.assertEqual(state.normal_round["USA"], 1)
 
     def test_real_battle_response_is_paid_and_missing_response_rolls_back(self):
         state, services = fixture(enemy_hand=(28,))
