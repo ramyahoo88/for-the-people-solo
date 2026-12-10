@@ -85,6 +85,22 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(len(s.deck.discard),before+1)
         self.assertEqual(r.details['movement_spent'],1)
 
+    def test_occupying_the_enemy_capital_after_a_formal_loss_still_puts_it_to_flight(self):
+        # Settled ruling 25: 7.33 leaves the attacker in Richmond (every
+        # defender eliminated) even though the defender won the battle.
+        from src.simulation.military import _capture_entry
+        s=position()
+        army(s,'Army of the Potomac','Richmond','McDowell',3)
+        s.spaces['Richmond'].pc='USA' if s.spaces['Richmond'].home_side!='USA' else None
+        before=s.sw['CSA']['value']
+        f={'kind':'ARMY','side':'USA','space':'Richmond','infantry':3,'generals':('McDowell',),'cavalry':(),
+           'army':'Army of the Potomac','commander':'McDowell','elite':0}
+        entries=[]
+        _capture_entry(s,f,'Richmond',[],entries,formal_battle_winner='CSA',battle_occurred=True)
+        self.assertTrue(any(e['kind']=='capital_flight' for e in entries))
+        self.assertNotEqual(s.capitals['CSA'],'Richmond')
+        self.assertLess(s.sw['CSA']['value'],before)
+
     def test_converting_a_port_displaces_lone_generals_from_its_coastal_fort(self):
         # Settled ruling 20: the ungarrisoned fort is captured with the port,
         # and a Confederate general alone there is displaced (5.74).

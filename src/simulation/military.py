@@ -491,7 +491,10 @@ def _crossing(state, graph, formation, origin, destination, edge, provider, chec
 
 def _capture_entry(state, formation, name, transactions, entries, *, formal_battle_winner=None, battle_occurred=False):
     side = formation['side']; enemy = _enemy(side); s = state.spaces[name]
-    if state.capitals[enemy] == name and (not battle_occurred or formal_battle_winner == side):
+    # Settled ruling 25: a force that ends in the enemy capital occupies it, and
+    # the government flees (11.22), whether it entered unopposed, won the
+    # battle, or lost it formally while the defenders were all eliminated.
+    if state.capitals[enemy] == name and _formation_sp(formation) > 0:
         from .administration import force_capital_flight
         result = force_capital_flight(state, enemy, captured_space=name)
         entries.append({'kind': 'capital_flight', 'side': enemy, 'space': name, 'details': result})
