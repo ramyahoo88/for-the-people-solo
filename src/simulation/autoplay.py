@@ -598,6 +598,12 @@ class AutoServices(RulesServices):
             # Design Specification 5 (POLITICS): a card is used only when every
             # one of its OPS buys a placement; partial spending is never planned.
             return Assessment(False, 'POLITICS uses a card only at a value its placements fill')
+        enemy_capital = view['capitals'].get(_enemy(proposal.side))
+        if enemy_capital in proposal.payload['targets']:
+            # The enemy government still sits in a space our infantry holds:
+            # its 11.22 flight resolves at the Capital Relocation step, and the
+            # bot does not place a PC there before it (bot convention).
+            return Assessment(False, 'The enemy capital flight (11.22) resolves before a PC is placed there')
         if '_planning_hash' not in self.__dict__:
             self._planning_hash = state.canonical_hash()
         try:

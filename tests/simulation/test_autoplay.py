@@ -285,6 +285,19 @@ class FunctionSelectorTests(unittest.TestCase):
             handlers['attrition'](object())
         self.assertIs(seen['coastal_forage_exempt'], True)
 
+    def test_no_pc_on_the_enemy_capital_before_its_flight(self):
+        from src.simulation.planner import ActionProposal
+        s = opening(seed=3, scenario='campaign')
+        s.spaces['Richmond'].infantry['USA'], s.spaces['Richmond'].infantry['CSA'] = 2, 0
+        services = ap.AutoServices(s, GRAPH)
+        view = policy_view(s, 'USA')
+        card = min((c for c in view['own_hand'] if c not in (81, 82)), key=lambda c: ap.CARDS[c]['ops'])
+        targets = ['Richmond'] + sorted(n for n in s.spaces if n != 'Richmond')[:ap.CARDS[card]['ops'] - 1]
+        p = ActionProposal('politics', 'USA', card, 'OC', 'POLITICS', 'Richmond', {'targets': targets})
+        verdict = services._assess_politics(view, p)
+        self.assertFalse(verdict.legal)
+        self.assertIn('11.22', verdict.reason)
+
     def test_confederate_guard_values_resources_the_capital_and_attacks(self):
         from src.simulation.planner import ActionProposal
         s = opening(seed=3, scenario='campaign')
