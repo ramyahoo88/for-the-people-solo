@@ -47,7 +47,7 @@ Earlier evidence records **one operator-guided 1861 scenario ending in a draw**,
 
 ## Rules and edition baseline
 
-GMT's 2024 core rules and all 130 Strategy-card identities are the provisional baseline. Optional general capabilities, cavalry replacements, Railroad Logistics and Operations Queue are off for both factions. The supplied VASSAL module includes older 2014 rules and map data. Complete compatibility with the 2024 physical map and card faces remains unverified; use the actual physical card conditions and board. Original commercial artwork and complete official rulebooks are not distributed here.
+GMT's 2024 core rules and all 130 Strategy-card identities are the provisional baseline. Optional general capabilities, cavalry replacements, Railroad Logistics and Operations Queue are off for both factions. The supplied VASSAL module includes older 2014 rules and map data. A photograph of the 2024 map was compared with the map data on December 10, 2026: every state's threshold, space count and SW value, all 13 resource values (50 in all), the 13 Blockade Runner ports, the printed CRT, the movement and reinforcement summaries, the Confederate general arrivals on the turn track, and every connection in Missouri, Kentucky, West Virginia, northern Virginia and around Alexandria, LA (river links only) match. A full connection-by-connection comparison and the 2024 card faces remain unverified; use the actual physical card conditions and board. Original commercial artwork and complete official rulebooks are not distributed here.
 
 ## Project layout
 
