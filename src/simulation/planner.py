@@ -685,9 +685,9 @@ def _march_conversions(view,side,steps,spaces,target_convert):
 DRIVE_MIN_INFANTRY=8   # field infantry an Army needs before it drives (0.8.0)
 DRIVE_RATIO=1.5        # the drive outweighs the objective's holders and nearest support
 DRIVE_ENDPOINTS=4      # furthest drive endpoints offered per Army and card
-# 0.13 candidate (FTP_DRIVE_SW=1): a drive carries its goal's SW value, so that
-# autoplay can rank it with the Union's other SW plays.
-DRIVE_SW=__import__('os').environ.get('FTP_DRIVE_SW','0')!='0'
+# 0.13: a drive carries its goal's SW value, so that autoplay ranks it with the
+# Union's other SW plays. FTP_DRIVE_SW=0 restores 0.12.
+DRIVE_SW=__import__('os').environ.get('FTP_DRIVE_SW','1')!='0'
 CAPITAL_FLIGHT_SW=15   # 11.22: the Confederate government's flight
 
 
