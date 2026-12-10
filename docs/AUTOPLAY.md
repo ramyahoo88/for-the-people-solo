@@ -465,9 +465,9 @@ Both bots now race for the Border States, so far more of them are decided by the
 
 Seeds 201 and 205 are the 0.5.1 games, the rest 0.5.0. Paired by seed, the Union gains 0.33 effective states (−1 to +2): small, and within the noise of six games. Union Armies now move six or seven times a game; one took Memphis, another Nashville. Battles and captures now net the Union +4.2 SW a game and cost the Confederacy 4.0, where before both sides lost SW in them. No Union state was cancelled at the count (0.7 a game before). Fewer Confederate states converted (3 against 5). Excluded options rose to 10.5% of plays (5.7%); the cause was not broken down.
 
-### Recommended build: autoplay 0.14.0
+### Recommended build: autoplay 0.14.1
 
-0.14.0 adds the Confederate SW defence and arrival guard (above). 0.13.0 ranked the Union's Army drives with its Strategic Will plays. 0.12.0 ranked those SW plays first (SW-first). 0.11.0 added the Anaconda zone focus and the Emancipation push to 0.10.0. 0.10.0 added the Union resource war to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; none of 0.9.0–0.14.0 has been re-measured in approximate mode, as strict games now run to the end.
+0.14.1 is 0.14.0 with the engine fixes and rulings found by the 0.15 runs (above). 0.14.0 added the Confederate SW defence and arrival guard. 0.13.0 ranked the Union's Army drives with its Strategic Will plays. 0.12.0 ranked those SW plays first (SW-first). 0.11.0 added the Anaconda zone focus and the Emancipation push to 0.10.0. 0.10.0 added the Union resource war to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; none of 0.9.0–0.14.1 has been re-measured in approximate mode, as strict games now run to the end.
 
 ### Previous recommended build: autoplay 0.8.0
 
