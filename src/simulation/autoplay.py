@@ -49,7 +49,7 @@ from .victory import ScoringAmbiguity
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.15.0'
+AUTOPLAY_VERSION = '0.15.1'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',

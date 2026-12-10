@@ -620,7 +620,7 @@ def _extra_event_choices(view,graph,dispatch,number):
 
 def _concentration_choices(view,graph,dispatch,number):
     """#75/#100-#103: rail transfers to a general next to a hostile space, then his attack."""
-    from .events_moves import CONCENTRATION,BRANCHED
+    from .events_moves import CONCENTRATION,BRANCHED,ORIGINAL_CONFEDERATE_STATES
     side=_side(view);enemy=_enemy(side);spaces=view['spaces'];gens=view['generals']
     maximum,reach,one_source,sides=CONCENTRATION[number]
     if side not in sides:return []
@@ -632,6 +632,7 @@ def _concentration_choices(view,graph,dispatch,number):
         if g['side']!=side or g['cavalry'] or g.get('space') not in spaces:continue
         home=g['space'];s=spaces[home]
         if _control(s)!=side or hostile(home):continue
+        if s['state'] not in ORIGINAL_CONFEDERATE_STATES:continue   # 4.51
         targets=[n for n,e in graph.structural_neighbors(home,mode='land',turn=view['turn'])
                  if n in spaces and hostile(n) and not (e.get('blue_bar_at_endpoints',{}).get(n) and spaces[n]['fort']==enemy)]
         if not targets:continue

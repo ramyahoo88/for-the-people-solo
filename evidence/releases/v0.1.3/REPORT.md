@@ -14,4 +14,4 @@ See "Rules audit fixes" in `docs/AUTOPLAY.md`. None changes a printed procedure.
 
 ## Verification
 
-`scripts/verify.py` (receipt `verification.json` here): 829 unit tests, 66 browser checks, two byte-identical PDF builds, the HTML rebuild, packet parity for all 52 copied pages, the 180 attack and 180 defense thresholds. It adds no physical playtest. The PDFs were rebuilt with reportlab 4.4.9 and PyMuPDF 1.26.6 as pinned in `requirements.txt`.
+`scripts/verify.py` (receipt `verification.json` here): 832 unit tests, 66 browser checks, two byte-identical PDF builds, the HTML rebuild, packet parity for all 52 copied pages, the 180 attack and 180 defense thresholds. It adds no physical playtest. The PDFs were rebuilt with reportlab 4.4.9 and PyMuPDF 1.26.6 as pinned in `requirements.txt`.

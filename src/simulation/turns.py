@@ -319,18 +319,26 @@ def red_river_area():
 
 
 def red_river_consequence(work):
-    """#14 at the conclusion of movement: -5 Union SW unless a Union SP is on or adjacent to Grand Ecore.
+    """#14 at the conclusion of the card play.
 
-    The card's optional PC in "the objective spaces" is not offered: neither
-    the card text nor the rules name those spaces.
+    A Union SP on or adjacent to Grand Ecore: each such space holding a Union
+    SP is converted, no LOC needed (ruling 28: the card's "objective spaces"
+    are Grand Ecore and its adjacent spaces). Otherwise the Union loses 5 SW.
     """
-    present = any(work.spaces[n].infantry["USA"] or any(work.cavalry[c]["side"] == "USA" for c in work.spaces[n].cavalry)
-                  for n in red_river_area() if n in work.spaces)
-    transactions = []
-    if not present:
+    def union_sp(n):
+        return work.spaces[n].infantry["USA"] or any(work.cavalry[c]["side"] == "USA" for c in work.spaces[n].cavalry)
+    occupied = sorted(n for n in red_river_area() if n in work.spaces and union_sp(n))
+    transactions, converted = [], []
+    if not occupied:
         from .phases import _sw
         _sw(work, "USA", -5, "Red River Campaign: no Union SP on or adjacent to Grand Ecore", transactions)
-    return {"union_sp_on_or_adjacent": present, "sw_transactions": transactions}
+    for n in occupied:
+        s = work.spaces[n]
+        if s.control == "USA" or s.infantry["CSA"] or s.fort == "CSA" or s.coastal_fort:
+            continue
+        s.pc = None if s.home_side == "USA" else "USA"
+        converted.append(n)
+    return {"union_sp_on_or_adjacent": bool(occupied), "converted": converted, "sw_transactions": transactions}
 
 
 def record_union_battle_victory_while_ep_held(state: WorldState, *, total_prebattle_sp: int, winner: str):

@@ -59,7 +59,7 @@ Conventions 2, 3, 4 and 7 are retired in 0.9.0: the engine now answers those que
 2. *Retired.* **LOC.** The transcribed map is certified complete, so no positive LOC is a proof of no LOC in both modes. `loc_uncertain_link_assumed_blocked` would now record only a link the engine itself cannot classify.
 3. *Retired.* **Washington's northern rail (10.31).** A full search with no connection is a negative proof: East gets 4 arrivals, not 8, in both modes.
 4. *Retired.* **Confederate coastal-fort recapture** is a settled ruling (below).
-5. **Union Red River (#14).** The card is played as an ordinary OC with its printed test: −5 Union SW unless a Union SP is on or adjacent to Grand Ecore when the operation ends. Only when no executable OC plan exists at all does approximate mode spend the OC without an operation (logged as `red_river_oc_without_operation`). The optional PC in "the objective spaces" is not offered, because no source names those spaces.
+5. **Union Red River (#14).** The card is played as an ordinary OC with its printed test: −5 Union SW unless a Union SP is on or adjacent to Grand Ecore when the operation ends. Only when no executable OC plan exists at all does approximate mode spend the OC without an operation (logged as `red_river_oc_without_operation`). Its conversions follow ruling 28.
 6. **Owner choices the engine leaves open** (both modes: these are the owning bot's decisions, not missing rules).
    - A tied defending-Corps commander: highest political rating, then the owner's Dispatch name order.
    - A loss larger than the stack's infantry: surviving cavalry are lost only after all infantry, the engine's own default.
@@ -105,6 +105,7 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 25. **A force that ends in the enemy capital puts its government to flight (11.22)**, whether it entered unopposed, won the battle, or lost it formally while every defender was eliminated (7.33 leaves the attacker in the space). The engine had left the last case open.
 26. **Both 13.2 conditions at once (1861).** The rules give no precedence. The engine scores neither side: the game record is classified `unscored_simultaneous_13_2`, it is left out of the win counts, and the run summary counts it separately. The paper packet's declared convention for the table is a draw (docs/WORKING_ASSUMPTIONS.md Q7). Before 0.15.0 such a game was classified as an engine error.
 27. **17.22 is adjudicated.** 10.52 opens a Blockade Runner port only through a LOC to an undestroyed Confederate resource (or to another open port so traced), so once every Confederate resource space is destroyed every port is closed and the Union wins at once: after a move, an event or a Political Control step. Before 0.15.0 the engine halted the game instead.
+28. **Red River (#14) "objective spaces"** are Grand Ecore and the three spaces adjacent to it: Shreveport, Monroe and Alexandria. At the end of the card play, each of them holding a Union SP (a Cavalry Brigade counts) is converted, with no LOC needed; with no Union SP there, the Union loses 5 SW. The SP may have been there before the card was played, and the card may pay for any OC. This follows the project owner's card manifest rewrite and a BoardGameGeek rules post they supplied (December 10, 2026); the printed card does not name the spaces. Before 0.15.1 the conversions were never made, although the Event Guide told players to make them.
 
 ## Engine changes made for autoplay
 
@@ -226,6 +227,8 @@ December 10, 2026. An audit against the rendered 2024 rulebook, the official Q&A
 | 13.2 | A simultaneous result was filed as an engine error | `unscored_simultaneous_13_2`; ruling 26 |
 
 Game records now carry a `flags` field naming every `FTP_*` switch in force.
+
+0.15.1 adds two more, found while checking a card manifest: the concentration space of #75 and #100–103 must be in an original Confederate state (4.51, also for the Union's Seven Days/Chattanooga), which neither the engine nor the bots enforced; and Red River's conversions (ruling 28). On 0.15.1 the 1861 seeds 101–140 again all completed with no halt: 36 draws and 4 Confederate wins, 35 of the 40 final positions identical to 0.15.0 and no result changed. Campaign seeds 203 and 234 completed with the same winners as on 0.14 (Confederate wins at the 17.3 count); on 234 the Confederate Shiloh (#100) concentration, which was in Virginia, was still played, while on 203 the Union no longer played Seven Days/Chattanooga.
 
 On Campaign seeds 208, 236, 241, 242, 243 and 250 every game completed with no halt or deviation and the same winner as on 0.14: Confederate wins on 208, 236 and 250, Union wins by 17.21 on 241, 242 and 243. Seed 250, where a retreat forced a 5.24 merger, now ends in a Confederate 17.21 win at the end of Fall 1864 (Union SW 49) rather than at the 17.3 count. The newly playable events were used: Washington Defenses (#113) on 208 and 236, Dysentery (#5) and Kentucky Anarchy (#42) on 241, Wilson's Raid on 242, Copperheads' SW option (#2) on 243.
 
@@ -516,9 +519,9 @@ Both bots now race for the Border States, so far more of them are decided by the
 
 Seeds 201 and 205 are the 0.5.1 games, the rest 0.5.0. Paired by seed, the Union gains 0.33 effective states (−1 to +2): small, and within the noise of six games. Union Armies now move six or seven times a game; one took Memphis, another Nashville. Battles and captures now net the Union +4.2 SW a game and cost the Confederacy 4.0, where before both sides lost SW in them. No Union state was cancelled at the count (0.7 a game before). Fewer Confederate states converted (3 against 5). Excluded options rose to 10.5% of plays (5.7%); the cause was not broken down.
 
-### Recommended build: autoplay 0.15.0
+### Recommended build: autoplay 0.15.1
 
-0.15.0 is 0.14.1 with the rules fixes of the December 10 audit (above); its doctrine is unchanged. 0.14.1 is 0.14.0 with the engine fixes and rulings found by the 0.15 runs (above). 0.14.0 added the Confederate SW defence and arrival guard. 0.13.0 ranked the Union's Army drives with its Strategic Will plays. 0.12.0 ranked those SW plays first (SW-first). 0.11.0 added the Anaconda zone focus and the Emancipation push to 0.10.0. 0.10.0 added the Union resource war to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; none of 0.9.0–0.14.1 has been re-measured in approximate mode, as strict games now run to the end.
+0.15.1 adds 4.51 and Red River's conversions to 0.15.0. 0.15.0 is 0.14.1 with the rules fixes of the December 10 audit (above); its doctrine is unchanged. 0.14.1 is 0.14.0 with the engine fixes and rulings found by the 0.15 runs (above). 0.14.0 added the Confederate SW defence and arrival guard. 0.13.0 ranked the Union's Army drives with its Strategic Will plays. 0.12.0 ranked those SW plays first (SW-first). 0.11.0 added the Anaconda zone focus and the Emancipation push to 0.10.0. 0.10.0 added the Union resource war to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; none of 0.9.0–0.14.1 has been re-measured in approximate mode, as strict games now run to the end.
 
 ### Previous recommended build: autoplay 0.8.0
 

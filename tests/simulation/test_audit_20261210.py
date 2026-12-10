@@ -221,3 +221,38 @@ class CrisisInTheWestKeepsRichmondDefended(unittest.TestCase):
         play_board_event(TurnDriver(s), "USA", 122, {}, ctx(s))
         self.assertEqual(s.armies["Army of the Peninsula"]["space"], "Richmond")
         self.assertNotEqual(s.armies["Army of Northern Virginia"]["space"], "Manassas")
+
+
+class ConcentrationSpace451(unittest.TestCase):
+    def test_the_concentration_space_must_be_in_an_original_confederate_state(self):
+        from src.simulation.events_moves import _transfer
+        s = holding(103, "USA"); s.turn = 6
+        clear(s, "Washington, DC"); clear(s, "Baltimore")
+        g = next(n for n, x in sorted(s.generals.items()) if x["side"] == "USA" and not x["cavalry"] and x.get("space") is None)
+        s.generals[g].update(status="map", space="Washington, DC", revealed=True); s.spaces["Washington, DC"].generals.append(g)
+        s.spaces["Washington, DC"].infantry["USA"] = 1; s.spaces["Baltimore"].infantry["USA"] = 3
+        with self.assertRaisesRegex(ValueError, "4.51"):
+            _transfer(s, GRAPH, "USA", 103, g, [("Baltimore", 2)], None, {})
+
+
+class RedRiverConversions(unittest.TestCase):
+    def test_union_sp_on_or_next_to_grand_ecore_converts_those_spaces(self):
+        from src.simulation.turns import red_river_consequence, red_river_area
+        s = campaign()
+        for n in red_river_area():
+            s.spaces[n].infantry = {"USA": 0, "CSA": 0}
+        s.spaces["Grand Ecore"].infantry["USA"] = 1
+        sw = s.sw["USA"]["value"]
+        r = red_river_consequence(s)
+        self.assertEqual(r["converted"], ["Grand Ecore"])
+        self.assertEqual(s.spaces["Grand Ecore"].control, "USA")
+        self.assertEqual(s.sw["USA"]["value"], sw)
+
+    def test_no_union_sp_costs_five_sw_and_converts_nothing(self):
+        from src.simulation.turns import red_river_consequence, red_river_area
+        s = campaign()
+        for n in red_river_area():
+            s.spaces[n].infantry = {"USA": 0, "CSA": 0}
+        r = red_river_consequence(s)
+        self.assertEqual(r["converted"], [])
+        self.assertEqual(r["sw_transactions"][0]["base"], -5)

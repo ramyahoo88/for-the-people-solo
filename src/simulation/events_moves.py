@@ -27,6 +27,8 @@ CONCENTRATION = {
     103: (2, 10, True, {'USA', 'CSA'}),
 }
 BRANCHED = frozenset({75, 102, 103})
+ORIGINAL_CONFEDERATE_STATES = frozenset({'Virginia', 'North Carolina', 'South Carolina', 'Georgia', 'Florida',
+                                         'Alabama', 'Mississippi', 'Louisiana', 'Texas', 'Arkansas', 'Tennessee'})
 
 
 def _enemy(side):
@@ -76,6 +78,10 @@ def _transfer(work, graph, side, card, general, transfers, naval, details):
     destination = work.generals[general]['space']
     if work.control_of(destination) != side or _hostile(work, side, destination):
         raise ValueError('Strategic movement ends in a friendly-controlled space without enemy SP')
+    if work.spaces[destination].state not in ORIGINAL_CONFEDERATE_STATES:
+        # 4.51: the concentration space is in an original Confederate state,
+        # even for the Union playing Seven Days/Chattanooga.
+        raise ValueError('4.51: the concentration space must be in an original Confederate state')
     for origin, infantry in transfers:
         if origin == destination:
             raise ValueError('A strategic transfer moves SP to another space')
