@@ -206,6 +206,19 @@ December 9, 2026. Both arms ran with the 0.11 doctrine, with `FTP_SW_FIRST` off 
 
 Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. The price is the Border States: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game, and the Union controls fewer states. The Union plays for 17.21, the one victory it can reach, and wins 6 games in 20. Six wins against one is a strong sign, not proof: on 20 seeds it would happen by chance about one time in eight.
 
+### 1861 scenario: strategy candidates, seeds 101–140 (strict)
+
+December 10, 2026. On 0.14.1 the 1861 scenario ends in 17 draws and 3 Confederate wins in 20 games (seeds 121–140 add 20 draws). 13.2 scores it after Fall 1861 (three turns, 15 cards a side): the Union wins with all three Border States or Confederate SW below 80, the Confederacy with Missouri and Kentucky or Union SW below 85. Confederate SW ends near 110 and Union SW near 100, so in practice the game is the Border State race: the Union needs 18 controlled spaces across the three states, the Confederacy 14 across two. Four candidates were tried; each stays off behind its switch, and the default bots still reproduce 0.14.1 hash for hash.
+
+| Candidate (switch) | What it does | Result against 0.14.1 |
+| --- | --- | --- |
+| 1861 race (`FTP_RACE_1861=1`) | Both bots play the race where either side is closest to deciding a state, the opponent's lead first; the Union races on in a Confederate-first state | The Union took West Virginia (7 of 10 games, from 2) but lost Missouri and Kentucky; Confederate wins 3 to 4 in 11, no Union win |
+| Confederate race (`FTP_RACE_1861_CSA=1`, or `=finish`) | The Confederacy races Missouri and Kentucky, and West Virginia only while the Union could still sweep | Missouri went Confederate in 20 of 28 games (from 9), but Kentucky stayed undecided; Confederate wins 4 to 3 in 28 (finish: 3 and 3 in 14) |
+| SW war in 1861 (`FTP_SW_1861=both`) | The Campaign's Union resource war and drives, and the Confederate SW defence, in 1861 | The Union's strikes on resources drew it off Kentucky: 13 Confederate wins and 2 Union wins in 24, and 2 games in which both 13.2 conditions held, which the engine leaves unscored |
+| One side only (`=union`, `=csa`, also with the Confederate race) | | No change in the winner count beyond one game either way |
+
+The baseline bots are close to an equilibrium here: each side holds the state it most needs, and the side that reaches for more gives up a state elsewhere. The scenario's outcome is a draw between careful players unless one of them neglects the Border States. If a future candidate does produce both 13.2 conditions at once, the scoring needs a ruling first.
+
 ### Fresh seeds: autoplay 0.14.1, Campaign seeds 221–250 (strict)
 
 December 10, 2026. Thirty seeds no candidate was tuned on: 221–240 on build `e51eaa2` (0.14.1's engine and doctrine; seed 234 on `32358f5`, after it found the cavalry retreat gap below), 241–250 on `32358f5`. All 30 completed with no deviations.
