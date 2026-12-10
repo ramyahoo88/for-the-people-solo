@@ -98,7 +98,7 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 18. **A move ends when a battle takes its activated general.** The survivors stay where the battle left them.
 19. **A planned conversion or cavalry PC removal the live position no longer allows** (losses in a battle, a merger, a changed LOC or control, a PC already gone) is skipped at no movement cost; the rest of the move goes on.
 20. **An enemy general alone in a space (no SP)** is displaced (5.74) when an event places SP there, as on any entry (Galveston #115, Crisis in the West #122, the reinforcement events), and when a Union conversion of a port captures its ungarrisoned coastal fort.
-21. **A retreat before battle into a friendly stack** that breaks the 5.29/5.34 general limit sheds the excess generals as after a battle.
+21. **A retreat before battle into a friendly stack** that breaks the 5.29/5.34 general limit sheds the excess generals as after a battle, and so does a move stopped short of its endpoint (by a response or a battle) in such a stack.
 22. **An Army moves at most 15 SP (5.24)** in every adapter: a 6.15 sea move carries at most 15, and so does Forward to Richmond.
 23. **A card played as an OC may leave its OPS unused.** When a bot holds only #81 or #82 (neither may be discarded), the card's late-hand OC window is open, and every action it could pay for is one its Dispatch forbids (an attack below the gate), it plays the card as an OC with no operation. The play is recorded as `oc_no_operation`.
 24. **A force in a coastal fort space does not forage (8.3, 9.2).** 8.3 spares units in a coastal fort space the effects of being out of supply; forage (9.2) is such an effect, so it does not apply there. The rules profile had left this open.

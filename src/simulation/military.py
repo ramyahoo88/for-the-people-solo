@@ -925,7 +925,17 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
             steps_executed.append({'index':index,'action':step.action,'space':location,'movement_spent':spent})
         work.__dict__.pop('_in_transit',None)   # the move is over: full checks again
         if f is not None:
-            _final_membership(work,f,location,transactions)
+            planned=[x.destination for x in plan.steps if x.action=='move']
+            if planned and location!=planned[-1] and _sp(work,location,plan.side):
+                # Settled ruling 21: a move stopped short of its endpoint (by a
+                # response or a battle) in a friendly stack over the general
+                # limit sheds the excess generals as after a battle.
+                from .battle import _repair_density
+                from .phase_actions import choose_excess_generals
+                _final_membership(work,f,location,transactions,floor=False)
+                _repair_density(work,location,plan.side,{'choose_excess_generals':choose_excess_generals})
+            else:
+                _final_membership(work,f,location,transactions)
         #Actual general-support checks apply to the whole resulting board.
         work.validate()
         return EffectReceipt(f'land-{plan.kind.lower()}-{plan.origin}-{location}',

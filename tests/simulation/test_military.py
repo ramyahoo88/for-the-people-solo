@@ -569,6 +569,24 @@ class MilitaryContracts(unittest.TestCase):
         self.assertEqual(s.spaces['Lexington, KY'].infantry['USA'],0)
         self.assertIn(9,s.deck.discard)
 
+    def test_a_move_stopped_short_in_a_full_friendly_stack_sheds_generals(self):
+        # Settled ruling 21: stopped by a response in a friendly stack that the
+        # move puts over the 5.34 limit, the stack sheds the excess generals.
+        s=position('CSA')
+        general(s,'Lee','Richmond');general(s,'Longstreet','Richmond');s.spaces['Richmond'].infantry['CSA']=1
+        general(s,'Jackson','Hanover');general(s,'Ewell','Hanover');s.spaces['Hanover'].infantry['CSA']=1
+        s.validate()
+        beyond=next(o for o,_e in sorted(GRAPH.structural_neighbors('Hanover',mode='land',turn=s.turn))
+                    if o not in ('Richmond',) and not s.spaces[o].infantry['USA'])
+        p=prepare_military_move(s,GRAPH,'CSA',9,kind='CORPS',commander='Lee',infantry=1,companions=('Longstreet',),
+                               steps=(move('Richmond','Hanover'),move('Hanover',beyond)))
+        def stop(w,f,a,b,e,c):
+            return {'implemented':True,'source_sections':('test',),'stop':c['window']!='activation' and b==beyond}
+        r=play_prepared_military_move(TurnDriver(s),GRAPH,p,response=stop)
+        self.assertEqual(r.details['endpoint'],'Hanover')
+        self.assertLessEqual(len(s.spaces['Hanover'].generals),s.spaces['Hanover'].infantry['CSA']+1)
+        s.validate()
+
     def test_real_empty_haversacks_cancels_before_any_board_effect(self):
         from src.simulation.responses import MoveWindow,response_options,apply_response
         s=position('CSA');general(s,'J. Johnston','Richmond');s.spaces['Richmond'].infantry['CSA']=2
