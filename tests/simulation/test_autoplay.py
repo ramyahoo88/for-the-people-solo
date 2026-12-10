@@ -307,6 +307,24 @@ class FunctionSelectorTests(unittest.TestCase):
         view = policy_view(s, 'CSA')
         self.assertEqual(services._csa_guard_value(view, move('Memphis', 'ATTACK'), {'requires_battle': True}), 5)
 
+    def test_confederate_arrivals_go_to_exposed_stakes_first(self):
+        from src.simulation.reinforcements import resolve_infantry_arrivals
+        s = opening(seed=3, scenario='campaign')
+        order = ap._csa_arrival_order(GRAPH)(policy_view(s, 'CSA'), 'CSA')['destination_order']
+        self.assertTrue(order)
+        stakes = [ap._csa_stake(policy_view(s, 'CSA'), GRAPH, n) for n in order]
+        self.assertEqual(stakes, sorted(stakes, reverse=True))
+        self.assertIsNone(ap._csa_arrival_order(GRAPH)(policy_view(s, 'USA'), 'USA'))
+        before = {n: s.spaces[n].infantry['CSA'] for n in order}
+        s.phase, s.turn = 'reinforcement_A_CSA', 2
+        for side in ('USA', 'CSA'):
+            s.deck.discard.extend(s.hands[side])
+            s.hands[side][:] = []
+        services = ap.AutoServices(s, GRAPH)
+        resolve_infantry_arrivals(s, GRAPH, 'CSA', services.supply, choices={'destination_order': order},
+                                  naval=services.naval(s))
+        self.assertEqual(s.spaces[order[0]].infantry['CSA'], before[order[0]] + 1)
+
     def test_emancipation_push_needs_81_unqualified_and_six_total_sp(self):
         from src.simulation.planner import ActionProposal
         view = {'own_hand': [81], 'emancipation': False, 'own_special_eligibility': {'81': False},

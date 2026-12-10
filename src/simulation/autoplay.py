@@ -304,28 +304,10 @@ class AutoServices(RulesServices):
         return result
 
     def _csa_stake(self, view, name):
-        """Confederate SW at stake if the Union takes ``name``: an undestroyed
-        resource's value, the capital's (at least 12) and its government's
-        flight (15). Zero for a space the Union already controls."""
-        from .planner import _props, _control
-        s = view['spaces'].get(name)
-        if s is None or _control(s) == 'USA':
-            return 0
-        value = 0 if s['resource_destroyed'] else (_props(self.graph, name).get('resource_value') or 0)
-        if name == view['capitals'].get('CSA'):
-            value = max(value, 12) + CAPITAL_FLIGHT_SW
-        return value
+        return _csa_stake(view, self.graph, name)
 
     def _csa_need(self, view, name):
-        """Confederate SP a guarded space needs: two at a port (a Union landing
-        carries at most 3), and two thirds of the largest Union stack within two
-        land steps (the Union drive and mass-attack ratio is 1.5)."""
-        from .planner import _enemy_near, _props
-        near = _enemy_near(view, self.graph, 'CSA', name, 2)
-        need = -(-2 * near // 3) if near else 0
-        if _props(self.graph, name).get('port'):
-            need = max(need, 2)
-        return need
+        return _csa_need(view, self.graph, name)
 
     def _csa_guard_value(self, view, proposal, fields):
         """Confederate SW a play protects or wins back (0.14 candidate), else 0.
@@ -1004,6 +986,7 @@ from .planner import DRIVE_SW, CAPITAL_FLIGHT_SW   # 0.13: drives in the SW orde
 # 0.14 candidate (FTP_CSA_GUARD=1): the Confederate SW defence (resource and capital
 # guards, counterattacks on them and on closed blockade ports).
 CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '0') != '0'
+CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '0') != '0'   # 0.14 candidate: arrivals guard first
 
 
 def _emancipation_push(view, proposal, fields):
@@ -1876,9 +1859,54 @@ def _register_returned_cavalry_sp(services, driver, deviations):
         driver.register_phase('general_reveal', general_reveal)
 
 
+def _csa_stake(view, graph, name):
+    """Confederate SW at stake if the Union takes ``name``: an undestroyed
+    resource's value, the capital's (at least 12) and its government's flight
+    (15). Zero for a space the Union already controls."""
+    from .planner import _props, _control
+    s = view['spaces'].get(name)
+    if s is None or _control(s) == 'USA':
+        return 0
+    value = 0 if s['resource_destroyed'] else (_props(graph, name).get('resource_value') or 0)
+    if name == view['capitals'].get('CSA'):
+        value = max(value, 12) + CAPITAL_FLIGHT_SW
+    return value
+
+
+def _csa_need(view, graph, name):
+    """Confederate SP a guarded space needs: two at a port (a Union landing
+    carries at most 3), and two thirds of the largest Union stack within two
+    land steps (the Union drive and mass-attack ratio is 1.5)."""
+    from .planner import _enemy_near, _props
+    near = _enemy_near(view, graph, 'CSA', name, 2)
+    need = -(-2 * near // 3) if near else 0
+    if _props(graph, name).get('port'):
+        need = max(need, 2)
+    return need
+
+
+def _csa_arrival_order(graph):
+    """Confederate arrival preference (0.14 candidate, FTP_CSA_ARRIVALS=1): the
+    exposed undestroyed resources and capital first, the larger stake first;
+    10.43 still places one SP per original state."""
+    def provider(view, side):
+        if side != 'CSA' or view.get('scenario') != 'campaign':
+            return None
+        rows = []
+        for name in view['spaces']:
+            stake = _csa_stake(view, graph, name)
+            if stake and not view_sp(view, 'USA', name) and view_sp(view, 'CSA', name) < _csa_need(view, graph, name):
+                rows.append((-stake, name))
+        return {'destination_order': tuple(name for _stake, name in sorted(rows))}
+    return provider
+
+
 def _register_phases(services, driver, deviations=None):
     from .administration import resolve_capital_relocation
-    services.register_phases(driver)
+    if CSA_ARRIVALS:
+        services.register_phases(driver, arrival_choices=_csa_arrival_order(services.graph))
+    else:
+        services.register_phases(driver)
     chooser = AutoCapitalChoices(services)
     driver.register_phase('capital_relocation',
                           lambda work: resolve_capital_relocation(work, services.supply, chooser(work)))
