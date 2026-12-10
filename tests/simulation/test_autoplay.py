@@ -276,7 +276,7 @@ class FunctionSelectorTests(unittest.TestCase):
         from unittest import mock
         handlers = {}
         driver = SimpleNamespace(register_phase=lambda key, fn: handlers.__setitem__(key, fn), phase_handlers=handlers)
-        services = SimpleNamespace(register_phases=lambda d: None, supply=None, valley_loc=None, graph=GRAPH)
+        services = SimpleNamespace(register_phases=lambda d, **k: None, supply=None, valley_loc=None, graph=GRAPH)
         seen = {}
         with mock.patch('src.simulation.phase_actions.resolve_attrition_with_choices',
                         lambda work, loc, **kw: seen.update(kw)), \

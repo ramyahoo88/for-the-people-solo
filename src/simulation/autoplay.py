@@ -48,7 +48,7 @@ from .state import RulesBlocked, SIDES, WorldState, new_1861_state
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.13.0'
+AUTOPLAY_VERSION = '0.14.0'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -320,7 +320,7 @@ class AutoServices(RulesServices):
         return _csa_need(view, self.graph, name)
 
     def _csa_guard_value(self, view, proposal, fields):
-        """Confederate SW a play protects or wins back (0.14 candidate), else 0.
+        """Confederate SW a play protects or wins back (0.14), else 0.
 
         A move or naval move whose infantry ends on an exposed undestroyed
         resource or the capital (fewer Confederate SP than _csa_need) guards its
@@ -463,7 +463,7 @@ class AutoServices(RulesServices):
         if CSA_GUARD and side == 'CSA' and view.get('scenario') == 'campaign' and fields.get('urgency', 5) > 3:
             guard = self._csa_guard_value(view, proposal, fields)
             if guard:
-                # Confederate SW defence (0.14 candidate): a play that keeps an
+                # Confederate SW defence (0.14): a play that keeps an
                 # undestroyed resource or the capital out of Union hands, or
                 # reopens a closed blockade zone, saves that SW for good; it
                 # ranks with the Border State race, the larger stake first.
@@ -993,10 +993,10 @@ EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
 # plays, the larger SW benefit first (tier = -benefit). FTP_SW_FIRST=0: 0.11.
 SW_FIRST = os.environ.get('FTP_SW_FIRST', '1') != '0'
 from .planner import DRIVE_SW, CAPITAL_FLIGHT_SW   # 0.13: drives in the SW order
-# 0.14 candidate (FTP_CSA_GUARD=1): the Confederate SW defence (resource and capital
-# guards, counterattacks on them and on closed blockade ports).
-CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '0') != '0'
-CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '0') != '0'   # 0.14 candidate: arrivals guard first
+# 0.14: the Confederate SW defence (resource and capital guards, counterattacks on
+# them and on closed blockade ports). FTP_CSA_GUARD=0 / FTP_CSA_ARRIVALS=0: 0.13.
+CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '1') != '0'
+CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '1') != '0'   # 0.14: arrivals guard first
 CSA_PORTS = os.environ.get('FTP_CSA_PORTS', '0') != '0'   # 0.14 candidate: guard the last open ports
 
 
@@ -1898,7 +1898,7 @@ def _csa_need(view, graph, name):
 
 
 def _csa_arrival_order(graph):
-    """Confederate arrival preference (0.14 candidate, FTP_CSA_ARRIVALS=1): the
+    """Confederate arrival preference (0.14; FTP_CSA_ARRIVALS=0 turns it off): the
     exposed undestroyed resources and capital first, the larger stake first;
     10.43 still places one SP per original state."""
     def provider(view, side):
