@@ -585,7 +585,10 @@ class AutoServices(RulesServices):
                 # state, and where the opponent is closer, deny it first.
                 opp = sum(1 for x in view['spaces'].values() if x['state'] == race and view_control(x) == _enemy(side))
                 d_own, d_opp = max(0, BORDERS[race] - own), max(0, BORDERS[race] - opp)
-                fields['tier'] = 10 * min(d_own, d_opp) + d_opp
+                if side == 'CSA' and RACE_1861_CSA_MODE == 'finish':
+                    fields['tier'] = 10 * d_own + d_opp   # finish one state, then the next
+                else:
+                    fields['tier'] = 10 * min(d_own, d_opp) + d_opp
         if fields != result.candidate_fields:
             result = Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
         return result
@@ -1056,6 +1059,7 @@ CSA_PRESSURE = os.environ.get('FTP_CSA_PRESSURE', '0') != '0'   # 0.15 candidate
 CSA_FORTS = os.environ.get('FTP_CSA_FORTS', '0') != '0'   # 0.15 candidate: garrison the ports' guard forts
 RACE_1861 = os.environ.get('FTP_RACE_1861', '0') != '0'   # 1861 candidate: the Border State race by the 13.2 score
 RACE_1861_CSA = os.environ.get('FTP_RACE_1861_CSA', '0') != '0'   # 1861 candidate: the Confederacy races Missouri and Kentucky
+RACE_1861_CSA_MODE = 'finish' if os.environ.get('FTP_RACE_1861_CSA') == 'finish' else 'contest'
 
 
 def _emancipation_push(view, proposal, fields):
