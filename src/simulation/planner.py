@@ -429,6 +429,51 @@ def _event_choices(view,graph,dispatch,services,number):
         if unknown or not choices:
             choices.append((unknown[0] if unknown else '',{'selector_unresolved':event['target_selector'],'unknown_targets':unknown}))
         return choices
+    if family in {'enemy_sp_loss','enemy_sp_loss_opponent_selects'}:
+        # The losses are chosen at play by the side the card names (4.24),
+        # through the event context's loss selector.
+        return [('',{})]
+    if number==13:
+        # Missouri Guerrilla Raids: two Union PC markers in Missouri spaces
+        # with no Union SP or fort.
+        pool=[n for n,s in spaces.items() if s['state']=='Missouri' and s['pc']=='USA'
+              and not _sp(view,'USA',n) and s['fort']!='USA']
+        pool=sorted(pool,key=lambda n:_target_key(view,graph,dispatch,side,n,political=True))
+        return [(pool[0],{'targets':pool[:2]})] if len(pool)>=2 else []
+    if number==42:
+        # Kentucky Anarchy: up to three enemy PC markers in Kentucky, and one
+        # own marker if any (the least valuable). Proposed only at a net gain.
+        pool=sorted([n for n,s in spaces.items() if s['state']=='Kentucky' and s['pc']==enemy],
+                    key=lambda n:_target_key(view,graph,dispatch,side,n,political=True))[:3]
+        own=sorted([n for n,s in spaces.items() if s['state']=='Kentucky' and s['pc']==side],
+                   key=lambda n:_target_key(view,graph,dispatch,side,n,political=True))
+        if len(pool)<=(1 if own else 0):return []
+        return [(pool[0],{'targets':pool,'own_removal':own[-1] if own else None})]
+    if number in {24,109,113}:
+        # Forts on friendly spaces without an enemy SP or fort, garrisoned
+        # spaces first; #24/#109 need a LOC (checked at assessment).
+        def sites(names):
+            out=[n for n in names if _control(spaces[n])==side and not _sp(view,enemy,n)
+                 and spaces[n]['fort'] is None and not spaces[n]['coastal_fort']]
+            return sorted(out,key=lambda n:(not _sp(view,side,n),n!=view['capitals'].get(side),
+                                            _target_key(view,graph,dispatch,side,n)))
+        if number==113:
+            out=[]
+            cap=view.get('available_forts',{}).get(side,3)
+            any_two=sites(spaces)[:min(2,cap)]
+            if any_two:out.append((any_two[0],{'branch':'any_two','targets':any_two}))
+            capital=view['capitals'].get('USA')
+            if capital:
+                near=sites([n for n in _view_within(view,graph,capital,2) if n in spaces])[:min(3,cap)]
+                if near:out.append((near[0],{'branch':'capital_three','targets':near}))
+            return out
+        # Q&A 8/2004: the printed number is a maximum, capped by the fort counters left.
+        cap=min(2,view.get('available_forts',{}).get(side,2))
+        picked=[]
+        for n in sites(spaces):
+            if len(picked)>=cap:break
+            if _loc_status(services,view,side,n)=='supplied':picked.append(n)
+        return [(picked[0],{'targets':picked})] if picked else []
     return [('',{'selector_unresolved':event['target_selector']})]
 
 
@@ -533,7 +578,7 @@ def _extra_event_choices(view,graph,dispatch,number):
         for n in csa:near|=set(_view_within(view,graph,n,2,river=True))
         rows=[]
         for n in near:
-            total=_sp(view,'USA',n)
+            total=spaces[n]['infantry']['USA']   # 4.24: infantry only
             if not total:continue
             s=spaces[n];army=s['army'] is not None and view['armies'][s['army']]['side']=='USA'
             rows.append((-(int(army and total==1)),-int(total==1 and bool(s['generals'])),-int(bool(s['coastal_fort'])),total,_name(n,descending),n))

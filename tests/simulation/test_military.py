@@ -198,7 +198,8 @@ class MilitaryContracts(unittest.TestCase):
 
     def test_two_armies_ending_in_one_space_merge_under_5_24(self):
         # The lower-political commander's Army is removed: 12.7's 10 SW plus
-        # its commander's political rating; its generals and SP stay.
+        # its commander's political rating; its SP stay, its generals leave
+        # play until next turn (5.24, Q&A 7/2013).
         s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
         army(s,'Army of the Tennessee','Frederick','Grant',4)
         low,high=sorted(('McDowell','Grant'),key=lambda g:(s.generals[g]['political'],g))
@@ -213,10 +214,35 @@ class MilitaryContracts(unittest.TestCase):
         self.assertIn(lost,[x['name'] for x in s.army_return_track])
         self.assertEqual(s.spaces['Frederick'].infantry['USA'],9)
         self.assertEqual(s.armies[kept]['commander'],high)
-        self.assertIn(low,s.spaces['Frederick'].generals)
+        self.assertNotIn(low,s.spaces['Frederick'].generals)
+        self.assertEqual((s.generals[low]['status'],s.generals[low]['return_turn']),('returning',s.turn+1))
         base=sum(t['base'] for t in r.details['sw_transactions'] if t['side']=='USA')
         self.assertEqual(base,-10-(s.generals[low]['political'] or 0))
         self.assertLess(s.sw['USA']['value'],sw)
+
+    def test_5_24_removed_army_generals_and_brigade_leave_play(self):
+        # 5.24: the removed Army's generals return next turn, a Confederate
+        # cavalry general in three turns; its Brigade SP stays as infantry and
+        # its elite unit goes with it. The kept Army's generals are untouched.
+        from src.simulation.battle import merge_armies
+        s=position('CSA',card=4);army(s,'Army of Northern Virginia','Richmond','Lee',6,('Longstreet',))
+        army(s,'Army of the Peninsula','Richmond','Hood',3,('Early',))
+        cavalry(s,'Stuart','Richmond')
+        s.armies['Army of the Peninsula']['cavalry']=['Stuart'];s.armies['Army of the Peninsula']['elite']=1
+        s.spaces['Richmond'].army='Army of Northern Virginia'   # the Peninsula Army has just arrived
+        s.spaces['Richmond'].infantry['CSA']=9
+        tx=[];r=merge_armies(s,'Richmond','CSA','Army of the Peninsula',tx,{})
+        self.assertEqual((r['removed'],r['kept']),('Army of the Peninsula','Army of Northern Virginia'))
+        self.assertEqual(s.spaces['Richmond'].infantry['CSA'],10)
+        self.assertEqual(s.spaces['Richmond'].cavalry,[])
+        self.assertNotIn('Stuart',s.cavalry)
+        for g,due in (('Hood',s.turn+1),('Early',s.turn+1),('Stuart',s.turn+3)):
+            self.assertNotIn(g,s.spaces['Richmond'].generals)
+            self.assertEqual((s.generals[g]['status'],s.generals[g]['return_turn']),('returning',due))
+        self.assertEqual(sorted(s.spaces['Richmond'].generals),['Lee','Longstreet'])
+        self.assertEqual(s.armies['Army of Northern Virginia']['elite'],0)
+        self.assertEqual(sum(t['base'] for t in tx),-5-3)
+        s.validate()
 
     def test_wilsons_creek_moves_two_sp_as_a_corps_with_no_general(self):
         # #66: up to two infantry SP from one space move as a Corps (may enter

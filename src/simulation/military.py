@@ -713,6 +713,13 @@ def _checkpoint(state):
         state.game_over=True
         state.result={'winner':'USA','rule':'17.21','checkpoint':'after_effect',
                       'reason':'Confederate SW at or belowzero after an actual movement effect'}
+    elif state.scenario == 'campaign' and not any(
+            x.resource_value and not x.resource_destroyed for x in state.spaces.values()):
+        # 17.22 is instant: the last Confederate resource is gone, so 10.52
+        # closes every Blockade Runner port.
+        state.game_over=True
+        state.result={'winner':'USA','rule':'17.22','checkpoint':'after_effect',
+                      'reason':'All Confederate resource spaces destroyed, so every Blockade Runner port is closed (10.52)'}
 
 
 def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: MilitaryPlan,

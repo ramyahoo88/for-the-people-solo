@@ -343,6 +343,14 @@ def _raid(state, ctx, side, number, choices, details):
                 _sw(state, 'USA', value, 'destroy ' + name, transactions)
                 _sw(state, 'CSA', -value, 'destroy ' + name, transactions)
                 details.setdefault('resources_destroyed', []).append(name)
+        if number == 111 and s.control == 'USA':
+            # 6.84 (11.3D names Wilson's Raid): a port turned Union takes its
+            # ungarrisoned Confederate coastal fort with it.
+            from .phases import _capture_coastal
+            for fort, port in COASTAL_PORTS.items():
+                f = state.spaces[fort]
+                if port == name and f.control == 'CSA' and not sum(f.infantry.values()) and not f.cavalry and not f.generals:
+                    _capture_coastal(state, fort, 'USA', transactions, details.setdefault('coastal_captures', []))
     details['brigade'] = brigade
     return details
 
@@ -368,20 +376,15 @@ def _balls_bluff(state, ctx, choices, details):
     """#73: one Union SP, chosen by the Confederacy, within two spaces (rivers count) of a Confederate SP."""
     from .battle import apply_force_loss
     from .phase_actions import choose_excess_generals
-    _keys(choices, {'target', 'cavalry'})
+    _keys(choices, {'target'})
     target = choices.get('target')
-    if target not in state.spaces or _total(state, 'USA', target) < 1:
-        raise ValueError("Ball's Bluff needs an actual Union SP")
+    # 4.24: an SP-removal event takes infantry, never a cavalry SP.
+    if target not in state.spaces or state.spaces[target].infantry['USA'] < 1:
+        raise ValueError("Ball's Bluff needs an actual Union infantry SP")
     reach = within(state, ctx.graph, target, 2, river=True)
     if not any(_total(state, 'CSA', n) for n in reach):
         raise ValueError("Ball's Bluff target lies beyond two spaces of every Confederate SP")
-    s = state.spaces[target]
-    cavalry = ()
-    if choices.get('cavalry'):
-        cavalry = (choices['cavalry'],)
-    elif not s.infantry['USA']:
-        cavalry = tuple(c for c in s.cavalry if state.cavalry[c]['side'] == 'USA')[:1]
-    result = apply_force_loss(state, 'USA', target, 1, cavalry_losses=cavalry, cause="Ball's Bluff",
+    result = apply_force_loss(state, 'USA', target, 1, cavalry_losses=(), cause="Ball's Bluff",
                               context={'choose_excess_generals': choose_excess_generals})
     details.setdefault('sw_transactions', []).extend(result.get('sw_transactions', []))
     details['sp_removed'] = target
@@ -461,7 +464,10 @@ def _crisis_in_the_west(state, ctx, choices, details):
     destinations = crisis_destinations(state, ctx.graph)
     if not destinations:
         raise ValueError('No eligible western destination')
-    army = choices.get('army') or min(in_virginia, key=lambda n: (_total(state, 'CSA', state.armies[n]['space']), n))
+    # The Confederate choice (Event Guide routine 34): keep the Army that
+    # defends Richmond; otherwise send the smaller one.
+    army = choices.get('army') or min(in_virginia, key=lambda n: (state.armies[n]['space'] == state.capitals.get('CSA'),
+                                                                 _total(state, 'CSA', state.armies[n]['space']), n))
     if army not in in_virginia:
         raise ValueError('The chosen Army must be a Confederate Army in Virginia')
 

@@ -139,7 +139,7 @@ class RulesServices:
                 if number==39:
                     eastern=[n for n in legal if view['spaces'][n]['state'] in {'Pennsylvania','Maryland','New Jersey','DC'}]
                     if eastern:legal=eastern
-                if not legal:raise RulesBlocked('Printed loss quantity cannot be assigned to actual infantry',subsystem='event_loss_quantity')
+                if not legal:raise ValueError('Printed loss quantity cannot be assigned to actual infantry')
                 n=min(legal,key=key);result.append(n);counts[n]-=1
             return tuple(result)
         def infantry_loss(work,side,name,count,*,cause='event'):
@@ -276,7 +276,7 @@ class RulesServices:
                     return Assessment(False,'This card has no normal-round event (response window only)',execution_supported=True)
                 if number==14:
                     return Assessment(False,'Red River is played only as its compulsory Union OC',execution_supported=True)
-                if number in BOARD_EVENT_IDS:
+                if number in BOARD_EVENT_IDS and not _scalar_branch(number,side,choices):
                     prepare_board_event(clone,side,number,choices,self.event_context())
                 elif number in PREPARED_IDS:
                     plan=prepare_event(number,side,clone.public_view(side),tuple(clone.hands[side]),choices)
@@ -363,7 +363,8 @@ class RulesServices:
                 return play_forward_to_richmond(driver,self.graph,choices,self)
             if n in CONCENTRATION and (n not in BRANCHED or choices.get('branch')=='concentration'):
                 return play_concentration(driver,self.graph,side,n,choices,self)
-            if n in BOARD_EVENT_IDS:return play_board_event(driver,side,n,p.get('choices',{}),self.event_context())
+            if n in BOARD_EVENT_IDS and not _scalar_branch(n,side,choices):
+                return play_board_event(driver,side,n,p.get('choices',{}),self.event_context())
             return play_normal_event(driver,side,n,p.get('choices',{}))
         if proposal.kind=='army':return play_create_army(driver,side,n,p['space'],p['army_name'],p['commander'],self.supply)
         if proposal.kind=='fort':return play_build_fort(driver,side,n,p['space'],self.supply)
@@ -447,3 +448,10 @@ class RulesServices:
         driver.register_phase('turn_end',resolve_turn_end)
         register_reinforcements(driver,self.graph,self.supply,naval_factory=lambda w,g:self.naval(w),
             choices_provider=arrival_choices,strategic_provider=strategic_choices,general_provider=general_choices)
+
+
+def _scalar_branch(number,side,choices):
+    """Event branches whose only effect is Strategic Will: the scalar adapter
+    (events.py) plays them, not the board-event adapter. #26 and #123 for the
+    Union, and #2's SW alternative."""
+    return (number in {26,123} and side=='USA') or (number==2 and (choices or {}).get('branch')=='sw')

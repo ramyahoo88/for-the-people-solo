@@ -443,6 +443,11 @@ class WorldState:
                                       confederate_sw=self.sw["CSA"]["value"]).winner
             if winner != expected:
                 raise ValueError("Terminal result disagrees with actual17.3 state counts")
+        elif rule == "17.22":
+            if self.scenario != "campaign" or winner != "USA":
+                raise ValueError("17.22 is a Union Campaign victory")
+            if any(x.resource_value and not x.resource_destroyed for x in self.spaces.values()):
+                raise ValueError("17.22 needs every Confederate resource space destroyed")
         else:
             raise RulesBlocked("Terminal rule has no implemented adjudicator", subsystem="victory", details={"rule": rule})
 

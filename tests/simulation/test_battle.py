@@ -135,6 +135,45 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"], 3)
         s.validate()
 
+    def test_a_defender_retreating_into_default_enemy_ground_loses_one_more(self):
+        # 7.61 and the glossary: a space that began the game under enemy
+        # control counts as holding an enemy PC, marker or not. A Union
+        # defender driven out of Murfreesboro into Franklin (no marker,
+        # Confederate by default) loses one more SP: 4 - 2 (CRT) - 1.
+        s = clear_board()
+        d = put(s, "USA", "Murfreesboro", 4, ("Sherman",))
+        a = put(s, "CSA", "Nashville", 6, ("Bragg",))
+        s.spaces["Nashville"].pc = None
+        s.current_side = "CSA"
+        self.assertIsNone(s.spaces["Franklin, TN"].pc)
+        self.assertEqual(s.spaces["Franklin, TN"].control, "CSA")
+        s.validate()
+        s.dice_rng_state = random.Random(roll_seed(6, 1)).getstate()
+        r = resolve_land_battle(s, a, "Nashville", "Murfreesboro",
+                                supply_context(s, retreat_provider=self.retreat_one("Franklin, TN")))
+        ret = r["details"]["retreats"]["USA"]
+        self.assertEqual(ret["destination"], "Franklin, TN")
+        self.assertEqual(ret["additional_loss"], 1)
+        self.assertEqual(s.spaces["Franklin, TN"].infantry["USA"], 1)
+        s.validate()
+
+    def test_a_defender_retreating_into_neutral_ground_loses_nothing_more(self):
+        # The nearby case: a Border State space with no marker is neutral.
+        s = clear_board()
+        put(s, "USA", "Bowling Green", 4, ("Sherman",))
+        a = put(s, "CSA", "Nashville", 6, ("Bragg",))
+        s.spaces["Nashville"].pc = None
+        s.current_side = "CSA"
+        dest = "Lebanon"
+        s.spaces[dest].pc = None
+        self.assertIsNone(s.spaces[dest].control)
+        s.validate()
+        s.dice_rng_state = random.Random(roll_seed(6, 1)).getstate()
+        r = resolve_land_battle(s, a, "Nashville", "Bowling Green",
+                                supply_context(s, retreat_provider=self.retreat_one(dest)))
+        self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 0)
+        self.assertEqual(s.spaces[dest].infantry["USA"], 2)
+
     def test_a_cavalry_force_takes_its_own_retreat_loss(self):
         # A Brigade alone retreating onto an enemy PC into a friendly stack loses
         # its own SP to 7.61, not one of the stack's infantry.

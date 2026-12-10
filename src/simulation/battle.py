@@ -580,9 +580,10 @@ def merge_armies(state, location, side, arriving, transactions, context=None):
     Settled ruling for the owner's choice: the Army whose commander has the
     lower political rating is removed (the smaller 5.24 penalty), the arriving
     Army on a tie. The removed Army costs its 12.7 SW (Union 10, Confederacy 5)
-    plus its commander's political rating (5.24), and its elite units go with
-    it (7.51). Its generals and SP stay with the remaining Army, which then
-    meets 5.29: the opponent removes any excess generals.
+    plus its commander's political rating (5.24). Its generals leave play
+    until next turn (Confederate cavalry generals for three turns) and its
+    elite units go with it (Q&A 7/2013); only its SP join the remaining Army,
+    which then meets 5.29: the opponent removes any excess generals.
     """
     space = state.spaces[location]
     stationary = space.army
@@ -600,7 +601,19 @@ def merge_armies(state, location, side, arriving, transactions, context=None):
     removed = arriving if rating(a) <= rating(b) else stationary
     kept = stationary if removed == arriving else arriving
     penalty = rating(state.armies[removed])
-    state.armies.pop(removed)
+    gone = state.armies.pop(removed)
+    # 5.24 (and Q&A 7/2013): the removed Army's generals leave play and
+    # return next turn (Confederate cavalry generals in three turns); its
+    # elite units go with it; only its SP join the remaining Army. A Cavalry
+    # Brigade's general leaves and its SP stays as an infantry SP, the inverse
+    # of a cavalry general's arrival on an infantry SP (10.6).
+    for unit in list(gone.get("cavalry", ())):
+        if unit in state.cavalry and state.cavalry[unit]["space"] == location:
+            space.infantry[side] += state.cavalry[unit].get("sp", 1)
+            _remove_cavalry(state, unit)
+    for name in [gone.get("commander"), *gone.get("subordinates", ())]:
+        if name and name in space.generals and not state.generals[name]["cavalry"]:
+            _track_general(state, name)
     keep = state.armies[kept]
     keep.pop("transit_with", None)
     keep["space"] = location
@@ -815,8 +828,10 @@ def _retreat(state, force, battle_space, attacker_origin, context, transactions)
         destination = selected.destination
         if not selected.naval:
             _relocate(state, force, destination, transactions, context)
-    penalty = (state.spaces[destination].control == _enemy(owner) if attacking_retreat
-               else state.spaces[destination].pc == _enemy(owner)) and not context.get("naval", False)
+    # 7.61: retreating "onto an enemy PC" costs one SP. A space that began the
+    # game under enemy control counts as holding an enemy PC (glossary, PC
+    # markers), so the test is control, for the defender as for the attacker.
+    penalty = state.spaces[destination].control == _enemy(owner) and not context.get("naval", False)
     if penalty:
         before = state.spaces[destination].infantry[owner]
         chosen = context.get("retreat_cavalry_losses", {}).get(owner, ())

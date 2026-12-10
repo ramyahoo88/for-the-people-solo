@@ -170,6 +170,12 @@ def _prepare_naval_move(state: WorldState, graph: MapGraph, side: str, card_numb
     s = state.spaces[origin]
     if s.infantry[side] < infantry:
         raise ValueError("Moving infantry must exist at the actual origin")
+    d = state.spaces[destination]
+    if side == "CSA" and d.coastal_fort and destination != "Fort Monroe":
+        # 6.83: never more than one Confederate SP in a coastal fort.
+        present = d.infantry["CSA"] + sum(state.cavalry[c]["side"] == "CSA" for c in d.cavalry)
+        if present + infantry + (1 if cavalry is not None else 0) > 1:
+            raise ValueError("6.83: a coastal fort holds at most one Confederate SP")
     if cavalry is not None:
         if cavalry not in s.cavalry or state.cavalry[cavalry]["side"] != side:
             raise ValueError("Actual source cavalry identity required")

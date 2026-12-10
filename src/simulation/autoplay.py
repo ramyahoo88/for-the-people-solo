@@ -45,10 +45,11 @@ from .planner import Assessment, plan_normal, _tier, _sp as view_sp, _control as
 from .autoplay_functions import NAVAL_EC_CARDS
 from .services import RulesServices
 from .state import RulesBlocked, SIDES, WorldState, new_1861_state
+from .victory import ScoringAmbiguity
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.14.1'
+AUTOPLAY_VERSION = '0.15.0'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -2501,6 +2502,12 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
     except RulesBlocked as exc:
         import traceback
         classification, halt = ('unsupported_rule', {**exc.to_dict(), 'traceback': traceback.format_exc()[-2500:]})
+    except ScoringAmbiguity as exc:
+        # Both 13.2 conditions hold: no precedence ruling. Not an engine
+        # failure; the paper packet's declared convention is a draw (Q7).
+        classification, halt = ('unscored_simultaneous_13_2',
+                                {'message': f'{type(exc).__name__}: {exc}',
+                                 'paper_convention': 'draw (docs/WORKING_ASSUMPTIONS.md Q7)'})
     except ValueError as exc:
         import traceback
         classification, halt = ('illegal_transition', {'message': str(exc),
@@ -2517,6 +2524,7 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
     result = state.result or {}
     return {
         'schema': 1, 'autoplay_version': AUTOPLAY_VERSION, 'mode': mode, 'scenario': scenario, 'seed': seed,
+        'flags': {k: v for k, v in sorted(os.environ.items()) if k.startswith('FTP_')},
         'classification': classification, 'completed': completed,
         'winner': (result.get('winner') if completed else None),
         'result': result if completed else None,

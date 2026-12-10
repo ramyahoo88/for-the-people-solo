@@ -49,6 +49,7 @@ def summarize(rows, scenario, mode):
         'halted': [{'seed': r['seed'], 'classification': r['classification'],
                     'turn': r['turn_reached'], 'phase': r['phase_reached'],
                     'message': (r['halt'] or {}).get('message')} for r in rows if not r['completed']],
+        'unscored_simultaneous_13_2': sum(r['classification'] == 'unscored_simultaneous_13_2' for r in rows),
         'union_wins': wins['USA'], 'confederate_wins': wins['CSA'], 'draws': wins['DRAW'],
         'union_win_rate': round(wins['USA'] / n, 3) if n else None,
         'confederate_win_rate': round(wins['CSA'] / n, 3) if n else None,

@@ -191,6 +191,14 @@ def _instant_campaign_end(state):
         state.result = {'winner':'USA','rule':'17.21','checkpoint':'after_effect',
                         'reason':'Confederate SW reaches zero at the actual event effect'}
         return True
+    if state.scenario == 'campaign' and not any(
+            x.resource_value and not x.resource_destroyed for x in state.spaces.values()):
+        # 17.22 is instant (an event such as Wilson's Raid can take the last
+        # resource); 10.52 then closes every Blockade Runner port.
+        state.game_over = True
+        state.result = {'winner':'USA','rule':'17.22','checkpoint':'after_effect',
+                        'reason':'All Confederate resource spaces destroyed, so every Blockade Runner port is closed (10.52)'}
+        return True
     return False
 
 
@@ -686,6 +694,7 @@ def play_prepared_board_event(driver:TurnDriver,plan:BoardEventPlan,
     def effect(work):
         if work.canonical_hash()!=plan.reserved_state_hash:raise RulesBlocked('Board-event reservation changed',subsystem='stale_board_event')
         details=_apply_board_effect(work,ctx,plan.side,plan.card_number,plan.choices,allow_random=True)
+        if not work.game_over:_instant_campaign_end(work)   # 17.21/17.22 after the whole effect
         details['source_face_sha256']=plan.card_face_sha256
         details['card_disposition']=plan.source_disposition
         return EffectReceipt('normal-board-event-'+str(plan.card_number),('4.21','4.24','4.27','Strategy card '+str(plan.card_number)),details=details)

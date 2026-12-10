@@ -81,14 +81,14 @@ The rules leave these points open. The project owner asked for them to be settle
 Rulings added for the complete engine (November 30, 2026), each settled from the surrounding rules:
 
 4. **Card #105's −2 cannot take a value below 0**, by analogy with 7.52.
-5. **Army merger (5.24).** When an Army ends its move in another friendly Army's space, the Army whose commander has the lower political rating is removed (the arriving Army on a tie). Its side pays 12.7 SW (10 Union / 5 Confederate) plus the removed commander's political rating; elite markers go to the surviving Army. Passing through is free. The bots never merge on purpose (Force Procedure E.5).
+5. **Army merger (5.24).** When an Army ends its move in another friendly Army's space, the Army whose commander has the lower political rating is removed (the arriving Army on a tie). Its side pays 12.7 SW (10 Union / 5 Confederate) plus the removed commander's political rating. As 5.24 prints and the Q&A (7/2013) confirms, the removed Army's generals leave play and return next turn (Confederate cavalry generals in three turns), its elite units go with it, and only its SP join the remaining Army; a Cavalry Brigade's SP stays as an infantry SP. Passing through is free. The bots never merge on purpose (Force Procedure E.5), but a retreat or interception can force it (3 of the 90 recorded 0.14 games). Before 0.15.0 the removed Army's generals stayed on the map.
 6. **Simultaneous entry into a default Army:** the moving force's commander commands.
 7. **Coastal forts.** A Confederate capture of a coastal fort changes control with no SW (12.11 prints only Confederate losses). Under 6.82 the Confederacy can retake only Fort Monroe (by land; the only coastal fort with land links), or a fort through Galveston (#115).
 8. **North-exit rail source (8.2):** a north-exit space under Confederate control supplies only a Union unit standing in it.
 9. **Naval sources and LOC.** A port with a Confederate ironclad is not a Union sea source (6.62). Torpedoes and the Hunley do not affect LOC (8.12).
 10. **Amphibious modifier floor.** The modifier has no negative values, so #116 and #129 at 0 are legal but change nothing.
 11. **A wounded Cavalry General's Brigade SP** stays on the map as an infantry SP.
-12. **Crisis in the West (#122)** leaves the Confederate choices to a fixed convention: the Army with fewer SP, then the highest-value undestroyed resource, then name.
+12. **Crisis in the West (#122)** leaves the Confederate choices to a fixed convention: an Army not in the Confederate capital first (Event Guide routine 34 keeps Richmond defended), then the Army with fewer SP, then the highest-value undestroyed resource, then name. Before 0.15.0 the convention could move Richmond's garrison west.
 13. **3.31:** no Confederate victory is instant, so the Confederate initiative never takes the immediate-win branch.
 14. **Forward to Richmond (#3).** 4.26 says the Union "uses Forward to Richmond as his card play" for its next round, so the played card goes to the Union hand and must be its next play, as the Union event. If no Union Army qualifies by then, the play has no effect. The Army's path is a shortest map path (Union's choice among equal ones); it must move as close to Richmond as it can, and converts Richmond if possible once there. "All its SP" is the Army itself, at most 15 SP (5.24); any excess in the space stays. The forced march must attack if it can, so its battle needs no Dispatch gate.
 15. **6.15(b)'s 9 SP limit** counts the force that moves; the Army may leave SP behind.
@@ -103,6 +103,8 @@ Rulings added for the complete engine (November 30, 2026), each settled from the
 23. **A card played as an OC may leave its OPS unused.** When a bot holds only #81 or #82 (neither may be discarded), the card's late-hand OC window is open, and every action it could pay for is one its Dispatch forbids (an attack below the gate), it plays the card as an OC with no operation. The play is recorded as `oc_no_operation`.
 24. **A force in a coastal fort space does not forage (8.3, 9.2).** 8.3 spares units in a coastal fort space the effects of being out of supply; forage (9.2) is such an effect, so it does not apply there. The rules profile had left this open.
 25. **A force that ends in the enemy capital puts its government to flight (11.22)**, whether it entered unopposed, won the battle, or lost it formally while every defender was eliminated (7.33 leaves the attacker in the space). The engine had left the last case open.
+26. **Both 13.2 conditions at once (1861).** The rules give no precedence. The engine scores neither side: the game record is classified `unscored_simultaneous_13_2`, it is left out of the win counts, and the run summary counts it separately. The paper packet's declared convention for the table is a draw (docs/WORKING_ASSUMPTIONS.md Q7). Before 0.15.0 such a game was classified as an engine error.
+27. **17.22 is adjudicated.** 10.52 opens a Blockade Runner port only through a LOC to an undestroyed Confederate resource (or to another open port so traced), so once every Confederate resource space is destroyed every port is closed and the Union wins at once: after a move, an event or a Political Control step. Before 0.15.0 the engine halted the game instead.
 
 ## Engine changes made for autoplay
 
@@ -206,16 +208,39 @@ December 9, 2026. Both arms ran with the 0.11 doctrine, with `FTP_SW_FIRST` off 
 
 Blockade failures cost the Confederacy 49.1 SW a game, against 25.2 on 0.11.0. The price is the Border States: the Confederacy's first-control gains rise from 14.9 to 25.7 SW a game, and the Union controls fewer states. The Union plays for 17.21, the one victory it can reach, and wins 6 games in 20. Six wins against one is a strong sign, not proof: on 20 seeds it would happen by chance about one time in eight.
 
+### Rules audit fixes: autoplay 0.15.0 (strict)
+
+December 10, 2026. An audit against the rendered 2024 rulebook, the official Q&A and the GMT card list found these engine defects; each now has a regression test (`tests/simulation/test_audit_20261210.py`, plus the battle and military tests named there).
+
+| Rule | Defect in 0.14.1 | 0.15.0 |
+| --- | --- | --- |
+| 5.24 | A removed Army's generals stayed on the map | They leave play until next turn (Confederate cavalry generals for three); ruling 5 |
+| 7.61 | A defender retreating into an enemy space with no printed marker lost no extra SP | The space's control decides, for the defender as for the attacker |
+| 17.22 | The game halted when every Confederate resource was destroyed | Union victory at once; ruling 27 |
+| 4.21 | The bots could never play #5, 13, 20, 24, 31, 39, 42, 65, 109 or 113 as events | Each has a target builder; losses are chosen at play by the side the card names |
+| 4.21 | The SW options of #26 and #123 (Union) and #2 were sent to the wrong adapter | Played as SW events |
+| 4.24 | Ball's Bluff (#73) could remove a Union Cavalry Brigade | Infantry only |
+| 6.84 | Wilson's Raid (#111) took a port but not its empty coastal fort | The fort changes sides too |
+| Event Guide 34 | Crisis in the West (#122) could strip Richmond | An Army outside the capital goes first; ruling 12 |
+| 6.83 | A second Confederate SP could sail into a coastal fort | Refused |
+| 13.2 | A simultaneous result was filed as an engine error | `unscored_simultaneous_13_2`; ruling 26 |
+
+Game records now carry a `flags` field naming every `FTP_*` switch in force.
+
+On Campaign seeds 208, 236, 241, 242, 243 and 250 every game completed with no halt or deviation and the same winner as on 0.14: Confederate wins on 208, 236 and 250, Union wins by 17.21 on 241, 242 and 243. Seed 250, where a retreat forced a 5.24 merger, now ends in a Confederate 17.21 win at the end of Fall 1864 (Union SW 49) rather than at the 17.3 count. The newly playable events were used: Washington Defenses (#113) on 208 and 236, Dysentery (#5) and Kentucky Anarchy (#42) on 241, Wilson's Raid on 242, Copperheads' SW option (#2) on 243.
+
+On the 1861 seeds 101–140 all 40 games completed with no halt or deviation: 36 draws and 4 Confederate wins, against 35 and 5 on 0.14.1. 34 of the 40 final positions are identical to 0.14.1; seed 104 changed from a Confederate win to a draw. Border States at the end: Missouri Union 11, Confederate 14, undecided 15; Kentucky Union 4, Confederate 16, undecided 20; West Virginia Union 14, Confederate 26. Washington Defenses (#113) and Kentucky Anarchy (#42) were each played in these games for the first time.
+
 ### 1861 scenario: strategy candidates, seeds 101–140 (strict)
 
-December 10, 2026. On 0.14.1 the 1861 scenario ends in 17 draws and 3 Confederate wins in 20 games (seeds 121–140 add 20 draws). 13.2 scores it after Fall 1861 (three turns, 15 cards a side): the Union wins with all three Border States or Confederate SW below 80, the Confederacy with Missouri and Kentucky or Union SW below 85. Confederate SW ends near 110 and Union SW near 100, so in practice the game is the Border State race: the Union needs 18 controlled spaces across the three states, the Confederacy 14 across two. Four candidates were tried; each stays off behind its switch, and the default bots still reproduce 0.14.1 hash for hash.
+December 10, 2026. On 0.14.1 the 1861 scenario ends in 17 draws and 3 Confederate wins in 20 games; seeds 121–140 add 18 draws and 2 Confederate wins (135 and 136), so 35 draws and 5 Confederate wins in 40. (An earlier version of this section said seeds 121–140 were all draws; the records say otherwise.) 13.2 scores it after Fall 1861 (three turns, 15 cards a side): the Union wins with all three Border States or Confederate SW below 80, the Confederacy with Missouri and Kentucky or Union SW below 85. Confederate SW ends near 110 and Union SW near 100, so in practice the game is the Border State race: the Union needs 18 controlled spaces across the three states, the Confederacy 14 across two. Four candidates were tried; each stays off behind its switch, and the default bots still reproduce 0.14.1 hash for hash.
 
 | Candidate (switch) | What it does | Result against 0.14.1 |
 | --- | --- | --- |
 | 1861 race (`FTP_RACE_1861=1`) | Both bots play the race where either side is closest to deciding a state, the opponent's lead first; the Union races on in a Confederate-first state | The Union took West Virginia (7 of 10 games, from 2) but lost Missouri and Kentucky; Confederate wins 3 to 4 in 11, no Union win |
 | Confederate race (`FTP_RACE_1861_CSA=1`, or `=finish`) | The Confederacy races Missouri and Kentucky, and West Virginia only while the Union could still sweep | Missouri went Confederate in 20 of 28 games (from 9), but Kentucky stayed undecided; Confederate wins 4 to 3 in 28 (finish: 3 and 3 in 14) |
-| SW war in 1861 (`FTP_SW_1861=both`) | The Campaign's Union resource war and drives, and the Confederate SW defence, in 1861 | The Union's strikes on resources drew it off Kentucky: 13 Confederate wins and 2 Union wins in 24, and 2 games in which both 13.2 conditions held, which the engine leaves unscored |
-| One side only (`=union`, `=csa`, also with the Confederate race) | | No change in the winner count beyond one game either way |
+| SW war in 1861 (`FTP_SW_1861=both`) | The Campaign's Union resource war and drives, and the Confederate SW defence, in 1861 | The Union's strikes on resources drew it off Kentucky: 15 Confederate wins and 2 Union wins in the 24 scored games, and 2 games (108, 122) in which both 13.2 conditions held, which the engine leaves unscored |
+| One side only (`=union`, `=csa`, also with the Confederate race) | | Union only (`=union`, 15 seeds): 5 Confederate wins against 3, and 1 unscored game, so worse for the Union. Confederacy only (`=csa`, 15 seeds) and `=csa` with the Confederate race (29 seeds): within one game of the baseline |
 
 The baseline bots are close to an equilibrium here: each side holds the state it most needs, and the side that reaches for more gives up a state elsewhere. The scenario's outcome is a draw between careful players unless one of them neglects the Border States. If a future candidate does produce both 13.2 conditions at once, the scoring needs a ruling first.
 
@@ -491,9 +516,9 @@ Both bots now race for the Border States, so far more of them are decided by the
 
 Seeds 201 and 205 are the 0.5.1 games, the rest 0.5.0. Paired by seed, the Union gains 0.33 effective states (−1 to +2): small, and within the noise of six games. Union Armies now move six or seven times a game; one took Memphis, another Nashville. Battles and captures now net the Union +4.2 SW a game and cost the Confederacy 4.0, where before both sides lost SW in them. No Union state was cancelled at the count (0.7 a game before). Fewer Confederate states converted (3 against 5). Excluded options rose to 10.5% of plays (5.7%); the cause was not broken down.
 
-### Recommended build: autoplay 0.14.1
+### Recommended build: autoplay 0.15.0
 
-0.14.1 is 0.14.0 with the engine fixes and rulings found by the 0.15 runs (above). 0.14.0 added the Confederate SW defence and arrival guard. 0.13.0 ranked the Union's Army drives with its Strategic Will plays. 0.12.0 ranked those SW plays first (SW-first). 0.11.0 added the Anaconda zone focus and the Emancipation push to 0.10.0. 0.10.0 added the Union resource war to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; none of 0.9.0–0.14.1 has been re-measured in approximate mode, as strict games now run to the end.
+0.15.0 is 0.14.1 with the rules fixes of the December 10 audit (above); its doctrine is unchanged. 0.14.1 is 0.14.0 with the engine fixes and rulings found by the 0.15 runs (above). 0.14.0 added the Confederate SW defence and arrival guard. 0.13.0 ranked the Union's Army drives with its Strategic Will plays. 0.12.0 ranked those SW plays first (SW-first). 0.11.0 added the Anaconda zone focus and the Emancipation push to 0.10.0. 0.10.0 added the Union resource war to the 0.9.0 engine. Earlier, 0.9.0 kept the 0.8.0 doctrine and added the complete engine: all 130 events, 6.15, transfer relief and the strict-mode fixes. Approximate-mode results below were measured on 0.8.0 and earlier; none of 0.9.0–0.14.1 has been re-measured in approximate mode, as strict games now run to the end.
 
 ### Previous recommended build: autoplay 0.8.0
 
