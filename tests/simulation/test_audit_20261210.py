@@ -351,3 +351,70 @@ class EngineGapsClosed(unittest.TestCase):
         execute_naval_retreat(s, NG, f, "Urbanna", "Williamsburg", target, actual_loc)
         self.assertEqual(sum(1 for a in s.armies.values() if a["space"] == "Annapolis"), 1)
         self.assertEqual(s.spaces["Annapolis"].infantry["USA"], 9)
+
+
+class CampaignMergerConvertsBrigade(unittest.TestCase):
+    """5.24 inside a Campaign: the removed Army's Brigade SP becomes infantry
+    (ruling 5), and the Campaign ledger accounts for it (seed 202, 0.15.2)."""
+
+    def setUp(self):
+        from tests.simulation.test_campaign_live import fixture, put, move, payload
+        s = fixture()
+        # Arriving: Banks (political 5) with Stoneman's Brigade; stationary:
+        # McDowell (6). The arriving Army is the one removed.
+        put(s, 'Banks', 'Washington, DC', 2, army='Army of the Potomac', cavalry=('Stoneman',))
+        put(s, 'McDowell', 'Frederick', 3, army='Army of the Tennessee')
+        s.validate()
+        self.s = s
+        self.first = payload('Banks', 2, move('Washington, DC', 'Frederick'), kind='ARMY',
+                             army='Army of the Potomac', cavalry=('Stoneman',))
+
+    def test_merger_in_a_campaign_completes_and_keeps_the_brigade_sp_as_infantry(self):
+        from tests.simulation.test_campaign_live import play, select_sequence
+        s = self.s
+        r = play(s, select_sequence([self.first, {'stop': True, 'reason': 'test: one activation'}]))
+        self.assertEqual(list(s.armies), ['Army of the Tennessee'])
+        self.assertNotIn('Stoneman', s.cavalry)
+        self.assertEqual(s.spaces['Frederick'].infantry['USA'], 6)
+        self.assertEqual(s.total_infantry('USA'), 6)
+        entry = next(x for x in s.army_return_track if x['name'] == 'Army of the Potomac')
+        self.assertEqual((entry['space'], entry['brigade_sp_to_infantry']), ('Frederick', 1))
+        ledger = r.details['campaign_ledger']
+        frederick = [t for t, at in ledger['infantry_positions'].items() if at == 'Frederick']
+        self.assertEqual(len(frederick), 6)
+        self.assertEqual(len([t for t in frederick if t in ledger['used_components']]), 3)
+
+    def test_merger_removing_the_stationary_army_converts_its_brigade(self):
+        from tests.simulation.test_campaign_live import fixture, put, move, payload, play, select_sequence
+        s = fixture()
+        put(s, 'McDowell', 'Washington, DC', 2, army='Army of the Potomac')
+        put(s, 'Banks', 'Frederick', 3, army='Army of the Tennessee', cavalry=('Stoneman',))
+        s.validate()
+        first = payload('McDowell', 2, move('Washington, DC', 'Frederick'), kind='ARMY', army='Army of the Potomac')
+        play(s, select_sequence([first, {'stop': True, 'reason': 'test: one activation'}]))
+        self.assertEqual(list(s.armies), ['Army of the Potomac'])
+        self.assertEqual(s.spaces['Frederick'].infantry['USA'], 6)
+
+
+class CampaignPlannerNoVoluntaryMerger(unittest.TestCase):
+    """Force Procedure E.5 holds for Campaign activations too (seed 202)."""
+
+    def test_campaign_selector_never_ends_an_army_on_another_friendly_army(self):
+        # Before 0.15.3, under every Union Dispatch, the selector marched the
+        # Army of the Potomac onto the threatened Army at Frederick (15 SW).
+        from tests.simulation.test_campaign_live import fixture, put, play
+        from src.simulation.controller import DISPATCHES
+        merged = []
+        for name, dispatch in sorted(DISPATCHES.items()):
+            if dispatch['side'] != 'USA':
+                continue
+            s = fixture()
+            put(s, 'Banks', 'Baltimore', 4, army='Army of the Potomac')
+            put(s, 'McDowell', 'Frederick', 3, army='Army of the Tennessee')
+            put(s, 'Butler', 'Washington, DC', 4)
+            put(s, 'Beauregard', 'Harpers Ferry', 6)
+            s.validate()
+            play(s, A.AutoCampaignSelector(GRAPH, dispatch, 'strict'))
+            if s.army_return_track:
+                merged.append(name)
+        self.assertEqual(merged, [])

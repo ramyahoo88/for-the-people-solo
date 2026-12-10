@@ -24,9 +24,17 @@ test_unknown_loc_not_legal_capital_site (simulation.test_administration.Administ
 test_unpaid_relief_atomic (simulation.test_administration.AdministrationTests.test_unpaid_relief_atomic) ... ok
 test_a_lone_cavalry_brigade_is_not_a_target (simulation.test_audit_20261210.BallsBluffTakesInfantryOnly.test_a_lone_cavalry_brigade_is_not_a_target) ... ok
 test_infantry_beside_the_brigade_is_taken_instead (simulation.test_audit_20261210.BallsBluffTakesInfantryOnly.test_infantry_beside_the_brigade_is_taken_instead) ... ok
+test_merger_in_a_campaign_completes_and_keeps_the_brigade_sp_as_infantry (simulation.test_audit_20261210.CampaignMergerConvertsBrigade.test_merger_in_a_campaign_completes_and_keeps_the_brigade_sp_as_infantry) ... ok
+test_merger_removing_the_stationary_army_converts_its_brigade (simulation.test_audit_20261210.CampaignMergerConvertsBrigade.test_merger_removing_the_stationary_army_converts_its_brigade) ... ok
+test_campaign_selector_never_ends_an_army_on_another_friendly_army (simulation.test_audit_20261210.CampaignPlannerNoVoluntaryMerger.test_campaign_selector_never_ends_an_army_on_another_friendly_army) ... ok
 test_a_second_confederate_sp_cannot_enter_a_coastal_fort (simulation.test_audit_20261210.CoastalFortLimit683.test_a_second_confederate_sp_cannot_enter_a_coastal_fort) ... ok
 test_the_concentration_space_must_be_in_an_original_confederate_state (simulation.test_audit_20261210.ConcentrationSpace451.test_the_concentration_space_must_be_in_an_original_confederate_state) ... ok
 test_the_army_in_richmond_stays (simulation.test_audit_20261210.CrisisInTheWestKeepsRichmondDefended.test_the_army_in_richmond_stays) ... ok
+test_a_cavalry_only_army_removes_but_never_places_pcs (simulation.test_audit_20261210.EngineGapsClosed.test_a_cavalry_only_army_removes_but_never_places_pcs) ... ok
+test_a_corps_taking_an_armys_last_sp_eliminates_it (simulation.test_audit_20261210.EngineGapsClosed.test_a_corps_taking_an_armys_last_sp_eliminates_it) ... ok
+test_a_naval_corps_taking_an_armys_last_sp_eliminates_it (simulation.test_audit_20261210.EngineGapsClosed.test_a_naval_corps_taking_an_armys_last_sp_eliminates_it) ... ok
+test_a_naval_retreat_onto_another_army_merges_them (simulation.test_audit_20261210.EngineGapsClosed.test_a_naval_retreat_onto_another_army_merges_them) ... ok
+test_an_intercepted_confederate_river_move_is_fought_as_an_amphibious_assault (simulation.test_audit_20261210.EngineGapsClosed.test_an_intercepted_confederate_river_move_is_fought_as_an_amphibious_assault) ... ok
 test_each_event_has_a_legal_bot_proposal (simulation.test_audit_20261210.EventsTheBotsCanPlay.test_each_event_has_a_legal_bot_proposal) ... ok
 test_sw_only_branches_execute (simulation.test_audit_20261210.EventsTheBotsCanPlay.test_sw_only_branches_execute) ... ok
 test_no_union_sp_costs_five_sw_and_converts_nothing (simulation.test_audit_20261210.RedRiverConversions.test_no_union_sp_costs_five_sw_and_converts_nothing) ... ok
@@ -832,6 +840,6 @@ test_identical_bytes_do_not_hide_a_rewrite (test_verification_output.Verificatio
 test_rejects_a_destination_containing_committed_evidence (test_verification_output.VerificationOutput.test_rejects_a_destination_containing_committed_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 832 tests in 38.661s
+Ran 840 tests in 47.600s
 
 OK

@@ -608,8 +608,10 @@ def merge_armies(state, location, side, arriving, transactions, context=None):
     # elite units go with it; only its SP join the remaining Army. A Cavalry
     # Brigade's general leaves and its SP stays as an infantry SP, the inverse
     # of a cavalry general's arrival on an infantry SP (10.6).
+    converted = 0
     for unit in list(gone.get("cavalry", ())):
         if unit in state.cavalry and state.cavalry[unit]["space"] == location:
+            converted += state.cavalry[unit].get("sp", 1)
             space.infantry[side] += state.cavalry[unit].get("sp", 1)
             _remove_cavalry(state, unit)
     for name in [gone.get("commander"), *gone.get("subordinates", ())]:
@@ -619,8 +621,11 @@ def merge_armies(state, location, side, arriving, transactions, context=None):
     keep.pop("transit_with", None)
     keep["space"] = location
     space.army = kept
+    # The space and converted SP are public record; a Campaign ledger audits
+    # each infantry SP and gives the converted ones identities (campaign.py).
     state.army_return_track.append({"name": removed, "side": side, "return_turn": state.turn + 1,
-                                    "cause": "5.24 two Armies in one space"})
+                                    "cause": "5.24 two Armies in one space", "space": location,
+                                    "brigade_sp_to_infantry": converted})
     _sw(state, side, -10 if side == "USA" else -5, "12.7 Army removed: 5.24 two Armies in " + location, transactions)
     if penalty:
         _sw(state, side, -penalty, "5.24 removed Army commander's political rating", transactions)

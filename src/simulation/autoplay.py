@@ -49,7 +49,7 @@ from .victory import ScoringAmbiguity
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.15.2'
+AUTOPLAY_VERSION = '0.15.3'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -1351,6 +1351,10 @@ def plan_campaign_activations(work, graph, side, card_number, dispatch, *, used,
             continue
         if any(view_sp(view, enemy, n) or view['spaces'][n]['fort'] == enemy for n in route[1:-1]):
             continue
+        last = view['spaces'][route[-1]]['army']
+        if payload['kind'] == 'ARMY' and len(route) > 1 and last not in (None, payload.get('army')) and \
+                view['armies'].get(last, {}).get('side') == side:
+            continue    # Force Procedure E.5 / 5.24: no voluntary Army merger, as in normal moves
         steps = tuple(MilitaryStep(**x) if isinstance(x, dict) else x for x in payload['steps'])
         try:
             _fast_prepare(work, True, planning_hash)

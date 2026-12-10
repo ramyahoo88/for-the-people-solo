@@ -9,7 +9,7 @@
   "checks": [
     {
       "name": "unit_suite",
-      "passed": 832
+      "passed": 840
     },
     {
       "name": "research/design_policy_assertions.py",
@@ -42,7 +42,7 @@
     {
       "name": "html_rebuild",
       "byte_identical": true,
-      "sha256": "c9f9fc2ab4a12118a14c8da2015d9af3b79ca7f0d62c09713171e040c13720e5"
+      "sha256": "bd87a9daf6806725d0074c449958943e6a0e6e0d0163a329c8e8835d3fe1d73b"
     },
     {
       "name": "independent_defense_proof",
@@ -94,7 +94,7 @@
         },
         {
           "file": "For_the_People_Print_and_Play.pdf",
-          "sha256": "511f82681492e3482ca3d14c9fb4066e8267b5c118dde4dcf19f91777055e2cb",
+          "sha256": "d6cb581511f247481d1c9c3cf8f2c48d58398fe1ad8f9aad1ab6b208a9171bd9",
           "pages": 52,
           "two_fresh_builds_byte_identical": true,
           "text_within_page_bounds": true
@@ -405,7 +405,7 @@
     }
   ],
   "source_hashes": {
-    "docs/AUTOPLAY.md": "8caf270a2d673b34816ca47f0bcb64ce99b29786aae28344cccabe31124cfa92",
+    "docs/AUTOPLAY.md": "587a2dc64bcb1758efcaee20a83d5a2516de7a7db24cb2fe01e1530db6b9b315",
     "docs/BATTLE_AID.md": "2e5c31f261d9a77720b95876d3b81e579b6dc18a9de7f97c5f96f9a83d3f2975",
     "docs/DESIGN_SPECIFICATION.md": "512f6548a481341cc34e784ce1b0ff40a2afece32879e0168962e2cf26c5556c",
     "docs/FORCE_PROCEDURE.md": "b081404ecdd25d4216d1a40c4b80fa293d464631dd29389f0bbb5dc3bee0f2d2",
@@ -432,18 +432,18 @@
     "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
     "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
     "src/formation_search.py": "bee613621dceab8acf0c668a715c58e3d6750e7ff66595d7705ec7f1a1a9a3e9",
-    "src/helper.template.html": "29663bf583e39ef021089786fd95e5508fe762340b68f5d5f5bec2894eded310",
+    "src/helper.template.html": "035d458fe1909224ffbed600f942b22ee819e89ed8fb662765cac2829e329de9",
     "src/naval_choice.py": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567",
     "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
     "src/policy.py": "bcd4e925525bbd5e8eb4c381701fc2173f4e828e61473186365d868a7eb50930",
     "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
     "src/simulation/administration.py": "34cbaf7791d19a30d311f44c83fbf2ee83ea13e5729c6a28ba3671839d9b3f6a",
-    "src/simulation/autoplay.py": "17bdb40f554b89155eb0ccf65f3493d320e9caadd2a9f08a73ff4591722da7b9",
+    "src/simulation/autoplay.py": "4c8a8f890b9b522c445fb4cb1ef1d390798814fd4f15c5f29e27c1bcbe3f8737",
     "src/simulation/autoplay_functions.py": "96cbcf36c4a77e98dd5a833e44b3624798cdb3e4d0f71ae9cc5d92b89c99845a",
-    "src/simulation/battle.py": "847b58ede04ea747f578d3e982255b3f2fea9e32d9dec5693ea415a1fb8f44e1",
+    "src/simulation/battle.py": "5b61a83d5e86ca632f753572709f7325e71d7194f762723f2a5e687e9a7aac78",
     "src/simulation/board_events.py": "76a3ac035793f5329bcffe0a258c9188717138e84f47b1083f7433cb55e9e54d",
-    "src/simulation/campaign.py": "276752017e337a4687c5215bc4519f77e63b0d41306eb0a19b9f82832195ea74",
-    "src/simulation/campaign_live.py": "f52036ec888b244bd4df3915a71fa6ba2577c52414ca17d0af449a878a826aef",
+    "src/simulation/campaign.py": "38d8ce2bb13b86c8d14f1f912dec7b843cd6ff9e7a744d71917a58fe60b54d8f",
+    "src/simulation/campaign_live.py": "fee8593ced5b80314022cf62e51f2fb84b603afe172b3a612c103aa2b4e4f58f",
     "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
     "src/simulation/division_live.py": "eb0f5be616a923cc2e571dea128c633cf60bb0040414e4d224c631ad67bf1a76",
     "src/simulation/division_move.py": "36b6d405a96093b4940eadd8789c0019be37cf533cf0c69142a633184f83888a",
@@ -453,10 +453,10 @@
     "src/simulation/events_moves.py": "7253b15ac06b65eaf13a2cf2432bb6fff40bfc8b4374719334d29ad728a4db44",
     "src/simulation/events_richmond.py": "5f13ea18f72fde10b77c28c4f11d3aa7082774a62e8f65513db9c59ed32fe48a",
     "src/simulation/graph.py": "c2371f23baab0c722fcdf3ff5354de6792a2d4751339ff4a64d806b8ae47a4cc",
-    "src/simulation/military.py": "0e71d00023ee6ce860c4a4e293c669f5ee7cdb93588b1d5b631b9fcbc001c9cc",
+    "src/simulation/military.py": "6e6eef48bd07a9e24c5f1f6727e80a65361fe40538f2ba8e62311141e65b739f",
     "src/simulation/naval.py": "67ea705ae673952e3f372e2262374cb44c9f153f300d321e9d176cb680f3cdb5",
-    "src/simulation/naval_actions.py": "f019f445ea98a52d3712e914e3ff1cec227449c13606ccf4ea8433fe45043cbc",
-    "src/simulation/naval_retreat.py": "6834228e313847acd45edb874d75ddfa613b44bdb10f006fc295d1a39d673dcb",
+    "src/simulation/naval_actions.py": "99c1531d800993185a316651ab8cc2c0c778a456b7ec428ac6283ec255e0fa9c",
+    "src/simulation/naval_retreat.py": "d8c6b68ed8f25b629c46593261fa107a342eca308c53d498bc5d032ae2d3a337",
     "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
     "src/simulation/phases.py": "2ef70755b12ebe43d81352996a81cff019b3054b2a5cb4d7fa91917aa60ff0e3",
     "src/simulation/planner.py": "a82d9e30baf303228054fcae817d0455a2391ec799e602b3169c1bc73990d6fa",
@@ -475,7 +475,7 @@
     "scripts/autoplay.py": "097740bb1d6239cb0096a916c303b8201eb9a18612ef8eabd9af69c7d00f329e",
     "scripts/build_battle_aid.py": "102070534fdbcc44310792ff55c026efb218053779f523e40762e9733e39ebac",
     "scripts/build_helper.py": "631b8cfd9e40c7cef18a60f9262ee25da51d931d7ac4d1c47f1b589a2617cf5b",
-    "scripts/build_packet.py": "9ed72940542f761e4078b76f5bc1873eb40b273405da0c381c50e1d5c2caa614",
+    "scripts/build_packet.py": "a4d7eeddbda9d502b58901d2a3d3ab8045f0c177a0e2f3bd33159e6fad6cb1ab",
     "scripts/build_printables.py": "53f19812dbc18c407672d81a70b6cbcbac50a70ef7feb3c70d5610fc5f4f9c3c",
     "scripts/make_decks.py": "7d79c2b576297a798eecb92c9fac2126ad2540ff6e6c5cebc4b1ea07a51d5f7c",
     "scripts/operator_campaign_choices.py": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee",
@@ -510,14 +510,14 @@
     "tests/fixtures/defense_tables_audit.json": "c37d1521b8d16566c47bfa78db4679361d14b86341ef78d395645158dbb27371",
     "tests/simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/simulation/test_administration.py": "32f3c5dcb2dbdddc9b5f493b639c770b710750fe868a1e5224959daa073afffa",
-    "tests/simulation/test_audit_20261210.py": "f882fc37e1310f59344e2480ee83a237d4ff3b42309410aa6c79f76fe24ad437",
+    "tests/simulation/test_audit_20261210.py": "413ea1523d22f8530cfb888c78726e060be153411166b7fad852dd538418b52d",
     "tests/simulation/test_autoplay.py": "1f8f8c0f6af2b324c590e9c5291b955bb9b5bedd9fba2fb5b48c61c48eff09a5",
     "tests/simulation/test_battle.py": "eff4b082e1d552b134e308a2eee41c7737bc00eb90178c486056c883498365f8",
     "tests/simulation/test_board_events.py": "48c5fb88b8329f8a19a2126ff46a6dd6d54911cd1e07e6cf1b122b772f62e4f5",
     "tests/simulation/test_campaign.py": "d718cf03c2c2b5a16f169b01afb34f5dd7bbf844e48fec444678862a844350a8",
     "tests/simulation/test_campaign_division.py": "2c58b50609eb4ca1411a88740b5cfac1d779320c2a0f5cf60820ac9d070da14a",
     "tests/simulation/test_campaign_live.py": "0374acd70aef0640db1695681ee00104d6e1b0fb15f3549bba019aa4ebc7e879",
-    "tests/simulation/test_campaign_naval.py": "71e61ab745934af5dc55eb804f56b0ffdc61e02b87783259331c82aa506766e2",
+    "tests/simulation/test_campaign_naval.py": "7199b86728eebc575a536e5db20b1abdde83f50a5fed74df61e445704cf223cb",
     "tests/simulation/test_controller.py": "dd2ae1e652037924d65ccdab60df24d94f8650657d641efd018b50fb800aff60",
     "tests/simulation/test_division_live.py": "8c5cb1d9fb29490a23c0b1be9e965a4f50dc0b218e733c0a16bf21012d6c8edb",
     "tests/simulation/test_division_move.py": "eab574bf5bf8da2780ac93227317f66e3af2cbab1c8bb84439082a4d59ec6e86",

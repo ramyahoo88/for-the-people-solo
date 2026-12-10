@@ -171,8 +171,14 @@ class _InfantryConsequences:
         self.activation = activation
         self.tokens = list(activation.infantry_tokens)
         self.pickups = []
+        self.converted = Counter()
 
     def _residual(self, work):
+        # 5.24 (ruling 5): Brigade SP converted to infantry by a merger in
+        # this activation are active SP at the merger space.
+        for token in self.ledger.absorb_conversions(work):
+            self.tokens.append(token)
+            self.converted[self.ledger.infantry_positions[token]] += 1
         active = set(self.tokens)
         background = Counter(location for token, location in self.ledger.infantry_positions.items()
                              if token not in active and location is not None)
@@ -251,7 +257,7 @@ class _InfantryConsequences:
         for place in set(residual) | ({endpoint} if endpoint is not None else set()):
             count = residual.get(place, 0)
             minimum = carried if place == endpoint else 0
-            maximum = minimum + drops[place]
+            maximum = minimum + drops[place] + self.converted[place]
             if not minimum <= count <= maximum:
                 _blocked('Active infantry positions are not explained by the actual carried force and executed drops',
                          'campaign_infantry_consequences', space=place, actual_active=count,
