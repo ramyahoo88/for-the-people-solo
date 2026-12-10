@@ -307,6 +307,17 @@ class FunctionSelectorTests(unittest.TestCase):
         view = policy_view(s, 'CSA')
         self.assertEqual(services._csa_guard_value(view, move('Memphis', 'ATTACK'), {'requires_battle': True}), 5)
 
+    def test_the_wide_guard_holds_one_more_than_two_thirds(self):
+        from unittest import mock
+        from src.simulation.planner import _enemy_near
+        s = opening(seed=3, scenario='campaign')
+        s.spaces['Paducah'].infantry['USA'] = 9
+        view = policy_view(s, 'CSA')
+        near = _enemy_near(view, GRAPH, 'CSA', 'Memphis', 3)
+        with mock.patch.object(ap, 'CSA_GUARD_WIDE', True):
+            need = ap._csa_need(view, GRAPH, 'Memphis')
+        self.assertEqual(need, max(2, -(-2 * near // 3) + 1) if near else 2)
+
     def test_the_port_guard_values_the_last_open_ports_of_a_zone(self):
         from unittest import mock
         s = opening(seed=3, scenario='campaign')

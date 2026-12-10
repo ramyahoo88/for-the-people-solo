@@ -998,6 +998,7 @@ from .planner import DRIVE_SW, CAPITAL_FLIGHT_SW   # 0.13: drives in the SW orde
 CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '1') != '0'
 CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '1') != '0'   # 0.14: arrivals guard first
 CSA_PORTS = os.environ.get('FTP_CSA_PORTS', '0') != '0'   # 0.14 candidate: guard the last open ports
+CSA_GUARD_WIDE = os.environ.get('FTP_CSA_GUARD_WIDE', '0') != '0'   # 0.15 candidate: a wider, firmer guard
 
 
 def _emancipation_push(view, proposal, fields):
@@ -1890,8 +1891,15 @@ def _csa_need(view, graph, name):
     land steps (the Union drive and mass-attack ratio is 1.5); four steps for
     the capital, one Army move away."""
     from .planner import _enemy_near, _props
-    near = _enemy_near(view, graph, 'CSA', name, 4 if name == view['capitals'].get('CSA') else 2)
-    need = -(-2 * near // 3) if near else 0
+    if CSA_GUARD_WIDE:
+        # 0.15 candidate: watch three spaces around a resource (four around the
+        # capital) and hold one SP more than two thirds, so the Union never
+        # reaches its 1.5 to 1 mass-attack ratio there.
+        near = _enemy_near(view, graph, 'CSA', name, 4 if name == view['capitals'].get('CSA') else 3)
+        need = -(-2 * near // 3) + 1 if near else 0
+    else:
+        near = _enemy_near(view, graph, 'CSA', name, 4 if name == view['capitals'].get('CSA') else 2)
+        need = -(-2 * near // 3) if near else 0
     if _props(graph, name).get('port'):
         need = max(need, 2)
     return need
