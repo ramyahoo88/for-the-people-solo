@@ -233,8 +233,11 @@ class ResponsePolicy:
         force = deepcopy(formation)
         if physical_origin != origin:
             simulation = work.clone()
-            from .military import relocate_formation
+            from .military import relocate_formation, _mark_transit
             relocate_formation(simulation, force, physical_origin, origin)
+            # The force is mid-move at the approach: the generals already
+            # there are not its own (5.24), as on the real move.
+            _mark_transit(simulation, force, origin)
         force['space'] = origin
         context = {'loc': self.loc, 'intercepted': intercepted, 'responses': tuple(responses),
                    'naval': naval, 'defender': self._defender(simulation, defender_side, destination, dispatch)}

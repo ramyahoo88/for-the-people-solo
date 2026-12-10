@@ -135,6 +135,27 @@ class MilitaryContracts(unittest.TestCase):
         self.assertNotIn('transit_with',s.armies['Army of the Potomac'])
         s.validate()
 
+    def test_a_response_forecast_marks_the_army_mid_move_at_its_approach(self):
+        # The defender's forecast places the moving Army at its approach; the
+        # generals already there are not the Army's (5.24), as on the real move.
+        from src.simulation.response_policy import ResponsePolicy
+        from src.policy import load_dispatches
+        s=position();army(s,'Army of the Potomac','Washington, DC','McDowell',5)
+        p=prepare_military_move(s,GRAPH,'USA',9,kind='ARMY',commander='McDowell',infantry=5,
+                               steps=(move('Washington, DC','Frederick'),))
+        f=p.formation();f['space']='Washington, DC'
+        s.spaces['Frederick'].infantry['USA']=2
+        stranger=next(g for g,x in sorted(s.generals.items()) if x['side']=='USA' and not x['cavalry']
+                      and not x.get('space') and (x['political'] or 0)>s.generals['McDowell']['political'])
+        general(s,stranger,'Frederick')
+        enemy=next(o for o,_e in sorted(GRAPH.structural_neighbors('Frederick',mode='land',turn=s.turn))
+                   if o not in ('Washington, DC',) and not s.spaces[o].fort and not s.spaces[o].coastal_fort)
+        s.spaces[enemy].infantry['CSA']=3
+        s.validate()
+        dispatch=next(d for d in load_dispatches() if d['side']=='CSA')
+        forecast=ResponsePolicy(GRAPH,lambda w,side,n,**k:True)._forecast(s,f,'Frederick',enemy,dispatch)
+        self.assertIn('capture_pairs',forecast)
+
     def test_an_army_mid_move_ignores_the_generals_of_the_space_it_passes(self):
         from src.simulation.battle import _formation
         from src.simulation.military import _mark_transit
