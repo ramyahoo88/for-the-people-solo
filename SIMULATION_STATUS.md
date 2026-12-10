@@ -1,6 +1,6 @@
 # Actual simulation and validation status
 
-> **Current status (December 10, 2026, autoplay 0.13.0).** The rules engine now executes all 130 events, the 6.15 Army naval moves, transfer relief, Army transit and mergers, and LOC on the certified map. Unattended strict-mode games run to the end: see "Results (strict mode, autoplay 0.9.0–0.13.0)" in [docs/AUTOPLAY.md](docs/AUTOPLAY.md). The Union bot now wins strict Campaign games by 17.21: 14 of 20 seeds on 0.13.0, against 6 on 0.12.0 and 1 on 0.11.0. Everything below is the historical record of the 0.1.0 operator pilot.
+> **Current status (December 10, 2026, autoplay 0.14.0).** The rules engine now executes all 130 events, the 6.15 Army naval moves, transfer relief, Army transit and mergers, and LOC on the certified map. Unattended strict-mode games run to the end: see "Results (strict mode, autoplay 0.9.0–0.14.0)" in [docs/AUTOPLAY.md](docs/AUTOPLAY.md). On 0.14.0 the Union bot wins 9 of 20 strict Campaign games by 17.21 against the defending Confederate bot (14 on 0.13.0, whose Confederate bot did not defend its resources). Everything below is the historical record of the 0.1.0 operator pilot.
 
 Historical evidence for the version 0.1.0 snapshot (`c2a90a5`). Current version 0.1.1 player and helper checks are recorded in [the audit follow-up](evidence/audit_followup_20261128/REPORT.md). No additional game or physical playtest is claimed.
 
