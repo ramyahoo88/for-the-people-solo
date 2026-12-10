@@ -689,7 +689,7 @@ DRIVE_ENDPOINTS=4      # furthest drive endpoints offered per Army and card
 # Union's other SW plays. FTP_DRIVE_SW=0 restores 0.12.
 DRIVE_SW=__import__('os').environ.get('FTP_DRIVE_SW','1')!='0'
 CAPITAL_FLIGHT_SW=15   # 11.22: the Confederate government's flight
-SW_1861=__import__('os').environ.get('FTP_SW_1861','0')!='0'   # 1861 candidate: drives in 1861 too
+SW_1861=__import__('os').environ.get('FTP_SW_1861','0') in ('1','both','union')   # 1861 candidate: drives in 1861 too
 
 
 def _drive_objectives(view,graph):

@@ -500,7 +500,7 @@ class AutoServices(RulesServices):
                 # Confederacy at every Political Phase it stands (12.1.2).
                 fields.update(urgency=3, meaningful=True,
                               known_sw_benefit=max(fields.get('known_sw_benefit', 0), pressure), tier=-pressure)
-        if CSA_GUARD and side == 'CSA' and _sw_war(view) and fields.get('urgency', 5) > 3:
+        if CSA_GUARD and side == 'CSA' and _sw_war(view, 'CSA') and fields.get('urgency', 5) > 3:
             guard = self._csa_guard_value(view, proposal, fields)
             if guard:
                 # Confederate SW defence (0.14): a play that keeps an
@@ -577,7 +577,7 @@ class AutoServices(RulesServices):
             fields.update(urgency=3, meaningful=True,
                           plays_to_benefit=max(1, -(-(BORDERS[race] - own) // 3)),
                           known_sw_benefit=5 if race == 'West Virginia' else 10)
-            if CSA_GUARD and side == 'CSA' and _sw_war(view):
+            if CSA_GUARD and side == 'CSA' and _sw_war(view, 'CSA'):
                 fields['tier'] = -fields['known_sw_benefit']   # the race in the Confederate SW order
             if (RACE_1861 or (RACE_1861_CSA and side == 'CSA')) and view.get('scenario') == '1861':
                 # 1861 race (candidate): 13.2 scores control of the three states,
@@ -1011,7 +1011,7 @@ def _resource_seizure(view, graph, proposal):
     otherwise, and always for the Confederacy or outside the Campaign.
     """
     from .planner import _props, _control
-    if not RESOURCE_WAR or proposal.side != 'USA' or not _sw_war(view):
+    if not RESOURCE_WAR or proposal.side != 'USA' or not _sw_war(view, 'USA'):
         return 0
 
     def value(name):
@@ -1059,14 +1059,17 @@ CSA_PRESSURE = os.environ.get('FTP_CSA_PRESSURE', '0') != '0'   # 0.15 candidate
 CSA_FORTS = os.environ.get('FTP_CSA_FORTS', '0') != '0'   # 0.15 candidate: garrison the ports' guard forts
 RACE_1861 = os.environ.get('FTP_RACE_1861', '0') != '0'   # 1861 candidate: the Border State race by the 13.2 score
 RACE_1861_CSA = os.environ.get('FTP_RACE_1861_CSA', '0') != '0'   # 1861 candidate: the Confederacy races Missouri and Kentucky
-SW_1861 = os.environ.get('FTP_SW_1861', '0') != '0'   # 1861 candidate: the Campaign's SW war in the 1861 scenario too
+SW_1861 = os.environ.get('FTP_SW_1861', '0')   # 1861 candidate: 'both', 'union' or 'csa' (any other: off)
 
 
-def _sw_war(view):
-    """Scenarios in which the Union resource war, its drives and the Confederate
-    SW defence apply: the Campaign, and 1861 with the candidate switch (13.2
-    gives the Union the game if Confederate SW ends below 80)."""
-    return view.get('scenario') == 'campaign' or (SW_1861 and view.get('scenario') == '1861')
+def _sw_war(view, side):
+    """Scenarios in which ``side``'s SW doctrine applies (the Union resource war
+    and drives; the Confederate SW defence and arrival guard): the Campaign, and
+    1861 with the candidate switch (13.2 gives the Union the game if
+    Confederate SW ends below 80)."""
+    if view.get('scenario') == 'campaign':
+        return True
+    return view.get('scenario') == '1861' and (SW_1861 in ('1', 'both') or SW_1861 == side.lower())
 RACE_1861_CSA_MODE = 'finish' if os.environ.get('FTP_RACE_1861_CSA') == 'finish' else 'contest'
 
 
@@ -2042,7 +2045,7 @@ def _csa_arrival_order(graph):
     exposed undestroyed resources and capital first, the larger stake first;
     10.43 still places one SP per original state."""
     def provider(view, side):
-        if side != 'CSA' or not _sw_war(view):
+        if side != 'CSA' or not _sw_war(view, 'CSA'):
             return None
         rows = []
         for name in view['spaces']:
