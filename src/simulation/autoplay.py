@@ -304,7 +304,17 @@ class AutoServices(RulesServices):
         return result
 
     def _csa_stake(self, view, name):
-        return _csa_stake(view, self.graph, name)
+        stake = _csa_stake(view, self.graph, name)
+        if CSA_PORTS and view.get('scenario') == 'campaign':
+            # Port guard (0.14 candidate): an open Blockade-Runner port of a zone
+            # with at most two open ports keeps the zone open: 2 SW a remaining
+            # turn for the last one, 1 for one of the last two (10.5).
+            from .reinforcements import BLOCKADE_ZONES
+            for zone, ports in BLOCKADE_ZONES.items():
+                open_ports = self._open_ports()[zone]
+                if name in open_ports and len(open_ports) <= 2:
+                    stake += (2 if len(open_ports) == 1 else 1) * max(1, 13 - view['turn'])
+        return stake
 
     def _csa_need(self, view, name):
         return _csa_need(view, self.graph, name)
@@ -987,6 +997,7 @@ from .planner import DRIVE_SW, CAPITAL_FLIGHT_SW   # 0.13: drives in the SW orde
 # guards, counterattacks on them and on closed blockade ports).
 CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '0') != '0'
 CSA_ARRIVALS = os.environ.get('FTP_CSA_ARRIVALS', '0') != '0'   # 0.14 candidate: arrivals guard first
+CSA_PORTS = os.environ.get('FTP_CSA_PORTS', '0') != '0'   # 0.14 candidate: guard the last open ports
 
 
 def _emancipation_push(view, proposal, fields):

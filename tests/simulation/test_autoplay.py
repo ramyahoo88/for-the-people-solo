@@ -307,6 +307,22 @@ class FunctionSelectorTests(unittest.TestCase):
         view = policy_view(s, 'CSA')
         self.assertEqual(services._csa_guard_value(view, move('Memphis', 'ATTACK'), {'requires_battle': True}), 5)
 
+    def test_the_port_guard_values_the_last_open_ports_of_a_zone(self):
+        from unittest import mock
+        s = opening(seed=3, scenario='campaign')
+        services = ap.AutoServices(s, GRAPH)
+        view = policy_view(s, 'CSA')
+        zones = {'North Atlantic': ('Wilmington, NC',), 'South Atlantic': ('Charleston, SC', 'Savannah'),
+                 'East Gulf': ('Mobile', 'Pensacola', 'St. Marks'), 'West Gulf': ('New Orleans', 'Sabine City')}
+        remaining = max(1, 13 - view['turn'])
+        with mock.patch.object(ap, 'CSA_PORTS', True), mock.patch.object(ap.AutoServices, '_open_ports', lambda self: zones):
+            self.assertEqual(services._csa_stake(view, 'Wilmington, NC'), 2 * remaining)              # the last one
+            self.assertEqual(services._csa_stake(view, 'Savannah'), remaining)                        # one of two
+            self.assertEqual(services._csa_stake(view, 'Charleston, SC'),
+                             ap._csa_stake(view, GRAPH, 'Charleston, SC') + remaining)               # and a resource
+            self.assertEqual(services._csa_stake(view, 'Mobile'), ap._csa_stake(view, GRAPH, 'Mobile'))  # three open
+        self.assertEqual(services._csa_stake(view, 'Wilmington, NC'), ap._csa_stake(view, GRAPH, 'Wilmington, NC'))
+
     def test_confederate_arrivals_go_to_exposed_stakes_first(self):
         from src.simulation.reinforcements import resolve_infantry_arrivals
         s = opening(seed=3, scenario='campaign')
