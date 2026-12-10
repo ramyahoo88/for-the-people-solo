@@ -285,6 +285,28 @@ class FunctionSelectorTests(unittest.TestCase):
             handlers['attrition'](object())
         self.assertIs(seen['coastal_forage_exempt'], True)
 
+    def test_confederate_guard_values_resources_the_capital_and_attacks(self):
+        from src.simulation.planner import ActionProposal
+        s = opening(seed=3, scenario='campaign')
+        services = ap.AutoServices(s, GRAPH)
+        view = policy_view(s, 'CSA')
+        self.assertEqual(services._csa_stake(view, 'Richmond'), 12 + 15)   # resource, capital and flight
+        self.assertEqual(services._csa_stake(view, 'Memphis'), 5)
+        def move(target, purpose='MANEUVER', infantry=2):
+            return ActionProposal('move', 'CSA', 5, 'OC', purpose, target,
+                                  {'infantry': infantry, 'route': ('X', target)})
+        s.spaces['Memphis'].infantry['CSA'] = 0
+        view = policy_view(s, 'CSA')
+        self.assertGreaterEqual(services._csa_need(view, 'Memphis'), 2)           # a port
+        self.assertEqual(services._csa_guard_value(view, move('Memphis'), {}), 5)
+        s.spaces['Memphis'].infantry['CSA'] = 9                                   # well held: no guard needed
+        view = policy_view(s, 'CSA')
+        self.assertEqual(services._csa_guard_value(view, move('Memphis'), {}), 0)
+        s.spaces['Memphis'].infantry['CSA'] = 0
+        s.spaces['Memphis'].infantry['USA'] = 2                                   # a Union force on it
+        view = policy_view(s, 'CSA')
+        self.assertEqual(services._csa_guard_value(view, move('Memphis', 'ATTACK'), {'requires_battle': True}), 5)
+
     def test_emancipation_push_needs_81_unqualified_and_six_total_sp(self):
         from src.simulation.planner import ActionProposal
         view = {'own_hand': [81], 'emancipation': False, 'own_special_eligibility': {'81': False},

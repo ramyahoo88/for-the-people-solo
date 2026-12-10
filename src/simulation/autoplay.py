@@ -303,6 +303,70 @@ class AutoServices(RulesServices):
         self.__dict__['_open_ports_cache'] = (key, result)
         return result
 
+    def _csa_stake(self, view, name):
+        """Confederate SW at stake if the Union takes ``name``: an undestroyed
+        resource's value, the capital's (at least 12) and its government's
+        flight (15). Zero for a space the Union already controls."""
+        from .planner import _props, _control
+        s = view['spaces'].get(name)
+        if s is None or _control(s) == 'USA':
+            return 0
+        value = 0 if s['resource_destroyed'] else (_props(self.graph, name).get('resource_value') or 0)
+        if name == view['capitals'].get('CSA'):
+            value = max(value, 12) + CAPITAL_FLIGHT_SW
+        return value
+
+    def _csa_need(self, view, name):
+        """Confederate SP a guarded space needs: two at a port (a Union landing
+        carries at most 3), and two thirds of the largest Union stack within two
+        land steps (the Union drive and mass-attack ratio is 1.5)."""
+        from .planner import _enemy_near, _props
+        near = _enemy_near(view, self.graph, 'CSA', name, 2)
+        need = -(-2 * near // 3) if near else 0
+        if _props(self.graph, name).get('port'):
+            need = max(need, 2)
+        return need
+
+    def _csa_guard_value(self, view, proposal, fields):
+        """Confederate SW a play protects or wins back (0.14 candidate), else 0.
+
+        A move or naval move whose infantry ends on an exposed undestroyed
+        resource or the capital (fewer Confederate SP than _csa_need) guards its
+        stake; an attack on a Union force standing on one wins it back before
+        the Political Phase converts it. An attack on, or a move into, a
+        Union-held Blockade-Runner port of a fully closed zone whose coastal guard
+        fort is still Confederate reopens the zone: 2 SW a remaining turn.
+        """
+        from .reinforcements import BLOCKADE_ZONES
+        from .supply import COASTAL_GUARDS
+        from .planner import _control
+        if proposal.kind not in {'move', 'naval'}:
+            return 0
+        p = proposal.payload
+        target = proposal.target
+        if p.get('infantry', 0) <= 0 or target not in view['spaces']:
+            return 0
+        route = tuple(p.get('route', ()))
+        ends = (route[-1:] == (target,)) if route else (p.get('destination') == target)
+        union_here = view_sp(view, 'USA', target)
+        attack = bool(union_here) and (fields.get('requires_battle') or proposal.purpose == 'ATTACK')
+        value = 0
+        stake = self._csa_stake(view, target)
+        if stake:
+            if attack:
+                value = stake
+            elif not union_here and ends and view_sp(view, 'CSA', target) < self._csa_need(view, target):
+                value = stake
+        for zone, ports in BLOCKADE_ZONES.items():
+            if target in ports and not self._open_ports()[zone]:
+                guard = COASTAL_GUARDS.get(target)
+                if guard and _control(view['spaces'][guard]) != 'CSA':
+                    break
+                if attack or (ends and not union_here and _control(view['spaces'][target]) == 'USA'):
+                    value = max(value, 2 * max(1, 13 - view['turn']))
+                break
+        return value
+
     def _anaconda_closes(self, view, proposal):
         """SW worth of the Anaconda focus-zone port a Union play closes, else 0.
 
@@ -404,6 +468,15 @@ class AutoServices(RulesServices):
             # count can use it.
             fields['urgency'] = 3
             fields['meaningful'] = True
+        if CSA_GUARD and side == 'CSA' and view.get('scenario') == 'campaign' and fields.get('urgency', 5) > 3:
+            guard = self._csa_guard_value(view, proposal, fields)
+            if guard:
+                # Confederate SW defence (0.14 candidate): a play that keeps an
+                # undestroyed resource or the capital out of Union hands, or
+                # reopens a closed blockade zone, saves that SW for good; it
+                # ranks with the Border State race, the larger stake first.
+                fields.update(urgency=3, meaningful=True,
+                              known_sw_benefit=max(fields.get('known_sw_benefit', 0), guard), tier=-guard)
         if proposal.kind == 'relief' and proposal.payload.get('disposition') == 'transfer':
             # The 5.62 transfer is offered only when the second Army gains a
             # better commander; prefer it to the plain demotion of the same relief.
@@ -472,6 +545,8 @@ class AutoServices(RulesServices):
             fields.update(urgency=3, meaningful=True,
                           plays_to_benefit=max(1, -(-(BORDERS[race] - own) // 3)),
                           known_sw_benefit=5 if race == 'West Virginia' else 10)
+            if CSA_GUARD and side == 'CSA' and view.get('scenario') == 'campaign':
+                fields['tier'] = -fields['known_sw_benefit']   # the race in the Confederate SW order
         if fields != result.candidate_fields:
             result = Assessment(result.legal, result.reason, fields, result.execution_supported, result.details)
         return result
@@ -926,6 +1001,9 @@ EMANCIPATION_PUSH = os.environ.get('FTP_EMANCIPATION_PUSH', '1') != '0'
 # plays, the larger SW benefit first (tier = -benefit). FTP_SW_FIRST=0: 0.11.
 SW_FIRST = os.environ.get('FTP_SW_FIRST', '1') != '0'
 from .planner import DRIVE_SW, CAPITAL_FLIGHT_SW   # 0.13: drives in the SW order
+# 0.14 candidate (FTP_CSA_GUARD=1): the Confederate SW defence (resource and capital
+# guards, counterattacks on them and on closed blockade ports).
+CSA_GUARD = os.environ.get('FTP_CSA_GUARD', '0') != '0'
 
 
 def _emancipation_push(view, proposal, fields):
