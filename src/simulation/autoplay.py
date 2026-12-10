@@ -49,7 +49,7 @@ from .victory import ScoringAmbiguity
 from .turns import TurnDriver, CAMPAIGNS, CARDS
 
 MODES = ('strict', 'approximate')
-AUTOPLAY_VERSION = '0.15.1'
+AUTOPLAY_VERSION = '0.15.2'
 import os as _os
 _DEBUG = bool(_os.environ.get('AUTOPLAY_DEBUG'))
 UNION_REPLACEMENT_ORDER = ('Harrisburg', 'Trenton', 'Dover, DE', 'Annapolis', 'Columbus, OH',
@@ -510,6 +510,21 @@ class AutoServices(RulesServices):
                 # ranks with the Border State race, the larger stake first.
                 fields.update(urgency=3, meaningful=True,
                               known_sw_benefit=max(fields.get('known_sw_benefit', 0), guard), tier=-guard)
+        if side == 'CSA' and view.get('scenario') == 'campaign' and proposal.kind == 'event' \
+                and proposal.card_number == 128 and view.get('blockade', 0) > 0 and fields.get('urgency', 5) > 3:
+            # 0.15.2: Union Naval Supply Shortage (#128) cuts the blockade for
+            # good. Each Reinforcement Phase still to come, every zone with a
+            # Confederate port then fails one die in six less often (10.5: a
+            # failure costs 2 SW and the arrival), so the expected saving is
+            # phases x zones x 2/6 SW. It ranks with the SW-defence plays.
+            from .reinforcements import BLOCKADE_ZONES
+            phases = sum(1 for t in range(view['turn'] + 1, 14) if t != 3)
+            zones = sum(1 for ports in BLOCKADE_ZONES.values()
+                        if any(n in view['spaces'] and view_control(view['spaces'][n]) == 'CSA' for n in ports))
+            value = round(phases * zones * 2 / 6)
+            if value:
+                fields.update(urgency=3, meaningful=True,
+                              known_sw_benefit=max(fields.get('known_sw_benefit', 0), value), tier=-value)
         if proposal.kind == 'relief' and proposal.payload.get('disposition') == 'transfer':
             # The 5.62 transfer is offered only when the second Army gains a
             # better commander; prefer it to the plain demotion of the same relief.
@@ -2413,6 +2428,9 @@ def play_normal_round(state, graph, *, mode, deviations, max_retries=12):
                 'target': proposal.target, 'attempts': attempt + 1,
                 'urgency': getattr(candidate, 'urgency', None),
                 'favorable_pairs': getattr(candidate, 'favorable_pairs', None),
+                # The option an event took (branch and targets), for audits.
+                'event_choices': (json.loads(json.dumps(proposal.payload.get('choices', {}), default=str))
+                                  if proposal.kind == 'event' else None),
                 'formation': ({'kind': proposal.payload.get('kind'), 'origin': proposal.payload.get('origin'),
                                'commander': proposal.payload.get('commander'),
                                'infantry': proposal.payload.get('infantry'),
@@ -2536,6 +2554,9 @@ def run_game(seed, *, scenario='1861', mode='approximate', graph=None, max_steps
                   'state_progress': _state_progress(state, graph),
                   'infantry': {s: state.total_infantry(s) for s in ('USA', 'CSA')}},
         'plays': plays, 'sw_steps': sw_steps, 'sw_causes': _sw_causes(state),
+        # Response-window card plays (interrupts, interceptions, battle cards).
+        'responses': [{'turn': x.get('turn'), 'side': x.get('side'), 'card': x.get('card'),
+                       'action': x.get('action_id')} for x in state.logs if x.get('kind') == 'response'],
         'seconds': round(time.time() - started, 2),
         'final_state_hash': state.canonical_hash(),
         'source_hashes': input_hashes(),

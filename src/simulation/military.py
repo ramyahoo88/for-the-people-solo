@@ -340,10 +340,11 @@ def prepare_military_move(state: WorldState, graph: MapGraph, side: str, card_nu
             rail_bonus = rail_bonus and step.mode == 'rail' and state.control_of(location) == side and state.control_of(step.destination) == side and _sp(state, step.destination, _enemy(side)) == 0
             location = step.destination; cost += 1
         elif step.action in {'convert', 'remove_pc'}:
-            if step.action == 'convert' and kind != 'ARMY':
-                raise ValueError('Only an infantry Army may place/flip PC during movement')
-            if step.action == 'remove_pc' and kind != 'CAVALRY':
-                raise ValueError('This ordinary PC-removal instruction is for independent cavalry')
+            if step.action == 'convert' and (kind != 'ARMY' or infantry == 0):
+                raise ValueError('Only an infantry Army may place/flip PC during movement (5.26)')
+            # Q&A 1/2013: an Army of Cavalry Brigades only removes PCs as a Brigade can.
+            if step.action == 'remove_pc' and not (kind == 'CAVALRY' or (kind == 'ARMY' and infantry == 0 and cavalry)):
+                raise ValueError('This ordinary PC-removal instruction is for cavalry')
             rail_bonus = False; cost += int(step.action == 'convert')
     rail_bonus = rail_bonus and moved
     allowance = ALLOWANCE[kind] + (2 if rail_bonus else 0)
@@ -414,12 +415,26 @@ def prepare_campaign_military_move(state: WorldState, graph: MapGraph, side: str
     return prepare_military_move(state,graph,side,card_number,_campaign=True,**choices)
 
 
-def _stationary_floor(state, name, side, *, final=False):
+def _stationary_floor(state, name, side, *, final=False, transactions=None, entries=None):
     s = state.spaces[name]; total = _sp(state, name, side)
     gens = [g for g in s.generals if state.generals[g]['side'] == side]
     if s.army is not None:
         if total == 0:
-            raise RulesBlocked('Last-SP Army detachment needs its actual Army elimination', subsystem='army_elimination')
+            if transactions is None:
+                raise RulesBlocked('Last-SP Army detachment needs its actual Army elimination', subsystem='army_elimination')
+            # 5.36: a Corps taking the Army's last SP eliminates the Army at
+            # once; its generals return next turn (Confederate cavalry
+            # generals in three) and 12.7 costs the SW (5.21).
+            from .battle import _remove_army, _track_general
+            marker = s.army
+            _remove_army(state, marker, transactions, '5.36 last-SP Corps detachment')
+            for general in gens:
+                _track_general(state, general)
+            if entries is not None:
+                entries.append({'kind': 'last_sp_army_detachment', 'space': name, 'army': marker,
+                                'generals_returning': tuple(gens)})
+            _checkpoint(state)
+            return
         if len(gens) > total + 3:
             raise ValueError('Remaining Army violates5.29')
     elif gens and ((final and len(gens) > total + 1) or (total == 0 and not (s.fort == side or s.coastal_fort))):
@@ -847,7 +862,8 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                 spent+=1; _checkpoint(work)
             elif step.action=='remove_pc':
                 s=work.spaces[location]
-                if f['kind']!='CAVALRY' or s.home_side not in {None,plan.side}:
+                cavalry_only=f['kind']=='CAVALRY' or (f['kind']=='ARMY' and f['infantry']==0 and f['cavalry'])
+                if not cavalry_only or s.home_side not in {None,plan.side}:
                     raise ValueError('Cavalry may remove an enemy PC only in a friendly-original or Border space')
                 if s.pc!=_enemy(plan.side):
                     # Settled ruling 19 (as for a conversion): a PC removal the
@@ -883,7 +899,7 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                     relocate_formation(work,f,location,target)
                     old=location;location=target;spent+=1
                     _mark_transit(work,f,location)
-                    _stationary_floor(work,old,plan.side)
+                    _stationary_floor(work,old,plan.side,transactions=transactions,entries=entries)
                     _capture_entry(work,f,location,transactions,entries)
                 elif defending_sp:
                     if battle is None:
@@ -928,7 +944,7 @@ def play_prepared_military_move(driver: TurnDriver, graph: MapGraph, plan: Milit
                     relocate_formation(work,f,location,target)
                     old=location;location=target;spent+=1
                     _mark_transit(work,f,location)
-                    _stationary_floor(work,old,plan.side)
+                    _stationary_floor(work,old,plan.side,transactions=transactions,entries=entries)
                     if not work.game_over:
                         _capture_entry(work,f,location,transactions,entries)
                 _checkpoint(work)

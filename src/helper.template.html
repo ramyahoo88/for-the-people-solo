@@ -162,7 +162,7 @@ function exportFile(){
 async function importFile(file){
  if(!file)return;
  const request=++importSequence,startedAt=revision;
- try{if(file.size>100000)throw Error('This file is too large for a Dispatch save.');const text=await file.text();if(request!==importSequence)return;if(revision!==startedAt)throw Error('The deck changed while this file was loading. Load it again to replace the current deck.');const payload=JSON.parse(text);if(!payload||payload.schema!==1)throw Error('This save version is not supported.');if(payload.app!==undefined&&payload.app!==APP_NAME)throw Error('This file belongs to a different app.');const next=validate(payload.state);commit(next,'Saved deck loaded. Undo returns to your previous deck.');}
+ try{if(file.size>100000)throw Error('This file is too large for a Dispatch save.');const text=await file.text();if(request!==importSequence)return;if(revision!==startedAt)throw Error('The deck changed while this file was loading. Load it again to replace the current deck.');const payload=JSON.parse(text);if(!payload||payload.schema!==1)throw Error('This save version is not supported.');if(payload.app!==undefined&&payload.app!==APP_NAME)throw Error('This file belongs to a different app.');const next=validate(payload.state);if(!confirmReplacement('Load this saved deck over the current one? Undo can restore the current deck.')){notice('Load cancelled. The current deck is unchanged.');return;}commit(next,'Saved deck loaded. Undo returns to your previous deck.');}
  catch(error){if(request===importSequence)notice('Could not load save: '+error.message);}
  finally{if(request===importSequence)$('import-file').value='';}
 }

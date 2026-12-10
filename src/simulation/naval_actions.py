@@ -119,8 +119,7 @@ def _source_legal(state, side, origin, infantry, general, cavalry):
             if general == a["commander"] or general == second or (general in protected and len(protected) == 1):
                 raise ValueError("5.36 forbids detaching the Army commander or required second-in-command")
         if remaining == 0:
-            raise RulesBlocked("Naval detachment of the last Army SP requires actual Army elimination and SW",
-                               subsystem="naval_army_elimination")
+            return "eliminate_army"   # 5.36: the move eliminates the Army (executed at activation)
         if len(remaining_generals) > remaining + 3:
             raise ValueError("Naval departure would violate the source Army's actual5.29 support floor")
     else:
@@ -380,6 +379,21 @@ def _play_prepared_naval_move(driver: TurnDriver, graph: MapGraph, plan: NavalPl
         if initial.get("cancelled") or initial.get("stop"):
             reason = "response_cancelled"
         else:
+            source = work.spaces[plan.origin]
+            if source.army is not None and work.armies[source.army]["side"] == plan.side \
+                    and _sp(work, plan.side, plan.origin) - f["infantry"] - len(f["cavalry"]) == 0:
+                # 5.36: a Corps taking the Army's last SP eliminates it at once;
+                # its other generals return next turn (Confederate cavalry in three).
+                from .battle import _remove_army, _track_general
+                marker = source.army
+                staying = [g for g in source.generals if work.generals[g]["side"] == plan.side
+                           and g not in f["generals"]]
+                _remove_army(work, marker, transactions, "5.36 last-SP naval Corps detachment")
+                for general in staying:
+                    _track_general(work, general)
+                entries.append({"kind": "last_sp_army_detachment", "space": plan.origin, "army": marker,
+                                "generals_returning": tuple(staying)})
+                _checkpoint(work)
             farragut = plan.use == "EC" and plan.card_number == 59 and not isinstance(plan, CampaignNavalPlan)
             route = NavalResolver(work, graph).assess_route(plan.side, plan.origin,
                    plan.destination, path=plan.route.path, allow_run_guns=plan.side == "USA", farragut=farragut,

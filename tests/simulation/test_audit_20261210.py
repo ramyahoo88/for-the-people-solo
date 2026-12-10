@@ -256,3 +256,98 @@ class RedRiverConversions(unittest.TestCase):
         r = red_river_consequence(s)
         self.assertEqual(r["converted"], [])
         self.assertEqual(r["sw_transactions"][0]["base"], -5)
+
+
+# ---- engine gaps closed after the audit (E13) -------------------------------
+class EngineGapsClosed(unittest.TestCase):
+    def test_a_corps_taking_an_armys_last_sp_eliminates_it(self):
+        # 5.36: the Army is eliminated at once, 12.7 SW is paid and the generals
+        # left behind return next turn.
+        from tests.simulation.test_military import position, army, move, isolated_passage
+        from src.simulation.military import prepare_military_move, play_prepared_military_move
+        s = position()
+        low, high = "Sherman", "Butler"   # Butler (political 8) is second in command
+        army(s, "Army of the Potomac", "Washington, DC", "McDowell", 3, (high, low))
+        sw = s.sw["USA"]["value"]
+        p = prepare_military_move(s, GRAPH, "USA", 9, kind="CORPS", commander=low, infantry=3,
+                                  steps=(move("Washington, DC", "Frederick"),))
+        r = play_prepared_military_move(TurnDriver(s), GRAPH, p, response=isolated_passage)
+        self.assertNotIn("Army of the Potomac", s.armies)
+        self.assertEqual(s.spaces["Frederick"].infantry["USA"], 3)
+        self.assertEqual(s.generals["McDowell"]["status"], "returning")
+        self.assertEqual(sum(t["base"] for t in r.details["sw_transactions"] if t["side"] == "USA"), -10)
+        self.assertLess(s.sw["USA"]["value"], sw)
+        s.validate()
+
+    def test_a_naval_corps_taking_an_armys_last_sp_eliminates_it(self):
+        from tests.simulation.test_naval_actions import fixture, quiet
+        from src.simulation.naval_actions import prepare_naval_move, play_prepared_naval_move
+        s, driver, graph = fixture()
+        dc = s.spaces["Washington, DC"]
+        dc.infantry["USA"] = 2
+        g = next(n for n, x in sorted(s.generals.items()) if x["side"] == "USA" and not x["cavalry"] and x.get("space") is None
+                 and (x["political"] or 0) < (s.generals["McDowell"]["political"] or 0))
+        s.generals[g].update(status="map", space="Washington, DC", revealed=True); dc.generals.append(g)
+        second = next(n for n, x in sorted(s.generals.items()) if x["side"] == "USA" and not x["cavalry"] and x.get("space") is None
+                      and (x["political"] or 0) >= (s.generals[g]["political"] or 0))
+        s.generals[second].update(status="map", space="Washington, DC", revealed=True); dc.generals.append(second)
+        s.armies["Army of the Potomac"]["subordinates"] = [n for n in dc.generals if n != "McDowell"]
+        s.validate()
+        plan = prepare_naval_move(s, graph, "USA", 12, "Washington, DC", "Annapolis", 2, general=g)
+        play_prepared_naval_move(driver, graph, plan, response=quiet)
+        self.assertNotIn("Army of the Potomac", s.armies)
+        self.assertEqual(s.spaces["Annapolis"].infantry["USA"] >= 2, True)
+        self.assertEqual(s.generals["McDowell"]["status"], "returning")
+        s.validate()
+
+    def test_an_intercepted_confederate_river_move_is_fought_as_an_amphibious_assault(self):
+        # 6.52 (ruling 29): no amphibious DRM for either side; a failed force
+        # goes back to its origin.
+        from tests.simulation.test_battle import clear_board, put, supply_context, roll_seed
+        from src.simulation.battle import resolve_land_battle
+        import random
+        s = clear_board()
+        a = put(s, "CSA", "Dover, TN", 1, ("Bragg",))
+        put(s, "USA", "Nashville", 4, ("Thomas",))
+        s.current_side = "CSA"; s.validate()
+        s.dice_rng_state = random.Random(roll_seed(1, 6)).getstate()
+        r = resolve_land_battle(s, a, "Dover, TN", "Nashville", supply_context(s, naval=True, intercepted=True))
+        drm = r["details"]["drm"]
+        self.assertEqual(drm["CSA"]["parts"].get("amphibious", 0), 0)
+        self.assertEqual(drm["USA"]["parts"].get("amphibious", 0), 0)
+        self.assertEqual(drm["USA"]["parts"]["interception"], 2)
+        self.assertEqual(r["details"]["outcome"]["battle_winner"], "defender")
+        self.assertEqual(s.spaces["Nashville"].infantry["CSA"], 0)
+
+    def test_a_cavalry_only_army_removes_but_never_places_pcs(self):
+        # Q&A 1/2013 and 5.26.
+        from tests.simulation.test_military import position, cavalry
+        from src.simulation.military import prepare_military_move, MilitaryStep
+        from tests.simulation.test_military import general
+        s = position(side="CSA", card=4)
+        general(s, "Lee", "Frankfort"); cavalry(s, "Stuart", "Frankfort"); cavalry(s, "Morgan", "Frankfort")
+        s.spaces["Frankfort"].army = "Army of Northern Virginia"
+        s.armies["Army of Northern Virginia"] = {"side": "CSA", "space": "Frankfort", "commander": "Lee",
+                                                 "subordinates": ["Stuart", "Morgan"], "cavalry": ["Stuart", "Morgan"], "elite": 0}
+        s.spaces["Frankfort"].pc = "USA"
+        s.validate()
+        prepare_military_move(s, GRAPH, "CSA", 4, kind="ARMY", commander="Lee",
+                              infantry=0, cavalry=("Stuart", "Morgan"), steps=(MilitaryStep("remove_pc"),))
+        with self.assertRaises(ValueError):
+            prepare_military_move(s, GRAPH, "CSA", 4, kind="ARMY", commander="Lee",
+                                  infantry=0, cavalry=("Stuart", "Morgan"), steps=(MilitaryStep("convert"),))
+
+    def test_a_naval_retreat_onto_another_army_merges_them(self):
+        from tests.simulation.test_naval_retreat import position as nr_position, move_starting_army, actual_loc, G as NG
+        from src.simulation.naval_retreat import naval_retreat_choices, execute_naval_retreat
+        s = nr_position(); f = move_starting_army(s, infantry=4)
+        g = next(n for n, x in sorted(s.generals.items()) if x["side"] == "USA" and not x["cavalry"] and x.get("space") is None)
+        s.generals[g].update(status="map", space="Annapolis", revealed=True); s.spaces["Annapolis"].generals.append(g)
+        s.spaces["Annapolis"].infantry["USA"] = 5; s.spaces["Annapolis"].army = "Army of the Tennessee"
+        s.armies["Army of the Tennessee"] = {"side": "USA", "space": "Annapolis", "commander": g, "subordinates": [], "cavalry": [], "elite": 0}
+        s.validate()
+        choices = naval_retreat_choices(s, NG, "USA", "Urbanna", "Williamsburg", actual_loc)
+        target = next(c for c in choices.candidates if c.destination == "Annapolis")
+        execute_naval_retreat(s, NG, f, "Urbanna", "Williamsburg", target, actual_loc)
+        self.assertEqual(sum(1 for a in s.armies.values() if a["space"] == "Annapolis"), 1)
+        self.assertEqual(s.spaces["Annapolis"].infantry["USA"], 9)

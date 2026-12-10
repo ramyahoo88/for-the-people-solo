@@ -29,6 +29,7 @@ def build(out):
         c.setFont('Helvetica',11);c.drawString(43,y,title);c.drawRightString(567,y,str(first) if first==last else f'{first}-{last}');y-=24
     y-=10;c.setFont('Helvetica',9)
     for text in ['Print your faction faces and the common backs separately; test duplex alignment first.',
+                 'Card sheets line up for long-edge (book) duplex only; short-edge flipping misaligns them.',
                  'Bookmarks navigate the packet. Individual sections retain their original page numbers.',
                  'Playtest 0.1.3: campaign strength and physical usability remain unvalidated.']:
         c.drawString(43,y,text);y-=15

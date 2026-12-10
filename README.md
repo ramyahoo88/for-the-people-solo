@@ -6,7 +6,7 @@ Unofficial card-driven solo opponents for Mark Herman's **For the People** (GMT 
 
 ## Use the current packet
 
-Open the [complete print-and-play packet](output/For_the_People_Print_and_Play.pdf) for the start sheet, bookmarked rules, both faction decks, common card backs, quick reference, battle aid and event guide. Start with the Campaign Game or 1861 scenario. Cards are 2.48 × 3.33 inches; print at 100% and test duplex alignment before printing a full deck. Individual PDFs remain alongside the packet.
+Open the [complete print-and-play packet](output/For_the_People_Print_and_Play.pdf) for the start sheet, bookmarked rules, both faction decks, common card backs, quick reference, battle aid and event guide. Start with the Campaign Game or 1861 scenario. Cards are 2.48 × 3.33 inches; print at 100%, use long-edge (book) duplex, and test alignment before printing a full deck. Individual PDFs remain alongside the packet.
 
 Download the [offline Dispatch helper](output/For_the_People_Dispatch_Helper.html) with all eight PDFs in the same folder. Saving the HTML alone does not include the PDF downloads. The helper draws Dispatches, looks up guidance by actual Strategy-card number, records an objective and tracks its two-play limit. Use the actual board and Strategy hand at the table. The paper bot hand is open to the operator; the helper does not conceal it.
 

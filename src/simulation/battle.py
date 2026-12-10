@@ -342,9 +342,10 @@ def prepare_land_battle(state, formation, origin, destination, context=None):
         raise ValueError("Naval encounter mode must be explicit boolean")
     if type(context.get("intercepted", False)) is not bool:
         raise ValueError("Interception bonus needs an explicit actual outcome")
-    if naval and side != "USA":
-        raise RulesBlocked("Confederate intercepted river assault needs its explicit naval profile",
-                           subsystem="confederate_amphibious_battle")
+    # 6.52: an intercepted Confederate riverine move is fought as an
+    # Amphibious Assault (ruling 29: the Confederacy has no amphibious level,
+    # so no amphibious DRM applies to either side; the failed force returns
+    # to its origin and the move ends on arrival).
     defender_raw = context.get("defender") or defending_formation(
         state, enemy, destination, commander=context.get("defender_commander"),
         elite=context.get("defender_elite", 0))
@@ -414,7 +415,7 @@ def prepare_land_battle(state, formation, origin, destination, context=None):
         admiral = context.get("admiral_bonus", 0)
         if admiral not in {0, 2}:
             raise ValueError("Only actual Foote/Porter +2 amphibious bonus is supported")
-        offensive = state.amphibious + admiral
+        offensive = state.amphibious + admiral if side == "USA" else 0
         defensive = 0 if effects[enemy]["suppress_fort"] else (2 if actual_fort else 0)
         ignore_torpedo = bool(context.get("ignore_one_torpedo"))   # Farragut (#59)
         for kind, owner in target.naval_weapons.items():
