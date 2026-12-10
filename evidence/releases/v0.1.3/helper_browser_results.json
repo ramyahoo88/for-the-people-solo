@@ -1,0 +1,339 @@
+{
+  "scope": "Offline Dispatch bookkeeping and guidance UI only; not complete game simulation",
+  "browser": "Chromium 153.0.8010.12 via Playwright",
+  "artifact_sha256": "c9f9fc2ab4a12118a14c8da2015d9af3b79ca7f0d62c09713171e040c13720e5",
+  "checks": [
+    {
+      "check": "loads offline without console exception",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "physical game and hand required",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "explicit zero seed supported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seeded first cycle matches independent Python shuffle",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "first cycle has all24 cards exactly once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reload at empty draw pile preserves exact state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exhaustion reshuffles all24 and reveals once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Undo restores exhausted pile and random state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "redo after Undo repeats same card and state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "export includes state and omits undo tree",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "switching faction starts matching24-card deck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "actual file Import restores RNG and whole deck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Import Undo returns to prior faction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "repeated Import history stays flat and bounded",
+      "passed": true,
+      "detail": "14382characters after50imports"
+    },
+    {
+      "check": "damaged duplicate-card save rejected without mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unsupported save schema rejected without mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "card lookup 14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "card lookup 81",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "card lookup 82",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "card lookup 114",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all130 guidance rows render",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all130 lookups use printed routine numbers without internal names",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Red River includes adjacency and optional objective conversions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Kentucky guidance considers up to three enemy removals",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "current Dispatch displays its own defense threshold",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "objective note survives reload as plain text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "damaged Undo entry cannot discard a valid current deck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "valid Undo entries survive history repair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unreadable local save is not overwritten during startup",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "recovery download is available after startup failure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "recovery file preserves original bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "intentional new play backs up unreadable save before writing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "storage failure remains visible alongside action notice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "slow Import cannot overwrite a play made while it loads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "older pending Import cannot replace a newer selected file",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "save from another app is rejected without mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all timing lines use the shared player phrases",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "small typed seeds no longer all reveal USA-01",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "256 small seeds cover all 24 possible first cards",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seeds zero and one are distinct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "old saved deck is restored without seed remixing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "old save retains its original next Dispatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "old RNG continuation survives its next reshuffle",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reshuffle is announced at the table",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "immediate same-card reshuffle is explicitly announced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "same live objective cannot be rearmed from one play to two",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "typed objective survives another button action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "cancel New deck preserves the game",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "cancel faction switch preserves state and selector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "named campaign slot restores its own deck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "second named slot remains independent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "second open tab receives a storage warning",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stale tab cannot overwrite newer reveals",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "newer three-reveal state survives stale-tab action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stale copy can explicitly load the newer deck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "play after explicit synchronization is preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pre-write check also detects a missed storage event",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "external current deck can be adopted safely",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "rapid double-click reveals only one Dispatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Reveal becomes available after the short debounce",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "out-of-range lookup gives the app explanation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hidden upload control is out of keyboard tab order",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "HTML-alone PDF limitation is visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "375px mobile has no horizontal overflow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "PDFlinks are local package files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no page exceptions across complete checks",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 66,
+  "total": 66
+}

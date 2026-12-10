@@ -1,5 +1,5 @@
 """Shared player wording for the PDFs, Dispatch data and offline helper."""
-VERSION='0.1.2'
+VERSION='0.1.3'
 DISPATCH_REMINDER='Forced play / win / crisis / live objective first. Pay one real Strategy card. Follow the rulebook.'
 TIMING={
  'normal':'Normal bot Strategy round.',

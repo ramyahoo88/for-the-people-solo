@@ -8,16 +8,17 @@ const results=[];
 function check(name,condition,detail=''){results.push({check:name,passed:!!condition,detail});if(!condition)throw Error(name+' '+detail);}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 class Element{
- constructor(tag){this.tag=tag;this.children=[];this.value='';this.listeners={};this.disabled=false;this.files=[];this.classList={toggle(){}};this._text='';}
+ constructor(tag){this.tag=tag;this.children=[];this.value='';this.listeners={};this.disabled=false;this.files=[];this.classList={toggle(){}};this._text='';this.attributes={};}
  set textContent(text){this._text=String(text);this.children=[];}get textContent(){return this._text+this.children.map(x=>x.textContent||'').join('');}
  append(...items){this.children.push(...items);}replaceChildren(...items){this._text='';this.children=[...items];}
  addEventListener(name,callback){this.listeners[name]=callback;}click(){return this.listeners.click?.({preventDefault(){}});}
+ setAttribute(name,value){this.attributes[name]=String(value);}getAttribute(name){return name in this.attributes?this.attributes[name]:null;}
 }
 function app(saved=null){
  const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(x=>[x[1],new Element('div')]));
  const storage=new Map(saved?[['ftp-house-divided-dispatch-v1',saved]]:[]);let lastBlob;
  const context={document:{getElementById:id=>elements.get(id),createElement:tag=>new Element(tag)},
-  localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},
+  localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},
   crypto:crypto.webcrypto,Uint32Array,Blob,URL:{createObjectURL:blob=>{lastBlob=blob;return 'blob:test';},revokeObjectURL(){}},
   setTimeout(){},window:{}};
  vm.createContext(context);vm.runInContext(script,context,{filename:htmlPath});

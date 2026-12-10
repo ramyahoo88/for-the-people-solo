@@ -1,0 +1,750 @@
+{
+  "version": "0.1.3",
+  "status": "playtest",
+  "base_commit": "35c3dd4272825e9210851ab14dd9e9c7daf8dcc9",
+  "scope": "Full supplied open-item follow-up, component suite, independent defense proof, browser and player artifacts",
+  "new_games": 0,
+  "new_campaigns": 0,
+  "human_tabletop_playtests": 0,
+  "checks": [
+    {
+      "name": "unit_suite",
+      "passed": 829
+    },
+    {
+      "name": "research/design_policy_assertions.py",
+      "passed": true
+    },
+    {
+      "name": "research/rules_combat_probe.py",
+      "passed": true
+    },
+    {
+      "name": "research/retention_assertions.py",
+      "passed": true
+    },
+    {
+      "name": "research/pass04_phases_assertions.py",
+      "passed": true
+    },
+    {
+      "name": "evidence/helper_dom_harness.cjs",
+      "passed": 151
+    },
+    {
+      "name": "evidence/helper_clock_harness.cjs",
+      "passed": 39
+    },
+    {
+      "name": "real_chromium",
+      "passed": 66
+    },
+    {
+      "name": "html_rebuild",
+      "byte_identical": true,
+      "sha256": "c9f9fc2ab4a12118a14c8da2015d9af3b79ca7f0d62c09713171e040c13720e5"
+    },
+    {
+      "name": "independent_defense_proof",
+      "positions": 98000,
+      "audit_cells": 180
+    },
+    {
+      "name": "printed_battle_tables",
+      "attack_cells": 180,
+      "defense_cells": 180
+    },
+    {
+      "name": "pdf_rebuilds",
+      "outputs": [
+        {
+          "file": "For_the_People_Battle_Aid.pdf",
+          "sha256": "674c50488ecf8db647262323c0a7fafcb2a852c5ed8110642608e8278fbc24fb",
+          "pages": 4,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Bot_Rules.pdf",
+          "sha256": "a1b49450015bfc6d4d948026717ba79776c9889c66609a797a04d7a000e8b0ce",
+          "pages": 23,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Confederate_Dispatches.pdf",
+          "sha256": "357fc082459bf7da16c9a6cf39d5f6248c01df29bade195e9423775b54776077",
+          "pages": 3,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Dispatch_Backs.pdf",
+          "sha256": "da0cc228bc5de573dd92734550d664d642607a2890ba1bbbfcfcf5a9e555879e",
+          "pages": 3,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Event_Guide.pdf",
+          "sha256": "0565fbbd0879111160283b1a6da8a8e58170cbc79633e2cd81fc068857ab4e8e",
+          "pages": 14,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Print_and_Play.pdf",
+          "sha256": "511f82681492e3482ca3d14c9fb4066e8267b5c118dde4dcf19f91777055e2cb",
+          "pages": 52,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Quick_Reference.pdf",
+          "sha256": "e44e87cb33942e313c65bcdfc4086231b3cf19997df75012e050126539aa7131",
+          "pages": 1,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        },
+        {
+          "file": "For_the_People_Union_Dispatches.pdf",
+          "sha256": "4830e67210a763446e54594bfaed4c42314bff42c7eb568fbc843901ddc3c5ac",
+          "pages": 3,
+          "two_fresh_builds_byte_identical": true,
+          "text_within_page_bounds": true
+        }
+      ]
+    },
+    {
+      "name": "packet_parity",
+      "pages": 52,
+      "copied_pages": 51,
+      "text_geometry_and_pixels_match": true,
+      "bookmarks_match": true,
+      "rows": [
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 1,
+          "packet_page": 2
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 2,
+          "packet_page": 3
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 3,
+          "packet_page": 4
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 4,
+          "packet_page": 5
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 5,
+          "packet_page": 6
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 6,
+          "packet_page": 7
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 7,
+          "packet_page": 8
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 8,
+          "packet_page": 9
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 9,
+          "packet_page": 10
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 10,
+          "packet_page": 11
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 11,
+          "packet_page": 12
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 12,
+          "packet_page": 13
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 13,
+          "packet_page": 14
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 14,
+          "packet_page": 15
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 15,
+          "packet_page": 16
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 16,
+          "packet_page": 17
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 17,
+          "packet_page": 18
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 18,
+          "packet_page": 19
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 19,
+          "packet_page": 20
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 20,
+          "packet_page": 21
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 21,
+          "packet_page": 22
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 22,
+          "packet_page": 23
+        },
+        {
+          "component": "For_the_People_Bot_Rules.pdf",
+          "component_page": 23,
+          "packet_page": 24
+        },
+        {
+          "component": "For_the_People_Union_Dispatches.pdf",
+          "component_page": 1,
+          "packet_page": 25
+        },
+        {
+          "component": "For_the_People_Union_Dispatches.pdf",
+          "component_page": 2,
+          "packet_page": 26
+        },
+        {
+          "component": "For_the_People_Union_Dispatches.pdf",
+          "component_page": 3,
+          "packet_page": 27
+        },
+        {
+          "component": "For_the_People_Confederate_Dispatches.pdf",
+          "component_page": 1,
+          "packet_page": 28
+        },
+        {
+          "component": "For_the_People_Confederate_Dispatches.pdf",
+          "component_page": 2,
+          "packet_page": 29
+        },
+        {
+          "component": "For_the_People_Confederate_Dispatches.pdf",
+          "component_page": 3,
+          "packet_page": 30
+        },
+        {
+          "component": "For_the_People_Dispatch_Backs.pdf",
+          "component_page": 1,
+          "packet_page": 31
+        },
+        {
+          "component": "For_the_People_Dispatch_Backs.pdf",
+          "component_page": 2,
+          "packet_page": 32
+        },
+        {
+          "component": "For_the_People_Dispatch_Backs.pdf",
+          "component_page": 3,
+          "packet_page": 33
+        },
+        {
+          "component": "For_the_People_Quick_Reference.pdf",
+          "component_page": 1,
+          "packet_page": 34
+        },
+        {
+          "component": "For_the_People_Battle_Aid.pdf",
+          "component_page": 1,
+          "packet_page": 35
+        },
+        {
+          "component": "For_the_People_Battle_Aid.pdf",
+          "component_page": 2,
+          "packet_page": 36
+        },
+        {
+          "component": "For_the_People_Battle_Aid.pdf",
+          "component_page": 3,
+          "packet_page": 37
+        },
+        {
+          "component": "For_the_People_Battle_Aid.pdf",
+          "component_page": 4,
+          "packet_page": 38
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 1,
+          "packet_page": 39
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 2,
+          "packet_page": 40
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 3,
+          "packet_page": 41
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 4,
+          "packet_page": 42
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 5,
+          "packet_page": 43
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 6,
+          "packet_page": 44
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 7,
+          "packet_page": 45
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 8,
+          "packet_page": 46
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 9,
+          "packet_page": 47
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 10,
+          "packet_page": 48
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 11,
+          "packet_page": 49
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 12,
+          "packet_page": 50
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 13,
+          "packet_page": 51
+        },
+        {
+          "component": "For_the_People_Event_Guide.pdf",
+          "component_page": 14,
+          "packet_page": 52
+        }
+      ]
+    },
+    {
+      "name": "player_contracts",
+      "card_metadata_rows": 130,
+      "dispatch_cards": 48,
+      "matching_numbered_target_routines": 42
+    },
+    {
+      "name": "politics_trace",
+      "seed": 28761,
+      "dispatch": "USA-01",
+      "chosen_card": 12,
+      "placements": [
+        "Charleston, WV",
+        "Franklin, WV",
+        "Grafton"
+      ],
+      "normal_plays_spent": 1,
+      "scope": "One operator-ranked normal political play, not a full turn or game"
+    },
+    {
+      "name": "tracked_file_preservation",
+      "tracked_files_checked": 1547,
+      "tracked_files_changed": 0
+    }
+  ],
+  "source_hashes": {
+    "docs/AUTOPLAY.md": "49a84b3e00f9352c322b1a9cd4a47ed85846fa0983148331b6ec2e3572cca886",
+    "docs/BATTLE_AID.md": "2e5c31f261d9a77720b95876d3b81e579b6dc18a9de7f97c5f96f9a83d3f2975",
+    "docs/DESIGN_SPECIFICATION.md": "512f6548a481341cc34e784ce1b0ff40a2afece32879e0168962e2cf26c5556c",
+    "docs/FORCE_PROCEDURE.md": "b081404ecdd25d4216d1a40c4b80fa293d464631dd29389f0bbb5dc3bee0f2d2",
+    "docs/PHYSICAL_PLAYTEST_LOG.md": "ec440e7ac6ef1d837b87310aaa4b6da1e0bc2d6d34b82a4d0983584ce7f697c0",
+    "docs/QUICK_REFERENCE.md": "41dc40de14db32d071c7fd5d8915b90e6162037bebcf337571c88e0877b370d9",
+    "docs/REACTIONS.md": "0711d4b1bc0352882bcc92c522161c79923b22d8835a64a1b70060370a59e6dd",
+    "docs/WORKING_ASSUMPTIONS.md": "3df93d61abb4c8770e4dee0db22054c885e9213cb59ea89a33d56bc297ce1969",
+    "data/dispatch_decks.json": "ac28ca7cceb30bf70169102f62430bd3ff7d84f3ef914938e5a2a5e80c198097",
+    "data/event_policy.json": "54a38dc1c4f622b4b4e5b7e3c87783885728647fd44e02ffb1edab98f1df10fc",
+    "data/module_cards.json": "e79805dcb71b211722a439c6f674f3c0ea0e9dbb5d49a089572ce2f0a3bec67a",
+    "data/module_extraction_verification.json": "717fea824d29d99b1221638b7c6ebd16674f896d227c28c5fcfd14bb60834282",
+    "data/module_generals.json": "9a03bd2db5faddcc7f075a6afc31b02ea31be200e173bbcec3cb7c70103dd501",
+    "data/module_inventory.json": "437461c8e756db4faa984c4de872dd6f2701027484e5a647fc006a52591f3ebd",
+    "data/module_manifest_comparison.json": "a88b18d53f45575864814246a2557224e487baf5e0db8e88e98d7c7f3930f00b",
+    "data/module_properties.json": "e9a15f10cdb25dfcc6c9bc4ff8bdc2c41128e4e1b08d899a5646e07564dddd1b",
+    "data/module_spaces.json": "030661fbd9907c9165f7f733324eefe72eadc7aa633686026986d6f57d8d2f53",
+    "data/rules_profile.json": "dc2cca2f01022ae17640a0efc7cb82e2a690c4d1c905ca399ce86333fd00a362",
+    "data/simulation/event_coverage.json": "b58cf08d6fa57ae4cfe837ec2f1729340f42e6accc1f4e605c90902d24eea0d4",
+    "data/simulation/map_center.json": "2d2fb49b05b7042f839e2c1b149d4c51c821ae6d928264ac77e56d83b1815233",
+    "data/simulation/map_east.json": "f6f453044ee4eb4d4d7b0ce06445ced2ed85b2d13d6c01ac9e0b6cd8d9cdd4a0",
+    "data/simulation/map_west.json": "8b5db80b4b10bdc07436bc6a899b5c1344d045d947c3ec8ae88c465a6bede392",
+    "data/simulation/naval_network.json": "21814816e295132cfda9d6c9d78ce82e14e66385b42b03fecb3c97512c7e8323",
+    "data/simulation/rules_coverage.json": "3326954127f2a78d6583087c327ac5a0409ead088868c053764ee706ae92a134",
+    "data/simulation/study_plan.json": "57112fe89e45845de7224d85fca26e76b2774b7942deaba3055c5fb67752c788",
+    "src/combat.py": "e1b5bc23ea6b3191c0a18b8b1bbdfc5e0285eb361675a21948ab24c8b4b24f78",
+    "src/formation_search.py": "bee613621dceab8acf0c668a715c58e3d6750e7ff66595d7705ec7f1a1a9a3e9",
+    "src/helper.template.html": "29663bf583e39ef021089786fd95e5508fe762340b68f5d5f5bec2894eded310",
+    "src/naval_choice.py": "787f0c43994ffa87edf48c1ad88145fc982b804581dbbbbb3271ce0168886567",
+    "src/phase_math.py": "4870fe1a315138b455503ab02b253284a02dfe553addfd8ce17a9fb899757f7e",
+    "src/policy.py": "bcd4e925525bbd5e8eb4c381701fc2173f4e828e61473186365d868a7eb50930",
+    "src/simulation/__init__.py": "fd60326dc6ef30b07527e5f0d9bd9652e69f6f639ba6980ebda707432f694067",
+    "src/simulation/administration.py": "34cbaf7791d19a30d311f44c83fbf2ee83ea13e5729c6a28ba3671839d9b3f6a",
+    "src/simulation/autoplay.py": "2d7909a0f15e12b5f8ce4d186ea5895ec7e9499608d14c8de0af15b1268625de",
+    "src/simulation/autoplay_functions.py": "96cbcf36c4a77e98dd5a833e44b3624798cdb3e4d0f71ae9cc5d92b89c99845a",
+    "src/simulation/battle.py": "847b58ede04ea747f578d3e982255b3f2fea9e32d9dec5693ea415a1fb8f44e1",
+    "src/simulation/board_events.py": "76a3ac035793f5329bcffe0a258c9188717138e84f47b1083f7433cb55e9e54d",
+    "src/simulation/campaign.py": "276752017e337a4687c5215bc4519f77e63b0d41306eb0a19b9f82832195ea74",
+    "src/simulation/campaign_live.py": "f52036ec888b244bd4df3915a71fa6ba2577c52414ca17d0af449a878a826aef",
+    "src/simulation/controller.py": "eb16e4fb064f3051cfdfb51ed06e86b7e391710b4bd9a9204c26cc5dbf0c0efc",
+    "src/simulation/division_live.py": "eb0f5be616a923cc2e571dea128c633cf60bb0040414e4d224c631ad67bf1a76",
+    "src/simulation/division_move.py": "36b6d405a96093b4940eadd8789c0019be37cf533cf0c69142a633184f83888a",
+    "src/simulation/event_adapter.py": "d3c850d4febe1bc02893a04eb1054340576984cc187e3e98acb74caa095ba05b",
+    "src/simulation/events.py": "0e1a42858bbb6642e7cd9553f5cd09a88f59111c3f13c69b9c7c2bd2c767487b",
+    "src/simulation/events_more.py": "d3cb1c909f19b3359dd2a61ebbf86e8365b2d198ea96c91a9549db8c8b80dbb4",
+    "src/simulation/events_moves.py": "485dec796d91ce3f7479c0df7a92ea3b85a9d72d8b1e2a58b89a1d61440b4c64",
+    "src/simulation/events_richmond.py": "5f13ea18f72fde10b77c28c4f11d3aa7082774a62e8f65513db9c59ed32fe48a",
+    "src/simulation/graph.py": "c2371f23baab0c722fcdf3ff5354de6792a2d4751339ff4a64d806b8ae47a4cc",
+    "src/simulation/military.py": "0e71d00023ee6ce860c4a4e293c669f5ee7cdb93588b1d5b631b9fcbc001c9cc",
+    "src/simulation/naval.py": "67ea705ae673952e3f372e2262374cb44c9f153f300d321e9d176cb680f3cdb5",
+    "src/simulation/naval_actions.py": "f019f445ea98a52d3712e914e3ff1cec227449c13606ccf4ea8433fe45043cbc",
+    "src/simulation/naval_retreat.py": "6834228e313847acd45edb874d75ddfa613b44bdb10f006fc295d1a39d673dcb",
+    "src/simulation/phase_actions.py": "4067bcaed17ff90c8961960e081fb46169fc25295255ea19c6d356e1ec3fd3a7",
+    "src/simulation/phases.py": "2ef70755b12ebe43d81352996a81cff019b3054b2a5cb4d7fa91917aa60ff0e3",
+    "src/simulation/planner.py": "707fcaf33a3774303bcfccaca3f1e4374db82bf3bc25fedd4b6b0fa3f0e984f5",
+    "src/simulation/political_action.py": "9bac297d83adc4391db0dc07726e9e400271ec53522ea7d102d9e3637936b318",
+    "src/simulation/reinforcements.py": "deca5545e433c3186b7d326089a29f50f571ed4972278c39426bf6574ae4f626",
+    "src/simulation/reorganization.py": "ff1cb2aa75d4adc28dbb6b110a6dcfd22ada1319e2e1f57efe0a35e2ca7b557c",
+    "src/simulation/response_policy.py": "2bf77ee7196940a853f7993be1c6f896144bc0df806d30792739988a93b6116c",
+    "src/simulation/responses.py": "e858ee10da90d5bc00ebf9f859374fbffffa81c8922fa8b608c5d59a723b37fa",
+    "src/simulation/runner.py": "ef8f849f850c773eaf32a2a108ab602a03257e086982990227fd9ded1ab2c848",
+    "src/simulation/services.py": "c3635ca4eb0cb0455e6428f49230ad8eea0ca62628214de16105580e54ee38e8",
+    "src/simulation/state.py": "062270242fa8bc7085f9fa665c5db8337d51569ef022cb8f3064dd4556d9cea0",
+    "src/simulation/state_control.py": "a683d9fb545304378e8f384a38536765c5df8e41df05f5b9afdb91058380b780",
+    "src/simulation/supply.py": "788465958b3ba189f9f1d2b7a25536d63c6248360393a3ef21da4a3f008c622c",
+    "src/simulation/turns.py": "b3bf95953744d4810e0d2903f5cfeb8a2b0e90ee10b48ec05fae827ab6fe2a17",
+    "src/simulation/victory.py": "5938412400c5e1d025b92eadc0231e63ea97621f0f18b47ec0ad4155e5d67867",
+    "scripts/autoplay.py": "097740bb1d6239cb0096a916c303b8201eb9a18612ef8eabd9af69c7d00f329e",
+    "scripts/build_battle_aid.py": "102070534fdbcc44310792ff55c026efb218053779f523e40762e9733e39ebac",
+    "scripts/build_helper.py": "631b8cfd9e40c7cef18a60f9262ee25da51d931d7ac4d1c47f1b589a2617cf5b",
+    "scripts/build_packet.py": "9ed72940542f761e4078b76f5bc1873eb40b273405da0c381c50e1d5c2caa614",
+    "scripts/build_printables.py": "53f19812dbc18c407672d81a70b6cbcbac50a70ef7feb3c70d5610fc5f4f9c3c",
+    "scripts/make_decks.py": "7d79c2b576297a798eecb92c9fac2126ad2540ff6e6c5cebc4b1ea07a51d5f7c",
+    "scripts/operator_campaign_choices.py": "24336a0ba9fe85afdb9b5ca9510639bc94d08ee222ca25f9203e48eb4f57daee",
+    "scripts/package.py": "431229261f8b5b3a274038d872b926272eee5a41aa06313ad90236ed49beebae",
+    "scripts/pass02_trace_check.py": "c34f3c9a3eab795550ec2055c1d3be00f604eac6e296a0845b1820d93cd70120",
+    "scripts/pass03_formation_probe.py": "d59e0307685603de989065d31c00b05f99f4ebd4d865421b1b252fd88d3fe9b5",
+    "scripts/pass03_generated_turns.py": "69b5a72a559c16470d97bbc1f1393088c1ffc35da757128b8fd2d382d413e6c8",
+    "scripts/pass03_shortlist_adoption.py": "7f4b55f2007a19252237bcae46b19e9da7d8c3b1c5512fdf4c7f062d0d923cec",
+    "scripts/pass04_order_probe.py": "8aa844cafc41ef7e5e9819218dc70209203f78043ee636a36c8d7789778707e4",
+    "scripts/pass05_reinforcements_probe.py": "29e97807c0df7faec142087ffd38f30afbc10306de1bea22b62c15b9ea0f394c",
+    "scripts/pass05_tactical_probe.py": "c099cea85a2f99b53cdcff9b8cf68ec3a3a603744c9b32f1a0b9ec6415779453",
+    "scripts/pass06_clean_rebuild.py": "63eec2a5d08e7269a4963a5809b3dd3dc3e60bec07c164fad24fcbd57cd544dc",
+    "scripts/pass06_concentration_probe.py": "52cd47bc55a94ea1dc47f3e1ca69add8e99071b24a58be21fe2f0cbf9263d43e",
+    "scripts/pass06_military_trace.py": "74882d582ad838ca70d7e543a8bc9e0a0425b13e748f2b03b899501cadf1c0f5",
+    "scripts/pass06_packet_check.py": "c9eed11f89a4e1f1e43efffc5ed73997195241684a91fe2ee10c1404c6c07485",
+    "scripts/pass07_campaign_trace.py": "7d1b7086c724debb7fc4e1d6a6093fb5b0b6b0b47febf12401116a8ee57d5377",
+    "scripts/pass08_endgame_probe.py": "ebdba2eecaa1680f2858103e8f7d7dc046b0fc2b2fd3f8cb9a7ac2c0858d4508",
+    "scripts/pass08_retreat_probe.py": "e791594a5169c58de0bbfd41e5b96d7985780fffcc10dae18279e9ad8cf52bb2",
+    "scripts/pass08_specials_probe.py": "3927c68bc98bfc65e985556d46b2f36d1d54978d27f50bc17d904174481a268f",
+    "scripts/pass09_scope_postfix.py": "ce45d6fe3fa0d52cec5417a45dfac8a37eb73bc605ef616a38286630aa6a06e9",
+    "scripts/pass09_scope_probe.py": "243621109da4c19f7ea91db5cbd471786fc37d7e9ffc5392848985aadc8dc89e",
+    "scripts/pass09_scope_probe_before.py": "03bc0fb6935792bea129662fd2c20c2a590c7cca42728562335318f0a9b29e25",
+    "scripts/pass11_naval_trace.py": "2582226ef5cbcd48ca2257b3cf3eaad3598412df14156370aa8262b9b590b081",
+    "scripts/player_text.py": "50d56cf22bfa185e6d67cc6c3722fe7376f0e041d7bf63a514257bf8f081d378",
+    "scripts/recheck_legacy84.py": "eb2616291ccfa0066f21577e85e3bdd52db86db2532f067d343d4d7ed8dc0a1d",
+    "scripts/run_operator_pilot.py": "c78b8a1f7f7530eb65bd07fc17ed8e36a9aa850e965cb7164ddabc30f9374d00",
+    "scripts/simulate.py": "6b5e4911d069228c3061ede7dc83d6c2c43ebe7489e826ef3cc21a120f543d60",
+    "scripts/verify.py": "6138e028dbacfe9be12d18cab1e9be1d4652298a06246f21ba5581b1a357a82d",
+    "scripts/verify_pass13.py": "28a109a5b1123987b8769b93c4e729a4354f87bc7401eb2f9926a125cd965f1f",
+    "scripts/verify_simulation.py": "aa7e8dceaf27cbda65642886e5c3a810f7066dbb2eef5a50b73000cd2392f653",
+    "scripts/verify_snapshot_0_1_0.py": "ba5e335a3e26ad4f2cf564ca9496437bd18aefcaaee078bca06a38c82bcdeaec",
+    "tests/fixtures/defense_tables_audit.json": "c37d1521b8d16566c47bfa78db4679361d14b86341ef78d395645158dbb27371",
+    "tests/simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/simulation/test_administration.py": "32f3c5dcb2dbdddc9b5f493b639c770b710750fe868a1e5224959daa073afffa",
+    "tests/simulation/test_audit_20261210.py": "9a39b7ff2962bcd157497947689d72600ce3835e71e3072a039cc4a51de9cbc2",
+    "tests/simulation/test_autoplay.py": "1f8f8c0f6af2b324c590e9c5291b955bb9b5bedd9fba2fb5b48c61c48eff09a5",
+    "tests/simulation/test_battle.py": "eff4b082e1d552b134e308a2eee41c7737bc00eb90178c486056c883498365f8",
+    "tests/simulation/test_board_events.py": "48c5fb88b8329f8a19a2126ff46a6dd6d54911cd1e07e6cf1b122b772f62e4f5",
+    "tests/simulation/test_campaign.py": "d718cf03c2c2b5a16f169b01afb34f5dd7bbf844e48fec444678862a844350a8",
+    "tests/simulation/test_campaign_division.py": "2c58b50609eb4ca1411a88740b5cfac1d779320c2a0f5cf60820ac9d070da14a",
+    "tests/simulation/test_campaign_live.py": "0374acd70aef0640db1695681ee00104d6e1b0fb15f3549bba019aa4ebc7e879",
+    "tests/simulation/test_campaign_naval.py": "71e61ab745934af5dc55eb804f56b0ffdc61e02b87783259331c82aa506766e2",
+    "tests/simulation/test_controller.py": "dd2ae1e652037924d65ccdab60df24d94f8650657d641efd018b50fb800aff60",
+    "tests/simulation/test_division_live.py": "8c5cb1d9fb29490a23c0b1be9e965a4f50dc0b218e733c0a16bf21012d6c8edb",
+    "tests/simulation/test_division_move.py": "eab574bf5bf8da2780ac93227317f66e3af2cbab1c8bb84439082a4d59ec6e86",
+    "tests/simulation/test_event_adapter.py": "6458b6a740b0664d4b9fbc3dfd9317ce5dea6173afbf9a489001ec957c6d4dc9",
+    "tests/simulation/test_events.py": "5edb06b3324822e0ab7e361202ec805d129f07597b24a4afb5d6525205bd6661",
+    "tests/simulation/test_events_more.py": "ae94facb99f03e8d96dcc1fe94dab6ce7fa804aaea400bc84bdeb2d23d05b4a3",
+    "tests/simulation/test_graph.py": "3f1e059c779e66b59a6905aa9a1d52c95da04f9f7f6a1774b40c8539b084732a",
+    "tests/simulation/test_military.py": "79fe20c491d74bae7ca5b0485294d153a52c6d553e4113ece7600ab48af3fbfd",
+    "tests/simulation/test_naval.py": "ce0dcf17e522810c54df8fe68e6a49219bbbcb99d758a098805e25e419e7910f",
+    "tests/simulation/test_naval_actions.py": "157faf401dc169543049ea1e14b207c662bdd7c24986cb61f44b43db2a2496d6",
+    "tests/simulation/test_naval_retreat.py": "9b846cb51dabc7d476cb7ae6e72254f73dd732f652bd6526ddd248adca95c511",
+    "tests/simulation/test_nonbattle_losses.py": "56dc7875da6fd65286208903ad2bbb210694550f633cac5bfd8541a5a37f904d",
+    "tests/simulation/test_operator_io.py": "e22ac7fc332898117c0e2361a69ae29e95e8b69a00b1d9e2262a3c9fbff5d772",
+    "tests/simulation/test_phase_actions.py": "0404ab83784895049b889e9a0e3b660c61b124787ecf472427e095602e6bde79",
+    "tests/simulation/test_phases.py": "c81db7686baa2da7a9491364293373c2f8e44db0c16b6b4d2df51a8ad43655df",
+    "tests/simulation/test_planner.py": "ef20bd9392d2f8405c40b660303a036a799ffbb088a3adb8c89b736bc09e2a89",
+    "tests/simulation/test_political_action.py": "d15bb54a9ab00d60c6aedb91331331eaaf5941571984cceffe79d59e131ec83c",
+    "tests/simulation/test_reinforcements.py": "03067404cadb6ae318e65dadf3ec4223c896d77705356049a1a8912bde1bf847",
+    "tests/simulation/test_reorganization.py": "7080dd2080465d5a631572a3955391b0b2853480f3d10311760a0a9f9ed88895",
+    "tests/simulation/test_response_policy.py": "bb47ecd614bed7bf8869851f33633a69efa9e98876226bbe2150674b3194868c",
+    "tests/simulation/test_responses.py": "260fcb5d0e8a4af03d88d9c174496673fa664e9947a4e5ece9c8071068f588d9",
+    "tests/simulation/test_runner.py": "e84e9cf141b7d3716f3d37a353543f954f03d11dba183870c9dd0ab35d3bd209",
+    "tests/simulation/test_services.py": "f1c2780d260d5584c4fa0f3b9937ce228557be6e8a01e308f87ddb7e166903a7",
+    "tests/simulation/test_special_army_naval.py": "40b868b5621a534ac99aaee057ca0b6808762d71164867e7f50c71feeea11414",
+    "tests/simulation/test_state_control.py": "13cef5677770b10e00d0e3f137e3fe23fa2ca531f23ea0b2fdedd717c9c904b4",
+    "tests/simulation/test_state_turns.py": "be06b579f63f01e99a1a51b931472f734cd987b41ac58581fe893c3aa44adc34",
+    "tests/simulation/test_strategy_board_naval.py": "ceb63a1819e1aef9f020e4bc30d2cd9a8553ec61d5791d565702845be912b8b3",
+    "tests/simulation/test_supply.py": "70f0e50b2ea9969a9dcb186d5139fc316b5229d1093d7d49725c7aa3fb7e3ad0",
+    "tests/simulation/test_turn_integration.py": "1382a1398e9ae989f6d27b3a6166d58a95a51f2c3a5e2704530c6d53c7649465",
+    "tests/simulation/test_victory.py": "3d45d9300488328b500a8bdf3128bb045d02e5a0d4f67e4104f6007918735d2d",
+    "tests/test_combat.py": "b5a713f6144d87101037c02b48c7101190590af14b0e46ad48a48669970f1dcf",
+    "tests/test_defense_aid.py": "a362e9023fc3777d28cdf0b136bb0f2c9b0808529c4ffb1efb641f66da846a90",
+    "tests/test_formation_search.py": "f614b467eba676f111fe336dacd8c1955861ee4dde04ae08c07c80e44df53665",
+    "tests/test_helper_metadata.py": "3ea557fd108161586006090bfa6d5c3c85232094309260e6fcc727c73aab0566",
+    "tests/test_naval_choice.py": "b6a3acf037f754f6297311e7d7e75834585cabcf6bbaf8bc9812df6cafc90964",
+    "tests/test_phase_math.py": "c89b8c597c483e2aa15d8e09a577de6fb07ecd1422080fa29e7378923565c793",
+    "tests/test_policy.py": "e348c9b757224b8cd4254456700fe1e5a6250044fcf19ecc38c0faec2646e980",
+    "tests/test_response_retention.py": "17f78469e171bfac36b433dfd53e4381fe4eed3668f88f4f8726e7d6548ec293",
+    "tests/test_verification_output.py": "acfb9c9174729c996d7b5549322364b3a212c9e432078e6e033b8de22a98e3ff",
+    "research/STRATEGY_RESEARCH_NEXT.md": "d0078adf39f5bae9400ccddd1293c60a599a2816a8a08e9242f07dd73e0a564f",
+    "research/defense_table.py": "8a1c1cf5e47404997b46d78d634c8b9075804e09f1517a5444ea7ce98df7b9d5",
+    "research/design_combat_probe.py": "dbfe6885802cac606f771fa8394b6cbc76ece3635a97a030e00358663ef5b7e0",
+    "research/design_combat_probe_results.json": "c445554fbd369b159d27dfe10495d6da5535737c752a5dc00e4e0c0a6301d618",
+    "research/design_policy_assertions.py": "13f55a2683fd82d83f9f67ccdb5f6e9c4a605767910a15dd5711bf40509a23d4",
+    "research/design_prospect_table.py": "ddd2f2106e40732c8bee413fad7cc4bb0799fb39733de8c02253795bf1839ea1",
+    "research/design_prospect_tables.json": "db34b006d2663ba9604557fd06aeb9e7a1cc7d2b6db3fad2b91dc545f6ebac4d",
+    "research/design_prospect_tables.md": "8238be66868eb321e6f9496923452f955503c5cfb78a020fa679abdf48950825",
+    "research/design_prototype_audit.md": "1852eeebdc85b3241f6d4d36e81c1f7b868b9d5bb9525b3c40be4995ff33d15c",
+    "research/design_review.md": "e9fb0d1e7f300ca81f2f80f8758053b46067c60458cdd46349af9ba1df4f7f2c",
+    "research/discard_contract_study.py": "1dc8b70ea9084dec7aec0655b7e9013c6cda4f5d4bcd23d8e33aaf1465c849d1",
+    "research/event_policy_audit.md": "04b5ed2f487215c346befb44bc49987a7b1a3f31be81a840ee5f35a18d7b4d12",
+    "research/module_design_review.md": "8c78ec2920f668f5523e82c2a239af9ca2c5a60eca1ee7c1dc9ad48552b93d35",
+    "research/module_extract.py": "205a1aa3e9ed6e5ede7116e7c1051575dfd4d1bdde49bdd91dc61e9c377d6a77",
+    "research/module_force_procedure.md": "afbd2d73c6cacc058f1c1b779228cb14779598b15222a7671e53738979a9ac4b",
+    "research/module_inventory.md": "4028bab41b4bbec21154fdb2712a0fc8a7abe11e1b892e877b33fa6e7cd72880",
+    "research/module_manifest_check.py": "0759684765fdd4bf0f635975b1a4d7f8eae874937eaee6461fe69d2fe4235a2e",
+    "research/pass02_ledger_review.md": "5fe3c57e33ba59ea7924afa2ee8fd97d0925e3b8ae9304229b56e8a7b676b5cb",
+    "research/pass02_phase_assertions.py": "996e2887f637fc1d90252c9e87682644866504cc8878d61d2b3c3532b0646456",
+    "research/pass02_response_review.md": "b4b7ab8383d01502b243ca32dafcb03796ba0b1dfdd2aaf600de965851726ea9",
+    "research/pass02_turn_trace.md": "0de4e9e3374f3a77b541e69bbdc7a34de221ada49b5c7e63d3c3bad8a89d42dd",
+    "research/pass03_critical_reaction.md": "2b4d226298e8a030654d8586e5694f2cd443c5a87c60b20e9eeadf7e8763c0b5",
+    "research/pass03_formation_adversary.md": "e16140d5653aa6678eb875cd3eb7f540a757cea783a2dd23c7d9e4f19d57c75c",
+    "research/pass03_generated_turns.md": "98ea17d2d15b6c636c414c54abd972baa5004b8f7d9e9d67791c4bced23c9536",
+    "research/pass03_pilot_assertions.py": "90f7610f450b432bd492e0c6948fbd03eba03405d721639df7b070b9762801b2",
+    "research/pass03_pilot_review.md": "da7c6ed6ec73ddf346abc7233e870fad936a328e8c1561e0ce2ef3de31f27bde",
+    "research/pass03_reaction_review.md": "3b667bea0346b94e4bc1b82369c502328086b7a36b3d38e96404b5b28330d9b7",
+    "research/pass04_events.md": "abb4790374559bbb54ed09984a9ace5730a5934963c8859cdf6802cec8bde23a",
+    "research/pass04_naval.md": "3b9a296cd1e0c5a4bcb7c35a0402cbbf8b63c7fe3665c5611566e8dd0b3c3691",
+    "research/pass04_naval_probe.py": "81a302679b642c3f881ea573f197e3200bf514c00307406d79bc75ff36ca5063",
+    "research/pass04_phases.md": "1426fe7fa87d5f060c5fa472612977d0fe808c3de098cf057386f7456e81285b",
+    "research/pass04_phases_assertions.py": "7cfba9eb863f0fb07d331e8cd7d382802eb1091afbc4974cf7d98a514ac4ecba",
+    "research/pass04_usability.md": "574bd73878c27398439ef6475ef8dd5f53462a179640bd4171b827f225537228",
+    "research/pass05_helper_clock.md": "a4d058735cb5e775a4ce9cfdd1238555b6a09d790f1d25ab100a72277cee36c4",
+    "research/pass05_helper_review.cjs": "661eb8a5e4f355006df4f190fe02139bd466c9e735f77c2ee9f813299c153036",
+    "research/pass05_helper_review.md": "90a08d85c7203eefacc6a829dc85ca451f8f267ef52e78904c28fb7292da7224",
+    "research/pass05_naval_position.md": "c9243a9cb73670a16304881526f8898e0b31b9ff1be468426d12bf01bfd056c3",
+    "research/pass05_naval_position_probe.py": "3d6a4f07297ede4aa23dad3a56c21c1cac0d8633b7460edb839e18520ce740fc",
+    "research/pass05_naval_review.md": "b6fb9abdc6ac10f395f662f5d13c0d563a033ae0170a9b1317447809d6d7edfc",
+    "research/pass05_naval_review_assertions.py": "aba9555afae6803773cdc7c862c91aac642aed743854ac7217f7051df5470411",
+    "research/pass05_reinforcements.md": "e0294217f4b1fb40524171071efb1f0088ba995fd95b66d2c862ba33bbe9fbbf",
+    "research/pass05_tactical.md": "a0cc3d2e594009ca5515a0bfe0fdbfb70126464f56b91b5da0241217890edb9e",
+    "research/pass06_concentration.md": "335555fb2852f9cded2182978b40658c7e1bf08d05f116956ca31edcf94d23a3",
+    "research/pass06_military.md": "c6c7a763e661122cbdfcf379a8c8c4106c9d832f048d62030c6329e3624f2478",
+    "research/pass06_packet_review.md": "4545885a8d32d430d714bebfc0ce0263aee1559bff9c801ac9d091a73ed208ed",
+    "research/pass06_packet_review.py": "461cdede9efa78f74029c3edd76856bbb5bc5aaf5143436f55370274db6e0c05",
+    "research/pass06_response_review.md": "b15bb6eede7c02c4fa5b72cae8e0c7911a0cc9ac50322e73e0f5e7bbf54b80f6",
+    "research/pass06_response_review_assertions.py": "a66ace3d32259294e0a3ecc566353600603f2e3cea0586beeb5da6b977ba5697",
+    "research/pass06_response_review_trace_assertions.py": "1148b9ece134f9bf744383db6b657e569b6652db6370c10a6bf1ed7a455506f1",
+    "research/pass07_campaign.md": "e713e2d35eb2dadbf14229740d8256b6fd188b61e74727267591c1111679c926",
+    "research/pass07_campaign_review.md": "d15d12eda0aa2b988a270cc5a98db2e7d7b1ff0751f0d66da278c8ed7bfae0c7",
+    "research/pass07_campaign_review_assertions.py": "d330b1b280cf81d7262d49d80d85f61f459911307b6d47d158f11f16e1194960",
+    "research/pass07_example_review.md": "17439130e9e12e289d88ca597cf5b8cb8ac31736f4e3471b7ac0bca1dd790e85",
+    "research/pass08_endgame.md": "dd688302b95b09a35a6eb9fbc06b4ab064b26ea2c604064c3dff13f046938a38",
+    "research/pass08_retreat.md": "d720688d80d0b4e6bf787d2b0016de38130474cf7982f57e671a97b9beb0a8b7",
+    "research/pass08_specials.md": "b386be7c7058b0303a93d5cb0baa03cb9eafb0865e99a4e227346a06dd1fa2e8",
+    "research/pass09_design_postfix_review.py": "2f3c48c449b6c33459ed1f2256c9cffcdfae1fe99309f0183b529c263d8e2731",
+    "research/pass09_design_readthrough.md": "fa6465b873464f10050a5ca291b5d40c8d77e063887ef82829e3e2616e6a03af",
+    "research/pass09_layout_audit.py": "ee33735f9507347707841ab8d0e32a91d8de44ffc11f14c94c720c7579bbbb07",
+    "research/pass09_layout_final.md": "d1ab3038a86e061fb2664cb9a76ba80489925f8134122ac8d92ac08fe4a061bd",
+    "research/pass09_layout_final.py": "44a4419a960bdd81a7985aa0af126726f3670618686ecbed04df58758efc64a4",
+    "research/pass09_layout_postfix.py": "ba145c5d67042113139a7b29224f0770fc2095a9b0fa71060c38668b1a20a2fe",
+    "research/pass09_scope_audit.md": "3250626b5892710736d3403a6ec898dc17ae9944f6d24644b6c13722268573f3",
+    "research/pass09_scope_before.md": "507e989a3bbd19d6487f463605881b1fe778403b9cded036a4f2152f1b173ef3",
+    "research/pass10_advisor.md": "ef6b9470bd2b1605c708a1f0ba5779701466e66eaf08649c531d876eb16473b7",
+    "research/pass10_edition.md": "e2a4df4bc3ac7c838b2aa8eee2d6067e77b911e088ea077155730c191e475942",
+    "research/pass10_fort_ruling.md": "d9a9ccbd4c6409fdf75613537496d01e25e278c5d8fff047499a034d02802d65",
+    "research/pass10_layout_check.py": "68ee96114c0bd3c0fa94bb089824a51ee2cb0be505948c6460ad85c7dd27ae86",
+    "research/pass11_information.md": "725bd4863adf5c7a23249d1fcd3bbffaf1304fb86fd8e03d4dc084cfd2a5d3ab",
+    "research/pass11_layout_check.py": "ece7e9136c951bf020feab2bf77b1472f74cc4c6afd62028405e80cbc07822c5",
+    "research/pass11_naval.md": "c31dcbef49d867af7cc735133d59102e5f2a5bb644d592642029ab8d9889f4be",
+    "research/pass11_naval_review.md": "3e2f59253c5d130110c9774dc3b01809dfa653b0a77d23c348d0200798f6de49",
+    "research/pass11_naval_review_assertions.py": "e10dffb18599f17346c5e7b5b9be237120a7eda1cbe5593903310ba3bff51396",
+    "research/pass11_usability.md": "84b76b6153b780658eb80175b514b402c085ff75231bbe64815e4f28a451b35c",
+    "research/pass13_battle.md": "e7485d7b017fff3fed4755ecb1e305663eeee235f6c26e11910f5615c780f205",
+    "research/pass13_battle_response_review.py": "f2c61247b074b91e8ba2d1f8cf0c3c405186676be43f439f5dd9c740c140fb5c",
+    "research/pass13_board_events.md": "e52f5fb785fa9b348dc379f3c3c754bd03637fc5750acb134c5859874d5a5950",
+    "research/pass13_board_events_review.md": "57b5a0f7523911cd13eb80c8fda46b22722a04a11f4307feef70d2975ebee7ee",
+    "research/pass13_board_events_review.py": "74dfd8ddf854d675de7948db1cf34ca5c496d04dc85c795da19fa17af4d1ef20",
+    "research/pass13_campaign_division.md": "17bb8069b4fc0e7afaed6d5f5f1fcea57ea0b9cfbd05c4ea50af1f9f8859aa84",
+    "research/pass13_confederate_pilot.md": "1c2b6803aa3af98dbb27e470ba3b3020d82558b3cc8dd0fbb7c4d047a8a1bae4",
+    "research/pass13_coverage_review.md": "0dcf24ce8d413201639a4ca04c990f1f348fb7e8263cd988a97c02abd62386bf",
+    "research/pass13_division_live.md": "15f7452b34789fb12a8b3ae2e190df3b447e4875a1f09d401d69931bca368c99",
+    "research/pass13_division_live_review.md": "a9704de86444a665fd7d764a001c8893b1e9bf23ab838bd74159115fa97f8a26",
+    "research/pass13_division_live_review.py": "3bfd421b938073115d37e1e616c2116a493c6ece5c5a363745be0e6f5a95c87b",
+    "research/pass13_military.md": "0ecc95abf4d5bcb86663729226c0e8c978e7a478faf9b2bc5c4de00164d7e2f2",
+    "research/pass13_military_review.md": "7831c2da4dc6b6176a46c6dba997d51710faa0f2c50e9e57fb7c80136b03c88a",
+    "research/pass13_military_review.py": "294075bf161a7fa3ec64674dbda1d52a9641a7f4da229ce358e0b012a0d05fea",
+    "research/pass13_naval.md": "dbe2260bd4780d8a8676d7e2114a1f34d2eca46ea020815b237ab54996424812",
+    "research/pass13_naval_review.md": "f6f551fc2d8841868e4d7791235d0bb48fbbca5bca26d852dea86e2212ee6728",
+    "research/pass13_naval_review.py": "7c6b4382b6ffc193e6c3d044281a45545c849941ae93d6ef3e725802de63da85",
+    "research/pass13_operator_review.md": "3486ddc62af9e509b455bcf34abf065b7dee67bf7bdddafcc15852755cd3904e",
+    "research/pass13_planner.md": "6e6eccb1cad13c840eee55e0f76af28c61c02534964e94ecd0b5772a45171c3a",
+    "research/pass13_reinforcements.md": "5412a7a6c9665f009603622bd8fea1787e3d2d74f9a2ef831e9375cad19c15d0",
+    "research/pass13_release_claims_review.md": "fff7badc1ed0a66a44b30949e1ddc085e7d9478e9c2c1f26bb10ceeb2ca384b5",
+    "research/pass13_responses.md": "97a450065db717b26f128c3c1d72401bf7fcb04a6c76316af183452e9c4e9fdf",
+    "research/pass13_responses_validation.py": "010a94e04bdd0fec04d9876cf7f64dbfb001ba36affa0b04ce58dda267f7a90b",
+    "research/pass13_root_review.md": "cc9e1e4dcf14a25eb6c9a52c2b231ce889479ab665f935bdd761a6704782d394",
+    "research/pass13_root_review_assertions.py": "49ab47168b3f7399c78d287a9355975525a93f9d82d8ca9c74203efe49ee2225",
+    "research/pass13_services_review.md": "08f79d49cc358f86fb2742703ec0c3d5826c79738ff8ba5b592f274739739c4d",
+    "research/pass13_services_review.py": "0d2d52581bfd77e7b58c9fbde4e4a8ac167b2e8e9a97cecbd005a70f72d374a3",
+    "research/pass14_campaign_live.md": "b754a00a210f52cb4a77676d0204b157394df4617539a3b90efaa57b8745621c",
+    "research/pass14_campaign_naval.md": "a6f30f343eded6a72b9816e0e818b3bab5cd658aac4c1ca61ec262daeca8804a",
+    "research/pass14_operator_review.md": "063941995342aaaa527970bb07bc8bc706eff7aa24304b2a0113ec7127799bdc",
+    "research/pass15_coverage_addendum.md": "b96dc964d8ec9c3b3761bf90fe5f75de88e07e384303a1e37081a7bd2c682b1d",
+    "research/pass15_operator_review.md": "29f743c494c5558e27e073234767f30ede158041df6a3032ca57bf26eaafb1c5",
+    "research/pass15_release_claims_review.md": "58723cb1b430f842390f3942a1db8e575886712b68e54d9f7a2ec7e10ebd4334",
+    "research/pass16_operator_actual25_review.md": "f50efd8ce9470d35d30f093447383fbbfb02df4f816f91385d0bd5e7a9337e1a",
+    "research/pass16_operator_actual27_review.md": "dfc3adfd6a769a02921b1cf4f770e368f14456eb40766367768a3e9251c8c553",
+    "research/pass16_operator_review.md": "f0972e93b636c066b463a68ce83fc28d35db1e662bcc21562270980bae95c1a8",
+    "research/pass16_union_followthrough_review.md": "68f9e19ed00627aba13f1ad293504556b766f5daa2aaa12719cbb9b65e80ea7a",
+    "research/pass17_autonomous_policy_gap_review.md": "e7fbd5134335c28b648582f8b7b2598a703374690ac340573353f97ca8477cff",
+    "research/pass18_CSA007_actual_review.md": "8c659e8da92e318c32acd9dfafaaaa4f441090a885f399a1b19c77cd7d2feb60",
+    "research/pass18_CSA007_preplan.md": "3271697b5b041264c5ac27b5dca159966e555777e0f26bcceb1ac3534e70611a",
+    "research/pass18_USA007_actual_review.md": "6850a89ece7bbadb87d2eeede3da092639bac9df510b90409ddcdcdc707341c2",
+    "research/pass18_USA007_preplan.md": "55f91f11a84583743ca669997cbd86a1b1ee04be6e2baedc7a1f80e7b48df4c3",
+    "research/pass18_USA008_actual_review.md": "ffd34863e2db385b4cd63295cfc1495e8719fda1d825fdb0ab970916f4c3455b",
+    "research/pass19_departure_proposal.md": "af69dc8b59f03565fc43f96fa2eeae0c5b4f37e87e3a3cdf40ee7ee25c4fd748",
+    "research/pass20_CSA008_actual_review.md": "5c55a744136730bceebe80b9a6efc13ab2bb9a56fa56a02e57cc7c543dfd2301",
+    "research/pass20_CSA008_preplan.md": "1c2394c63dee3c19c4f30e34bee1e28d2ac80cf96c07c3bbc4428ba3c3873657",
+    "research/pass20_CSA009_actual_review.md": "99f2b8d68221bba123baca2fe31c5a692b3137b7c097242b3e4efe0ff5544663",
+    "research/pass21_nonbattle_loss_fix.md": "cb5dc72a89d8f64fd57158f72cebca6f71474c60486e5f7b3c57580a2f0a70bd",
+    "research/pass21_nonbattle_loss_review.md": "15191a316fb1c20c05e76c4f9831d8ada87c6ce2bd05b57ca8f19d719a332a1f",
+    "research/pass22_1861_ending_review.md": "21b7279ae594d7956bb6eb7583c9410413c7cab1ab3b3f24bfa839b33e6e312e",
+    "research/pass22_CSA010_Campaign_review.md": "20aaf0a6acdc8f5f6bda70de1ace0bde9d5d603d493e4d560869f6de2b3b0fa5",
+    "research/pass22_CSA_Fall_choices.md": "eaa1100f9c44a4135897f4908f8b26c11b79ff8e7addbde9c4bc1d75f67d4e1a",
+    "research/pass22_FALL_B_USA_actual_review.md": "59fd44d4479fa31826927251c1a9b0c6849802d1517dd9197e1caf2f2ab3045b",
+    "research/pass22_FALL_B_USA_review.md": "0d4c3b837a67c5a9538765b760b461a907fdf76d5a9967ca9c8ee4269adee9fb",
+    "research/pass22_Fall_phase_actual_review.md": "1be82bc5d84a4f1b32dea2a6819613c8af397ec98fec79e7eec9735d1cc56e18",
+    "research/pass22_USA009_naval_review.md": "b615f7c3bb3d5cba7e5e6c79249f8450facc7664ceb312b7c951042bb9739daf",
+    "research/pass23_USA009_naval_review.md": "3241ced3520f40109c66bef502df516d68d7a48386802212f91a2164f9c33d44",
+    "research/pass23_legacy84_recheck.md": "f90429f7d420c2694c8d9ddcee7fed4585653120a39caf22d2c83321359a7f56",
+    "research/pass23_strategy_board_naval.md": "e66ed9f8ebedce097ae3f84fe7ef045a6ceaf1a8e8b0018cec1bda00e1b26469",
+    "research/pass24_CSA011_army_review.md": "40e0acef2847c436cfbe9e9c5f5e20130e94bda3bfa553c3a0bf92959efe8b78",
+    "research/pass24_CSA012_event_review.md": "04e0680dfe1fa12368e336dd3901ace5338bcecf60ae82f0829580da1917b4cf",
+    "research/pass24_CSA013_Monroe_review.md": "412b5ec10e3e28d539dfc4e6d1eab3598ad7392e02e6c798d463a4faac2e9c0c",
+    "research/pass24_CSA013_fort_review.md": "970c684ed91965e9aaf870b4e6812fffc540d4065ec3981a39776a2014f91551",
+    "research/pass24_CSA014_politics_review.md": "48db769e7fb1a93cefe380d8e678bb5a32f98ab55c169a1e76f21438386a111e",
+    "research/pass24_USA010_followthrough_review.md": "5dcbc85295a079e7a904a68a618bdfc02147af86fb8a0310a5656ed42450e7a2",
+    "research/pass24_USA011_naval_review.md": "ee5111d689cdce93dfabaea77f1efe84b7155a75d1474017d69830f3b931ad36",
+    "research/pass24_USA012_followthrough_review.md": "1194a5953dee6459e7f945c0899fe0508d9babd67fbe98f4e5cf0b8ced7e526a",
+    "research/pass24_USA013_WV_review.md": "c6da75173c937e82e7fe4a09a4adc3d3390a587c0044e00d0b2db7a0a6f95afc",
+    "research/pass25_1861_actual_ending_review.md": "324f3f8f11cbaf9fe234d8f118c7a3b6e9d24708c7bc3ae85aa8cc8c45adb646",
+    "research/pass25_metrics_independent_review.md": "594cabe5af40dc658dca188fa921cb786369ffce7df8512c32bd1c5074998746",
+    "research/pass25_metrics_reconciliation.md": "1db565fa23cdc4a5c15a3bcd5c92677363cc6179d717144111c83bd1d1df6f8a",
+    "research/retention_assertions.py": "e99f05a128ae1a0cb9f17500290de2145674efae2fd8d9ff9d9c4469c3d01bfd",
+    "research/retention_audit.md": "7c415fd86b5eafba1120977f996404224f37340ae00d7fc60af39aa41b4684b5",
+    "research/rules_audit.md": "a12c4b5509ac995f65018e5b2c3efe82ee8a0f0d99e81c4f2d438f0b2f0f81a4",
+    "research/rules_combat_independent_results.json": "34ca1bdd612a7b4a86f872099136991afed15926ee25a3a5cf3297912099144d",
+    "research/rules_combat_probe.py": "059e8aa99471d2e3a62aff2279d588e3b986e862a377496df51ead0bd05260ba",
+    "research/rules_combat_review.md": "a0d31196719fe2c92e19d26f6322f4c66dfb4a57dc976760162794f0c73b672c",
+    "research/rules_fort_elimination.md": "fcc9032a8eabcac78ff19c76bd008fd11d3e9568c5fcaa8f03276699e61eb617",
+    "research/rules_research_manifest.json": "9a62069a06deb5a893d697946ee17c5385938bd8ad023355b4270a4ead708e3b",
+    "research/simulation_controller_review.md": "36e58b9c5aadfe2f0cb515fc7a0a9ce243003baf32bc2dc45cf1409445b6e710",
+    "research/simulation_core_review.md": "d500765175be773926db8cbffb990daaba6d219537af6f93cf4e7059516d049e",
+    "research/simulation_coverage_audit.md": "85b788102b791a00f5bb3154f0bc7e5bcbd184f237d43998bcaf1090f0bad5ce",
+    "research/simulation_division_move.md": "f9dcf59966075193256fa13e3eb60de0d0c4301375d12c7d120399ebc5e8d4f3",
+    "research/simulation_division_move_review.md": "a58b9a3f66b05bf3e7c725f05ff078c4257b55d8dd27321a5b16e4c402c931de",
+    "research/simulation_event_adapter.md": "b7b4511b8b5e17a8b0f167f0822f49392cb9cda2a31eda86a4d4a41b90f2d1e0",
+    "research/simulation_event_review.md": "91fe03e6c834280e624a2aa65a66574ed3e2f92ff81f33acf45612ad6107b9dc",
+    "research/simulation_events.md": "ca71029c5cb0e934d9eb252c606394a84b15c232d1f0bbd2af1eff9b344f40e9",
+    "research/simulation_map_center.md": "76bd5978a8879d217d2da73f9cd0d866dbadc7d0f0ffac4047dccbc0d4e7eaf3",
+    "research/simulation_map_center_review.md": "74dfdd3dd365d154541d51c599496e4d9530496e632d1edbe3cb2461bd89d373",
+    "research/simulation_map_east.md": "bdee4d780ffd377e7a8c7816778d0ba9a9f5f3d3f8f0c6853ee65413f0f44514",
+    "research/simulation_map_east_review.md": "ea5e9a8c4ffdd7e04e01dfee2ce24821eed6965dcdbcaedcfb4904955bdac396",
+    "research/simulation_map_west.md": "cc564512f835cdde753c91b98866a36eed33ea1a4089ce45b01f8c78dfba1390",
+    "research/simulation_map_west_review.md": "2093b68a32794c36187192ef66f7676cfea4de42d1fe6af7ea32546a12e915cc",
+    "research/simulation_phases.md": "c3ed858c129ba52640c425feeedea40f385f8471060d6018949d018d35be1a0c",
+    "research/simulation_political_action.md": "8bbe0a6c2c4c162e8e968960e74348e6387a8a867ce9e5f66f49e30ca26de29b",
+    "research/simulation_political_action_review.md": "a10a0f65b2e531b9056a00afb9d1d05986851f5782922c75a03b736ea2609245",
+    "research/simulation_release_claims_review.md": "fc09ee8eaec1ac65fcc21b7c58d966875733828882a807daf5b2fe431a6f9cfe",
+    "research/simulation_state_control.md": "d9d6072927072e2ef4a5ae311751bb4ca39c2b733fceb288c1440238840c6449",
+    "research/simulation_state_control_review.md": "d73ec4306d48ff2a420331df3d24489e6f6cb66bebc663f8c596042c44e323e3",
+    "research/simulation_state_turns.md": "b79141ba7695bbc87d9aedeef137f4c3bb657ed72b890cae1a42c418682ed2a4",
+    "research/simulation_supply.md": "e57e44d4c6f7fdd2591bc4bd616e72f8516328c7ebb74838db679bfee593436b",
+    "research/simulation_supply_phase_review.md": "a2490fdb6abf89849e0f3930f89774981925ac0a2150dfc7b44034235bb40429",
+    "research/simulation_turn_integration.md": "fcb0a7cce9080e6e96e24450d7c99b02bf1d407809719aed9a9c38e5791b4a52",
+    "requirements.txt": "a2bbf4d7d5509875d80a8e61c172253faba9ac634aa1bce3ee9be5f4aafd25ed",
+    "evidence/helper_dom_harness.cjs": "d60ce4dfe9a399226d93fea9eba1f636716a854fa9f509afd64e10c12c8c0643",
+    "evidence/helper_clock_harness.cjs": "ca7014a9b24482ee3f8b069b622948fba33491dbf81fcb4a9db18c65fa8e554c",
+    "evidence/helper_browser_smoke.py": "5d37ff7a2f512c9185478aace2592a8b9f2f0bc329070078ea74e09c22d30803",
+    "evidence/battle_aid_verify.py": "021d3c9ecc245c0e478814c4ac669e0b6f45a0b355a4ac3bac329f14de4c1448"
+  },
+  "known_limits": [
+    "No physical board trial, new complete game, full Campaign or strength estimate",
+    "Actual 2024 physical card faces and complete edition equivalence remain unverified",
+    "Seven reported rules/edition questions have explicit operating choices, not new official rulings",
+    "Rendered layout review is recorded separately and is not implied by text bounds"
+  ],
+  "passed": true
+}

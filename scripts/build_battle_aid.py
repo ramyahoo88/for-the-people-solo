@@ -42,7 +42,7 @@ def paragraph(c,text,y,style=BODY,x=43,width=526):
 
 def page(c,n,title):
  c.setFillColor(NAVY);c.setFont('Bold',22);c.drawString(43,750,title)
- c.setStrokeColor(GOLD);c.line(43,37,569,37);c.setFont('Body',7);c.drawString(43,25,'A HOUSE DIVIDED | Conditional battle aid | Playtest 0.1.2');c.drawRightString(569,25,str(n))
+ c.setStrokeColor(GOLD);c.line(43,37,569,37);c.setFont('Body',7);c.drawString(43,25,'A HOUSE DIVIDED | Conditional battle aid | Playtest 0.1.3');c.drawRightString(569,25,str(n))
 
 def matrix(c,rows,title,x,top,*,defense=False):
  paragraph(c,title,top,TABLE_TITLE,x,168)

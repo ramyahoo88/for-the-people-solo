@@ -1,0 +1,17 @@
+# Version 0.1.3: rules audit follow-up
+
+December 10, 2026. A rules audit of the paper packet (0.1.2) and the autoplay engine (0.14.1) against the rendered GMT 2024 rulebook, the official Q&A and the GMT card list.
+
+## Packet and helper
+
+- The printed packet is rebuilt from its current sources. The decision specification and force procedure had gained doctrine since 0.1.2 (Union states under pressure, the Border State race, the Union conversion target and Army drives, the Union mass-attack gate, the conversion march and a Union Step B guard) that the 0.1.2 PDFs did not contain. Bot Rules: 23 pages; packet: 52 pages. A typo in target tier 3 is corrected.
+- Helper: a live objective counter survives rewording and cannot be restarted under another name (the 0.1.2 counter could be reset to two plays by editing the note); double clicks on Complete bot play and New deck are ignored; the last-used campaign slot reopens by name after a browser restart; an unsaved note survives a reload; keyboard focus stays on Reveal; the blank card's label contrast is 6.24:1 (was 1.90:1); blocked browser storage is reported as unavailable rather than as a lost save.
+- The project's DOM, clock and browser harnesses are updated for these behaviours; their earlier checks asserted the old counter reset.
+
+## Engine (autoplay 0.15.0)
+
+See "Rules audit fixes" in `docs/AUTOPLAY.md`. None changes a printed procedure.
+
+## Verification
+
+`scripts/verify.py` (receipt `verification.json` here): 829 unit tests, 66 browser checks, two byte-identical PDF builds, the HTML rebuild, packet parity for all 52 copied pages, the 180 attack and 180 defense thresholds. It adds no physical playtest. The PDFs were rebuilt with reportlab 4.4.9 and PyMuPDF 1.26.6 as pinned in `requirements.txt`.
