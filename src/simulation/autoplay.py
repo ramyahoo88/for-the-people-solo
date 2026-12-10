@@ -1992,6 +1992,15 @@ def _csa_arrival_order(graph):
             stake = _csa_stake(view, graph, name)
             if stake and not view_sp(view, 'USA', name) and view_sp(view, 'CSA', name) < _csa_need(view, graph, name):
                 rows.append((-stake, name))
+        if CSA_FORTS:
+            # Fort garrisons (0.15 candidate): an empty Confederate guard fort
+            # of a port the Confederacy still holds, one SP each (6.83).
+            from .supply import COASTAL_GUARDS
+            for port, fort in COASTAL_GUARDS.items():
+                f, q = view['spaces'].get(fort), view['spaces'].get(port)
+                if f and q and view_control(f) == 'CSA' and view_control(q) == 'CSA' and \
+                        not view_sp(view, 'CSA', fort) and not view_sp(view, 'USA', fort) and not view_sp(view, 'USA', port):
+                    rows.append((-max(1, 13 - view['turn']), fort))
         return {'destination_order': tuple(name for _stake, name in sorted(rows))}
     return provider
 
