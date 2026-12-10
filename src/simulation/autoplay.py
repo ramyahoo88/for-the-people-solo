@@ -1876,9 +1876,10 @@ def _csa_stake(view, graph, name):
 def _csa_need(view, graph, name):
     """Confederate SP a guarded space needs: two at a port (a Union landing
     carries at most 3), and two thirds of the largest Union stack within two
-    land steps (the Union drive and mass-attack ratio is 1.5)."""
+    land steps (the Union drive and mass-attack ratio is 1.5); four steps for
+    the capital, one Army move away."""
     from .planner import _enemy_near, _props
-    near = _enemy_near(view, graph, 'CSA', name, 2)
+    near = _enemy_near(view, graph, 'CSA', name, 4 if name == view['capitals'].get('CSA') else 2)
     need = -(-2 * near // 3) if near else 0
     if _props(graph, name).get('port'):
         need = max(need, 2)
