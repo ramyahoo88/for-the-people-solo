@@ -818,12 +818,16 @@ def _retreat(state, force, battle_space, attacker_origin, context, transactions)
     penalty = (state.spaces[destination].control == _enemy(owner) if attacking_retreat
                else state.spaces[destination].pc == _enemy(owner)) and not context.get("naval", False)
     if penalty:
+        before = state.spaces[destination].infantry[owner]
         losses = apply_force_loss(state, owner, destination, 1,
                                   cavalry_losses=context.get("retreat_cavalry_losses", {}).get(owner, ()),
                                   cause="7.61 retreat onto enemy PC", context=context)
         transactions.extend(losses["sw_transactions"])
-        #7.61 consolidates first; a merged support stack may absorb this loss.
-        force["infantry"] = min(force["infantry"], state.spaces[destination].infantry[owner])
+        #7.61 consolidates first; the owner takes an infantry loss from the
+        #retreating force itself when it has infantry, so a Campaign's other
+        #components keep their SP (a merged stack absorbs it otherwise).
+        lost = before - state.spaces[destination].infantry[owner]
+        force["infantry"] = max(0, min(force["infantry"] - lost, state.spaces[destination].infantry[owner]))
         force["generals"] = tuple(g for g in force["generals"] if state.generals[g].get("space") == destination)
         force["cavalry"] = tuple(c for c in force["cavalry"] if c in state.cavalry)
         if force["army"] not in state.armies:

@@ -130,6 +130,9 @@ class BoardBattleTests(unittest.TestCase):
         self.assertEqual(r["details"]["retreats"]["USA"]["additional_loss"], 1)
         self.assertFalse(r["continue_allowed"])
         self.assertNotIn("_in_transit", s.__dict__)
+        # The retreating Corps itself takes the 7.61 loss: 4 - 2 (CRT) - 1.
+        self.assertEqual(r["surviving_formation"]["infantry"], 1)
+        self.assertEqual(s.spaces["Clarksville, TN"].infantry["USA"], 3)
         s.validate()
 
     def test_the_move_mark_follows_the_casualties_before_the_retreat_menu(self):
